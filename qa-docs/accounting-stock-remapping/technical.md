@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-stock-remapping
 menu_name: "Stock Remapping"
-version: 2.2
-last_updated: 2026-11-04
+version: 2.3
+last_updated: 2026-11-30
 owner: QA - Yemima
 status: review
 related_docs:
@@ -22,6 +22,7 @@ related_docs:
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.3 | 2026-11-30 | QA - Yemima | ETM-17848 (commit 544c31584): pembanding tanggal pakai `item_stock.latest_mutation` (fallback `inbound_mutation`), bukan `inbound_mutation`. §2.2. |
 | 2.2 | 2026-11-04 | QA - Yemima | ETM-17024: cek SKU Origin di transaksi Draft/Open (Addition, Deduction, Remapping lain) lewat `validateRemappingInput` untuk semua jalur store/update, termasuk Select Product. Lokasi = warehouse Stock ID, atau Warehouse Origin + child. Mutasi auto milik remapping yang sama dikecualikan. |
 | 2.1 | 2026-08-04 | QA - Yemima | Scope v2.1: batalkan lintas parent; Stock ID modal wajib beda dari Transfer; Unit Class + approve gate; import tanpa Unit |
 | 2.0 | 2026-07-30 | QA - Yemima | Rewrite AS-IS + delta SoT v2.0 (superseded) |
@@ -74,6 +75,20 @@ Pesan (tidak diubah):
 - `Location already in use for {SKU} in another open stock remapping. Select a different location to continue.`
 - `This location and SKU already exist in another row of this transaction.`
 - `{SKU} — is used in an open {Stock Addition|Stock Deduction|Stock Remapping}. Please finalize or remove it from that transaction to proceed..`
+
+### 2.2 Tanggal stok masuk terakhir (ETM-17848)
+
+Aturan: `latest_mutation.transaction_date` (fallback `inbound_mutation`) **>** `transaction_date` header → tolak (Carbon `gt`, tanggal + jam; sama persis boleh). Lihat [requirement §8.5](./requirement.md#85-transaction-date-vs-tanggal-stok-masuk-terakhir-etm-17848).
+
+| Titik | Lokasi | Perilaku |
+|-------|--------|----------|
+| Store/update baris ber-`item_stock_id` | `StockRemappingDetailController::validateRemappingInput` | `ValidationException` `item_stock_id`: `Stock inbound date is after outbound date` |
+| Availability agregat (tanpa Stock ID), modal Available Product, hitung qty | `StockRemappingDetailController` (`whereHas('latest_mutation', transaction_date <= header)`; modal pakai `latest_mutation_id`) | Stock ID yang masuk setelah header tidak dihitung / tidak tampil |
+| Import auto-split | `StockRemappingDetailImport` | Stock ID difilter sama sebelum FIFO |
+| Approve | `StockRemappingApprovalService` | Cek `item_stock_id` baris + Stock ID di outbound detail AO milik baris; gagal → `Stock inbound date is after outbound date for SKU Origin {sku}.` |
+| Semua outbound (bukan hanya RM) | `OutboundMutationDetailObserver::validateOutboundDate` | Aturan sama; dilewati bila yang berubah hanya `deleted_*`, `prepared_to_return_quantity`, `processed_to_return_quantity` |
+
+Data lama yang lolos sebelum fix (Merdian, 62 baris / 57 dokumen) → ETM-17866.
 
 ---
 
@@ -141,6 +156,7 @@ Di `StockRemappingController@approve` **sebelum** approve Deduction/Addition:
 
 1. Load all details + Origin/Remapped + ItemStock  
 2. Jalankan shared validation; fail fast dengan pesan per baris  
+   - termasuk tanggal stok masuk terakhir ≤ Transaction Date (§2.2)  
 3. Deduction harus konsumsi **Stock ID tersimpan** (bukan re-FIFO beda batch), kecuali import-created rows yang sudah di-split FIFO saat import  
 
 ---

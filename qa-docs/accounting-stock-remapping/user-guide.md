@@ -2,15 +2,15 @@
 doc_type: user-guide
 menu: accounting-stock-remapping
 menu_name: "Stock Remapping"
-version: 1.2
-last_updated: 2026-11-04
+version: 1.3
+last_updated: 2026-11-30
 owner: QA - Yemima
 status: review
 source_docs:
   - ./requirement.md
   - ./knowledge-base.md
   - ./technical.md
-source_version: 2.2
+source_version: 2.3
 ---
 
 # Panduan Pengguna — Stock Remapping
@@ -87,6 +87,7 @@ flowchart LR
 - Jika approve ditolak karena Unit Class: perbaiki master product dulu.
 - Kalau kamu menambah atau mengubah SKU Origin (Select Product, Available Products, tambah manual, atau ganti SKU di baris) sementara SKU itu masih ada di Stock Addition, Stock Deduction, atau Stock Remapping lain yang belum selesai di lokasi yang sama, sistem menolak dan baris tidak tersimpan.
 - Pengurangan atau penambahan stok yang otomatis dari baris remapping ini sendiri tidak menghalangi.
+- **Tanggal transaksi** tidak boleh lebih awal dari saat batch itu masuk ke gudang (misalnya lewat transfer). Kalau lebih awal, batch ditolak — saat tambah baris maupun saat Approve.
 
 ---
 
@@ -108,6 +109,7 @@ flowchart LR
 - **"Harga berubah-ubah dulu."** Perilaku lama (rata-rata); setelah update harus ikut batch yang dipilih.  
 - **"Import tanpa Unit."** Memang — qty = satuan dasar.
 - **"SKU ditolak, lokasi sudah dipakai."** Misalnya SKU `ABC-001` masih di Stock Deduction yang belum selesai, di gudang yang sama. Selesaikan atau hapus dari transaksi itu dulu. Pesannya bisa `ABC-001 — is used in an open Stock Deduction. Please finalize or remove it from that transaction to proceed..`
+- **"Batch ditolak padahal stoknya ada."** Batch itu baru masuk ke gudang setelah tanggal transaksi. Contoh: transfer masuk 1 Agustus jam 15.03, remapping bertanggal 1 Agustus 00.00 → ditolak; bertanggal 2 Agustus → boleh. Pesannya `Stock inbound date is after outbound date`.
 
 ---
 

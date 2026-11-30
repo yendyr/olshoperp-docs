@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-stock-remapping
 menu_name: "Stock Remapping"
-version: 2.2
-last_updated: 2026-11-04
+version: 2.3
+last_updated: 2026-11-30
 owner: QA - Yemima
 status: review
 aliases: [Stock Remapping, Stock Acak, Stock Conversion, remapping stok, RM, stock remapping]
@@ -23,6 +23,7 @@ aliases: [Stock Remapping, Stock Acak, Stock Conversion, remapping stok, RM, sto
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.3 | 2026-11-30 | QA - Yemima | ETM-17848: Stock ID hanya boleh dipakai kalau sudah masuk ke gudang itu pada Transaction Date. Pembanding = tanggal + jam mutasi masuk terakhir (bukan tanggal inbound awal). Berlaku di Available Product, Select Product, import, dan approve. §8.5. |
 | 2.2 | 2026-11-04 | QA - Yemima | ETM-17024: SKU Origin ditolak bila lokasi yang sama masih dipakai transaksi Draft/Open lain (Stock Addition manual atau auto dari remapping lain, Stock Deduction, Stock Remapping lain). Semua jalur tambah/ubah baris, termasuk Select Product, memakai pesan yang sama. Mutasi otomatis milik remapping ini tidak dihitung konflik. |
 | 2.1 | 2026-08-04 | QA - Yemima | Revisi scope: **batalkan** lintas parent + Identification Icon; eligibilitas tetap Variant 1 parent; duplicate Remapped To; Origin per Stock ID; Unit Base + Avl. Base Unit; Unit Class gate (inline/import/**approve**); import tanpa kolom Unit (qty Base Unit) + auto-split FIFO; Gap Registry di-sync |
 | 2.0 | 2026-07-30 | QA - Yemima | SoT v2.0 awal (lintas parent) — **superseded** oleh v2.1 |
@@ -56,6 +57,8 @@ flowchart LR
 
 **v2.2 (ETM-17024):** SKU Origin ditolak jika lokasi yang sama masih dipakai transaksi stok yang belum selesai. Lihat §8.4.
 
+**v2.3 (ETM-17848):** Transaction Date tidak boleh lebih awal dari tanggal Stock ID masuk terakhir ke gudangnya, supaya Stock History tidak minus. Lihat §8.5.
+
 ---
 
 ## 2. Status implementasi (AS-IS vs TO-BE v2.1)
@@ -70,6 +73,7 @@ flowchart LR
 | Import tanpa Unit + auto-split FIFO | Wajib | Template masih ada Unit; 1 baris = 1 detail | GAP-RM-07 |
 | Identification Icon / lintas parent | **Out of scope** | Tidak ada (OK) | — (cancelled) |
 | SKU Origin di transaksi terbuka, lokasi sama | Ditolak; baris tidak disimpan | **Sudah** (ETM-17024) | — |
+| Transaction Date vs tanggal masuk terakhir Stock ID | Ditolak bila stok masuk setelah Transaction Date | **Sudah** di Staging (ETM-17848, 27 Nov 2026) | — |
 | Release reserved per Stock ID | Ikut model Stock ID | Perlu pastikan | GAP-RM-03 |
 
 Header lifecycle, prefix `RM-`, sequencing Deduction→Addition, blok Random/Service/Asset: sudah live.
@@ -218,6 +222,7 @@ Sebelum generate Deduction/Addition, server **wajib** re-validate seluruh baris 
 - Unit Class match  
 - Qty vs availability Stock ID (atau reserved yang valid)  
 - Origin/Remapped To masih eligible (active, bukan random, COA OK)  
+- Tanggal masuk terakhir setiap Stock ID ≤ Transaction Date (§8.5), termasuk baris yang tersimpan sebelum aturan ini  
 
 Satu baris gagal → approve gagal dengan pesan jelas (tidak partial-approve silent broken).
 
@@ -256,6 +261,32 @@ Pesan (teks yang sudah ada, tidak diubah):
 
 Contoh: SKU `ABC-001` masih ada di Stock Deduction berstatus Open di gudang yang sama. User menambah atau mengubah baris (jalur mana pun di atas) dengan SKU Origin `ABC-001` di lokasi itu. Server menolak, baris tidak tersimpan, pesan `ABC-001 — is used in an open Stock Deduction. Please finalize or remove it from that transaction to proceed..`
 
+### 8.5 Transaction Date vs tanggal stok masuk terakhir (ETM-17848)
+
+Stock ID hanya boleh dipakai kalau stoknya **sudah ada di gudang itu** pada Transaction Date header.
+
+| Aturan | Isi |
+|--------|-----|
+| Tanggal pembanding | Tanggal mutasi masuk **terakhir** yang membawa Stock ID ke gudangnya sekarang (Transfer, Failed Ship, dll.). Kalau Stock ID tidak pernah dipindah → tanggal stok masuk awal. Bukan tanggal inbound pertama. |
+| Cara banding | Tanggal **dan jam**. Tanggal masuk terakhir **lebih baru** dari Transaction Date → ditolak. Sama persis → boleh. |
+| Tujuan | Stock Deduction otomatis tidak tercatat sebelum stoknya masuk, sehingga Ending Balance Stock History tidak minus. |
+
+| Jalur | Perilaku |
+|-------|----------|
+| Available Product (Single Use / Bulk Use) | Stock ID yang masuk setelah Transaction Date tidak bisa dipakai; baris tidak tersimpan |
+| Select Product / tanpa Stock ID (agregat) | Stok yang masuk setelah Transaction Date tidak dihitung ke availability; qty melebihi → ditolak |
+| Import (auto-split FIFO) | Stock ID yang masuk setelah Transaction Date dilewati |
+| Approve | Re-validate setiap baris (§8.3); satu gagal → approve gagal, tidak ada Deduction/Addition |
+
+Pesan (teks dari sistem saat ini):
+
+- Tambah/ubah baris: `Stock inbound date is after outbound date`
+- Approve: `Stock inbound date is after outbound date for SKU Origin {SKU}.`
+
+Contoh: Stock ID masuk Seruni DROP OFF lewat transfer `2026-08-01 15:03:36`. Stock Remapping bertanggal `2026-08-01 00:00` → ditolak. Bertanggal `2026-08-02` → boleh.
+
+> Aturan yang sama dipakai semua dokumen stok keluar (Stock Deduction, Outbound, Purchase Return), bukan khusus menu ini. Data lama yang lolos sebelum aturan ini diperbaiki lewat ETM-17866.
+
 ---
 
 ## 9. Import (TO-BE v2.1)
@@ -267,6 +298,7 @@ Contoh: SKU `ABC-001` masih ada di Stock Deduction berstatus Open di gudang yang
 | Auto-split | 1 baris file qty besar → N baris detail per Stock ID urutan **FIFO** |
 | Duplicate Remapped To | Diizinkan antar baris hasil split / antar baris file |
 | Unit Class / same parent | Validasi sama inline |
+| Tanggal stok masuk | Stock ID yang masuk setelah Transaction Date tidak ikut auto-split (§8.5) |
 
 > AS-IS template masih 5 kolom termasuk Unit — harus diubah (GAP-RM-07).
 
@@ -297,6 +329,7 @@ Contoh: SKU `ABC-001` masih ada di Stock Deduction berstatus Open di gudang yang
 | SRM-07 | Tidak ada Identification Icon / warning lintas parent |
 | SRM-08 | Modal Available Product Stock Remapping breakdown Stock ID (bukan copy agregat menu Transfer/Picking) |
 | SRM-09 | Tambah atau ubah baris (Select Product, Available Products, manual, update, inline SKU Origin) ditolak jika SKU Origin sudah dipakai di lokasi yang sama pada Stock Addition terbuka (manual atau otomatis dari remapping lain), Stock Deduction terbuka, atau Stock Remapping terbuka lain. Baris tidak tersimpan. Mutasi otomatis milik remapping ini tidak dihitung. Pesan sama di semua jalur. |
+| SRM-10 | Stock ID yang tanggal masuk terakhirnya (tanggal + jam) lebih baru dari Transaction Date ditolak di Available Product, Select Product, import, dan approve. Stock History tidak minus setelah approve. |
 
 ---
 
@@ -328,6 +361,9 @@ A: Remapping butuh Unit Price & qty per **Stock ID**; menu lain boleh agregat.
 
 **Q: Kenapa SKU Origin ditolak padahal stoknya ada?**  
 A: SKU itu masih dipakai transaksi Draft/Open lain di lokasi yang sama (Stock Addition, Stock Deduction, atau Stock Remapping). Selesaikan atau hapus dari transaksi itu. Contoh: `ABC-001` ada di Stock Deduction Open, lalu baris remapping memakai SKU Origin yang sama di lokasi itu → ditolak, pesan `ABC-001 — is used in an open Stock Deduction. Please finalize or remove it from that transaction to proceed..` Pengurangan atau penambahan otomatis dari remapping ini sendiri bukan penghalang.
+
+**Q: Kenapa Stock ID ditolak padahal stoknya ada di gudang?**  
+A: Stoknya baru masuk ke gudang itu (misal lewat transfer) **setelah** Transaction Date. Contoh: transfer masuk `2026-08-01 15:03:36`, remapping bertanggal `2026-08-01 00:00` → ditolak. Pakai Transaction Date pada atau setelah jam transfer masuk.
 
 ---
 

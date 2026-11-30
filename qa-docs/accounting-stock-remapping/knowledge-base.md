@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-stock-remapping
 menu_name: "Stock Remapping"
-version: 2.2
-last_updated: 2026-11-04
+version: 2.3
+last_updated: 2026-11-30
 owner: QA - Yemima
 status: review
 audience: operator
@@ -78,6 +78,7 @@ flowchart TD
 | Approve gagal Unit Class | Perbaiki unit di master System Product, lalu coba lagi |
 | Qty ditolak | Melebihi Avl. Base Unit Stock ID itu |
 | SKU Origin ditolak: lokasi sudah dipakai, atau SKU ada di transaksi yang belum selesai | SKU itu masih ada di **Stock Addition**, **Stock Deduction**, atau **Stock Remapping** lain berstatus Draft/Open, di lokasi yang sama. Selesaikan atau hapus dari transaksi itu, lalu ulangi. Berlaku saat Select Product, Available Products, tambah manual, ubah baris, atau ganti SKU Origin. Pengurangan/penambahan yang dibuat otomatis oleh baris remapping ini sendiri bukan penghalang. |
+| Stock ID ditolak: `Stock inbound date is after outbound date` | Stok itu baru masuk ke gudang (misal lewat transfer) **setelah** Transaction Date header. Ganti Transaction Date ke tanggal/jam pada atau setelah stok masuk. Pembandingnya tanggal masuk **terakhir** ke gudang itu, bukan tanggal stok pertama kali masuk. Saat approve pesannya menyebut SKU Origin. |
 | Harga terlihat “aneh” (sebelum rilis) | Blended FIFO lama — setelah rilis harus ikut Stock ID |
 
 Contoh: SKU `ABC-001` masih ada di Stock Deduction yang statusnya Open, di gudang yang sama. Tambah atau ubah baris dengan SKU Origin itu → sistem menolak dan baris tidak tersimpan. Pesan: `ABC-001 — is used in an open Stock Deduction. Please finalize or remove it from that transaction to proceed..`
@@ -94,6 +95,9 @@ A: Kalau master product sempat salah unit, transaksi jangan sampai memposting da
 
 **Q: Kenapa SKU Origin ditolak padahal stoknya masih ada?**  
 A: SKU itu masih dipakai transaksi lain yang belum selesai di lokasi yang sama. Selesaikan Stock Addition, Stock Deduction, atau Stock Remapping itu dulu. Kalau pesannya bilang lokasi sudah dipakai remapping lain, pilih lokasi berbeda. Kalau SKU yang sama sudah ada di baris lain transaksi ini, jangan ulang di lokasi yang sama.
+
+**Q: Kenapa Stock ID ditolak padahal stoknya ada di gudang?**  
+A: Stoknya baru masuk ke gudang itu setelah Transaction Date. Contoh: transfer masuk `2026-08-01 15:03:36`, remapping bertanggal `2026-08-01 00:00` → ditolak; bertanggal `2026-08-02` → boleh. Aturan ini menjaga Stock History tidak minus. Detail: [requirement §8.5](./requirement.md#85-transaction-date-vs-tanggal-stok-masuk-terakhir-etm-17848).
 
 ---
 
