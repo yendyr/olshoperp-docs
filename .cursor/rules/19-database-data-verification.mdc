@@ -38,6 +38,18 @@ Aturan Kolom & Nilai Kunci:
 - `audits` = WAJIB `auditable_type = 'App\\\\Models\\\\...' AND auditable_id = <id>`. Dilarang query audits tanpa `auditable_type`.
 - Backslash JSON = Format 4 backslash di body JSON: `"SELECT 'App\\\\Models\\\\X' AS t"`.
 
+## 0B. Data Masif & Crawl Minim CPU/Memory
+
+1. **Pushdown & Agregasi Dulu (Jangan Crawl untuk Mencari):** Untuk mencari data atau anomali, wajib filter langsung di `WHERE` (kolom berindeks) atau jalankan 1x agregasi (`COUNT(*)`/`SUM(...)`/`GROUP BY` terindeks) daripada menarik banyak baris untuk disaring oleh AI.
+2. **Cari Data Mirip / Broken (`LIMIT 1–5`):** Jika hanya memastikan *"ada/tidaknya data lain dengan kondisi broken serupa"*, kerucutkan dengan kolom berindeks (`owned_by`, `transaction_status`, atau `created_at` terbaru) dan pakai `SELECT id, ... LIMIT 5` (atau `SELECT 1 ... LIMIT 1`) agar DB langsung berhenti di temuan awal — hindari `COUNT(*)` penuh pada filter non-index.
+3. **Keyset Pagination (Dilarang `OFFSET` > 0):** Jika terpaksa baca bertahap, gunakan Keyset (`WHERE id > <last_id> ORDER BY id ASC LIMIT 100`) atau Reverse Keyset untuk data terbaru (`WHERE id < <last_id> ORDER BY id DESC LIMIT 100`), maks `LIMIT 200` per batch.
+4. **Time-Window Guard:** Pada tabel masif (`omni_sales_orders`, `scm_item_stocks`, `audits`, `accounting_journals`), wajib sertakan rentang tanggal terindeks (`created_at` / `transaction_date`) kecuali lookup `id`/`code`/`sku` spesifik.
+5. **Anti-Filesort & Two-Step Fetch:** Hanya `ORDER BY` kolom berindeks (`id` / `created_at`), dilarang `SELECT *`, dan ganti `JOIN` berat multi-tabel dengan *two-step fetch* (ambil daftar `id` batch kecil dulu, lalu `WHERE parent_id IN (...)`).
+6. **Pre-Flight `EXPLAIN` Gate (Berbasis Pola Query + Hard Cap):**
+   - **Dilarang / tidak perlu `EXPLAIN`:** untuk *point/key lookup* yang memakai kolom dari `indexes` di `schema-catalog.yaml` (`id`, `product_id`, `code`, `sku`, `order_no`, `store_id`, dll.) dengan `LIMIT` kecil — langsung eksekusi.
+   - **Wajib `1x EXPLAIN` dulu:** **hanya** jika query memakai filter non-index, agregasi luas (`COUNT`/`GROUP BY`), loop crawl, atau `JOIN` multi-tabel.
+   - **Hard Cap (Anti-Looping):** Jika `EXPLAIN` menunjukkan `type: ALL`, `rows` tidak wajar, atau `Using filesort` / `Using temporary`, boleh **maks 1x revisi** (persempit `created_at`/tambah kolom index) lalu cek `EXPLAIN` ulang **1x**. Jika masih berat, **STOP mutlak** — laporkan ke user untuk meminta filter yang lebih spesifik. (Jika `SELECT` biasa mengembalikan 0 baris, maks 1x cek `deleted_at` bila relevan, lalu **STOP**).
+
 ## Routing env & HTTP Request
 
 **WAJIB: direct HTTP `POST` ke webhook n8n saja.**  
@@ -84,10 +96,10 @@ curl -sS -X POST "https://n9n.olshoperp.com/webhook/agent-db-merdian" \
 1. Hasil DB **bukan** bukti Test Result Passed (card TC Jira) untuk TC UI-crawling.
 2. Jangan expose `DB_DEBUG_API_KEY*` / URL override di chat, TC, atau commit.
 3. **Dilarang** `agent-db-query.mjs` / `.php` — **wajib** HTTP POST langsung ke webhook.
-4. Selalu filter scope **company** (`owned_by`) yang sedang diuji; SoftDeletes awareness (`deleted_at IS NULL`).
+4. Selalu filter scope **company** (`owned_by`) yang sedang diuji; SoftDeletes awareness (`deleted_at IS NULL`) — **kecuali** saat Point Lookup investigasi *"data hilang / tidak muncul di UI"* (`id`/`code`/`sku`): tampilkan kolom `deleted_at` tanpa memfilter `deleted_at IS NULL` agar jelas apakah belum pernah ada atau ter-soft-delete.
 5. Read-only saja — hanya `SELECT`, `EXPLAIN`, `DESCRIBE`, `SHOW`, `WITH`. Dilarang mutasi SQL (`INSERT`/`UPDATE`/`DELETE`/`DROP`).
 6. Jangan buat folder `qa-docs/{menu}` khusus “cek DB” — tooling ops, bukan fitur menu.
-7. **Anti-dump hasil data (token):** jawaban ke user = angka total + % + **maks 3–5 contoh** kode/ID. Dilarang menempel daftar panjang / JSON penuh di chat atau stdout terminal. Detail besar → file `scratch/` (atau artifact), bukan print semuanya ke layar. Lihat `agent-db/README.md` § Jawaban ke manusia.
+7. **Anti-dump & Bukti Kuantitatif:** jawaban ke user/eskalasi = angka pasti (`COUNT`/`GROUP BY` terindeks) + % + **3–5 sampel kode/ID** (dilarang kesimpulan samar seperti "banyak error" atau menempel daftar panjang/JSON penuh di chat). Detail besar → file `scratch/` (atau artifact), bukan print semuanya ke layar. Lihat `agent-db/README.md` § Jawaban ke manusia.
 
 ## Triage cepat: Kapan DB vs Kapan LOG
 
@@ -98,4 +110,6 @@ curl -sS -X POST "https://n9n.olshoperp.com/webhook/agent-db-merdian" \
 | **Audit trail (siapa ubah data / void)** | Direct HTTP POST (DB `audits`) | Rule `19` |
 | **Hitung data kuantitatif / anomali** | Direct HTTP POST (DB Agregasi `COUNT(*)`) | Rule `19` |
 | **Error 500 / Exception / Crash Server** | Direct HTTP POST (Log Webhook) | Rule `21` |
-| **Investigasi Error 2 Arah** | Log ➡️ DB Cross-check | HTTP Fetch Log dulu ➡️ HTTP Query DB record ID terkait |
+| **Investigasi Error 2 Arah (`Log ↔ DB`)** | `Log ↔ DB` Cross-check | `Log → DB` (ambil userId/timestamp/ID lalu cek DB) **atau** `DB → Log` (anomali `job_batches`/`audits` lalu cek `laravel-YYYY-MM-DD.log` di detik yang sama) |
+
+> **Format Waktu (`Log ↔ DB`):** Bedakan kolom `DATETIME` (`audits`) vs `UNIX_TIMESTAMP` integer (`job_batches`). Konversi di sisi nilai pembanding (`WHERE created_at >= UNIX_TIMESTAMP('YYYY-MM-DD HH:MM:SS')`), jangan membungkus kolom index dengan fungsi.

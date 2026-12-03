@@ -70,6 +70,17 @@ S5  WRITE-BACK & COMMIT: Tambahkan tabel baru tersebut ke schema-catalog.yaml / 
 | Filter `audits` dengan `auditable_type` + `auditable_id` | Query `audits` hanya dengan `user_id` atau `event` (full scan) |
 | Escaping `App\\\\Models\\\\X` di JSON payload | Kirim backslash tunggal `App\Models\X` (kena 422) |
 
+### Aturan Crawl & Data Masif (Minim CPU & Memory)
+
+| Kebutuhan | Pola Wajib | Dilarang |
+|-----------|------------|----------|
+| Cari data / anomali | Filter langsung di `WHERE` (kolom index) atau `COUNT(*)` / `GROUP BY` terindeks | Tarik ribuan baris mentah untuk disaring AI |
+| Cek data mirip / broken | Kerucutkan via index dulu lalu `SELECT id, ... LIMIT 5` / `SELECT 1 ... LIMIT 1` | `COUNT(*)` penuh pada filter non-index |
+| Baca bertahap / paging | Keyset (`id > last_id ORDER BY id ASC LIMIT 100`) atau Reverse Keyset (`id < last_id ORDER BY id DESC`), maks `LIMIT 200` | `LIMIT ... OFFSET ...` besar |
+| Query tabel masif | Sertakan *time-window* (`created_at` / `transaction_date`) kecuali lookup `id`/`code`/`sku` | Scan seluruh histori 1 company tanpa batas tanggal |
+| Relasi & sorting | `ORDER BY` kolom berindeks + *two-step fetch* (`id` batch lalu `WHERE parent_id IN (...)`) | `ORDER BY` non-index (`Using filesort`), `JOIN` berlapis |
+| Query berisiko (non-index / agregasi luas / `JOIN` / crawl) | Cek `1x EXPLAIN` dulu; maks **1x revisi** jika `type: ALL` / `Using temporary`, lalu **STOP** jika masih berat | Pakai `EXPLAIN` untuk *point lookup* `indexes`, atau looping retry |
+
 ### Jawaban ke manusia (anti-dump hasil data)
 
 Saat cek banyak baris (order, stok, audit):

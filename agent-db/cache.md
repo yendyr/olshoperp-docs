@@ -67,4 +67,4 @@ AND is_return_process = 0
 | User | users | `gate_users` | |
 | Role | roles | `gate_roles` | |
 | Company | companies | `gs_companies` | |
-| Global Audit Log | audits / audit trail | `audits` | tanpa `company_id`; `auditable_type` = class Eloquent (`LIKE '%NamaModel%'`) |
+| Global Audit Log | audits / audit trail | `audits` | tanpa `company_id`/`owned_by`; wajib exact `auditable_type = 'App\\\\Models\\\\...' AND auditable_id = <id>` (dilarang `LIKE '%...'`) |
