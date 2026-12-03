@@ -1,0 +1,133 @@
+---
+description: Webhook n8n untuk agent — list/update Request Lark + submit Request/Bug ke Feedback User (setara Telegram). Pakai saat agent perlu baca/ubah status Request, isi Notes, atau submit request baru tanpa Telegram.
+alwaysApply: false
+---
+
+# n8n Request Agent Webhooks (QA — olshoperp-docs)
+
+Pakai rule ini saat agent / tugas menyebut **list request Lark**, **update status request**, **Notes request**, **submit request via agent**, **webhook agent submit**, atau otomasi request user tanpa ketik di Telegram.
+
+Host: `https://n8n.olshoperp.com` (POST + JSON). **Jangan** hardcode secret Lark / Telegram di rule, chat, atau commit.
+
+---
+
+## 1. Request Agent API — list & update status/Notes
+
+| | |
+|--|--|
+| Workflow | **OlshopERP \| Request Agent API** |
+| ID | `wrTUAYniNnwpAnP8` |
+| UI | https://n8n.olshoperp.com/workflow/wrTUAYniNnwpAnP8 |
+| Webhook | `POST https://n8n.olshoperp.com/webhook/olshoperp-request-agent` |
+
+**Terpisah** dari `Request User Progress Update` (`X3YA6doL5m7wkvXg`) — jangan edit flow Telegram `/requestupdate` untuk API agent.
+
+### 1.1 List (selain Released & Cancelled)
+
+```json
+{ "action": "list" }
+```
+
+Response ringkas: `ok`, `count`, `requests[]` (`requestNumber`, `summary`, `menu`, `status`, `notes`, `requestor`, `priority`, `recordId`, …), `allowedStatuses`, `excludedStatuses: ["Released","Cancelled"]`.
+
+### 1.2 Update status dan/atau Notes
+
+```json
+{
+  "action": "update",
+  "requestNumber": "RQ-00941",
+  "status": "In Progress",
+  "notes": "Catatan dari agent",
+  "notesMode": "append",
+  "agent": "hazel"
+}
+```
+
+| Field | Wajib | Ket |
+|--------|--------|-----|
+| `requestNumber` **atau** `recordId` | salah satu | identitas baris Lark Requests |
+| `status` | opsional* | harus opsi Single Select Lark |
+| `notes` | opsional* | kolom `Notes` |
+| `notesMode` | opsional | `append` (default) \| `replace` |
+| `agent` | opsional | label di stamp append |
+
+\*Minimal salah satu `status` / `notes`.
+
+Status valid: `Under Review`, `Pending Discussion`, `On Queue`, `In Progress`, `Released`, `Rejected`, `Cancelled`.
+
+- `append` — menambah blok bertanda waktu + nama agent; tidak menimpa notes lama.
+- Error: `400` payload invalid; `404` RQ/record tidak ketemu.
+
+Tabel Lark: app `Ysqpb45A4aec6xsLJ4vlskkGgDg`, table Requests `tblFmtGGEEbI5BcL`.
+
+---
+
+## 2. Agent submit Request/Bug — Feedback User Automation
+
+| | |
+|--|--|
+| Workflow | **Feedback User Automation** (sama dengan bot onboarding) |
+| ID | `7R6J-wdmikSSROg4SEL3J` |
+| UI | https://n8n.olshoperp.com/workflow/7R6J-wdmikSSROg4SEL3J |
+| Webhook | `POST https://n8n.olshoperp.com/webhook/olshoperp-agent-submit` |
+
+Entry **setara** `Telegram Trigger`: webhook → `Normalize Agent Submit` → **`The Brain`** → validasi → create record Lark (flow submit lama). Path `/submit` / callback Telegram **tidak diganti**.
+
+### 2.1 Payload
+
+```json
+{
+  "type": "Request",
+  "summary": "Tambah filter store di P&L",
+  "menu": "Profit and loss",
+  "detail": "User minta filter by store di list...",
+  "requestor": "apriliakarina30",
+  "department": "Omnichannel",
+  "chatId": -1002223489920,
+  "topicId": 10810
+}
+```
+
+| Field | Wajib | Ket |
+|--------|--------|-----|
+| `type` | ya | `Request` \| `Bug` → `/submitrequest` \| `/submitbug` |
+| `summary`, `menu`, `detail` | ya | sama validasi The Brain |
+| `requestor` | ya | username end-user; `@` ditambah otomatis |
+| `department` | opsional | |
+| `chatId` | opsional | default onboarding `-1002223489920` |
+| `topicId` | opsional | null = tanpa topic |
+
+### 2.2 Perilaku tetap
+
+| Field Lark / Brain | Nilai |
+|--------------------|--------|
+| **Submitter** (`pic_submitter`) | selalu `@Ilyasabdurrohim` |
+| **Requestor** | dari `requestor` di payload |
+| **Status** awal | `Under Review` |
+| **Source Group** | dari `chatId` (onboarding vs internal), sama logika The Brain |
+
+### 2.3 Response
+
+- `400` — field wajib kurang / validasi The Brain gagal (`ok: false`, `error` / `missing`).
+- `200` — `ok: true`, `recordId`, `submitter`, `requestor`, `status`, `summary`, …  
+  `requestNumber` kadang `null` di response create (AutoNumber); andalkan `recordId` atau list via §1.
+
+Jangan numpang webhook lama `lark-form-submit` (`New Request Form Submitted`) — itu jalur form lain, bukan The Brain.
+
+---
+
+## 3. Kapan pakai yang mana
+
+| Tujuan agent | Webhook |
+|--------------|---------|
+| Baca antrian request aktif | §1 `action: list` |
+| Ubah status / isi Notes | §1 `action: update` |
+| Buat request/bug baru ke Lark (seolah submit Telegram) | §2 `olshoperp-agent-submit` |
+
+---
+
+## 4. Larangan
+
+- Jangan merge API agent ke workflow Telegram Progress Update (`X3YA…`) — sudah dipisah sengaja.
+- Jangan commit / cetak `app_secret` Lark, bot token, atau Bearer Cursor automation.
+- Jangan anggap TC Passed hanya karena webhook `ok: true` — itu supporting evidence operasional, bukan assert produk OlshopERP UI.
