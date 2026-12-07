@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 1.9
-last_updated: 2026-11-27
+version: 2.0
+last_updated: 2026-12-07
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "1.9"
+source_version: "2.0"
 owner: QA - Yemima
 status: review
 ---
@@ -43,7 +43,17 @@ Harga yang tidak berubah tidak ditulis ulang, jadi Sync tidak mengirim ulang bar
 2. Kolom berikutnya **Persentase Profit** = `((Default Price − Benchmark COGS) / Default Price) × 100`.
 3. Angka boleh **minus** jika Benchmark COGS lebih besar dari Default Price.
 4. Kedua kolom bisa diurutkan, difilter, dan ikut export.
-5. History penjualan 30 hari **belum** ada di phase ini.
+5. History penjualan 30 hari (versi ETM-17831) **belum** ada di phase kartu itu.
+
+---
+
+## 2b. Modal Sales Order History (ETM-18011)
+
+1. Klik kode **System Product SKU** di daftar.  
+2. Modal menampilkan ringkasan penjualan + tren (default **7 hari**, toko **All**).  
+3. Ganti periode lewat 7 / 30 / 60 / 90 hari atau rentang tanggal.  
+4. Close untuk menutup.  
+5. Menu **Show Price** / **History Price** adalah report terpisah (bukan modal ini).
 
 ---
 

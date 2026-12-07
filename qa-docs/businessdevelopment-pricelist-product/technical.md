@@ -2,14 +2,17 @@
 doc_type: technical
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 1.9
-last_updated: 2026-11-27
+version: 2.0
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 related_docs:
   - ./requirement.md
   - ../businessdevelopment-category-price/technical.md
   - ../accounting-product-benchmark-price/requirement.md
+  - ../businessdevelopment-show-price/technical.md
+  - ../businessdevelopment-history-price/technical.md
+  - ../_meta/sot/businessdevelopment-report-price-source-of-truth.md
 ---
 
 # Pricelist Product — Technical
@@ -27,7 +30,8 @@ related_docs:
 **AS-IS kolom Images:** [ETM-17071](https://erpintegration.atlassian.net/browse/ETM-17071) — FE `DataList` wire `image_formatted`.  
 **AS-IS Audit Log search:** [ETM-17149](https://erpintegration.atlassian.net/browse/ETM-17149) — `pricelistLogIndex` `filterColumn` untuk Platform / SKU / User; target respons &lt; 5 detik.  
 **TO-BE pending Sync All job:** [ETM-16258](https://erpintegration.atlassian.net/browse/ETM-16258) — Sync All via queue/job (hindari OOM); chunking/status/retry/UI **belum dikunci** (diskusi EU). Stub di requirement §4.4a.  
-**TO-BE Benchmark COGS + Persentase Profit:** [ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831) — requirement §4.0c; sumber COGS efektif = menu Benchmark COGS.
+**TO-BE Benchmark COGS + Persentase Profit:** [ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831) — requirement §4.0c; sumber COGS efektif = menu Benchmark COGS.  
+**TO-BE Modal Sales Order History:** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011) — requirement §4.0d; FE klik SKU di `DataList` → modal; API agregasi order platform+general (status penjualan valid). Paket report: Show Price ETM-18012 · History Price ETM-18014. FR: https://yemimatifani.github.io/olshoperp-report-price-questions/?v=progress2
 
 ---
 
@@ -87,7 +91,8 @@ Untuk tiap tier snapshot di Category:
 | Datalist Aktif (17072) | `PricelistController::index()` dan `showRowDatatable($id)`: `where products.status = 1` hanya jika request `show_archived` bukan true (`boolean('show_archived')`). FE `DataList.vue` mengirim `show_archived=true` lewat DataTablesV3 (`is_show_archived`, `show_archived`, `whenShowArchived`). Default OFF = hanya Aktif |
 | Images (17071) | **AS-IS** BE `image_formatted` + FE `DataList` kolom sebelum `product_formatted` (`orderable/searchable: false`) |
 | Audit Log search (17149) | **AS-IS** `pricelistLogIndex`: `filterColumn` Platform / SKU / User (+ Event/nominal); jaga query &lt; 5 detik |
-| Benchmark COGS + Persentase Profit (17831) | FE `DataList`: sisipkan kolom setelah `product_formatted` / SKU, **sebelum** Weight. `orderable` + searchable/filter + ikut export. BE: resolve effective COGS sama path Benchmark COGS; hitung % di resource/API index (hindari N+1 — batch load COGS). History Qty / modal **tidak** di scope |
+| Benchmark COGS + Persentase Profit (17831) | FE `DataList`: sisipkan kolom setelah `product_formatted` / SKU, **sebelum** Weight. `orderable` + searchable/filter + ikut export. BE: resolve effective COGS sama path Benchmark COGS; hitung % di resource/API index (hindari N+1 — batch load COGS). History Qty 30 hari **tidak** di scope kartu ini |
+| Modal Sales Order History (18011) | FE: SKU cell clickable → modal (periode default 7d, toko All, quick 7/30/60/90). BE: agregasi order platform+general status penjualan valid. Fase 1 host = Pricelist saja. Lihat requirement §4.0d |
 
 **Known behaviour (ETM-17072):** `updateBulkMarginPricelist` tetap hanya memproses produk Aktif (`status = 1`); tidak ikut switch. `export()` tetap `PricelistCategoryExport` (template category), tidak diubah — **kecuali** ETM-17831 mewajibkan kolom Benchmark COGS + Persentase Profit ikut export datalist/export yang dipakai operator (ikut export yang ada di menu).
 

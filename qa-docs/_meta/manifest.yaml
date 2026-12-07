@@ -4631,6 +4631,35 @@ menus:
         - olshoperp-frontend/src/router/index.ts
       frontend: []
 
+  businessdevelopment-history-price:
+    menu_name: "History Price"
+    short_description: "Report of sell-price changes (manual pricelist + platform sync) with old/new/diff."
+    path: businessdevelopment-history-price
+    module: BusinessDevelopment
+    menu_links:
+      - businessdevelopment/history-price
+    owner: QA - Yemima
+    docs:
+      knowledge-base:
+        file: knowledge-base.md
+        status: review
+      requirement:
+        file: requirement.md
+        status: review
+      technical:
+        file: technical.md
+        status: review
+      user-guide:
+        file: user-guide.md
+        status: review
+    legacy_sources: []
+    code_globs:
+      backend:
+        - Modules/BusinessDevelopment/Http/Controllers/*HistoryPrice*
+        - Modules/BusinessDevelopment/Routes/api.php
+        - olshoperp-frontend/src/pages/BusinessDevelopment/Report/HistoryPrice/**/*
+      frontend: []
+
   businessdevelopment-pricelist-product:
     menu_name: "Pricelist Product"
     short_description: "Per-SKU sell price and multi-tier margin with weight column and override audit."
@@ -4660,5 +4689,34 @@ menus:
         - Modules/SupplyChain/Entities/Product.php
         - olshoperp-frontend/src/pages/BusinessDevelopment/Pricelist/**/*
         - olshoperp-frontend/src/router/index.ts
+      frontend: []
+
+  businessdevelopment-show-price:
+    menu_name: "Show Price"
+    short_description: "Read-only Report Price view of category sell prices with ATS and Restock (POS excluded)."
+    path: businessdevelopment-show-price
+    module: BusinessDevelopment
+    menu_links:
+      - businessdevelopment/show-price
+    owner: QA - Yemima
+    docs:
+      knowledge-base:
+        file: knowledge-base.md
+        status: review
+      requirement:
+        file: requirement.md
+        status: review
+      technical:
+        file: technical.md
+        status: review
+      user-guide:
+        file: user-guide.md
+        status: review
+    legacy_sources: []
+    code_globs:
+      backend:
+        - Modules/BusinessDevelopment/Http/Controllers/*ShowPrice*
+        - Modules/BusinessDevelopment/Routes/api.php
+        - olshoperp-frontend/src/pages/BusinessDevelopment/Report/ShowPrice/**/*
       frontend: []
 

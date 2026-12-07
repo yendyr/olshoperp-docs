@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 1.9
-last_updated: 2026-11-27
+version: 2.0
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 ---
@@ -13,7 +13,8 @@ status: review
 **Modul:** Business Development · **Jira:** [ETM-16314](https://erpintegration.atlassian.net/browse/ETM-16314)  
 **Wireframe:** https://claude.ai/artifact/CSgXVMhzsztTJqwpeD7f89 (layar F)  
 **E2E final:** [`_meta/sot/variable-price-multi-tier-final-requirement.md`](../_meta/sot/variable-price-multi-tier-final-requirement.md) §2, §5, §7–9  
-**Relates:** ETM-16312 · ETM-16313 · **[ETM-16668](https://erpintegration.atlassian.net/browse/ETM-16668)** (auto-recalc weight) · **[ETM-16861](https://erpintegration.atlassian.net/browse/ETM-16861)** (filter Manual Margin) · **[ETM-16835](https://erpintegration.atlassian.net/browse/ETM-16835)** (Max Value) · **[ETM-16882](https://erpintegration.atlassian.net/browse/ETM-16882)** (Applied Store Others di Category) · **[ETM-16883](https://erpintegration.atlassian.net/browse/ETM-16883)** (User Set Margin + tooltips) · **[ETM-16884](https://erpintegration.atlassian.net/browse/ETM-16884)** (calc Others/NULL + Sync + stack Manual Price) · **[ETM-17002](https://erpintegration.atlassian.net/browse/ETM-17002)** (optimasi Update to Pricelist) · **[ETM-17071](https://erpintegration.atlassian.net/browse/ETM-17071)** (kolom Images) · **[ETM-17072](https://erpintegration.atlassian.net/browse/ETM-17072)** (default Aktif + Show archived data) · **[ETM-17149](https://erpintegration.atlassian.net/browse/ETM-17149)** (Audit Log Global Search Platform/SKU/User) · **[ETM-16258](https://erpintegration.atlassian.net/browse/ETM-16258)** (Sync All via Job — pending diskusi EU) · **[ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831)** (Benchmark COGS + Persentase Profit di datalist)
+**Report Price paket:** [`_meta/sot/businessdevelopment-report-price-source-of-truth.md`](../_meta/sot/businessdevelopment-report-price-source-of-truth.md) · FR https://yemimatifani.github.io/olshoperp-report-price-questions/?v=progress2 · Mockup https://gemini.google.com/share/28917a898194ec5dd1219914dec5a885?skid=541db08a-8f41-41a2-a972-61f1ee3c6e00  
+**Relates:** ETM-16312 · ETM-16313 · **[ETM-16668](https://erpintegration.atlassian.net/browse/ETM-16668)** (auto-recalc weight) · **[ETM-16861](https://erpintegration.atlassian.net/browse/ETM-16861)** (filter Manual Margin) · **[ETM-16835](https://erpintegration.atlassian.net/browse/ETM-16835)** (Max Value) · **[ETM-16882](https://erpintegration.atlassian.net/browse/ETM-16882)** (Applied Store Others di Category) · **[ETM-16883](https://erpintegration.atlassian.net/browse/ETM-16883)** (User Set Margin + tooltips) · **[ETM-16884](https://erpintegration.atlassian.net/browse/ETM-16884)** (calc Others/NULL + Sync + stack Manual Price) · **[ETM-17002](https://erpintegration.atlassian.net/browse/ETM-17002)** (optimasi Update to Pricelist) · **[ETM-17071](https://erpintegration.atlassian.net/browse/ETM-17071)** (kolom Images) · **[ETM-17072](https://erpintegration.atlassian.net/browse/ETM-17072)** (default Aktif + Show archived data) · **[ETM-17149](https://erpintegration.atlassian.net/browse/ETM-17149)** (Audit Log Global Search Platform/SKU/User) · **[ETM-16258](https://erpintegration.atlassian.net/browse/ETM-16258)** (Sync All via Job — pending diskusi EU) · **[ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831)** (Benchmark COGS + Persentase Profit di datalist) · **[ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011)** (Modal Sales Order History) · [ETM-18012](https://erpintegration.atlassian.net/browse/ETM-18012) · [ETM-18014](https://erpintegration.atlassian.net/browse/ETM-18014)
 
 ---
 
@@ -21,6 +22,7 @@ status: review
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.0 | 2026-12-07 | **TO-BE** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011): Modal **Sales Order History** saat klik SKU (fase 1 hanya Pricelist). Beda dari History Qty 30 hari OOS ETM-17831. Cross-ref Show Price / History Price |
 | 1.9 | 2026-11-27 | **TO-BE** [ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831): kolom **Benchmark COGS** (COGS efektif) + **Persentase Profit** setelah System Product SKU / sebelum Weight; History Qty 30 hari out of scope phase 1 |
 | 1.8 | 2026-11-19 | **TO-BE pending** [ETM-16258](https://erpintegration.atlassian.net/browse/ETM-16258): Sync All Master Pricelist via background job (OOM); mekanisme chunking/status/retry masih perlu diskusi end user |
 | 1.7 | 2026-11-09 | **AS-IS** ETM-17071 kolom Images; **AS-IS** ETM-17149 Audit Log Global Search Platform / System Product SKU / User (+ performa < 5 detik) |
@@ -54,6 +56,7 @@ Calc Final tetap untuk Applied Store **NULL** / **Others** (ETM-16884).
 | A-19 | Kolom **Benchmark COGS** setelah System Product SKU, sebelum Weight: nilai = **COGS efektif** menu Benchmark COGS (Manual aktif → manual; else rumus); Parent/Bundle/Single/Variant samakan menu Benchmark COGS; sort/filter/export boleh; read-only; tanpa modal phase 1 | **TO-BE** [ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831) |
 | A-20 | Kolom **Persentase Profit** setelah Benchmark COGS: `((Default Price − Benchmark COGS) / Default Price) × 100`; Default Price 0 → 0; boleh **minus** jika COGS > Default Price; acuan **Default Price** (bukan Final); sort/filter/export boleh; read-only; tanpa modal phase 1 | **TO-BE** ETM-17831 |
 | A-21 | History Qty Penjualan 30 hari + modal history **tidak** dikerjakan di ETM-17831 (ditunda diskusi Lukas) | **Out of scope** ETM-17831 |
+| A-22 | Klik **System Product SKU** di datalist membuka modal **Sales Order History** (info produk + Total Sales, Total qty, Price Per Unit, tren harian). Sumber order **platform + general**; status Approved/Completed/setara; exclude Draft/Cancelled/Void. Filter periode quick 7/30/60/90 + range; **default 7 hari** & toko **All**. Fase 1 **hanya** di Pricelist (EU 3=C). Close menutup modal | **TO-BE** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011) |
 | A-03 | Weight kosong/0 → warning "No weight" + skip tier by Weight | **TO-BE** |
 | A-04 | Hover User Set Margin / breakdown → komponen calc readable (default, tiers, final; + manual/stack bila ada) | **TO-BE** ETM-16883 |
 | A-05 | Edit Final atau User Set Margin = Manual Price; label **User Set Margin**; orange hanya jika edited | **TO-BE** ETM-16883 |
@@ -136,9 +139,27 @@ Acuan tampilan minus: semangat [Product Profit Loss — Profit Margin (%)](../ac
 | **Benchmark COGS** | Nilai = **COGS efektif** SKU yang sama di menu Benchmark COGS. Manual COGS aktif & belum expired → Manual; else rumus. Perilaku Parent / Bundle / Single / Variant **samakan persis** menu Benchmark COGS. Read-only. **Sort / filter / export** boleh. Tanpa modal phase 1. Nilai ikut perubahan Benchmark COGS (job harian / Manual). |
 | **Persentase Profit** | `((Default Price − Benchmark COGS) / Default Price) × 100`. Acuan harga = **Default Price** saja (bukan Final Price). Acuan COGS = kolom Benchmark COGS di baris yang sama. Default Price = 0 → tampil **0**. Benchmark COGS > Default Price → **boleh negatif**. Read-only. **Sort / filter / export** boleh. Tanpa modal phase 1. |
 
-**Out of scope phase 1 (ETM-17831):** History Qty Penjualan 30 hari; klik → modal history; ubah formula Final / User Set Margin / Sync.
+**Out of scope phase 1 (ETM-17831):** History Qty Penjualan 30 hari; klik → modal history **versi ETM-17831**; ubah formula Final / User Set Margin / Sync.  
+**Catatan:** Modal **Sales Order History** di §4.0d / A-22 adalah kartu **terpisah** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011) — bukan scope ETM-17831.
 
 **Validitas (Test Case):** sample SKU — Benchmark COGS di Pricelist = COGS efektif di menu Benchmark COGS.
+
+### 4.0d Modal Sales Order History (TO-BE · ETM-18011)
+
+Sumber: FR Report Price · Request ID `reczz28h2Gzh2OlL` · Mockup Gemini share di README/SOT paket.
+
+| Aturan | Nilai |
+|--------|-------|
+| Trigger | Klik kode **System Product SKU** di datalist Pricelist |
+| Isi modal | Info produk + Total Sales, Total qty terjual, Price Per Unit, tren harian (mockup) |
+| Sumber order | Platform + general |
+| Status dihitung | Approved / Completed / setara; **exclude** Draft, Cancelled, Void |
+| Periode | Quick 7 / 30 / 60 / 90 + date range; **default 7 hari** |
+| Toko | Default **All toko** |
+| Fase | **Hanya Pricelist** dulu; Show Price & History Price menyusul (EU 3=C) |
+| Close | Tombol Close menutup modal |
+
+Bukan pengganti Audit Log. Bukan “History Qty 30 hari” ETM-17831.
 
 ### 4.1 Weight
 
@@ -301,6 +322,7 @@ Master & band lengkap: final §7.
 | GAP-PL-12 | Last Update saat 0 baris berubah | Ikut [GAP-CP-08](../businessdevelopment-category-price/requirement.md): tooltip header masih dari log per baris |
 | GAP-PL-13 | Audit Log Global Search Platform/SKU/User | **Closed AS-IS** ETM-17149 (`filterColumn` + performa) |
 | GAP-PL-14 | Kolom Benchmark COGS + Persentase Profit di datalist | **Open (TO-BE)** [ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831) — §4.0c; History Qty 30 hari ditunda |
+| GAP-PL-15 | Modal Sales Order History klik SKU | **Open (TO-BE)** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011) — §4.0d; map status order GAP-RP-01 |
 
 ---
 

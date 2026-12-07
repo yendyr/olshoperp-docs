@@ -33,5 +33,7 @@ Menu **Category Price** (Business Development) — multi-tier Variable Price sna
 
 - [Variable Price](../businessdevelopment-variable-price/README.md) — ETM-16312
 - [Pricelist Product](../businessdevelopment-pricelist-product/README.md) — ETM-16314 · ETM-16883 · ETM-16884
+- [Show Price](../businessdevelopment-show-price/) — ETM-18012 (kolom Category Active non-POS)
+- [History Price](../businessdevelopment-history-price/) — ETM-18014 (event harga Category Active non-POS)
 
 **Maintenance owner:** QA — Yemima

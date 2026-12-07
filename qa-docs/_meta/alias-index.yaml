@@ -3,11 +3,11 @@
 # Agents (Cursor, Antigravity, others): resolve a user phrase here, then open
 # docs/qa-docs/{slug}/README.md and ONE layer. Do not read full manifest.yaml for Q&A.
 version: 1
-generated: '2026-12-07T02:56:01Z'
+generated: '2026-12-07T07:47:15Z'
 source: docs/qa-docs/_meta/manifest.yaml + per-menu frontmatter + lookup-overrides.yaml
 regenerate: python3 docs/qa-docs/_meta/generate-lookup.py
-menu_count: 137
-alias_count: 883
+menu_count: 139
+alias_count: 897
 ambiguous_count: 36
 aliases:
   3pl: supplychain-delivery-order
@@ -128,6 +128,7 @@ aliases:
   assembly: supplychain-assembly
   asset category: accounting-asset-category
   asset list: accounting-asset-list
+  ats restock harga: businessdevelopment-show-price
   auto add vat:
     slugs:
     - omni-sales-platform
@@ -245,10 +246,14 @@ aliases:
   bus batch finally: horizon-jobs
   bus::batch finally: horizon-jobs
   businessdevelopment category price: businessdevelopment-category-price
+  businessdevelopment history price: businessdevelopment-history-price
   businessdevelopment pricelist product: businessdevelopment-pricelist-product
+  businessdevelopment show price: businessdevelopment-show-price
   businessdevelopment variable price: businessdevelopment-variable-price
   businessdevelopment-category-price: businessdevelopment-category-price
+  businessdevelopment-history-price: businessdevelopment-history-price
   businessdevelopment-pricelist-product: businessdevelopment-pricelist-product
+  businessdevelopment-show-price: businessdevelopment-show-price
   businessdevelopment-variable-price: businessdevelopment-variable-price
   buso:
     slugs:
@@ -458,6 +463,8 @@ aliases:
   grn requirement: supplychain-new-purchase-inbound
   harga jual sku: businessdevelopment-pricelist-product
   highest bundle variant: accounting-product-benchmark-price
+  history price: businessdevelopment-history-price
+  history ubah harga: businessdevelopment-history-price
   horizon jobs: horizon-jobs
   horizon jobs requirement: horizon-jobs
   horizon jobs technical: horizon-jobs
@@ -601,6 +608,7 @@ aliases:
     by_slug:
       businessdevelopment-variable-price: BusinessDevelopment = Variable Price (/businessdevelopment/variable-price)
       businessdevelopment-category-price: BusinessDevelopment = Category Price (/businessdevelopment/pricelist-category)
+  modal sales history: businessdevelopment-pricelist-product
   mpl: supplychain-manual-picking-list
   mss: omni-shipping-service
   mutation inbound: supplychain-mutation-inbound
@@ -610,6 +618,7 @@ aliases:
   mutation transfer internal: supplychain-mutation-transfer-internal
   mutation-transfer-external: supplychain-mutation-transfer-external
   mutation-transfer-internal: supplychain-mutation-transfer-internal
+  naik turun harga: businessdevelopment-history-price
   neraca: accounting-balance-sheet
   new purchase inbound: supplychain-new-purchase-inbound
   night schedule stagger: horizon-jobs
@@ -846,6 +855,8 @@ aliases:
   remapping stok: accounting-stock-remapping
   replace defective: omni-checking-list
   replace sku: bulk-update-sales-order
+  report harga: businessdevelopment-show-price
+  report price: businessdevelopment-show-price
   report shortage: omni-stock-shortage-monitoring
   restock lost scrap: supplychain-failed-ship
   restore deleted: omni-sales-platform
@@ -857,6 +868,7 @@ aliases:
   retur penjualan finance: accounting-sales-return
   retur penjualan gudang: supplychain-sales-returns
   revert wave: omni-waves-management
+  riwayat harga: businessdevelopment-history-price
   riwayat stok: supplychain-product-mutation-stock
   rm: accounting-stock-remapping
   role (gate): gate-role
@@ -864,6 +876,7 @@ aliases:
   sales invoice: accounting-customer-invoice
   sales invoice code: accounting-customer-invoice
   sales order general: sales-order-general
+  sales order history: businessdevelopment-pricelist-product
   sales order import: sales-order-general
   sales order internal: sales-order-general
   sales order invoicing: accounting-sales-order-invoicing
@@ -917,6 +930,7 @@ aliases:
   shopee booking: omni-sales-platform
   shopee settlement mapping: accounting-settlement-mapping
   shortage monitoring: omni-stock-shortage-monitoring
+  show price: businessdevelopment-show-price
   si: accounting-customer-invoice
   si technical: accounting-customer-invoice
   sidebar menu: sidebar-menu

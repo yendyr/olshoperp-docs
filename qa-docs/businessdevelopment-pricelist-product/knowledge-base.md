@@ -2,11 +2,11 @@
 doc_type: knowledge-base
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 1.9
-last_updated: 2026-11-27
+version: 2.0
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
-aliases: [Pricelist Product, product pricelist, harga jual SKU, tier breakdown, Manual Margin, User Set Margin, Benchmark COGS, Persentase Profit]
+aliases: [Pricelist Product, product pricelist, harga jual SKU, tier breakdown, Manual Margin, User Set Margin, Benchmark COGS, Persentase Profit, Sales Order History, modal sales history]
 ---
 
 # Pricelist Product — Knowledge Base
@@ -45,7 +45,13 @@ Setelah kolom System Product SKU (sebelum **Weight**) ada dua kolom read-only:
 | **Benchmark COGS** | HPP acuan **efektif** dari menu Benchmark COGS (bisa Manual COGS atau hasil rumus). Ikut berubah kalau Benchmark COGS berubah. |
 | **Persentase Profit** | `((Default Price − Benchmark COGS) / Default Price) × 100`. Boleh **minus** jika COGS lebih besar dari Default Price. Kalau Default Price 0 → 0. |
 
-Keduanya boleh di-sort, di-filter, dan ikut export. **Belum** ada History Qty 30 hari / modal history di phase ini.
+Keduanya boleh di-sort, di-filter, dan ikut export. Fitur **History Qty 30 hari** (versi ETM-17831) tetap belum masuk phase itu.
+
+## Modal Sales Order History (TO-BE ETM-18011)
+
+Klik kode **System Product SKU** di daftar → modal ringkasan penjualan (Total Sales, qty, Price Per Unit, tren) dari order platform & general. Default periode **7 hari**, toko **All**. Tombol Close menutup.
+
+Ini **bukan** menu History Price (itu report terpisah). Fase pertama modal hanya di Pricelist; Show Price / History Price menyusul nanti.
 
 Cek angka: bandingkan Benchmark COGS di baris ini dengan COGS di menu **Benchmark COGS** untuk SKU yang sama.
 
