@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-debit-note
 menu_name: "Debit Note"
-version: 1.5
-last_updated: 2026-11-26
+version: 1.6
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 audience: operator
@@ -44,6 +44,8 @@ flowchart LR
 | Istilah | Arti awam |
 |---------|-----------|
 | **Payment Source** | Baris kas/bank yang “mendanai” DN manual |
+| **GL Account Credit / Debit** | Akun jurnal untuk baris Payment Source. **Debit** baru terisi setelah DN di-**Approve** (sebelum itu tampil `-`) |
+| **Label Cash Bank** | Label rekening kas/bank di master — membantu membedakan rekening yang sama-sama bank |
 | **Return Deposit** | Baris nilai DN dari barang retur ke PI |
 | **Outstanding** | Sisa DN belum dipakai di Account Payment / Debit Note Refund yang sudah di-approve |
 | **Remaining Balance** | Sisa yang benar-benar masih bisa dipakai (sudah dikurangi yang sedang dipesan dokumen belum di-approve) |
@@ -83,6 +85,8 @@ flowchart TD
 
 **Contoh:** Supplier PT ABC, DN Rp 5.000.000 dari rekening BCA → setelah approve, Rp 5 jt bisa dipakai potong PI di Account Payment.
 
+**Membaca tabel Payment Source:** **GL Account Credit** = akun kas/bank yang dipakai; **GL Account Debit** = akun deposit supplier di jurnal, terisi setelah **Approve** (sebelum itu `-`); **Label Cash Bank** = label rekening dari master. **Swift Code** disembunyikan — tampilkan lewat **Columns Show/Hide**.
+
 ---
 
 ## 5. Dari Purchase Return
@@ -90,6 +94,8 @@ flowchart TD
 Saat retur billed ke PI disetujui, sistem buat DN status **Open** dengan baris **Return Deposit** (bukan kas/bank). User tetap **Approve** manual. Trx Ref menunjuk ke kode Purchase Return.
 
 **Akun deposit (TO-BE ETM-16761):** Approve DN dari PR memakai **Deposit of Purchase Return**. Saat DN itu dipakai di Account Payment, sistem baca **setting by asal DN** (PR → Deposit of Purchase Return; regular → Deposit to Supplier) — **bukan** selalu Deposit to Supplier, **bukan** menyalin COA historis dari jurnal DN. Satu supplier boleh punya sisa DN di dua akun deposit berbeda di laporan GL.
+
+**TO-BE:** tabel Purchase Return Detail ikut menampilkan **GL Account Debit** dan **GL Account Credit** seperti DN manual (belum ada di sistem).
 
 ---
 
@@ -103,6 +109,9 @@ Saat retur billed ke PI disetujui, sistem buat DN status **Open** dengan baris *
 | Amount ditolak | Melebihi sisa saldo kas/bank | Kurangi amount atau pilih rekening lain |
 | Tidak bisa potong di AP | DN belum approved / beda supplier / outstanding 0 | Approve DN dulu; cek supplier & currency sama |
 | Export With Details kosong untuk DN PR | Bug export hanya baca fund | Pakai Without Details atau tunggu perbaikan |
+| Export With Details belum memuat GL Account Debit/Credit dan Label Cash Bank | Export belum ikut kolom baru (**TO-BE**) | Lihat kolom itu di layar detail DN; perbaikan sudah dicatat |
+| GL Account Debit tampil `-` | DN masih Draft/Open, jurnal belum ada | Normal — terisi setelah Approve |
+| Kolom GL Account Debit / Label Cash Bank tidak terlihat di DN yang sudah lama dibuka | Layar menyimpan pilihan kolom per dokumen di browser | **Columns Show/Hide** → **Reset to Default** |
 | Halaman edit DN kosong: Currency, Exchange Rate, Description (kadang Transaction Reference) | Supplier pada DN itu tidak bisa dibaca dari company yang sedang aktif (mis. milik company lain atau sudah dihapus). Belum ditemukan di data Staging; terdeteksi lewat uji simulasi | Lihat datanya di daftar Debit Note. Jangan simpan ulang dari halaman edit. Laporkan kode DN ke support/dev — perbaikan sudah terdaftar |
 
 ---

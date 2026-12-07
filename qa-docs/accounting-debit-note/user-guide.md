@@ -2,8 +2,8 @@
 doc_type: user-guide
 menu: accounting-debit-note
 menu_name: "Debit Note"
-version: 1.3
-last_updated: 2026-11-26
+version: 1.4
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 source_docs:
@@ -11,7 +11,7 @@ source_docs:
   - ./knowledge-base.md
   - ./technical.md
   - ./feature-map.md
-source_version: 1.5
+source_version: 1.6
 ---
 
 # Panduan Pengguna — Debit Note
@@ -81,7 +81,8 @@ flowchart LR
 - Supplier DN **bukan** toko marketplace — pilih **General Company supplier**.  
 - Kalau kamu klik **Create** dan langsung masuk edit, itu **auto-save** dari DN terakhir — kalau gagal, cek pesan di tanggal/fiscal period.  
 - Kalau kamu tambah [**Payment Source**](#sf-lingo:SF-DET-01) melebihi saldo kas/bank, sistem menolak.  
-- DN dari **[Purchase Return](#sf-lingo:SF-DN-04)** tidak pakai kas/bank — cek baris **Return Deposit**.  
+- DN dari **[Purchase Return](#sf-lingo:SF-DN-04)** tidak pakai kas/bank — cek baris **Return Deposit**.
+- Tabel **Payment Source** punya kolom **GL Account Credit**, **GL Account Debit**, dan **Label Cash Bank**. **GL Account Debit** baru terisi setelah **Approve** (sebelum itu `-`). **Swift Code** disembunyikan — tampilkan lewat **Columns Show/Hide**.  
 - Setelah **Reject**: simpan tanpa ubah status → **Draft**; pilih **Open** kalau mau approve lagi.  
 - **Contoh:** Retur billed Rp 2 jt → DN open → approve → bayar PI Rp 10 jt di AP bisa potong Rp 2 jt pakai DN, sisanya kas.
 
@@ -104,7 +105,9 @@ flowchart LR
 - **Langsung ke edit setelah Create?** Normal — auto-save dari transaksi terakhir.  
 - **Tidak bisa approve?** Pastikan status Open dan sudah ada [Payment Source](#sf-lingo:SF-DET-01) atau Return Deposit.  
 - **Tidak muncul di AP?** DN harus Approved, supplier & currency sama, masih ada [outstanding](#sf-lingo:SF-DN-02).  
-- **Export Excel With Details kosong untuk DN retur?** Known issue — pakai export Without Details dulu.  
+- **Export Excel With Details kosong untuk DN retur?** Known issue — pakai export Without Details dulu.
+- **Export With Details belum memuat GL Account Debit/Credit dan Label Cash Bank.** Akan ditambahkan; sementara lihat kolom itu di layar detail DN.
+- **Kolom GL Account Debit / Label Cash Bank tidak terlihat?** Buka **Columns Show/Hide** → **Reset to Default** (layar mengingat pilihan kolom lama).  
 - **Credit Note vs Debit Note?** CN untuk customer (piutang); DN untuk supplier (hutang).
 
 ---

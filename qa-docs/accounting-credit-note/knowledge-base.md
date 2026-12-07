@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-credit-note
 menu_name: "Credit Note"
-version: 1.9
-last_updated: 2026-11-26
+version: 1.10
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 aliases: [CN, credit note, nota kredit, customer credit, deposit credit note]
@@ -82,6 +82,15 @@ Cabang auto dari retur: lihat [Sales Return Approval](../accounting-sales-return
 
 Sisa Credit Note bisa dipakai di **Account Receive** (dipotongkan ke tagihan) atau **Credit Note Refund** (dikembalikan sebagai uang). Keduanya memakai sisa yang sama: kalau sebagian sudah dipakai di satu menu, menu lain hanya bisa memakai sisanya. **Sisa yang masih bisa dipakai** juga memperhitungkan AR atau Refund yang masih draft/open (sedang dialokasikan tapi belum final). Kalau AR menolak karena melebihi sisa, turunkan amount atau selesaikan/batalkan alokasi lama dulu.
 
+**Membaca tabel Receiving Destination (di halaman edit CN):**
+
+| Kolom | Arti sederhana |
+|-------|----------------|
+| **GL Account Debit** | Akun kas/bank (atau COA bebas) yang menerima nilai CN |
+| **GL Account Credit** | Akun kredit di jurnal CN, umumnya Customer's Deposit. Terisi setelah **Approve**; sebelum itu tampil `-` |
+| **Label Cash Bank** | Label rekening kas/bank dari master; `-` untuk COA bebas |
+| **Swift Code** | Disembunyikan; tampilkan lewat **Columns Show/Hide** |
+
 ---
 
 ## 5. Import massal
@@ -126,6 +135,9 @@ Customer, mata uang, kurs, dan tanggal transaksi **terkunci** begitu sudah ada b
 | Description dan Reference Doc kosong di CN dari Sales Return | Nota itu dibuat sebelum isian otomatis. CN baru dari retur billed sudah terisi: keterangan asal dan nomor Sales Return | Untuk nota lama, lihat asal di kolom Trx Ref. Jangan harap nota lama terisi sendiri |
 | Tidak bisa hapus CN | Sudah Approved / Void / Closed | Hanya Draft, Open, Rejected yang boleh dihapus |
 | Print tidak jalan | Tombol ada, spesifikasi/API print belum siap | Laporkan ke support/dev — perbaikan sudah dicatat |
+| GL Account Credit tampil `-` | CN masih Draft/Open, jurnal belum ada | Normal — terisi setelah Approve |
+| Kolom GL Account Credit / Label Cash Bank tidak terlihat di CN yang sudah lama dibuka | Layar menyimpan pilihan kolom per dokumen di browser | **Columns Show/Hide** → **Reset to Default** |
+| Hasil export belum memuat GL Account Debit/Credit dan Label Cash Bank | Export belum ikut kolom baru (**TO-BE**) | Lihat kolom itu di layar edit CN; perbaikan sudah dicatat |
 
 ---
 

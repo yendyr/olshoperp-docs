@@ -14,8 +14,8 @@ Menu **Debit Note** (Accounting / Account Payable) — klaim/deposit ke supplier
 **PM source:** Debit Note Source of Truth **v1.0** (12 Agustus 2026)  
 **SoT:** [`_meta/sot/accounting-debit-note-source-of-truth.md`](../_meta/sot/accounting-debit-note-source-of-truth.md)  
 **UI route:** `/accounting/debit-note`  
-**3 layer version:** 1.5 · **User-guide:** 1.3 · **Feature Map:** 1.0 · **Last updated:** 2026-11-26  
-**Related Jira:** [ETM-16761](https://erpintegration.atlassian.net/browse/ETM-16761) · [ETM-17120](https://erpintegration.atlassian.net/browse/ETM-17120) · [ETM-17686](https://erpintegration.atlassian.net/browse/ETM-17686)  
+**3 layer version:** 1.6 · **User-guide:** 1.4 · **Feature Map:** 1.0 · **Last updated:** 2026-12-07  
+**Related Jira:** [ETM-16761](https://erpintegration.atlassian.net/browse/ETM-16761) · [ETM-17120](https://erpintegration.atlassian.net/browse/ETM-17120) · [ETM-17686](https://erpintegration.atlassian.net/browse/ETM-17686) · [ETM-17897](https://erpintegration.atlassian.net/browse/ETM-17897)  
 **Maintenance owner:** QA — Yemima
 
 **Help Center overview:** [ID](../_meta/docs-hub/menus/accounting-debit-note/overview.id.md) · [EN](../_meta/docs-hub/menus/accounting-debit-note/overview.en.md) (`authored` — not updated)
@@ -24,6 +24,7 @@ Menu **Debit Note** (Accounting / Account Payable) — klaim/deposit ke supplier
 
 | Date | Version | Changes |
 |------|---------|---------|
+| 2026-12-07 11:11 | 1.6 | Tabel Payment Source di detail DN punya kolom GL Account Credit, GL Account Debit, dan Label Cash Bank; Swift Code disembunyikan; GL Account Debit tampil `-` sampai DN di-Approve. Export dan panel Purchase Return Detail dicatat sebagai TO-BE (ETM-17897) |
 | 2026-11-26 17:00 | 1.5 | Sisa Debit Note sekarang bisa dicatat sebagai uang kembali dari supplier lewat menu baru Debit Note Refund; sisa dipakai bersama Account Payment. Daftar DN menampilkan Used Status dan Remaining Balance, Paid ikut menghitung refund (ETM-17686) |
 | 2026-11-05 17:00 | 1.4 | Gap baru dari uji Staging: halaman edit DN kosong bila data supplier tidak terbaca (latent, terbukti lewat simulasi); ETM-17120. Versi 3 layer disamakan (sebelumnya requirement/KB 1.3, technical 1.2) |
 | 2026-10-22 | 1.2 | TO-BE ETM-16761: COA deposit saat DN dipakai di AP ikut asal DN (PR → Deposit of Purchase Return) |

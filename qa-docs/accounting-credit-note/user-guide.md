@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: accounting-credit-note
 menu_name: "Credit Note"
-version: 1.6
-last_updated: 2026-11-26
+version: 1.7
+last_updated: 2026-12-07
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.9
+source_version: 1.10
 owner: QA - Yemima
 status: review
 ---
@@ -114,6 +114,8 @@ Kalau Credit Note dari **Sales Return Billed**, langkah approve manual sering ti
 - Kalau mata uang rekening Cash/Bank tidak sama dengan mata uang header, baris ditolak.
 - **(TO-BE)** Destinasi selain kas/bank (mis. Equity/modal awal): pakai **Free COA** di Receiving Destination — jangan pilih COA yang sudah Cash/Bank atau Deposit customer.
 - Kalau rekening/COA yang sama dipilih dua kali di satu Credit Note, sistem menolak duplikat.
+- Tabel **Receiving Destination** punya kolom **GL Account Debit**, **GL Account Credit**, dan **Label Cash Bank**. **GL Account Credit** baru terisi setelah **Approve** (sebelum itu `-`). **Swift Code** disembunyikan — tampilkan lewat **Columns Show/Hide**. Kolom tidak terlihat? Pilih **Columns Show/Hide** → **Reset to Default**.
+- Hasil **export** belum memuat GL Account Debit/Credit dan Label Cash Bank — akan ditambahkan; sementara lihat kolom itu di layar edit CN.
 - Kalau import: satu baris error saja membuat **seluruh file** gagal — tidak ada Credit Note yang terbentuk ([Import](#sf-lingo:SF-IMP-01)).
 - Import hanya untuk customer tipe perusahaan (kode General). Customer store buat lewat form.
 - Hapus hanya boleh saat Draft, Open, atau Rejected.

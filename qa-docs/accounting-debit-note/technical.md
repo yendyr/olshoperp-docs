@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-debit-note
 menu_name: "Debit Note"
-version: 1.5
-last_updated: 2026-11-26
+version: 1.6
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 related_docs:
@@ -23,6 +23,7 @@ related_docs:
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.6 | 2026-12-07 | QA - Yemima | Kolom Payment Source baru (ETM-17897): sumber nilai, label bank, Swift hidden, localStorage; export + panel PR TO-BE; catatan `currency_formatted` |
 | 1.5 | 2026-11-26 | QA - Yemima | Debit Note Refund memakai saldo DN yang sama (prepared/processed); Paid + kolom saldo baru |
 | 1.2 | 2026-10-22 | QA - Yemima | TO-BE ETM-16761: AP consume DN stamp COA asal DN |
 | 1.0 | 2026-08-12 | QA - Yemima | DebitNoteController, export jobs, AP import, journal |
@@ -76,6 +77,20 @@ Post-approve: eligible sebagai deposit di `SupplierPayment` (same supplier/curre
 
 **TO-BE:** stamp COA dari **setting** by asal DN (`transaction_reference_class == PurchaseReturn` → field Deposit of Purchase Return; else Deposit to Supplier). **Bukan** salin dari jurnal Approve DN. `supplierPaymentAutoJournal` sudah Credit `coa_id` tersimpan — fix di stamp path saja.
 
+### 3.2 Kolom tabel Payment Source (ETM-17897)
+
+| Kolom (FE `DebitNote/Source.vue`) | Field respons | Sumber (BE `DebitNoteDetailFundController`) |
+|---|---|---|
+| GL Account Credit | `coa_bank_formatted` | COA baris fund (nama lama: GL Account) |
+| GL Account Debit | `coa_debit_formatted` | Baris debit pertama jurnal DN (`Payment::journal()` HasOne by `transaction_reference_id` + class); tanpa jurnal → `-` |
+| Label Cash Bank | `label_cash_bank_formatted` | `company_detail_bank()` = belongsTo `CompanyDetailBank` by `coa_id` → `chart_of_account_id`, tanpa company scope; tidak ada → `-` |
+| Swift Code | `swift_code_formatted` | `visible: false` di definisi kolom |
+
+- `orderColumn` kolom GL Account kosong → sort tidak berefek.
+- `PrimeDataTables` menyimpan pilihan kolom di `localStorage` key `PrimeDataTables-{data_url}` (per URL dokumen); state lama menyembunyikan kolom baru sampai Reset to Default (`ColumnTogglePanel`).
+- Satu COA dengan lebih dari satu bank master (label beda) → belongsTo hanya mengembalikan satu; di Staging COA seperti itu tidak dipakai DN.
+- Catatan teknis (belum GAP): `currency_formatted` membaca `company_detail_bank->currency` tanpa null-safe — bank master soft-deleted berisiko error di respons tabel. Staging: 0 baris DN terdampak.
+
 ---
 
 ## 4. Export
@@ -86,6 +101,8 @@ Post-approve: eligible sebagai deposit di `SupplierPayment` (same supplier/curre
 | With Details | `DebitNoteWhithDetailExportAll` | Iterates `payment_detail_funds` only |
 
 → GAP-DN-02: PR DN without funds may export 0 detail rows.
+
+**TO-BE (GAP-DN-08):** `DebitNoteWhithDetailExportAll` (header `Gl Account`, `Gl Name`, `Bank Account`, `Bank Name`, `Swift Code`, `Amount`) perlu kolom GL Account Debit/Credit + Label Cash Bank; sumber nilai sama §3.2.
 
 ### Supplier display mode (ETM-15721 / ETM-15727)
 
@@ -126,6 +143,8 @@ Post-approve: eligible sebagai deposit di `SupplierPayment` (same supplier/curre
 | GAP | Tech note |
 |-----|-----------|
 | GAP-DN-07 | FE `stores/project/DebitNote/index.ts` `fetchHeader` membaca `data.data.actor.name` tanpa null-guard (setelah `customerGroup`, sebelum `documentReference`/`currencyId`/`exchangeRate`/`description`); `PaymentController::show` memuat `actor` (morphTo, kena company scope) → `actor: null` bila supplier tak terlihat dari company aktif. Terbukti lewat simulasi respons pada DN-5UVT9025: Transaction Reference/Currency/Exchange Rate/Description kosong, Supplier tetap tampil karena ada di 25 pilihan pertama `select2Supplier`. Mirror: CN GAP-CN-07 |
+| GAP-DN-08 | Export With Details: `DebitNoteWhithDetailExportAll` belum punya kolom baru §3.2 |
+| GAP-DN-09 | FE `ReturnDeposit.vue` (kolom produk: Product, Qty, Unit, Unit Price, Discount, DPP, VAT, Currency, Total) tanpa kolom GL; `DebitNoteReturnDepositController` perlu menyediakan field debit/credit |
 
 ---
 

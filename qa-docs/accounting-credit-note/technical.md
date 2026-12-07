@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-credit-note
 menu_name: "Credit Note"
-version: 1.9
-last_updated: 2026-11-26
+version: 1.10
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 aliases: [CN technical, credit note API, credit note code]
@@ -209,6 +209,19 @@ Detail messages: [requirement §7](./requirement.md).
 | Void / Closed dialogs | Privilege `can_void` / `can_closed` |
 | Sidenav checks | Basic / Destination count / Related exists |
 
+### 8.1 Kolom tabel Receiving Destination (ETM-17898)
+
+| Kolom (FE `stores/project/CreditNote/index.ts`) | Field respons | Sumber (BE `CreditNoteDetailFundController`) |
+|---|---|---|
+| GL Account Debit | `coa_bank_formatted` | COA baris fund (nama lama: GL Account) |
+| GL Account Credit | `coa_credit_formatted` | `creditDetails` jurnal CN: baris dengan `coa_id` sama dengan baris fund, kalau tidak ada → baris kredit pertama; tanpa jurnal → `-` |
+| Label Cash Bank | `label_cash_bank_formatted` | `company_detail_bank()` = belongsTo `CompanyDetailBank` by `coa_id` → `chart_of_account_id`, tanpa company scope; tidak ada → `-` |
+| Swift Code | `swift_code_formatted` | `visible: false` di dua set kolom (`primevue_columns` dan `primevue_columns_after_approved`) |
+
+- `orderColumn` kolom GL Account kosong → sort tidak berefek.
+- `PrimeDataTables` menyimpan pilihan kolom di `localStorage` key `PrimeDataTables-{data_url}` (per URL dokumen); state lama menyembunyikan kolom baru sampai Reset to Default.
+- Export: `CreditNoteDetailExportAll` (header `COA`, `COA Name`, `Bank Account`, `Bank Name`, `Swift Code`, `Amount`) dan `CreditNoteDetailFundExportAll` (`COA`, `COA Name`, `Bank Account`, `Bank Name`, `Currency`, `Swift Code`, `Amount`) belum punya kolom baru → GAP-CN-09.
+
 ---
 
 ## 9. Failure Modes & Transaction Boundary
@@ -258,3 +271,4 @@ Detail messages: [requirement §7](./requirement.md).
 | GAP-CN-05 | Free COA Receiving Destination + type `COA` + Sales Return classify + reconcile D11 — see requirement §5.2 / technical §4.1 |
 | GAP-CN-07 | **A:** `ItemStockMutation` (CN dari SR, SI tanpa customer + `store_id`) menyimpan aktor `Company` dengan id Store pada 3 CN lama (id 30); `PaymentController::show` memuat `actor` (morphTo, kena company scope) → `actor: null` bila company aktif tak melihatnya, sedangkan datalist memakai `Payment::company()` `withoutCompanyScope` (menampilkan nama lain). FE `stores/project/CreditNote/index.ts` `fetchHeader` membaca `data.data.actor.name` tanpa null-guard → TypeError tertelan `catch` → isian sesudahnya batal. **B:** `CreditNoteController::select2Customer` hanya `is_customer` + ≥3 COA tag `company-as-customer` (ETM-11634); fallback nilai terpilih memakai syarat sama. Mirror: DN GAP-DN-07 |
 | GAP-CN-08 | **Closed (ETM-17111).** Histori: kunci `'descripton'` di `ItemStockMutation` membuat `description` tidak tersimpan dan `document_reference` tidak dikirim. Sekarang kedua method mengirim `description` dan `document_reference` = kode return. Halaman edit memakai field Reference Doc yang sudah ada; tidak ditambah field Transaction Reference baru di dokumen ini |
+| GAP-CN-09 | Export dengan detail + export Receiving Destination belum memuat kolom baru — lihat §8.1 |
