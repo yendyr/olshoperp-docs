@@ -1,6 +1,6 @@
 # User (Gate) — Dokumentasi
 
-Menu **Master User** — manajemen akun login OlshopERP + **Role Assignment** (Company + Role per user).
+Menu **Master User** — manajemen akun login OlshopERP + **Role Assignment** (Company + Role per user) + **(TO-BE)** Warehouse Area Configuration.
 
 | Dokumen | File | Audience | Status |
 |---------|------|----------|--------|
@@ -23,6 +23,7 @@ Menu **Master User** — manajemen akun login OlshopERP + **Role Assignment** (C
 | 2.1 | 2026-07-05 | §13 Known Gaps AS-IS detail + §14 Pending Items Registry (PM §15) |
 | HC 1.0 | 2026-08-05 | Help Center overview ID + EN dari file authored user (Users / Master User) |
 | ug-1.0 | 2026-08-12 | User-guide v1.0 dari 3 layer v2.1 |
+| 2.2 / ug-1.1 | 2026-12-07 15:44 | **TO-BE** [ETM-17926](https://erpintegration.atlassian.net/browse/ETM-17926): Warehouse Area Configuration (Whitelist/Blacklist, parent→child Region, enforce UI+aksi user+import+setting WH; GAP-WH-JOB-01 OOS) |
 
 ## Related menus
 

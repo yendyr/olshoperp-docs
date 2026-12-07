@@ -2,8 +2,8 @@
 doc_type: technical
 menu: gate-user
 menu_name: "User (Gate)"
-version: 2.1
-last_updated: 2026-07-05
+version: 2.2
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 related_docs:
@@ -15,7 +15,8 @@ related_docs:
 
 **UI route:** `/gate/user`  
 **API base:** `{VITE_API_URL}gate/user`  
-**Models:** `User`, `RolePivot`
+**Models:** `User`, `RolePivot`  
+**TO-BE (ETM-17926):** Warehouse Area config + enforce WH access
 
 ---
 
@@ -27,11 +28,13 @@ flowchart TB
         DL["DataLists.vue"]
         FM["Form.vue"]
         RA["RoleAssignment.vue"]
+        WA["WarehouseArea.vue TO-BE"]
     end
     subgraph API["Laravel Gate"]
         UC["UserController"]
         RAC["RoleAssignmentController"]
         RMC["RoleMenuController"]
+        WAC["WarehouseArea APIs TO-BE"]
     end
     subgraph Auth["Auth"]
         AC["AuthController@login"]
@@ -43,12 +46,15 @@ flowchart TB
         R[("gate_roles")]
         C[("gs_companies")]
         T[("personal_access_tokens")]
+        WHC[("user_warehouse_access TO-BE")]
     end
 
     DL --> UC
     FM --> UC
     RA --> UC
+    WA --> WAC
     UC --> RP
+    WAC --> WHC
     RP --> R
     RP --> C
     AC --> T
@@ -68,6 +74,7 @@ flowchart TB
 | `DataLists.vue` | Datalist, bulk status, export, column filter | `GET gate/user`, `POST bulk-update` |
 | `Form.vue` | User info, toggles, image, audit | `POST/PUT gate/user/{id}` |
 | `RoleAssignment.vue` | Company+role assign grid | `GET .../show/assign`, `POST .../assign` |
+| Warehouse Area UI (TO-BE) | Whitelist/Blacklist WH — section bawah Form | CRUD config WH per user (ETM-17926) |
 | `Detail.vue` | Read-only | `GET gate/user/{id}` |
 | `Help.vue` | Help panel | — |
 
@@ -187,9 +194,16 @@ $user->tokens()->forceDelete();
 
 ### 6.3 Multi-Device (`checkUserVerified`)
 
-Poll endpoint — if `!is_multi_device_allowed`, delete token if not latest.
+`GET /api/gate/user/profile/verified` — session poll (FE router guard).
 
-Also requires `email_verified_at` + `status` for `auth: true`.
+| Concern | Behavior |
+|---------|----------|
+| Auth gate | Middleware `AuthVerified` returns **HTTP 403** + `data.auth=false` when `email_verified_at` empty or `status` inactive (FE `handleRedirect` logs out on 403) |
+| Multi-device | If `!is_multi_device_allowed` and Bearer is `auth_token` not equal to latest `auth_token` id → delete stale token. Latest id from cache key `user_{id}_latest_auth_token_id` (TTL 300s; warmed on `createToken(auth_token)`, forgotten on login wipe / assignment revoke) |
+| API tokens | `api:*` tokens never count as latest session |
+| `last_actived_at` | Updated at most every 10 minutes (`last_active_user_{id}` cache) via `saveQuietly` |
+| Sanctum `last_used_at` | Global write throttle 300s (`config('sanctum.last_used_at_throttle_seconds')`) on `PersonalAccessToken` |
+| FE poll | `fetchProfileVerified` client TTL **30s**; `initEcho` only after network success; throttle reset on logout |
 
 ### 6.4 Role Privilege Mass Logout
 
@@ -240,10 +254,32 @@ DB::table('personal_access_tokens')
 
 ---
 
+## 9a. Warehouse Area Configuration (TO-BE · ETM-17926)
+
+**Card:** [ETM-17926](https://erpintegration.atlassian.net/browse/ETM-17926) · Requirement §4a
+
+| Concern | Spec (TO-BE) |
+|---------|----------------|
+| Persist | Mode Whitelist/Blacklist + list WH ID per user (nama tabel final = implementasi) |
+| Add filter | WH `owned_by` ∈ companies di Role Assignment user; skip `owned_by` null/system |
+| Hierarchy | Parent → all descendants (sampai Region) — mirror pola Set Warehouse Process |
+| Enforce FE | Select2 / picker WH origin & destination filter by akses |
+| Enforce BE | Validasi WH pada create/update transaksi + import baris + setting WH |
+| User-trigger auto WH | Skip Wave / Skip Processing / sejenis → reject + English message |
+| Job tanpa user | **OOS** fase ini — GAP-WH-JOB-01 |
+| Self-edit | Privilege User **boleh** edit Warehouse Area diri sendiri (beda assign role) |
+| Migrate legacy | Tanpa config → Blacklist + empty (= semua boleh) |
+| Draft lama | WH di luar akses setelah config berubah tetap tampil di dokumen itu |
+
+Pesan error English — lihat requirement §4a.6.
+
+---
+
 ## 10. Known Gaps & Pending Items (Summary)
 
 Detail lengkap AS-IS per gap: [requirement §13](./requirement.md#13-known-gaps--as-is-detail).  
-Registry pending close: [requirement §14](./requirement.md#14-pending-items-registry--harus-segera-di-close).
+Registry pending close: [requirement §14](./requirement.md#14-pending-items-registry--harus-segera-di-close).  
+Warehouse Area: requirement §4a.8.
 
 | Gap | Pending ID | Priority | Status |
 |-----|------------|----------|--------|
@@ -259,6 +295,11 @@ Registry pending close: [requirement §14](./requirement.md#14-pending-items-reg
 | Auto-switch default | P-03 | — | 🟢 Verified |
 | Auto-default latest pivot | P-04 | — | 🟢 Verified |
 | Master User field (BE only) | G-08 | — | 🟡 PM decision |
+| Report/filter advanced WH | GAP-WH-REPORT-01 | Medium | 🔴 Open (OOS fase) |
+| API Token WH | GAP-WH-TOKEN-01 | Low | 🟡 Deferred |
+| Inventaris aksi auto WH | GAP-WH-AUTO-01 | Medium | 🔴 Open |
+| Import reject detail per menu | GAP-WH-IMPORT-01 | Medium | 🔴 Open (TC) |
+| Job/pipeline tanpa aksi user | GAP-WH-JOB-01 | Medium | 🟡 Deferred OOS |
 
 ---
 

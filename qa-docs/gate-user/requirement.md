@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: gate-user
 menu_name: "User (Gate)"
-version: 2.1
-last_updated: 2026-07-05
+version: 2.2
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 ---
@@ -27,12 +27,13 @@ status: review
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
 | 2.0 | 2026-07-04 | QA - Yemima | Full rewrite: merge PM requirement, codebase verification, role assignment, multi-device, gaps |
 | 2.1 | 2026-07-05 | QA - Yemima | Expand §13 Known Gaps (AS-IS detail) + §14 Pending Items Registry (PM §15) |
+| 2.2 | 2026-12-07 | QA - Yemima | **TO-BE** [ETM-17926](https://erpintegration.atlassian.net/browse/ETM-17926): section **Warehouse Area Configuration** (Whitelist/Blacklist, parent→child sampai Region, enforce UI+aksi user+import+setting WH; job OOS GAP-WH-JOB-01) |
 
 ---
 
 ## 1. Ringkasan Eksekutif
 
-**Master User** mengelola akun login OlshopERP — identitas, kredensial, assignment **Company + Role** multi-company, dan perilaku login (default company, multi-device, verified).
+**Master User** mengelola akun login OlshopERP — identitas, kredensial, assignment **Company + Role** multi-company, perilaku login (default company, multi-device, verified), dan **(TO-BE)** akses warehouse per user.
 
 | Kebutuhan Bisnis | Bagaimana Master User Menjawab |
 |------------------|-------------------------------|
@@ -41,6 +42,7 @@ status: review
 | Cabut akses cepat | Toggle **Is Verified OFF** tanpa hapus assignment |
 | Kontrol session | Multi-device OFF → login baru revoke session lama |
 | Permission refresh | Ubah Role Privilege → auto-logout user terdampak |
+| Batasi gudang per user (TO-BE) | Section **Warehouse Area Configuration** — Whitelist/Blacklist WH (ETM-17926) |
 
 Login API: Sanctum Bearer token dengan `company_id` + `role_id` di `personal_access_tokens`.
 
@@ -156,6 +158,89 @@ Sub-fitur di form edit (`RoleAssignment.vue`). Entity: `RolePivot` (`gate_role_p
 **Self-edit blocked:** `Cannot edit your own role data` jika assign diri sendiri.
 
 **Post-save:** `$user->tokens()->forceDelete()` — user **wajib login ulang**.
+
+---
+
+## 4a. Warehouse Area Configuration (TO-BE · ETM-17926)
+
+**Card:** [ETM-17926](https://erpintegration.atlassian.net/browse/ETM-17926) · Request ID `reczz28ee0Mzu4y1`  
+**Wireframe (info only):** https://yemimatifani.github.io/olshoperp-wireframe-warehouse-area/  
+**Status app:** sedang QA Review — tulis sebagai **TO-BE** sampai AS-IS diverifikasi staging.
+
+### 4a.1 Bentuk & akses UI
+
+| Aturan | Nilai |
+|--------|-------|
+| Section | **Warehouse Area Configuration** di Create/Edit User, **paling bawah** (setelah Role Assignment) |
+| Terkunci | Sampai user punya **≥1 Role Assignment**; lalu langsung bisa dipakai tanpa keluar halaman |
+| Mode | **Whitelist** \| **Blacklist** (radio) |
+| List | Datatable + **Add Warehouse** + hapus satuan/bulk |
+| Siapa boleh set | Privilege menu **User** — termasuk **edit diri sendiri** (beda dari Role Assignment yang memblok self-edit). Catatan masa depan: pisah edit profile / password — **bukan** scope ETM-17926 |
+
+### 4a.2 Mode & default
+
+| Mode | Arti list |
+|------|-----------|
+| **Whitelist** | Semua WH **tidak** boleh, kecuali di list (dan **descendant** di bawah parent yang di-list) |
+| **Blacklist** | Semua WH **boleh**, kecuali di list (dan descendant di bawah parent yang di-list) |
+
+| User | Default |
+|------|---------|
+| Baru | Whitelist + list kosong → belum bisa pakai WH mana pun (di scope enforce) |
+| Lama tanpa config (migrasi) | Perlakukan **Blacklist + list kosong** (= semua boleh, sama AS-IS). Bedakan di data dari “Whitelist sengaja kosong” |
+
+### 4a.3 Add Warehouse & hierarki (K1)
+
+- Opsi Add: WH dengan `owned_by` ∈ company di Role Assignment user yang diedit; tampilkan company (owned by).
+- `owned_by` kosong / system: **tidak** di Add.
+- **Parent → child** (sama semangat Set Warehouse Process): pilih parent (sampai **Region**) → **semua child** ikut akses. Bukan leaf-only.
+- Enforce di select transaksi: leaf di bawah parent yang di-list ikut diizinkan (whitelist) / dilarang (blacklist).
+
+### 4a.4 Scope enforce (fase ini)
+
+| Dilindungi | Tidak / ditunda |
+|------------|-----------------|
+| Pilih WH di transaksi (origin **dan** destination) — FE + BE + pesan | **Approval** dokumen |
+| Import yang mengisi WH (pola reject per menu) | **Report & advanced filter** → GAP-WH-REPORT-01 |
+| Setting / master warehouse (opsi = akses user login) | **API Token** → GAP-WH-TOKEN-01 |
+| Aksi **user-trigger** yang auto-isi WH (Skip Wave, Skip Processing, …) → blok + notif | **Job / pipeline tanpa aksi user** → GAP-WH-JOB-01 (OOS fase ini; card terpisah nanti) |
+
+Draft/Open yang sudah punya WH di luar akses setelah config berubah: WH itu **tetap boleh tampil** di dokumen itu (tidak error hanya karena config belakangan).
+
+Tidak ada bypass master/super untuk transaksi.
+
+### 4a.5 Perubahan list & mode
+
+- WH deleted di master → hilang opsi; bersihkan baris config + Audit Log.
+- WH inactive → baris **tetap**; tampilkan Active/Inactive.
+- Cabut company dari Role Assignment → auto-remove WH `owned_by` company itu + Audit Log.
+- Ganti Whitelist ↔ Blacklist saat list terisi → modal `Change access method?` dengan Keep list / Clear list + Cancel / Change method.
+
+### 4a.6 Pesan (English)
+
+| Situasi | Pesan |
+|---------|-------|
+| WH di luar akses | `You don't have access to warehouse {CODE}.` |
+| Whitelist + list kosong | `No warehouse access configured for this user. Add warehouses in Warehouse Area Configuration or contact your admin.` |
+| Import baris | `Row {n}: You don't have access to warehouse {CODE}.` |
+| Autogenerate user-trigger diblok | `Unable to process. Warehouse {CODE} is not allowed for your account.` |
+| Section terkunci | `Assign a company and role first before configuring Warehouse Area.` |
+
+Max ~3 kode WH; sisanya `and {n} more`.
+
+### 4a.7 Acceptance Criteria (ringkas)
+
+Lihat card ETM-17926 §11 + klarifikasi K1–K3 (7 Des 2026). Inti: section + mode + parent→child sampai Region; enforce UI/import/setting/aksi user; job OOS; privilege User termasuk self.
+
+### 4a.8 GAP (tetap open)
+
+| ID | Isi | Status |
+|----|-----|--------|
+| GAP-WH-REPORT-01 | Report & filter advanced belum dibatasi | Open |
+| GAP-WH-TOKEN-01 | API Token | Deferred |
+| GAP-WH-AUTO-01 | Inventaris lengkap aksi autogenerate user-trigger | Open (technical) |
+| GAP-WH-IMPORT-01 | Detail reject import per menu | Open (TC) |
+| GAP-WH-JOB-01 | Job/pipeline tanpa aksi user | Open / Deferred — OOS fase ini |
 
 ---
 
@@ -452,6 +537,11 @@ Registry ini mapping **PM requirement §15 Open Items** + gap di atas. Status wa
 | P-08 | #8 | Medium | 🟡 QA | QA | Audit scope Role Assignment — verifikasi E2E + dokumentasi final |
 | P-09 | #9 | Medium | 🔴 Open | Dev | Password validation create — align `password` min:8 dengan confirm |
 | P-10 | #10 | **High** | 🔴 Open | Dev | Instant token revoke saat Is Verified/Active OFF (bukan poll-only) |
+| GAP-WH-REPORT-01 | ETM-17926 | Medium | 🔴 Open | PM | Report & advanced filter belum dibatasi WH |
+| GAP-WH-TOKEN-01 | ETM-17926 | Low | 🟡 Deferred | PM | API Token |
+| GAP-WH-AUTO-01 | ETM-17926 | Medium | 🔴 Open | Dev | Inventaris aksi autogenerate user-trigger |
+| GAP-WH-IMPORT-01 | ETM-17926 | Medium | 🔴 Open | QA | Detail reject import per menu |
+| GAP-WH-JOB-01 | ETM-17926 | Medium | 🟡 Deferred OOS | PM | Job/pipeline tanpa aksi user — card terpisah nanti |
 
 ---
 
