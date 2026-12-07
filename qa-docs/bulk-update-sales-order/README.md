@@ -7,7 +7,7 @@ Sidebar: **Business Development** → di bawah **All Sales Order**
 | Dokumen | File | Audience | Status |
 |---------|------|----------|--------|
 | Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator | draft |
-| Requirement | [requirement.md](./requirement.md) | PM, QA | draft |
+| Requirement | [requirement.md](./requirement.md) | PM, QA | review |
 | Technical | [technical.md](./technical.md) | Developer | draft |
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal | pending |
 

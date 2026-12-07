@@ -5,7 +5,7 @@ menu_name: "Bulk Update Sales Order"
 version: 1.0
 last_updated: 2026-11-27
 owner: QA - Yemima
-status: draft
+status: review
 aliases: [BUSO, Bulk Update Sales Order, BS-, Process Bulk, Stop Auto Approve, Detail Lines, Add SKU, Replace SKU, Import Detail Lines]
 ---
 
