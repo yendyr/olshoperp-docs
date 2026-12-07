@@ -2,11 +2,11 @@
 doc_type: requirement
 menu: accounting-profit-loss
 menu_name: "Profit & Loss"
-version: 1.0
-last_updated: 2026-08-12
+version: 1.1
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
-aliases: [P&L, profit and loss, income statement, laba rugi]
+aliases: [P&L, profit and loss, income statement, laba rugi, Hide Zero Balance]
 ---
 
 # Profit & Loss — Requirement Documentation
@@ -27,6 +27,7 @@ Sibling: [Dev - Profit & Loss](../accounting-profit-loss-v1/) · Sumber angka: [
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-07 | QA - Yemima | **TO-BE** [ETM-18114](https://erpintegration.atlassian.net/browse/ETM-18114): checkbox **Hide Zero Balance** (default unchecked; zero = semua kolom periode+compared 0; semua child 0 → parent hide; export ikut; preferensi diingat) |
 | 1.0 | 2026-08-12 | QA - Yemima | Full 5-file dari SoT v1.0; Gap GAP-PL-01..17 |
 
 ---
@@ -114,12 +115,13 @@ Tooltip amount (AC5):
 | Apply / Refresh | Apply rebuild + reload; Refresh = redraw |
 | Search Builder | Filter COA / Class (4 class P&L) |
 | Export All | Async — log + progress |
+| **Hide Zero Balance** (TO-BE ETM-18114) | Checkbox; default **unchecked**; lihat §6.5 |
 
 **TO-BE (belum AS-IS):** Filter Lainnya (Bandingkan periode, Urutan, Tag, Include all/Either, Tampilkan akun, Template, Terakhir diperbarui) → GAP-PL-01, 07–14.
 
 ### 4.5 Action
 
-Tidak ada edit/approve/delete. Hanya Apply/Refresh, Export, Search Builder.
+Tidak ada edit/approve/delete. Hanya Apply/Refresh, Export, Search Builder (+ checkbox Hide Zero Balance TO-BE).
 
 ---
 
@@ -132,6 +134,7 @@ Tidak ada create/edit dokumen.
 | Tanggal awal / akhir | Ya | Ya |
 | Periode shortcut | 1–3 week, 1 month | Bulan Lalu/Ini/Kuartal — list pending (GAP-PL-01) |
 | Compared Period | 0–11 | Label “Bandingkan dengan” pending UX |
+| Hide Zero Balance | Tidak | **TO-BE** checkbox ETM-18114 — §6.5 |
 | Bandingkan periode / Urutan / Tag / Template / … | Tidak | GAP-PL-07…14 |
 
 ---
@@ -197,6 +200,19 @@ POST `from`, `to`, `periods` → 4 chunk (per class) → combine Excel. Empty �
 
 Tidak ada max range. 12 × ~365 hari = high risk timeout (GAP-PL-15).
 
+### 6.8a Hide Zero Balance (TO-BE · ETM-18114)
+
+| Aturan | Nilai |
+|--------|-------|
+| Kontrol | **Checkbox** label **Hide Zero Balance** (pola mirip Show archived data) |
+| Default | **Unchecked** → baris bernilai 0 tetap tampil |
+| Checked | Sembunyikan baris yang **semua kolom angka = 0** (periode utama + semua Compared Period yang tampil) |
+| Parent / child | Leaf zero di-hide; **jika semua child 0 → parent ikut hide** (parent tidak tinggal sendirian) |
+| Export | **Ikut filter** — checked = Excel tanpa baris zero |
+| Preferensi | **Diingat** setelah reload / kembali ke menu (pola konsisten checkbox filter existing); default unchecked sampai user mencentang & tersimpan |
+
+Request ID: `reczz28iZc7YSvqL` · Card: [ETM-18114](https://erpintegration.atlassian.net/browse/ETM-18114).
+
 ### 6.9 Contoh kasus
 
 | # | Situasi | Expected |
@@ -209,6 +225,7 @@ Tidak ada max range. 12 × ~365 hari = high risk timeout (GAP-PL-15).
 | T06 | Kolom1 = Kolom2 | % tidak tampil |
 | T07 | Kolom terakhir | Tanpa % |
 | T08 | Journal Draft/Open | Tidak dihitung (leaf/parent) |
+| T09 | Hide Zero on; leaf semua kolom 0; parent semua anak 0 | Leaf & parent hide; export tanpa baris itu |
 | T09 | Compared None | 1 kolom, tanpa % |
 | T10 | Hover amount | Tooltip periode + basis kalkulasi |
 
@@ -249,6 +266,7 @@ Tidak ada max range. 12 × ~365 hari = high risk timeout (GAP-PL-15).
 | PL-04 | Tooltip FX; nilai dari kurs transaksi journal |
 | PL-05 | Export async; empty message; privilege viewAny |
 | PL-06 | Gap registry OI + contradiction terdokumentasi |
+| PL-07 | **TO-BE** Hide Zero Balance: checkbox default off; zero = semua kolom periode+compared 0; semua child 0 → parent hide; export ikut; preferensi diingat (ETM-18114) |
 
 ---
 
@@ -271,6 +289,9 @@ A: 12 (1 + 11).
 
 **Q: Filter store/tag?**  
 A: Belum (GAP-PL-14).
+
+**Q: Hide Zero Balance?**  
+A: **TO-BE** ETM-18114 — checkbox; default off; zero = semua kolom (termasuk compared) 0; semua child 0 → parent hide; export ikut; pilihan diingat.
 
 ---
 
@@ -295,6 +316,7 @@ A: Belum (GAP-PL-14).
 | GAP-PL-15 | OI-11: Mitigasi performa MVP (max range / job / lazy) | Pending Decision — Yemima + Dev |
 | GAP-PL-16 | `indexV2` tanpa authorize viewAny eksplisit | Open — note for Dev |
 | GAP-PL-17 | Framing “belum multi-period” vs AS-IS sudah Compared Period | **Resolved** — treat as enhance v2 |
+| GAP-PL-18 | Hide Zero Balance belum di kode | **Open (TO-BE)** [ETM-18114](https://erpintegration.atlassian.net/browse/ETM-18114) — §6.8a |
 
 ---
 

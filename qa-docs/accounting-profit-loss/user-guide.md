@@ -2,8 +2,8 @@
 doc_type: user-guide
 menu: accounting-profit-loss
 menu_name: "Profit & Loss"
-version: 1.1
-last_updated: 2026-08-12
+version: 1.2
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 source_docs:
@@ -11,7 +11,7 @@ source_docs:
   - ./knowledge-base.md
   - ./technical.md
   - ./feature-map.md
-source_version: 1.0
+source_version: 1.1
 ---
 
 # Panduan Pengguna — Profit & Loss
@@ -75,6 +75,7 @@ Menu ini **tidak punya status dokumen**. Yang penting: journal sumber harus **Ap
 - Kalau pendapatan terlihat negatif, itu perilaku laporan saat ini (debit dikurangi credit) — beda dari tampilan Dev Profit & Loss.  
 - Kalau kamu pilih [Compared Period](#sf-lingo:SF-PL-02) besar + rentang panjang, laporan bisa lambat — mulai dari 1–2 periode dulu.  
 - Kalau export bilang tidak ada data, longgarkan filter atau pastikan ada journal Approved.  
+- **(TO-BE)** Kalau banyak akun 0 mengganggu baca, centang **Hide Zero Balance**. Uncheck lagi bila ingin melihat akun 0.  
 - **Contoh:** 1 Apr–15 Mei (45 hari), Compared = 2 → tiga kolom jendela 45 hari mundur. Amount baru 8 jt vs lama 6 jt ≈ naik 33% ([%](#sf-lingo:SF-PL-04) hijau).
 
 ---
@@ -86,7 +87,8 @@ Menu ini **tidak punya status dokumen**. Yang penting: journal sumber harus **Ap
 3. Pilih **[Compared Period](#sf-lingo:SF-PL-02)** (None sampai 11).  
 4. Klik **Apply**.  
 5. Baca tabel per class akun; hover amount untuk melihat penjelasan periode. Cek **[%](#sf-lingo:SF-PL-04)** antar kolom.  
-6. Opsional **[Export All](#sf-lingo:SF-PL-05)** → tunggu file Excel siap.
+6. Opsional **[Export All](#sf-lingo:SF-PL-05)** → tunggu file Excel siap.  
+7. **(TO-BE)** Centang **Hide Zero Balance** untuk menyembunyikan akun yang semua angkanya 0 di kolom yang tampil. Kalau semua anak 0, induk ikut hilang. Export ikut pilihan ini. Pilihan diingat saat kamu kembali ke menu.
 
 🎬 [Interactive demo akan ditambahkan di sini]
 

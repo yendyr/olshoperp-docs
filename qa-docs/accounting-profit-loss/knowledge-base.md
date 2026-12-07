@@ -2,12 +2,12 @@
 doc_type: knowledge-base
 menu: accounting-profit-loss
 menu_name: "Profit & Loss"
-version: 1.0
-last_updated: 2026-08-12
+version: 1.1
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 audience: operator
-aliases: [P&L, laba rugi, income statement]
+aliases: [P&L, laba rugi, income statement, Hide Zero Balance]
 sections:
   core: [what-is, glossary, how-to, troubleshooting, faq]
 ---
@@ -45,6 +45,7 @@ flowchart LR
 | **In-period** | Hanya transaksi dalam rentang tanggal filter |
 | **Whole-month** | Kalau filter pas 1 bulan kalender penuh, bandingkan per bulan (bukan jumlah hari sama) |
 | **Current Profit/Loss** | Akun khusus laba rugi berjalan (path berbeda dari akun biasa) |
+| **Hide Zero Balance** (TO-BE) | Checkbox untuk menyembunyikan akun yang semua angkanya 0 di periode yang tampil |
 
 ---
 
@@ -65,7 +66,8 @@ flowchart TD
 2. Opsional: preset **1 / 2 / 3 weeks / 1 month**, atau Compared Period **0–11**.  
 3. Klik **Apply** — tanpa Apply, tabel belum terisi.  
 4. Baca kolom amount + % (hijau naik / merah turun vs periode lebih lama).  
-5. **Export All** jika perlu Excel (async — cek progress/log).
+5. **Export All** jika perlu Excel (async — cek progress/log).  
+6. **(TO-BE)** Centang **Hide Zero Balance** bila ingin menyembunyikan akun yang semua kolomnya 0 (termasuk compared). Default tidak dicentang. Kalau semua anak akun 0, induknya ikut hilang. Export ikut pilihan ini. Pilihan checkbox diingat setelah kamu reload / kembali ke menu.
 
 ---
 
@@ -86,6 +88,7 @@ flowchart TD
 |--------|----------|--------|
 | Tabel kosong / tidak muncul | Belum Apply; period kosong | Isi tanggal → **Apply** |
 | Angka 0 padahal ada transaksi | Journal belum Approved; tanggal di luar range; class bukan 4 class P&L | Cek status journal & tanggal; pastikan akun Revenue/Expense/COGS/Other |
+| Akun 0 hilang dari tabel (TO-BE) | **Hide Zero Balance** sedang dicentang | Uncheck checkbox bila ingin melihat akun bernilai 0 |
 | Revenue terlihat negatif | Laporan pakai debit − credit mentah | Normal AS-IS; beda dari Dev P&L yang di-flip — konfirmasi ke Finance jika butuh tampilan “pendapatan positif” |
 | Export gagal | Tidak ada data / privilege / queue | Baca pesan “no data”; cek akses menu; coba lagi |
 | Kolom periode “aneh” (bukan full month) | Kemungkinan beda hitung hari FE vs BE | Catat tanggal header vs angka; laporkan ke Dev |

@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-profit-loss
 menu_name: "Profit & Loss"
-version: 1.0
-last_updated: 2026-08-12
+version: 1.1
+last_updated: 2026-12-07
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Profit & Loss — Technical Documentation
 
-> **Review** — AS-IS P&L v2 (2026-08-12). Behavior: [requirement v1.0](./requirement.md).
+> **Review** — AS-IS P&L v2 + **TO-BE** Hide Zero Balance (ETM-18114). Behavior: [requirement v1.1](./requirement.md).
 
 ---
 
@@ -21,6 +21,7 @@ related_docs:
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-07 | QA - Yemima | TO-BE ETM-18114 Hide Zero Balance — FE checkbox + filter rows/export; persist preference |
 | 1.0 | 2026-08-12 | QA - Yemima | indexV2, JournalReport, export jobs, FE PeriodFilter/TableByPeriod |
 
 ---
@@ -68,7 +69,21 @@ related_docs:
 
 1. POST export with `from`, `to`, `periods` (+ URL filters).  
 2. Four chunk jobs (one per COA class) → combine Excel.  
-3. Progress via export log UI.
+3. Progress via export log UI.  
+4. **TO-BE (ETM-18114):** pass `hide_zero_balance` (name final saat implement) — export **mengikuti** filter yang sama dengan tabel (baris all-zero dikecualikan saat checked).
+
+---
+
+## 4a. Hide Zero Balance (TO-BE · ETM-18114)
+
+| Item | Catatan |
+|------|---------|
+| UI | Checkbox di toolbar/filter (`PeriodFilter` / `TableByPeriod`) — label **Hide Zero Balance**; default `false` |
+| Zero row | Semua balance columns pada baris (selected + compared) == 0 |
+| Parent | Jika semua child hidden/zero → hide parent (jangan biarkan parent orphan) |
+| Persist | Ingat pilihan user (pola konsisten DataTables checkbox / local query state — pilih implementasi yang selaras existing) |
+| Apply | Boleh filter client-side setelah load atau server-side param; export harus konsisten |
+| Gap | GAP-PL-18 |
 
 ---
 
@@ -92,7 +107,7 @@ Journal Approved (SI/PI/Payment/Outbound/…) → Journal Detail → agregasi P&
 
 ## 7. Known Issues
 
-[requirement §11](./requirement.md#11-gap-registry) — GAP-PL-01…17.
+[requirement §11](./requirement.md#11-gap-registry) — GAP-PL-01…18 (termasuk Hide Zero TO-BE).
 
 ---
 

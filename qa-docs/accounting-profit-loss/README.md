@@ -14,7 +14,8 @@ Menu **Profit & Loss** (Accounting / Report) — Income Statement multi-period d
 **PM source:** Profit & Loss Source of Truth **v1.0** (12 Agustus 2026)  
 **SoT:** [`_meta/sot/accounting-profit-loss-source-of-truth.md`](../_meta/sot/accounting-profit-loss-source-of-truth.md)  
 **UI route:** `/accounting/profit-loss`  
-**3 layer version:** 1.0 · **User-guide:** 1.1 · **Feature Map:** 1.0 · **Last updated:** 2026-08-12  
+**3 layer version:** 1.1 · **User-guide:** 1.2 · **Feature Map:** 1.0 · **Last updated:** 2026-12-07 15:25  
+**Jira TO-BE:** [ETM-18114](https://erpintegration.atlassian.net/browse/ETM-18114) — Hide Zero Balance  
 **Maintenance owner:** QA — Yemima
 
 **Help Center overview:** [ID](../_meta/docs-hub/menus/accounting-profit-loss/overview.id.md) · [EN](../_meta/docs-hub/menus/accounting-profit-loss/overview.en.md) (authored v1.0)
@@ -23,6 +24,7 @@ Menu **Profit & Loss** (Accounting / Report) — Income Statement multi-period d
 
 | Date | Version | Changes |
 |------|---------|---------|
+| 2026-12-07 15:25 | 1.1 | TO-BE ETM-18114: checkbox Hide Zero Balance (default off; semua kolom 0; semua child 0 → parent hide; export ikut; preferensi diingat) |
 | 2026-08-12 22:25 | HC 1.0 | Help Center overview ID + EN dari file authored user (Profit & Loss) |
 | 2026-08-12 21:05 | 1.0b | Feature Map + 5 Lingo cards (SF-PL-01..05); UG v1.1 SF tags |
 | 2026-08-12 20:45 | 1.0 | Full 5-file dari SoT v1.0 (P&L v2 multi-period); Gap GAP-PL-01..17; beda jelas vs Dev P&L |
