@@ -48,3 +48,4 @@ Menu **Sales Return** — operasi gudang; shared API dengan Finance.
 - [Sales Platform](../omni-sales-platform/) — return marketplace
 - [Sales Return Approval](../accounting-sales-return/) — Complete & journals
 - [Credit Note](../accounting-credit-note/) — auto dari return billed
+- [Inventory Report (TO-BE)](../supplychain-inventory-report/) — Return Order Inbound (restock) & Lost → Outbound

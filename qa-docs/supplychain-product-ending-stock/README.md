@@ -7,3 +7,9 @@
 | Technical | [technical.md](./technical.md) | draft |
 
 **Menu:** Product Ending Stock (Dev) · **Route:** `supplychain/product-ending-stock` · **Module:** SupplyChain
+
+## Related
+
+| Menu | Link |
+|------|------|
+| Inventory Report (TO-BE periode) | [../supplychain-inventory-report/](../supplychain-inventory-report/) — report mutasi periode; beda fungsi dari ending stock |

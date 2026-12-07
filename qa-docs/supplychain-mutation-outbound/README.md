@@ -33,5 +33,6 @@ Menu **Outbound External** (Supply Chain) — pengeluaran stok (`OT`).
 | Assembly | [../supplychain-assembly/](../supplychain-assembly/) — OT dari WIP |
 | Delivery Order | [../supplychain-delivery-order/](../supplychain-delivery-order/) — qty DO / intended nomor DO |
 | Sales Order General | [../sales-order-general/](../sales-order-general/) — referensi type SO |
+| Inventory Report (TO-BE) | [../supplychain-inventory-report/](../supplychain-inventory-report/) — kolom Sales Outbound (Outbound Approved, bukan DO) |
 
 **Maintenance owner:** QA — Yemima

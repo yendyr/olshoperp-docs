@@ -3,11 +3,11 @@
 # Agents (Cursor, Antigravity, others): resolve a user phrase here, then open
 # docs/qa-docs/{slug}/README.md and ONE layer. Do not read full manifest.yaml for Q&A.
 version: 1
-generated: '2026-11-27T10:21:38Z'
+generated: '2026-12-07T02:56:01Z'
 source: docs/qa-docs/_meta/manifest.yaml + per-menu frontmatter + lookup-overrides.yaml
 regenerate: python3 docs/qa-docs/_meta/generate-lookup.py
-menu_count: 136
-alias_count: 880
+menu_count: 137
+alias_count: 883
 ambiguous_count: 36
 aliases:
   3pl: supplychain-delivery-order
@@ -505,6 +505,7 @@ aliases:
   internal company: generalsetting-internal-company
   inventory detail: supplychain-inventory-detail
   inventory out: supplychain-mutation-outbound
+  inventory report: supplychain-inventory-report
   inventoryout: supplychain-mutation-outbound
   is_default: supplychain-variant
   item category: supplychain-item-category
@@ -1004,6 +1005,7 @@ aliases:
   supplychain dimension and weight label: supplychain-dimension-and-weight-label
   supplychain failed ship: supplychain-failed-ship
   supplychain inventory detail: supplychain-inventory-detail
+  supplychain inventory report: supplychain-inventory-report
   supplychain item category: supplychain-item-category
   supplychain item interchange: supplychain-item-interchange
   supplychain location: supplychain-location
@@ -1050,6 +1052,7 @@ aliases:
   supplychain-dimension-and-weight-label: supplychain-dimension-and-weight-label
   supplychain-failed-ship: supplychain-failed-ship
   supplychain-inventory-detail: supplychain-inventory-detail
+  supplychain-inventory-report: supplychain-inventory-report
   supplychain-item-category: supplychain-item-category
   supplychain-item-interchange: supplychain-item-interchange
   supplychain-location: supplychain-location
