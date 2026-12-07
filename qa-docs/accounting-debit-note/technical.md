@@ -102,7 +102,7 @@ Post-approve: eligible sebagai deposit di `SupplierPayment` (same supplier/curre
 
 → GAP-DN-02: PR DN without funds may export 0 detail rows.
 
-**TO-BE (GAP-DN-08):** `DebitNoteWhithDetailExportAll` (header `Gl Account`, `Gl Name`, `Bank Account`, `Bank Name`, `Swift Code`, `Amount`) perlu kolom GL Account Debit/Credit + Label Cash Bank; sumber nilai sama §3.2.
+**TO-BE (GAP-DN-08):** `DebitNoteWhithDetailExportAll` (header `Gl Account`, `Gl Name`, `Bank Account`, `Bank Name`, `Swift Code`, `Amount`) perlu kolom GL Account Debit/Credit + Label Cash Bank; sumber nilai sama §3.2. Keputusan 7 Des 2026: `Gl Account` → `GL Account Credit`, `Gl Name` tetap, tambah `GL Account Debit` + `Label Cash Bank`, `Swift Code` tetap; loop perlu menjangkau return deposit (DN PR) sehingga GAP-DN-02 ikut tertutup.
 
 ### Supplier display mode (ETM-15721 / ETM-15727)
 
@@ -144,7 +144,7 @@ Post-approve: eligible sebagai deposit di `SupplierPayment` (same supplier/curre
 |-----|-----------|
 | GAP-DN-07 | FE `stores/project/DebitNote/index.ts` `fetchHeader` membaca `data.data.actor.name` tanpa null-guard (setelah `customerGroup`, sebelum `documentReference`/`currencyId`/`exchangeRate`/`description`); `PaymentController::show` memuat `actor` (morphTo, kena company scope) → `actor: null` bila supplier tak terlihat dari company aktif. Terbukti lewat simulasi respons pada DN-5UVT9025: Transaction Reference/Currency/Exchange Rate/Description kosong, Supplier tetap tampil karena ada di 25 pilihan pertama `select2Supplier`. Mirror: CN GAP-CN-07 |
 | GAP-DN-08 | Export With Details: `DebitNoteWhithDetailExportAll` belum punya kolom baru §3.2 |
-| GAP-DN-09 | FE `ReturnDeposit.vue` (kolom produk: Product, Qty, Unit, Unit Price, Discount, DPP, VAT, Currency, Total) tanpa kolom GL; `DebitNoteReturnDepositController` perlu menyediakan field debit/credit |
+| GAP-DN-09 | FE `ReturnDeposit.vue` (kolom produk: Product, Qty, Unit, Unit Price, Discount, DPP, VAT, Currency, Total) tanpa kolom GL; `DebitNoteReturnDepositController` perlu menyediakan field debit/credit; tanpa kolom Label Cash Bank |
 
 ---
 

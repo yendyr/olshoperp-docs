@@ -95,7 +95,7 @@ Saat retur billed ke PI disetujui, sistem buat DN status **Open** dengan baris *
 
 **Akun deposit (TO-BE ETM-16761):** Approve DN dari PR memakai **Deposit of Purchase Return**. Saat DN itu dipakai di Account Payment, sistem baca **setting by asal DN** (PR → Deposit of Purchase Return; regular → Deposit to Supplier) — **bukan** selalu Deposit to Supplier, **bukan** menyalin COA historis dari jurnal DN. Satu supplier boleh punya sisa DN di dua akun deposit berbeda di laporan GL.
 
-**TO-BE:** tabel Purchase Return Detail ikut menampilkan **GL Account Debit** dan **GL Account Credit** seperti DN manual (belum ada di sistem).
+**TO-BE:** tabel Purchase Return Detail ikut menampilkan **GL Account Debit** dan **GL Account Credit** seperti DN manual, tanpa Label Cash Bank (belum ada di sistem).
 
 ---
 
@@ -108,7 +108,7 @@ Saat retur billed ke PI disetujui, sistem buat DN status **Open** dengan baris *
 | Cash/Bank tidak muncul | Currency beda atau inactive | Sesuaikan currency header; aktifkan rekening |
 | Amount ditolak | Melebihi sisa saldo kas/bank | Kurangi amount atau pilih rekening lain |
 | Tidak bisa potong di AP | DN belum approved / beda supplier / outstanding 0 | Approve DN dulu; cek supplier & currency sama |
-| Export With Details kosong untuk DN PR | Bug export hanya baca fund | Pakai Without Details atau tunggu perbaikan |
+| Export With Details kosong untuk DN PR | Bug export hanya baca fund | Pakai Without Details atau tunggu perbaikan (ETM-18029) |
 | Export With Details belum memuat GL Account Debit/Credit dan Label Cash Bank | Export belum ikut kolom baru (**TO-BE**) | Lihat kolom itu di layar detail DN; perbaikan sudah dicatat |
 | GL Account Debit tampil `-` | DN masih Draft/Open, jurnal belum ada | Normal — terisi setelah Approve |
 | Kolom GL Account Debit / Label Cash Bank tidak terlihat di DN yang sudah lama dibuka | Layar menyimpan pilihan kolom per dokumen di browser | **Columns Show/Hide** → **Reset to Default** |

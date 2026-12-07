@@ -221,7 +221,7 @@ Detail messages: [requirement §7](./requirement.md).
 - `orderColumn` kolom GL Account kosong → sort tidak berefek.
 - `PrimeDataTables` menyimpan pilihan kolom di `localStorage` key `PrimeDataTables-{data_url}` (per URL dokumen); state lama menyembunyikan kolom baru sampai Reset to Default.
 - **Jurnal dibalik (GAP-CN-10):** `JournalProcess::creditNoteAutoJournal(..., $invert_journal)` menukar sisi akun baris fund (`$amount_key` = `credit` bila dibalik). `coa_bank_formatted` (judul GL Account Debit) selalu = `coa_id` baris, jadi tidak ikut. Pemanggil yang mengisi `invert_journal = true` tidak ditemukan di kode dev (pencarian 7 Des 2026). Staging: 11 CN, semua Trx Ref Sales Invoice.
-- Export: `CreditNoteDetailExportAll` (header `COA`, `COA Name`, `Bank Account`, `Bank Name`, `Swift Code`, `Amount`) dan `CreditNoteDetailFundExportAll` (`COA`, `COA Name`, `Bank Account`, `Bank Name`, `Currency`, `Swift Code`, `Amount`) belum punya kolom baru → GAP-CN-09.
+- Export: `CreditNoteDetailExportAll` (header `COA`, `COA Name`, `Bank Account`, `Bank Name`, `Swift Code`, `Amount`) dan `CreditNoteDetailFundExportAll` (`COA`, `COA Name`, `Bank Account`, `Bank Name`, `Currency`, `Swift Code`, `Amount`) belum punya kolom baru → GAP-CN-09. Keputusan 7 Des 2026: `COA` → `GL Account Debit`, `COA Name` tetap, tambah `GL Account Credit` + `Label Cash Bank`, `Swift Code` tetap.
 
 ---
 

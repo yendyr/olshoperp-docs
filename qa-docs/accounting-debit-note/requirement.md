@@ -28,7 +28,7 @@ Downstream: [Account Payment](../accounting-supplier-payment/requirement.md) · 
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.6 | 2026-12-07 | QA - Yemima | Tabel Payment Source: kolom GL Account Credit (nama baru kolom GL Account), GL Account Debit, Label Cash Bank; Swift Code disembunyikan default; kolom yang membaca jurnal = `-` di Draft/Open (ETM-17897). **TO-BE:** export With Details dan panel Purchase Return Detail ikut kolom baru; GAP-DN-08, GAP-DN-09 |
+| 1.6 | 2026-12-07 | QA - Yemima | Tabel Payment Source: kolom GL Account Credit (nama baru kolom GL Account), GL Account Debit, Label Cash Bank; Swift Code disembunyikan default; kolom yang membaca jurnal = `-` di Draft/Open (ETM-17897). **TO-BE:** export With Details dan panel Purchase Return Detail ikut kolom baru; GAP-DN-08, GAP-DN-09; keputusan K1–K4 ETM-18029 disetujui |
 | 1.5 | 2026-11-26 | QA - Yemima | Menu baru Debit Note Refund (ETM-17686): saldo DN dipakai bersama AP dan Refund; Paid ikut menghitung Refund; kolom Used Status + Remaining Balance; Detail Related Transaction |
 | 1.4 | 2026-11-05 | QA - Yemima | Gap baru dari uji Staging: GAP-DN-07 (halaman edit DN kosong bila data supplier tidak terbaca; latent, simulasi; ETM-17120) |
 | 1.3 | 2026-10-26 | QA - Yemima | Klarifikasi final ETM-16761: AP baca COA dari **setting** by asal DN (bukan historis dokumen/jurnal) |
@@ -165,9 +165,9 @@ Parent: [ETM-15721](https://erpintegration.atlassian.net/browse/ETM-15721). Iden
 | With Details | Satu baris per Payment Source fund + kolom fund |
 | Active Page | Subset halaman aktif |
 
-**GAP-DN-02 (bug):** With Details hanya loop **cash/bank fund** — DN dari **Purchase Return** (return deposit) bisa **tidak muncur / tanpa baris detail** di Excel.
+**GAP-DN-02 (bug):** With Details hanya loop **cash/bank fund** — DN dari **Purchase Return** (return deposit) bisa **tidak muncur / tanpa baris detail** di Excel. Diperbaiki bersama GAP-DN-08 (keputusan K2 [ETM-18029](https://erpintegration.atlassian.net/browse/ETM-18029), 7 Des 2026).
 
-**TO-BE (keputusan Yemima 7 Des 2026 · [ETM-17897](https://erpintegration.atlassian.net/browse/ETM-17897)):** Export **With Details** ikut memuat kolom baru detail — **GL Account Debit**, **GL Account Credit**, **Label Cash Bank** — dengan isi sama seperti layar (§5.2). DN Draft/Open: kolom yang membaca jurnal = `-`. Belum ada di kode → **GAP-DN-08**.
+**TO-BE (keputusan Yemima 7 Des 2026 · [ETM-17897](https://erpintegration.atlassian.net/browse/ETM-17897)):** Export **With Details** ikut memuat kolom baru detail — **GL Account Debit**, **GL Account Credit**, **Label Cash Bank** — dengan isi sama seperti layar (§5.2). DN Draft/Open: kolom yang membaca jurnal = `-`. **Keputusan 7 Des 2026 (K1, K2, K4):** header `Gl Account` diganti nama jadi **GL Account Credit**, `Gl Name` tetap, ditambah **GL Account Debit** dan **Label Cash Bank** (urutan mengikuti layar); **Swift Code tetap ada** di export; DN dari Purchase Return ikut menghasilkan baris di With Details (menutup GAP-DN-02). Belum ada di kode → **GAP-DN-08**.
 
 ---
 
@@ -211,7 +211,7 @@ Select Cash/Bank (active, currency match), GL Account info, Bank fields jika tip
 
 Read-only return deposit; total = `grand_total`; **tanpa** Payment Source Cash/Bank.
 
-**TO-BE (keputusan Yemima 7 Des 2026):** konsep kolom sama dengan §5.2, hanya asal DN yang berbeda. Panel ini ikut menampilkan **GL Account Debit** (Deposit of Purchase Return) dan **GL Account Credit** (Inventory COA produk), mengikuti jurnal Approve §6.4; Debit `-` selama Draft/Open. **Label Cash Bank** tidak berlaku (DN PR tanpa kas/bank). Belum ada di kode → **GAP-DN-09**.
+**TO-BE (keputusan Yemima 7 Des 2026):** konsep kolom sama dengan §5.2, hanya asal DN yang berbeda. Panel ini ikut menampilkan **GL Account Debit** (Deposit of Purchase Return) dan **GL Account Credit** (Inventory COA produk), mengikuti jurnal Approve §6.4; Debit `-` selama Draft/Open. **Label Cash Bank** tidak berlaku: kolomnya tidak ditampilkan (DN PR tanpa kas/bank; keputusan K3, 7 Des 2026). Belum ada di kode → **GAP-DN-09**.
 
 ### 5.4 Approval Log & Audit Log
 
@@ -321,7 +321,7 @@ Standard slideover; sticky Draft/Open radio, Save All, Approve jika eligible.
 | DN-05 | Reject → Save: draft default; Open jika dipilih |
 | DN-06 | Gap registry terdokumentasi |
 | DN-07 | Tabel Payment Source menampilkan GL Account Credit, GL Account Debit, Label Cash Bank; Swift Code tersembunyi default; GL Account Debit `-` di Draft/Open dan terisi COA jurnal setelah Approved (ETM-17897) |
-| DN-08 | **TO-BE:** Export With Details memuat GL Account Debit, GL Account Credit, Label Cash Bank (GAP-DN-08) |
+| DN-08 | **TO-BE:** Export With Details memuat GL Account Debit, GL Account Credit, Label Cash Bank, termasuk baris untuk DN dari Purchase Return (GAP-DN-08, GAP-DN-02) |
 | DN-09 | **TO-BE:** Panel Purchase Return Detail memuat GL Account Debit dan Credit (GAP-DN-09) |
 
 ---
@@ -359,8 +359,8 @@ A: **GAP-DN-07** — supplier DN tidak terbaca dari company aktif, jadi isian he
 | GAP-DN-05 | Void/Closed deferred — belum definisi end user | Open — deferred |
 | GAP-DN-06 | AP consume DN selalu Deposit to Supplier (mismatch vs DN PR) | **TO-BE** [ETM-16761](https://erpintegration.atlassian.net/browse/ETM-16761) — asal DN → field setting (PR / Deposit to Supplier); bukan historis dokumen |
 | GAP-DN-07 | Halaman edit DN kosong (Transaction Reference / Reference Doc, Transaction Currency, Exchange Rate, Description) bila data supplier tidak terbaca dari company aktif — FE berhenti mengisi header. **Latent:** 0 dari 122 DN Staging kena; terbukti lewat simulasi respons. Dua kasus CN lain tidak terjadi di DN (tipe Store tersimpan Company; Description kosong dari Purchase Return: 0 dari 47). Mirror [GAP-CN-07](../accounting-credit-note/requirement.md) | Open — [ETM-17120](https://erpintegration.atlassian.net/browse/ETM-17120) |
-| GAP-DN-08 | **TO-BE:** Export With Details belum memuat GL Account Debit, GL Account Credit, Label Cash Bank (header lama `Gl Account` = GL Account Credit di layar). Keputusan Yemima 7 Des 2026, sejalan ETM-17897 | Open — [ETM-18029](https://erpintegration.atlassian.net/browse/ETM-18029) |
-| GAP-DN-09 | **TO-BE:** Panel Purchase Return Detail (DN dari Purchase Return) belum punya kolom GL Account Debit/Credit — konsep kolom sama dengan Payment Source, hanya asal DN beda (keputusan Yemima 7 Des 2026). Staging: 26 dari 112 DN Approved (23,2%) berasal dari PR | Open — [ETM-18029](https://erpintegration.atlassian.net/browse/ETM-18029) |
+| GAP-DN-08 | **TO-BE:** Export With Details belum memuat GL Account Debit, GL Account Credit, Label Cash Bank (header lama `Gl Account` = GL Account Credit di layar). Keputusan Yemima 7 Des 2026, sejalan ETM-17897; disepakati: header mengikuti layar, Swift Code tetap (K1, K4) | Open — [ETM-18029](https://erpintegration.atlassian.net/browse/ETM-18029) |
+| GAP-DN-09 | **TO-BE:** Panel Purchase Return Detail (DN dari Purchase Return) belum punya kolom GL Account Debit/Credit — konsep kolom sama dengan Payment Source, hanya asal DN beda (keputusan Yemima 7 Des 2026). Staging: 26 dari 112 DN Approved (23,2%) berasal dari PR. Label Cash Bank tidak ditampilkan (K3) | Open — [ETM-18029](https://erpintegration.atlassian.net/browse/ETM-18029) |
 
 ---
 
