@@ -18,7 +18,7 @@ aliases: [CN, credit note, credit note docs, nota kredit, customer deposit credi
 **SoT:** `accounting-credit-note-source-of-truth.md` v1.0 (17 Jul 2026)
 
 Downstream: [Account Receive](../accounting-customer-payment/requirement.md) · Upstream billed return: [Sales Return Approval](../accounting-sales-return/requirement.md)  
-**Related Improvement:** [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) — COA deposit CN ikut asal; aktifkan Deposit of Sales Return · Relates AP: [ETM-16761](https://erpintegration.atlassian.net/browse/ETM-16761) · Kolom detail Receiving Destination (GL Account, Label Cash Bank): [ETM-17898](https://erpintegration.atlassian.net/browse/ETM-17898) (mirror AP: [ETM-17897](https://erpintegration.atlassian.net/browse/ETM-17897))
+**Related Improvement:** [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) — COA deposit CN ikut asal; aktifkan Deposit of Sales Return · Relates AP: [ETM-16761](https://erpintegration.atlassian.net/browse/ETM-16761) · Kolom detail Receiving Destination (GL Account, Label Cash Bank): [ETM-17898](https://erpintegration.atlassian.net/browse/ETM-17898) (mirror AP: [ETM-17897](https://erpintegration.atlassian.net/browse/ETM-17897)) · Follow-up posisi jurnal + export: [ETM-18030](https://erpintegration.atlassian.net/browse/ETM-18030)
 
 ---
 
@@ -26,7 +26,7 @@ Downstream: [Account Receive](../accounting-customer-payment/requirement.md) · 
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
-| 1.10 | 2026-12-07 | QA - Yemima | Tabel Receiving Destination: kolom GL Account Debit (nama baru kolom GL Account), GL Account Credit, Label Cash Bank; Swift Code disembunyikan default; GL Account Credit `-` di Draft/Open (ETM-17898). **TO-BE:** export ikut kolom baru; GAP-CN-09 |
+| 1.10 | 2026-12-07 | QA - Yemima | Tabel Receiving Destination: kolom GL Account Debit (nama baru kolom GL Account), GL Account Credit, Label Cash Bank; Swift Code disembunyikan default; GL Account Credit `-` di Draft/Open (ETM-17898). **TO-BE:** kolom mengikuti posisi akun di jurnal, termasuk jurnal dibalik (GAP-CN-10); export ikut kolom baru (GAP-CN-09); card ETM-18030 |
 | 1.9 | 2026-11-26 | QA - Yemima | Menu baru Credit Note Refund (ETM-17655): saldo CN dipakai bersama AR dan Refund; Paid ikut menghitung Refund; kolom datalist Used Status + Remaining Balance; Related Transaction menampilkan Type + Status |
 | 1.8 | 2026-11-12 | QA - Yemima | Penjelasan retur Unbilled di KB dan capability disamakan: tanpa CN dan tanpa jurnal penjualan/piutang (hanya persediaan dan HPP); lihat Sales Return v2.5 (ETM-17291) |
 | 1.7 | 2026-11-09 | QA - Yemima | **AS-IS** ETM-17111: CN baru dari Sales Return mengisi Description dan Reference Doc (kode retur). GAP-CN-08 ditutup untuk CN baru; CN lama tidak diisi ulang |
@@ -186,8 +186,8 @@ Satu CN **boleh campur** baris Cash/Bank + free COA. **No duplicate** `coa_id` l
 | Kolom detail | Keterangan |
 |--------------|------------|
 | Type | Tampilkan `Cash/Bank` vs `COA` |
-| GL Account Debit | COA baris fund (Cash/Bank atau Free COA); sebelumnya bernama GL Account |
-| GL Account Credit | COA sisi kredit jurnal CN (umumnya Customer's Deposit), dibaca dari jurnal Approve |
+| GL Account Debit | **AS-IS:** COA baris fund (Cash/Bank atau Free COA), selalu; sebelumnya bernama GL Account. **TO-BE (GAP-CN-10):** setelah Approve = akun di sisi **debit** jurnal CN |
+| GL Account Credit | Akun di sisi **kredit** jurnal CN (umumnya Customer's Deposit), dibaca dari jurnal Approve — sudah sesuai posisi jurnal |
 | Label Cash Bank | Label rekening dari master (dicari lewat COA baris); free COA atau tidak ada → `-` |
 | Bank Account/Name, Currency | Bank path dari master; free COA → `-` biasanya |
 | Swift Code | Dari master bank; free COA → `-` biasanya; **tersembunyi default** — tampil lewat Column Show/Hide |
@@ -198,6 +198,7 @@ Satu CN **boleh campur** baris Cash/Bank + free COA. **No duplicate** `coa_id` l
 **Aturan kolom (ETM-17898):**
 - **Draft / Open:** **GL Account Credit** tampil `-` karena jurnal belum ada (keputusan Yemima 7 Des 2026). **GL Account Debit** dan **Label Cash Bank** sudah terisi sejak Draft (dari baris fund dan master).
 - **Approved:** GL Account Credit terisi COA kredit jurnal CN.
+- **Posisi jurnal (keputusan Yemima 7 Des 2026 · TO-BE):** setelah Approve, GL Account Debit = akun di sisi debit jurnal dan GL Account Credit = akun di sisi kredit jurnal, apa pun arah jurnalnya. Contoh jurnal dibalik CN-5U7491TF: Debit 2-20104 Uang Muka Penjualan, Credit 4-40104 Penjualan Produk Accessories. **AS-IS jurnal dibalik:** kolom Debit menampilkan akun baris (4-40104) dan 2-20104 tidak tampil — **GAP-CN-10**. Draft/Open tidak berubah.
 - Kolom baru tampil di semua status.
 - Pilihan Column Show/Hide tersimpan per dokumen di browser — dokumen yang kolomnya pernah diatur bisa menyembunyikan kolom baru sampai **Reset to Default**.
 - **TO-BE:** export (dengan detail dan export baris Receiving Destination) ikut memuat GL Account Debit, GL Account Credit, Label Cash Bank dengan isi sama seperti layar (keputusan Yemima 7 Des 2026) — **GAP-CN-09**.
@@ -416,7 +417,8 @@ flowchart TB
 | GAP-CN-06 | CN dari Sales Return & consume AR selalu Customer's Deposit; Deposit of Sales Return idle | SET SR → Deposit of Sales Return; USE = setting by asal CN | **TO-BE** [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) |
 | GAP-CN-07 | Halaman edit CN kosong saat customer CN tidak terbaca. **A:** CN dari Sales Return menyimpan Store (platform) sebagai tipe Company (3 CN Staging, Agu–Nov 2025, id Store sama dengan id company milik tenant lain) → server tidak menemukan customer → Customer, Exchange Rate, Currency, Store, Reference Doc, Description kosong. **B:** customer aktif tapi COA customer kurang dari 3 tidak masuk daftar pilihan → hanya Customer kosong | Staging: 3 dari 89 CN Approved (A), 2 dari 1.027 CN Open (B); DN 0. Production belum dicek. Risiko: customer tampil kosong atau nama company lain; bukan efek approve | Open — [ETM-17108](https://erpintegration.atlassian.net/browse/ETM-17108); mirror DN: GAP-DN-07 |
 | GAP-CN-08 | Histori: CN auto dari Sales Return pernah kosong di Description dan Reference Doc (kunci isian salah ketik). Uji 5 Nov 2026: 43 dari 43 CN jenis ini (100%) kosong; asal hanya di kolom Trx Ref. **Perilaku sekarang:** CN baru terisi — lihat §5.1 dan §6.6. CN yang sudah tersimpan tidak diisi ulang | Catatan uji Staging tetap berlaku untuk baris lama. CN baru tidak mengulang gejala itu | **Closed** — [ETM-17111](https://erpintegration.atlassian.net/browse/ETM-17111) Done |
-| GAP-CN-09 | **TO-BE:** Export dengan detail (`CreditNoteDetailExportAll`) dan export Receiving Destination (`CreditNoteDetailFundExportAll`) belum memuat GL Account Debit, GL Account Credit, Label Cash Bank. Header lama `COA` / `COA Name` = GL Account Debit di layar. Keputusan Yemima 7 Des 2026, sejalan ETM-17898 | Hasil export tidak sejalan dengan layar detail | Open — belum ada card dev |
+| GAP-CN-09 | **TO-BE:** Export dengan detail (`CreditNoteDetailExportAll`) dan export Receiving Destination (`CreditNoteDetailFundExportAll`) belum memuat GL Account Debit, GL Account Credit, Label Cash Bank. Header lama `COA` / `COA Name` = GL Account Debit di layar. Keputusan Yemima 7 Des 2026, sejalan ETM-17898 | Hasil export tidak sejalan dengan layar detail | Open — [ETM-18030](https://erpintegration.atlassian.net/browse/ETM-18030) |
+| GAP-CN-10 | **TO-BE:** Kolom GL Account Debit selalu menampilkan akun baris Receiving Destination, bukan akun di sisi debit jurnal. Pada CN yang jurnalnya dibalik (Debit Uang Muka Penjualan, Kredit akun baris), Debit dan Credit sama-sama menampilkan akun baris dan Uang Muka Penjualan tidak tampil. Keputusan Yemima 7 Des 2026: kolom harus sesuai posisi jurnal | Staging (7 Des 2026): 11 dari 153 CN Approved (7,2%) berjurnal dibalik, semuanya CN dari Sales Invoice (11 dari 60 = 18,3%); per company 13 = 8, 112 = 2, 153 = 1; dibuat 22 Mei sampai 21 Agu 2026. Per baris: 11 dari 156 (7,1%), 10 Cash/Bank dan 1 COA. Pemanggil yang mengisi invert_journal tidak ditemukan di kode dev; Production belum dicek | Open — [ETM-18030](https://erpintegration.atlassian.net/browse/ETM-18030) |
 
 ---
 
@@ -461,7 +463,7 @@ A: **TO-BE** — Free COA picker di Receiving Destination (bukan COA yang sudah 
 
 | Tanggal | Versi | Perubahan |
 |---------|-------|-----------|
-| 7 Des 2026 | 1.10 | ETM-17898: kolom baru Receiving Destination (GL Account Debit/Credit, Label Cash Bank), Swift tersembunyi; export TO-BE; GAP-CN-09 |
+| 7 Des 2026 | 1.10 | ETM-17898: kolom baru Receiving Destination (GL Account Debit/Credit, Label Cash Bank), Swift tersembunyi; TO-BE: posisi jurnal (GAP-CN-10) dan export (GAP-CN-09); ETM-18030 |
 | 26 Nov 2026 | 1.9 | Credit Note Refund: saldo bersama, Paid, Used Status, Remaining Balance, Related Transaction |
 | 9 Nov 2026 | 1.7 | ETM-17111: Description + Reference Doc CN baru dari Sales Return; GAP-CN-08 closed untuk CN baru |
 | 5 Nov 2026 | 1.6 | GAP-CN-07 dan GAP-CN-08 dari uji Staging; ETM-17108, ETM-17111 |

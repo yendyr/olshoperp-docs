@@ -86,7 +86,7 @@ Sisa Credit Note bisa dipakai di **Account Receive** (dipotongkan ke tagihan) at
 
 | Kolom | Arti sederhana |
 |-------|----------------|
-| **GL Account Debit** | Akun kas/bank (atau COA bebas) yang menerima nilai CN |
+| **GL Account Debit** | Akun kas/bank (atau COA bebas) yang menerima nilai CN. **TO-BE:** setelah Approve mengikuti sisi debit di jurnal |
 | **GL Account Credit** | Akun kredit di jurnal CN, umumnya Customer's Deposit. Terisi setelah **Approve**; sebelum itu tampil `-` |
 | **Label Cash Bank** | Label rekening kas/bank dari master; `-` untuk COA bebas |
 | **Swift Code** | Disembunyikan; tampilkan lewat **Columns Show/Hide** |
@@ -136,6 +136,7 @@ Customer, mata uang, kurs, dan tanggal transaksi **terkunci** begitu sudah ada b
 | Tidak bisa hapus CN | Sudah Approved / Void / Closed | Hanya Draft, Open, Rejected yang boleh dihapus |
 | Print tidak jalan | Tombol ada, spesifikasi/API print belum siap | Laporkan ke support/dev — perbaikan sudah dicatat |
 | GL Account Credit tampil `-` | CN masih Draft/Open, jurnal belum ada | Normal — terisi setelah Approve |
+| Kolom GL Account Debit dan Credit menampilkan akun yang sama pada CN dari Sales Invoice | Jurnal CN itu dibalik (Debit Uang Muka Penjualan); layar belum mengikuti posisi jurnal (**TO-BE**, ETM-18030) | Lihat posisi Debit/Kredit yang benar di menu Journal |
 | Kolom GL Account Credit / Label Cash Bank tidak terlihat di CN yang sudah lama dibuka | Layar menyimpan pilihan kolom per dokumen di browser | **Columns Show/Hide** → **Reset to Default** |
 | Hasil export belum memuat GL Account Debit/Credit dan Label Cash Bank | Export belum ikut kolom baru (**TO-BE**) | Lihat kolom itu di layar edit CN; perbaikan sudah dicatat |
 

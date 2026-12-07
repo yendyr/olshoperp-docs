@@ -15,7 +15,7 @@ Menu **Debit Note** (Accounting / Account Payable) — klaim/deposit ke supplier
 **SoT:** [`_meta/sot/accounting-debit-note-source-of-truth.md`](../_meta/sot/accounting-debit-note-source-of-truth.md)  
 **UI route:** `/accounting/debit-note`  
 **3 layer version:** 1.6 · **User-guide:** 1.4 · **Feature Map:** 1.0 · **Last updated:** 2026-12-07  
-**Related Jira:** [ETM-16761](https://erpintegration.atlassian.net/browse/ETM-16761) · [ETM-17120](https://erpintegration.atlassian.net/browse/ETM-17120) · [ETM-17686](https://erpintegration.atlassian.net/browse/ETM-17686) · [ETM-17897](https://erpintegration.atlassian.net/browse/ETM-17897)  
+**Related Jira:** [ETM-16761](https://erpintegration.atlassian.net/browse/ETM-16761) · [ETM-17120](https://erpintegration.atlassian.net/browse/ETM-17120) · [ETM-17686](https://erpintegration.atlassian.net/browse/ETM-17686) · [ETM-17897](https://erpintegration.atlassian.net/browse/ETM-17897) · [ETM-18029](https://erpintegration.atlassian.net/browse/ETM-18029)  
 **Maintenance owner:** QA — Yemima
 
 **Help Center overview:** [ID](../_meta/docs-hub/menus/accounting-debit-note/overview.id.md) · [EN](../_meta/docs-hub/menus/accounting-debit-note/overview.en.md) (`authored` — not updated)

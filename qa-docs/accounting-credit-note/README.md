@@ -16,13 +16,13 @@ Menu **Credit Note** (Accounting / Account Receivable).
 **Help Center overview:** [`_meta/docs-hub/menus/accounting-credit-note/`](../_meta/docs-hub/menus/accounting-credit-note/)  
 **SoT:** `accounting-credit-note-source-of-truth.md` v1.0 (17 Jul 2026)  
 **3 layer version:** 1.10 · **User-guide:** v1.7 · `source_version` 1.10 · **Feature Map:** 1.0 · **Last updated:** 2026-12-07
-**Related Jira:** [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) · [ETM-17064](https://erpintegration.atlassian.net/browse/ETM-17064) · [ETM-17070](https://erpintegration.atlassian.net/browse/ETM-17070) · [ETM-17108](https://erpintegration.atlassian.net/browse/ETM-17108) · [ETM-17111](https://erpintegration.atlassian.net/browse/ETM-17111) · [ETM-17655](https://erpintegration.atlassian.net/browse/ETM-17655) · [ETM-17898](https://erpintegration.atlassian.net/browse/ETM-17898)
+**Related Jira:** [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) · [ETM-17064](https://erpintegration.atlassian.net/browse/ETM-17064) · [ETM-17070](https://erpintegration.atlassian.net/browse/ETM-17070) · [ETM-17108](https://erpintegration.atlassian.net/browse/ETM-17108) · [ETM-17111](https://erpintegration.atlassian.net/browse/ETM-17111) · [ETM-17655](https://erpintegration.atlassian.net/browse/ETM-17655) · [ETM-17898](https://erpintegration.atlassian.net/browse/ETM-17898) · [ETM-18030](https://erpintegration.atlassian.net/browse/ETM-18030)
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.10 | 2026-12-07 11:11 | Tabel Receiving Destination di halaman edit CN punya kolom GL Account Debit, GL Account Credit, dan Label Cash Bank; Swift Code disembunyikan; GL Account Credit tampil `-` sampai CN di-Approve. Export dicatat sebagai TO-BE (ETM-17898) |
+| 1.10 | 2026-12-07 11:11 | Tabel Receiving Destination di halaman edit CN punya kolom GL Account Debit, GL Account Credit, dan Label Cash Bank; Swift Code disembunyikan; GL Account Credit tampil `-` sampai CN di-Approve. Posisi jurnal (jurnal dibalik) dan export dicatat sebagai TO-BE (ETM-17898, ETM-18030) |
 | 1.9 | 2026-11-26 17:00 | Sisa Credit Note sekarang bisa dikembalikan sebagai uang lewat menu baru Credit Note Refund; sisa dipakai bersama Account Receive. Daftar CN menampilkan Used Status dan Remaining Balance, Paid ikut menghitung refund, dan Detail Related Transaction menampilkan jenis dan status dokumen (ETM-17655) |
 | 1.8 | 2026-11-12 | Penjelasan retur Unbilled disamakan dengan Sales Return v2.5: tanpa CN dan tanpa jurnal penjualan/piutang (ETM-17291) |
 | 1.7 | 2026-11-09 08:59 | Credit Note baru dari Sales Return mengisi keterangan asal dan nomor retur di halaman edit; nota yang sudah ada tidak diisi ulang (ETM-17111) |

@@ -18,7 +18,7 @@ aliases: [DN, debit note, nota debit, supplier deposit, klaim supplier]
 **SoT:** `_meta/sot/accounting-debit-note-source-of-truth.md` v1.0 (12 Agustus 2026)
 
 Downstream: [Account Payment](../accounting-supplier-payment/requirement.md) · Upstream billed return: [Purchase Return](../accounting-purchase-return/) · Mirror AR: [Credit Note](../accounting-credit-note/requirement.md)  
-**Related Improvement:** [ETM-16761](https://erpintegration.atlassian.net/browse/ETM-16761) — AP resolve COA deposit dari **setting** sesuai asal DN · Relates AR: [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) · Kolom detail Payment Source (GL Account, Label Cash Bank): [ETM-17897](https://erpintegration.atlassian.net/browse/ETM-17897) (mirror AR: [ETM-17898](https://erpintegration.atlassian.net/browse/ETM-17898))
+**Related Improvement:** [ETM-16761](https://erpintegration.atlassian.net/browse/ETM-16761) — AP resolve COA deposit dari **setting** sesuai asal DN · Relates AR: [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) · Kolom detail Payment Source (GL Account, Label Cash Bank): [ETM-17897](https://erpintegration.atlassian.net/browse/ETM-17897) (mirror AR: [ETM-17898](https://erpintegration.atlassian.net/browse/ETM-17898)) · Follow-up export + panel PR: [ETM-18029](https://erpintegration.atlassian.net/browse/ETM-18029)
 
 > AS-IS diverifikasi 12 Agu 2026 (`DebitNoteController`, `DebitNoteService`, AP import, FE `DebitNote/*`).
 
@@ -359,8 +359,8 @@ A: **GAP-DN-07** — supplier DN tidak terbaca dari company aktif, jadi isian he
 | GAP-DN-05 | Void/Closed deferred — belum definisi end user | Open — deferred |
 | GAP-DN-06 | AP consume DN selalu Deposit to Supplier (mismatch vs DN PR) | **TO-BE** [ETM-16761](https://erpintegration.atlassian.net/browse/ETM-16761) — asal DN → field setting (PR / Deposit to Supplier); bukan historis dokumen |
 | GAP-DN-07 | Halaman edit DN kosong (Transaction Reference / Reference Doc, Transaction Currency, Exchange Rate, Description) bila data supplier tidak terbaca dari company aktif — FE berhenti mengisi header. **Latent:** 0 dari 122 DN Staging kena; terbukti lewat simulasi respons. Dua kasus CN lain tidak terjadi di DN (tipe Store tersimpan Company; Description kosong dari Purchase Return: 0 dari 47). Mirror [GAP-CN-07](../accounting-credit-note/requirement.md) | Open — [ETM-17120](https://erpintegration.atlassian.net/browse/ETM-17120) |
-| GAP-DN-08 | **TO-BE:** Export With Details belum memuat GL Account Debit, GL Account Credit, Label Cash Bank (header lama `Gl Account` = GL Account Credit di layar). Keputusan Yemima 7 Des 2026, sejalan ETM-17897 | Open — belum ada card dev |
-| GAP-DN-09 | **TO-BE:** Panel Purchase Return Detail (DN dari Purchase Return) belum punya kolom GL Account Debit/Credit — konsep kolom sama dengan Payment Source, hanya asal DN beda (keputusan Yemima 7 Des 2026). Staging: 26 dari 112 DN Approved (23,2%) berasal dari PR | Open — belum ada card dev |
+| GAP-DN-08 | **TO-BE:** Export With Details belum memuat GL Account Debit, GL Account Credit, Label Cash Bank (header lama `Gl Account` = GL Account Credit di layar). Keputusan Yemima 7 Des 2026, sejalan ETM-17897 | Open — [ETM-18029](https://erpintegration.atlassian.net/browse/ETM-18029) |
+| GAP-DN-09 | **TO-BE:** Panel Purchase Return Detail (DN dari Purchase Return) belum punya kolom GL Account Debit/Credit — konsep kolom sama dengan Payment Source, hanya asal DN beda (keputusan Yemima 7 Des 2026). Staging: 26 dari 112 DN Approved (23,2%) berasal dari PR | Open — [ETM-18029](https://erpintegration.atlassian.net/browse/ETM-18029) |
 
 ---
 
