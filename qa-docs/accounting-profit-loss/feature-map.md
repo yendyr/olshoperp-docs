@@ -37,6 +37,7 @@ Sibling: [Dev - Profit & Loss](../accounting-profit-loss-v1/).
 | SF-PL-09 | Search Builder (COA / Class) | hybrid | AS-IS | stub | shared · datalist-search-filter | — | slice |
 | SF-PL-10 | Filter Lainnya / Tag / Template | menu | TO-BE | stub | requirement · GAP-PL-01, 07–14 | Ya | tips |
 | SF-PL-11 | Gross / Net profit rows | menu | TO-BE | stub | requirement · GAP-PL-06 | Ya | tips |
+| SF-PL-12 | Hide Zero Balance | menu | TO-BE | stub | requirement · §6.8a ETM-18114 | Ya | tips |
 | SF-DL-04 | [Column Show/Hide](#sf-lingo:SF-DL-04) | shared | AS-IS | stub | shared · column-show-hide | — | slice |
 | SF-DL-05 | Export (shared pattern) | hybrid | AS-IS | stub | SF-PL-05 menu card | — | — |
 | SF-HDR-01 | Create / Edit / Approve | — | N/A | — | Report read-only | — | — |
