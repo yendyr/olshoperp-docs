@@ -2,8 +2,8 @@
 doc_type: technical
 menu: gate-user
 menu_name: "User (Gate)"
-version: 2.2
-last_updated: 2026-12-07
+version: 2.3
+last_updated: 2026-12-09
 owner: QA - Yemima
 status: review
 related_docs:
@@ -266,6 +266,7 @@ DB::table('personal_access_tokens')
 | Enforce FE | Select2 / picker WH origin & destination filter by akses |
 | Enforce BE | Validasi WH pada create/update transaksi + import baris + setting WH |
 | User-trigger auto WH | Skip Wave / Skip Processing / sejenis → reject + English message |
+| Report filter WH | `WarehouseController@select2` (`applyToWarehouseQuery`) dipakai `select2Warehouse` di RealStock, ProductMutation, TransactionHistory (+ Stock History) → **dibatasi** (ikut kode, 9 Des 2026; ETM-18205 ditutup). Inventory Report **tidak** dibatasi (ETM-18211, `reportWarehouseOptionsQuery`) |
 | Job tanpa user | **OOS** fase ini — GAP-WH-JOB-01 |
 | Self-edit | Privilege User **boleh** edit Warehouse Area diri sendiri (beda assign role) |
 | Migrate legacy | Tanpa config → Blacklist + empty (= semua boleh) |
@@ -295,7 +296,7 @@ Warehouse Area: requirement §4a.8.
 | Auto-switch default | P-03 | — | 🟢 Verified |
 | Auto-default latest pivot | P-04 | — | 🟢 Verified |
 | Master User field (BE only) | G-08 | — | 🟡 PM decision |
-| Report/filter advanced WH | GAP-WH-REPORT-01 | Medium | 🔴 Open (OOS fase) |
+| Report/filter advanced WH (selain 4 laporan SCM) | GAP-WH-REPORT-01 | Medium | 🔴 Open (partial) |
 | API Token WH | GAP-WH-TOKEN-01 | Low | 🟡 Deferred |
 | Inventaris aksi auto WH | GAP-WH-AUTO-01 | Medium | 🔴 Open |
 | Import reject detail per menu | GAP-WH-IMPORT-01 | Medium | 🔴 Open (TC) |

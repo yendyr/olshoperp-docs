@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: gate-user
 menu_name: "User (Gate)"
-version: 2.2
-last_updated: 2026-12-07
+version: 2.3
+last_updated: 2026-12-09
 owner: QA - Yemima
 status: review
 ---
@@ -27,6 +27,7 @@ status: review
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
 | 2.0 | 2026-07-04 | QA - Yemima | Full rewrite: merge PM requirement, codebase verification, role assignment, multi-device, gaps |
 | 2.1 | 2026-07-05 | QA - Yemima | Expand §13 Known Gaps (AS-IS detail) + §14 Pending Items Registry (PM §15) |
+| 2.3 | 2026-12-09 | QA - Yemima | §4a.4/§4a.8/§14: filter warehouse di 4 laporan SCM (Stock History, Real Time Stock, Product Mutation Stock, Transaction History) **dibatasi** Warehouse Area — ikut kode (keputusan Yemima; ETM-18205 ditutup). GAP-WH-REPORT-01 jadi partial |
 | 2.2 | 2026-12-07 | QA - Yemima | **TO-BE** [ETM-17926](https://erpintegration.atlassian.net/browse/ETM-17926): section **Warehouse Area Configuration** (Whitelist/Blacklist, parent→child sampai Region, enforce UI+aksi user+import+setting WH; job OOS GAP-WH-JOB-01) |
 
 ---
@@ -201,9 +202,10 @@ Sub-fitur di form edit (`RoleAssignment.vue`). Entity: `RolePivot` (`gate_role_p
 | Dilindungi | Tidak / ditunda |
 |------------|-----------------|
 | Pilih WH di transaksi (origin **dan** destination) — FE + BE + pesan | **Approval** dokumen |
-| Import yang mengisi WH (pola reject per menu) | **Report & advanced filter** → GAP-WH-REPORT-01 |
+| Import yang mengisi WH (pola reject per menu) | **Report lain & advanced filter** (di luar 4 laporan SCM (Stock History, Real Time Stock, Product Mutation Stock, Transaction History); mis. Inventory Report, Inventory Detail, Stock Monitoring) → GAP-WH-REPORT-01 |
 | Setting / master warehouse (opsi = akses user login) | **API Token** → GAP-WH-TOKEN-01 |
 | Aksi **user-trigger** yang auto-isi WH (Skip Wave, Skip Processing, …) → blok + notif | **Job / pipeline tanpa aksi user** → GAP-WH-JOB-01 (OOS fase ini; card terpisah nanti) |
+| Filter warehouse di 4 laporan SCM (Stock History, Real Time Stock, Product Mutation Stock, Transaction History): opsi WH = akses user login (Whitelist kosong = tidak ada WH di filter). **Ikut kode** — keputusan Yemima 9 Des 2026, ETM-18205 ditutup | — |
 
 Draft/Open yang sudah punya WH di luar akses setelah config berubah: WH itu **tetap boleh tampil** di dokumen itu (tidak error hanya karena config belakangan).
 
@@ -236,7 +238,7 @@ Lihat card ETM-17926 §11 + klarifikasi K1–K3 (7 Des 2026). Inti: section + mo
 
 | ID | Isi | Status |
 |----|-----|--------|
-| GAP-WH-REPORT-01 | Report & filter advanced belum dibatasi | Open |
+| GAP-WH-REPORT-01 | Report & filter advanced belum dibatasi — **sebagian**: 4 laporan SCM (Stock History, Real Time Stock, Product Mutation Stock, Transaction History) sudah dibatasi (9 Des 2026); report lain belum | Open (partial) |
 | GAP-WH-TOKEN-01 | API Token | Deferred |
 | GAP-WH-AUTO-01 | Inventaris lengkap aksi autogenerate user-trigger | Open (technical) |
 | GAP-WH-IMPORT-01 | Detail reject import per menu | Open (TC) |
@@ -537,7 +539,7 @@ Registry ini mapping **PM requirement §15 Open Items** + gap di atas. Status wa
 | P-08 | #8 | Medium | 🟡 QA | QA | Audit scope Role Assignment — verifikasi E2E + dokumentasi final |
 | P-09 | #9 | Medium | 🔴 Open | Dev | Password validation create — align `password` min:8 dengan confirm |
 | P-10 | #10 | **High** | 🔴 Open | Dev | Instant token revoke saat Is Verified/Active OFF (bukan poll-only) |
-| GAP-WH-REPORT-01 | ETM-17926 | Medium | 🔴 Open | PM | Report & advanced filter belum dibatasi WH |
+| GAP-WH-REPORT-01 | ETM-17926 | Medium | 🔴 Open (partial) | PM | Report & advanced filter belum dibatasi WH — kecuali 4 laporan SCM (Stock History, Real Time Stock, Product Mutation Stock, Transaction History) yang sudah dibatasi |
 | GAP-WH-TOKEN-01 | ETM-17926 | Low | 🟡 Deferred | PM | API Token |
 | GAP-WH-AUTO-01 | ETM-17926 | Medium | 🔴 Open | Dev | Inventaris aksi autogenerate user-trigger |
 | GAP-WH-IMPORT-01 | ETM-17926 | Medium | 🔴 Open | QA | Detail reject import per menu |

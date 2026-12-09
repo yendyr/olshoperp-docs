@@ -24,6 +24,7 @@ Menu **Master User** — manajemen akun login OlshopERP + **Role Assignment** (C
 | HC 1.0 | 2026-08-05 | Help Center overview ID + EN dari file authored user (Users / Master User) |
 | ug-1.0 | 2026-08-12 | User-guide v1.0 dari 3 layer v2.1 |
 | 2.2 / ug-1.1 | 2026-12-07 15:44 | **TO-BE** [ETM-17926](https://erpintegration.atlassian.net/browse/ETM-17926): Warehouse Area Configuration (Whitelist/Blacklist, parent→child Region, enforce UI+aksi user+import+setting WH; GAP-WH-JOB-01 OOS) |
+| 2.3 | 2026-12-09 | Filter warehouse 4 laporan SCM (Stock History, Real Time Stock, Product Mutation Stock, Transaction History) dibatasi Warehouse Area — ikut kode (ETM-18205 ditutup); GAP-WH-REPORT-01 partial |
 
 ## Related menus
 

@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: gate-user
 menu_name: "User (Gate)"
-version: 2.2
-last_updated: 2026-12-07
+version: 2.3
+last_updated: 2026-12-09
 owner: QA - Yemima
 status: review
 audience: operator
@@ -85,7 +85,8 @@ Satu user bisa akses **beberapa company** dengan **role berbeda** per company. S
 **Siapa boleh set:** privilege menu **User** — termasuk edit diri sendiri (beda Role Assignment yang memblok self-edit).
 
 **Yang di-enforce fase ini:** pilih WH di transaksi (asal & tujuan), import yang isi WH, setting/master WH, aksi user yang auto-isi WH (mis. Skip Wave).  
-**Belum fase ini:** report/filter advanced, API Token, job/pipeline tanpa aksi user.
+Filter warehouse di 4 laporan SCM (Stock History, Real Time Stock, Product Mutation Stock, Transaction History) juga hanya menampilkan WH yang boleh diakses user (user Whitelist kosong tidak melihat WH di filter laporan itu).  
+**Belum fase ini:** report lain (mis. Inventory Report, Inventory Detail, Stock Monitoring) dan advanced filter, API Token, job/pipeline tanpa aksi user.
 
 ### Langkah 4 — Edit / Nonaktifkan
 
