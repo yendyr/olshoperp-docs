@@ -2,6 +2,8 @@
 
 Panduan standar dan daftar resmi untuk menerbitkan **summary report / dashboard HTML** yang dapat diakses lewat **1 URL permanen** di domain `n8n.olshoperp.com` (pengganti hosting sementara seperti Litterbox yang kedaluwarsa 72 jam, URL selalu berubah, dan rawan *timeout*).
 
+> **Alur end-to-end Request User & Routing Telegram:** lihat [`docs/qa/user-request-summary-e2e-flow.md`](./user-request-summary-e2e-flow.md).
+
 ---
 
 ## 1. Kapan Dipakai
@@ -20,7 +22,8 @@ Gunakan pola ini saat butuh membagikan laporan/ringkasan visual HTML ke end user
 
 | Public URL | Workflow n8n (Name & ID) | Konteks & Cakupan | Audience | Sumber File Lokal | Owner | Last Updated | Status |
 |---|---|---|---|---|---|---|---|
-| `https://n8n.olshoperp.com/webhook/outstanding-requests` | `OlshopERP \| Outstanding Requests Public Page` (`dc6omwU5DFezi3AF`) | Laporan progress & prioritas Outstanding Requests (#1–#13 aktif + Pending Discussion + Notulen Meeting 07/12/2026) beserta estimasi durasi & kolom `Update Team IT` terbaru | End User, Manajemen (`@yendyrach`, `@Ilyasabdurrohim`), QA | `scratch/outstanding-requests-enduser.html` | Yemima | 2026-12-10 10:35 WIB (prio #2 RQ-00962) | Active |
+| `https://n8n.olshoperp.com/webhook/outstanding-requests` | `OlshopERP \| Outstanding Requests Public Page` (`dc6omwU5DFezi3AF`) | Laporan progress & prioritas Outstanding Requests (#1–#13 aktif + Pending Discussion + Diskusi & Notulen #1–#7) beserta estimasi durasi & kolom `Update Team IT` terbaru | End User, Manajemen (`@yendyrach`, `@Ilyasabdurrohim`), QA | `scratch/outstanding-requests-enduser.html` | Yemima | 2026-12-10 14:15 WIB (finalisasi #7 Prio #14 + link UI mockup) | Active |
+| `https://n8n.olshoperp.com/webhook/pricelist-bundle-bom-mockup` | `OlshopERP \| Pricelist Bundle BOM Mockup Public Page` (`mu7gufMw9hlU4geJ`) | UI Mockup interaktif Price List Auto-SUM Default Price & Margin Default Price untuk Header Bundle & Header BOM (simulasi datalist, breakdown 5 case, perbandingan template Excel lama vs baru, tab Log Pricelist flagging) | End User (`@Damayanti1510`), Manajemen, Lead Tech (`@yendyrach`), QA | `scratch/pricelist-bundle-bom-mockup.html` | Yemima | 2026-12-10 14:15 WIB | Active |
 
 ---
 
