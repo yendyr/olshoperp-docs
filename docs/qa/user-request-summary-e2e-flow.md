@@ -1,9 +1,10 @@
 # Alur End-to-End: Request User, Summary Report & Routing Telegram (Agent Playbook)
 
-Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark, menyilang-cek progres pengerjaan di **Jira ETM**, memperbarui **artifact HTML publik permanen** di `n8n.olshoperp.com`, serta mengirim notifikasi / diskusi / summary report ke **topic Telegram yang tepat**.
+Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake (manual atau auto-submit), menyilang-cek progres di **Jira ETM**, memperbarui **artifact HTML publik permanen** di `n8n.olshoperp.com`, serta mengirim notifikasi / diskusi / summary report ke **topic Telegram yang tepat**.
 
 > **Dokumen terkait:**
 > - Playbook & Registry URL HTML permanen: [`docs/qa/n8n-public-html-artifacts.md`](./n8n-public-html-artifacts.md)
+> - Mapping username Telegram ↔ nama ↔ Jira `accountId`: [`docs/qa/telegram-username-mapping.md`](./telegram-username-mapping.md)
 > - Spesifikasi payload webhook Lark Request Agent: `.cursor/rules/28-n8n-request-agent-webhooks.mdc`
 > - Format & aturan Jira ETM (`customfield_10495`): `.cursor/skills/olshoperp-jira-card/SKILL.md`
 
@@ -13,16 +14,20 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark, menyil
 
 | Sistem | Endpoint / Site | Kunci Relasi | Catatan Penting |
 |---|---|---|---|
-| **Lark (Request User)** | `POST https://n8n.olshoperp.com/webhook/olshoperp-request-agent` | `recordId` (`rec…`) & `requestNumber` (`RQ-xxxxx`) | Action: `list`, `update`, `submit` |
+| **Lark (Request User) — baca & ubah** | `POST https://n8n.olshoperp.com/webhook/olshoperp-request-agent` | `recordId` (`rec…`) & `requestNumber` (`RQ-xxxxx`) | Action: `list`, `update` |
+| **Lark (Request User) — intake baru** | `POST https://n8n.olshoperp.com/webhook/olshoperp-agent-submit` | `recordId` dari response | Membuat record Lark dengan status awal `Under Review` (lihat §2A) |
 | **Jira ETM** | `https://erpintegration.atlassian.net` (`cloudId: 44cc9820-3372-4c12-884c-698b1397173c`) | `customfield_10495` (**WAJIB Lark `recordId`**, **BUKAN** `RQ-xxxxx`) | Hanya project **ETM** |
 | **Artifact HTML Permanen** | `https://n8n.olshoperp.com/webhook/outstanding-requests` | Workflow n8n `dc6omwU5DFezi3AF` | User cukup refresh 1 URL yang sama |
-| **Telegram** | Bot token di `olshoperp/.env` (`TELEGRAM_BOT_TOKEN`) | `chat_id` + `message_thread_id` | Ikuti tabel routing §3 |
+| **Telegram** | Bot token di `olshoperp/.env` (`TELEGRAM_BOT_TOKEN`) | `chat_id` + `message_thread_id` | Ikuti tabel routing §4 |
 
 ---
 
 ## 2. Alur End-to-End Agent
 
 ```text
+[0] (Opsional) Intake request baru dari requirement yang sudah FINAL
+       │  ── gate: requirement final di docs + konfirmasi prompter (§2A)
+       ▼
 [1] Tarik daftar Request aktif dari Lark (webhook action: "list")
        │
        ▼
@@ -32,7 +37,6 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark, menyil
        │
        ▼
 [3] (Jika diminta) Sinkronkan status / Notes di Lark (action: "update")
-    • Contoh: Release RQ yang sudah Done, atau pindah ke Pending Discussion
        │
        ▼
 [4] Perbarui Artifact Lokal & Publish ke URL Permanen n8n
@@ -40,37 +44,89 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark, menyil
     • Kunci estimasi durasi awal — JANGAN diperkecil saat progres maju
     • Update node `Respond HTML` di workflow `dc6omwU5DFezi3AF`
     • Verifikasi HTTP 200 di `https://n8n.olshoperp.com/webhook/outstanding-requests`
+    • Update tabel Registry di `docs/qa/n8n-public-html-artifacts.md`
        │
        ▼
-[5] Kirim Notifikasi / Diskusi / Summary Report ke Topic Telegram (§3)
+[5] Kirim Notifikasi / Diskusi / Summary Report ke Topic Telegram (§4)
     • Wajib cek konfirmasi prompter dulu, kecuali sudah eksplisit diminta kirim
 ```
+
+### 2A. Auto-Submit Request (Requirement Final → Lark)
+
+**Gate sebelum submit (semua wajib):**
+1. Requirement untuk menu tersebut sudah **final** di docs, dan agent **tidak** mengubah `requirement.md` sendiri (hanya Yemima, atau Hazel dengan `yemimadocs`).
+2. Prompter sudah **mengonfirmasi** draf summary, menu, dan detail sebelum submit, kecuali sudah eksplisit diminta submit langsung.
+3. **Anti-duplikat:** cek `action: "list"` berdasarkan summary/menu. Jika sudah ada, jangan submit ulang.
+
+**Payload ke `olshoperp-agent-submit`:**
+
+| Field | Wajib | Aturan |
+|---|---|---|
+| `type` | ya | `Request` atau `Bug` |
+| `summary`, `menu`, `detail` | ya | Sama dengan validasi The Brain |
+| `requestor` | ya | Username Telegram end user (lihat aturan penentuan di bawah). `@` ditambahkan otomatis |
+| `department` | tidak | Isi jika diketahui |
+| `chatId` | tidak | Default onboarding `-1002223489920` |
+| `topicId` | disarankan | **Isi eksplisit** sesuai konteks (mis. `10810`), jangan dibiarkan kosong |
+
+**Aturan penentuan `requestor` (urutan prioritas):**
+1. Jika ada pesan permintaan asli di Telegram, ambil **pengirim pesan yang di-reply** (ini pengusul asli). Aturan ini sama dengan node `The Brain` di Feedback User Automation.
+2. Jika tidak ada reply, ambil dari nama yang **disebut prompter**, lalu cocokkan **exact match** ke tabel [`telegram-username-mapping.md`](./telegram-username-mapping.md).
+3. Jika tidak ketemu, atau cocok lebih dari satu baris, atau entri bertanda ⚠️ → **agent bertanya ke prompter**, tidak menebak.
+4. Jangan pakai banyak nama sekaligus kecuali prompter menyebut eksplisit (format field Lark mendukung banyak requestor, mis. `mas @egadirga , @Ilyasabdurrohim`).
+
+**Catatan teknis:**
+- `submitter` (`pic_submitter`) **selalu** `@Ilyasabdurrohim` karena di-hardcode di n8n. Ini bukan tanda bahwa Ilyas yang mengajukan.
+- Status awal selalu `Under Review`.
+- Response `requestNumber` bisa `null` saat create. Ambil `recordId` dari response, lalu ambil `requestNumber` lewat `action: "list"`.
+- Jika response `400`, baca `missing` lalu minta prompter melengkapi, jangan submit ulang dengan data tebakan.
+
+**Setelah Lark terbentuk (jika requirement final dan diminta):**
+- Buat card Jira **Improvement** di ETM dengan `customfield_10495` = `recordId` (bukan `RQ-xxxxx`), mengikuti skill `olshoperp-jira-card`.
 
 ### Aturan Perhitungan Progres & Estimasi
 - **Progres IT** dihitung dari **card kerja non-TC** (`Improvement`, `Error`, `Change Requirement`, `Task`) dan **mengabaikan status `Cancelled`**.
 - **Skenario uji (TC)** ditampilkan sebagai informasi pendukung (mis. `57/62 skenario Done`), bukan pengganti status card kerja.
-- **Estimasi Durasi Awal (Locked):** estimasi durasi yang sudah dikirim ke end user **tidak boleh diperkecil** ketika progres berjalan cepat — selesai lebih cepat dari estimasi dianggap nilai plus.
+- **Estimasi Durasi Awal (Locked):** estimasi yang sudah dikirim ke end user **tidak boleh diperkecil** saat progres berjalan cepat.
 - **Bahasa ke End User / QA:** gunakan bahasa operasional sehari-hari (non-teknis); jangan cantumkan nama field teknis (`customfield_*`, JQL, dll.).
 
 ---
 
-## 3. Routing Topic Telegram Wajib
+## 3. Status Lark & Kriteria Perubahan
+
+Aturan transisi status mengikuti node `The Judge` di workflow **`OlshopERP | Jira Events Monitor`** (`ZvaT4E7rfjNVyeot`):
+
+| Status | Arti & Kriteria | Siapa / Kapan mengubah |
+|---|---|---|
+| `Under Review` | Baru masuk, belum diputuskan | Otomatis saat submit |
+| `Pending Discussion` | Ada card aktif berstatus `Pending Discussion` atau menunggu jawaban end user / keputusan | Otomatis (Jira Events Monitor) atau agent via `update` + Notes |
+| `On Queue` | Semua card aktif berstatus `To Do` | Otomatis (Jira Events Monitor) atau agent via `update` |
+| `In Progress` | Ada card aktif berstatus `In Progress` / `OTW DEV` / `QA Review` / `Testing Progress` / `Blocked`, atau campuran `To Do` + `Done` | Otomatis (Jira Events Monitor) atau agent via `update` |
+| `Released` | **Ready to Release:** semua card Jira aktif sudah terminal (`Done`/`Cancelled`/`Closed`/`RE-OPEN`) **dan** minimal ada 1 card `Done` — jika masih ada card `RE-OPEN` namun card lainnya sudah `Done`, tetap sudah boleh masuk kategori Ready to Release (karena tetap melalui gate konfirmasi ke prompter). **Tidak auto-set `Released`** — wajib lewat gate konfirmasi (tombol **RELEASE GATEKEEPER** oleh `@yemimatifani` atau konfirmasi eksplisit prompter ke agent). Pada pesan Release Gatekeeper tersedia 2 tombol khusus `@yemimatifani`: `🚀 Release to User` (ubah Lark → `Released` + kirim notif ke `thread 10810`) dan `✅ Notif Sudah Dikirim` (ubah Lark → `Released` + edit pesan tanpa kirim notif ulang ke `10810` agar tidak dobel dengan agent). | Tombol Release Gatekeeper (`@yemimatifani` only) atau agent setelah konfirmasi eksplisit prompter |
+| `Rejected` / `Cancelled` | Request ditolak atau dibatalkan atas keputusan prompter/tim | Agent via `update` + Notes + kirim notif ke `thread 10810` (§4) |
+
+---
+
+## 4. Routing Topic Telegram Wajib
 
 Semua komunikasi ke end user / requestor terkait Request User pada grup utama (`chat_id: -1002223489920`) **wajib** mengikuti routing berikut:
 
 | Konteks Pengiriman | Link Topic Wajib | `chat_id` | `message_thread_id` | Aturan Khusus |
 |---|---|---|---|---|
 | **Notifikasi fitur sudah `Released` & siap dicoba** | `https://t.me/c/2223489920/10810` | `-1002223489920` | `10810` | **Wajib** mention `@requestor`, sebutkan nomor `RQ-xxxxx`, nama menu, dan ringkasan singkat fitur yang sudah bisa dicoba. |
+| **Notifikasi request `Rejected` / `Cancelled`** | `https://t.me/c/2223489920/10810` *(topic Request Complete)* | `-1002223489920` | `10810` | **Wajib** mention `@requestor`, sebutkan nomor `RQ-xxxxx`, nama menu, status (`Rejected`/`Cancelled`), dan alasan singkatnya. |
 | **Diskusi requirement / kirim pertanyaan ke end user atau requestor** | `https://t.me/c/2223489920/180` | `-1002223489920` | `180` | **Wajib** mention `@requestor`, sebutkan `RQ-xxxxx`, dan tulis pertanyaan konkret/poin keputusan yang dibutuhkan. |
 | **Summary report progress request** | `https://t.me/c/2223489920/10810` *(default)* | `-1002223489920` | `10810` *(default)* | **Kecuali** prompter memberikan link Telegram khusus — jika ada link khusus dari prompter, kirim ke link khusus tersebut. Sertakan link permanen `https://n8n.olshoperp.com/webhook/outstanding-requests`. |
 
 ### Guardrail Pengiriman Pesan (Wajib)
 - **Konfirmasi sebelum kirim:** Agent **wajib meminta konfirmasi** ke prompter (tampilkan draf pesan + target topic) sebelum mengirim pesan ke topic `10810` / `180`, **kecuali** prompter sudah secara eksplisit memerintahkan pengiriman pada prompt sesi tersebut.
 - **Anti-salah kamar:** Jangan kirim diskusi requirement ke `10810`, dan jangan kirim pengumuman `Released` atau summary report rutin ke `180`.
+- **Mention wajib dicocokkan** ke tabel mapping; mention username yang tidak tervalidasi tidak boleh dikirim.
+- **Bot tidak bisa membaca riwayat chat lama.** Agent hanya bisa memakai pesan yang diberikan di prompt atau yang sudah tercatat di Lark/Jira.
 
 ---
 
-## 4. Template Pesan Ringkas
+## 5. Template Pesan Ringkas
 
 ### A. Notifikasi `Released` (`thread 10810`)
 ```text
@@ -107,10 +163,26 @@ https://n8n.olshoperp.com/webhook/outstanding-requests
 
 ---
 
-## 5. Checklist Sebelum Selesai
+## 6. Penanganan Error Webhook & Catatan Ruang Lingkup
 
+### Penanganan Error Webhook (`olshoperp-request-agent`, `olshoperp-agent-submit`, n8n publish)
+- **HTTP `400` / `404` (payload/data tidak valid atau tidak ketemu):** **jangan retry**. Langsung berhenti dan laporkan field yang kurang/salah ke prompter.
+- **Timeout / HTTP `5xx` (gangguan server/jaringan):** **maksimal 2x retry** dengan jeda **3–5 detik**. Jika tetap gagal → **STOP** dan laporkan error terakhir ke prompter.
+- **Jangan lanjut ke langkah berikutnya** (mis. jangan kirim notifikasi Telegram `Released` atau summary report) jika update Lark atau update halaman n8n belum berhasil (`HTTP 200`).
+
+### Ruang Lingkup & Catatan Terbuka
+- **Mapping Dev ↔ Jira:** konflik `accountId` di [`telegram-username-mapping.md`](./telegram-username-mapping.md) §3 dibiarkan dulu — **jangan** dipakai untuk auto-assign Jira sebelum diverifikasi.
+- **Notulen meeting:** di luar ruang lingkup alur ini (tetap dikelola di Notion).
+
+---
+
+## 7. Checklist Sebelum Selesai
+
+- [ ] Gate auto-submit terpenuhi (requirement final, konfirmasi prompter, tidak ada duplikat)
+- [ ] `requestor` ditentukan lewat aturan §2A dan tervalidasi di tabel mapping (atau sudah dikonfirmasi prompter)
+- [ ] `topicId` untuk submit sudah diisi eksplisit
 - [ ] Data Lark (`action: "list"`) & Jira ETM (`cf[10495]` = Lark `recordId`) sudah sinkron
 - [ ] Estimasi durasi awal di HTML tidak diperkecil
 - [ ] Workflow n8n `dc6omwU5DFezi3AF` sudah di-update & terverifikasi `HTTP 200`
 - [ ] Tabel Registry di `docs/qa/n8n-public-html-artifacts.md` (`Last Updated`) sudah diperbarui
-- [ ] Pengiriman Telegram mengikuti routing `10810` / `180` (atau link khusus prompter) dan sudah mendapat izin/instruksi eksplisit prompter
+- [ ] Pengiriman Telegram mengikuti routing `10810` / `180` (atau link khusus prompter), mention sudah tervalidasi, dan sudah mendapat izin/instruksi eksplisit prompter
