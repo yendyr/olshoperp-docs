@@ -1,0 +1,72 @@
+# Public HTML Artifacts via `n8n.olshoperp.com` — Playbook & Registry
+
+Panduan standar dan daftar resmi untuk menerbitkan **summary report / dashboard HTML** yang dapat diakses lewat **1 URL permanen** di domain `n8n.olshoperp.com` (pengganti hosting sementara seperti Litterbox yang kedaluwarsa 72 jam, URL selalu berubah, dan rawan *timeout*).
+
+---
+
+## 1. Kapan Dipakai
+
+Gunakan pola ini saat butuh membagikan laporan/ringkasan visual HTML ke end user atau manajemen yang:
+- akan di-update berkala (user cukup **refresh URL yang sama**, tidak perlu ganti link),
+- perlu bisa dibuka langsung di browser HP/desktop tanpa download file `.html` berulang kali.
+
+**Jangan dipakai untuk:**
+- data yang memuat kredensial, API token, password, atau PII sensitif (endpoint `GET` dapat dibuka siapa pun yang mengetahui URL-nya),
+- dokumentasi menu canonical (tetap di `qa-docs/` & `/docs`).
+
+---
+
+## 2. Registry URL Aktif (Wajib Diperbarui Setiap Ada URL Baru / Perubahan)
+
+| Public URL | Workflow n8n (Name & ID) | Konteks & Cakupan | Audience | Sumber File Lokal | Owner | Last Updated | Status |
+|---|---|---|---|---|---|---|---|
+| `https://n8n.olshoperp.com/webhook/outstanding-requests` | `OlshopERP \| Outstanding Requests Public Page` (`dc6omwU5DFezi3AF`) | Laporan progress & prioritas Outstanding Requests (#1–#13 aktif + Pending Discussion + Notulen Meeting 07/12/2026) beserta estimasi durasi & kolom `Update Team IT` terbaru | End User, Manajemen (`@yendyrach`, `@Ilyasabdurrohim`), QA | `scratch/outstanding-requests-enduser.html` | Yemima | 2026-12-10 09:05 WIB | Active |
+
+---
+
+## 3. SOP Membuat Artifact URL Baru (2 Node n8n)
+
+1. **Siapkan file HTML self-contained** (inline CSS/JS, tanpa dependency eksternal yang bisa putus) di `scratch/<nama-artifact>.html`.
+2. **Cek bentrok expression n8n:** pastikan tidak ada string `{{` di dalam HTML (jika ada, escape atau ganti), karena n8n dapat menganggap `{{ ... }}` sebagai expression.
+3. **Buat workflow baru** via MCP `user-n8n-olshoperp` (`n8n_create_workflow`) dengan konvensi nama:
+   `OlshopERP | <Nama Laporan> Public Page`
+   - **Node 1 (`Webhook`):** `n8n-nodes-base.webhook` (`typeVersion: 2`)
+     - `httpMethod`: `GET`
+     - `path`: `<slug-kebab-case-deskriptif>` (cek `n8n_list_workflows` dulu agar tidak bentrok)
+     - `responseMode`: `responseNode`
+   - **Node 2 (`Respond HTML`):** `n8n-nodes-base.respondToWebhook` (`typeVersion: 1.1`)
+     - `respondWith`: `text`
+     - `responseBody`: isi HTML (via MCP bisa langsung pakai `"$file:/absolute/path/to/file.html"`)
+     - `options.responseCode`: `200`
+     - `options.responseHeaders.entries`:
+       - `Content-Type`: `text/html; charset=utf-8`
+       - `Cache-Control`: `no-store, max-age=0` *(agar refresh selalu ambil versi terbaru)*
+       - `X-Robots-Tag`: `noindex, nofollow` *(mencegah terindeks mesin pencari)*
+   - **Workflow `settings`:**
+     - `executionOrder`: `"v1"`
+     - `saveDataSuccessExecution`: `"none"` *(wajib — agar page view tidak memenuhi history eksekusi n8n)*
+     - `saveDataErrorExecution`: `"all"`
+     - `timezone`: `"Asia/Jakarta"`
+4. **Aktifkan workflow** (`n8n_update_partial_workflow` → `activateWorkflow`).
+5. **Verifikasi live URL** dengan `curl -sS -D - https://n8n.olshoperp.com/webhook/<slug>` — pastikan `HTTP 200`, `content-type: text/html; charset=utf-8`, dan konten sesuai.
+6. **Catat ke tabel Registry (§2)** di file ini (URL, Workflow ID, konteks, audience, sumber file lokal, tanggal update).
+
+---
+
+## 4. SOP Update Konten Artifact yang Sudah Ada
+
+1. Perbarui file HTML lokal di `scratch/<nama-artifact>.html`.
+2. Update node `Respond HTML` pada workflow terkait menggunakan `n8n_update_partial_workflow`:
+   - `type`: `"updateNode"`
+   - `nodeName`: `"Respond HTML"`
+   - `updates`: `{ "parameters.responseBody": "$file:/absolute/path/to/file.html" }`
+3. Verifikasi `curl` ke URL permanen untuk memastikan timestamp & konten baru sudah live.
+4. Perbarui kolom **Last Updated** (dan konteks jika berubah) di tabel Registry (§2).
+
+---
+
+## 5. Penonaktifan / Arsip
+
+Jika laporan sudah tidak relevan atau tidak boleh diakses lagi:
+1. Nonaktifkan workflow via `n8n_update_partial_workflow` (`deactivateWorkflow`).
+2. Ubah kolom **Status** di tabel Registry (§2) menjadi `Archived` beserta tanggalnya.
