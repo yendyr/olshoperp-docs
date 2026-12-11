@@ -18,6 +18,7 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake
 | **Lark (Request User) — intake baru** | `POST https://n8n.olshoperp.com/webhook/olshoperp-agent-submit` | `recordId` dari response | Membuat record Lark dengan status awal `Under Review` (lihat §2A) |
 | **Jira ETM** | `https://erpintegration.atlassian.net` (`cloudId: 44cc9820-3372-4c12-884c-698b1397173c`) | `customfield_10495` (**WAJIB Lark `recordId`**, **BUKAN** `RQ-xxxxx`) | Hanya project **ETM** |
 | **Artifact HTML Permanen** | `https://n8n.olshoperp.com/webhook/outstanding-requests` | Workflow n8n `dc6omwU5DFezi3AF` | User cukup refresh 1 URL yang sama |
+| **Interactive User Guide (Supademo)** | `https://api.olshoperp.com/guides/{slug}` *(staging: `api.staging.olshoperp.com`)* | `{slug}` di `olshoperp/docs/qa-docs/_meta/interactive-guides/` | Panduan UI interaktif untuk end-user saat `Released`. Teknis & konvensi GDrive (`1Hiz69eiKqJnw4BzgRmD09RzvlulzAdKl`): `olshoperp/docs/qa-docs/_meta/interactive-guides/README.md` + rule `28` |
 | **Telegram** | Bot token di `olshoperp/.env` (`TELEGRAM_BOT_TOKEN`) | `chat_id` + `message_thread_id` | Ikuti tabel routing §4 |
 
 ---
@@ -124,6 +125,8 @@ Berlaku saat agent yang mengirim notifikasi (bukan tombol Release Gatekeeper):
 5. Jika langkah 3 gagal, status Lark **tetap** `Released` dan laporkan ke prompter untuk kirim ulang (jangan rollback tanpa instruksi).
 
 > Jika notif dikirim via tombol **`🚀 Release to User`**, status Lark sudah otomatis diubah oleh workflow `OlshopERP | Jira Events Monitor`, jadi agent tidak perlu update lagi.
+>
+> **Opsional — Lampirkan Interactive User Guide (Supademo):** Jika fitur yang dirilis memiliki perubahan UI yang terbantu dengan panduan visual, buat atau cek `olshoperp/docs/qa-docs/_meta/interactive-guides/{slug}/storyboard.json` (screenshot `.webp` disimpan di Google Drive `1Hiz69eiKqJnw4BzgRmD09RzvlulzAdKl/{slug}/`, nol binary di Git; ikuti `olshoperp/.cursor/rules/28-interactive-guides-supademo.mdc`). **Pastikan URL guide sudah live (`HTTP 200`) di production (`api.olshoperp.com`)** sebelum dilampirkan ke grup end-user `thread 10810` — jangan kirim link `staging` ke grup end-user tanpa instruksi eksplisit.
 
 ---
 
@@ -156,6 +159,8 @@ Request {RQ-xxxxx} ({Nama Menu}) — {Ringkasan singkat fitur} sudah **Released*
 
 Yang sudah tersedia:
 • {Poin singkat perilaku/fitur yang bisa langsung dipakai}
+
+📖 Panduan penggunaan interaktif: https://api.olshoperp.com/guides/{slug}   *(opsional — sertakan hanya jika guide sudah live HTTP 200 di production)*
 
 Jika ada kendala atau feedback setelah dicoba, silakan info di sini ya. Terima kasih!
 ```
@@ -206,3 +211,4 @@ https://n8n.olshoperp.com/webhook/outstanding-requests
 - [ ] Workflow n8n `dc6omwU5DFezi3AF` sudah di-update & terverifikasi `HTTP 200`
 - [ ] Tabel Registry di `docs/qa/n8n-public-html-artifacts.md` (`Last Updated`) sudah diperbarui
 - [ ] Pengiriman Telegram mengikuti routing `10810` / `180` (atau link khusus prompter), mention sudah tervalidasi, dan sudah mendapat izin/instruksi eksplisit prompter
+- [ ] *(Jika melampirkan Interactive Guide di notif `Released`)* URL `https://api.olshoperp.com/guides/{slug}` sudah terverifikasi `HTTP 200` di production (bukan link staging)
