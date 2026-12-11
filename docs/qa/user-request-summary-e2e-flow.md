@@ -128,8 +128,22 @@ Berlaku saat agent yang mengirim notifikasi (bukan tombol Release Gatekeeper):
 5. Jika langkah 3 gagal, status Lark **tetap** `Released` dan laporkan ke prompter untuk kirim ulang (jangan rollback tanpa instruksi).
 
 > Jika notif dikirim via tombol **`🚀 Release to User`**, status Lark sudah otomatis diubah oleh workflow `OlshopERP | Jira Events Monitor`, jadi agent tidak perlu update lagi.
+
+#### Keputusan Wajib Sebelum Kirim Notif `Released`: Perlu Supademo atau Tidak?
+
+Tidak semua `RQ-xxxxx` perlu dibuatkan Interactive User Guide (Supademo). Agent **wajib memutuskan terlebih dahulu** (dan sampaikan ke prompter di draf pesan) menggunakan matriks berikut:
+
+| Kategori Request | Ciri Utama | Contoh | Keputusan |
+|---|---|---|---|
+| **Menu / Modul Baru** | User belum familiar dengan layout, filter wajib, & arti tiap kolom | *Inventory Report* (`RQ-00973`) | **Wajib Supademo** |
+| **Multi-step / Bulk Flow** | Ada beberapa tahap klik berurutan (filter → preview → bulk action → process/audit log) | *Bulk Update Sales Order* (`RQ-00961`) | **Disarankan Supademo** |
+| **Aturan UI Non-Obvious** | Kondisi awal kosong sebelum filter dipilih, batas range tanggal, atau toggle/modal khusus | Max 31 hari & wajib pilih gudang | **Disarankan Supademo** |
+| **Redesign / Pindah Posisi UI** | Alur/letak tombol berubah signifikan dari kebiasaan user lama | Aksi dipindah ke tab/drawer baru | **Opsional** *(nilai risiko user bingung)* |
+| **Bug Fix / Performa / Backend / Tweak Minor** | Fix error/kalkulasi, cron/API, atau tambah 1–2 kolom/dropdown sederhana yang langsung kebaca | Fix margin / optimasi query / tambah kolom | **Tidak perlu Supademo** — cukup poin teks |
+
+> **Tes 10 Detik:** *"Jika fitur dirilis tanpa panduan visual, apakah user berisiko tanya cara pakainya atau mengira tampilan normal (mis. halaman awal kosong) sebagai bug?"* → **Ya** = buat Supademo; **Tidak** = cukup template standar tanpa baris `📖 Panduan Penggunaan`.
 >
-> **Opsional — Lampirkan Interactive User Guide (Supademo):** Jika fitur yang dirilis memiliki perubahan UI yang terbantu dengan panduan visual, upload aset `.webp` + `{slug}-storyboard.json` ke Google Drive `1Hiz69eiKqJnw4BzgRmD09RzvlulzAdKl/{slug}/`, update `registry.json` (`1f-Kvl3GJm1u9ZitZ72HTcu3m-Sdo6oMY`) in-place, dan mirror `storyboard.json` ke `olshoperp/docs/qa-docs/_meta/interactive-guides/{slug}/storyboard.json` (nol binary di Git; ikuti `olshoperp/.cursor/rules/28-interactive-guides-supademo.mdc`). Default link release ke `thread 10810` adalah **`https://n8n.olshoperp.com/webhook/guides/{slug}`** — **pastikan URL tersebut sudah live `HTTP 200` dan gambar `lh3.googleusercontent.com` tampil bersih** sebelum dikirim (jangan buat workflow n8n baru per menu dan jangan kirim link `staging` ke grup end-user tanpa instruksi eksplisit).
+> **Jika memakai Supademo:** Upload aset `.webp` + `{slug}-storyboard.json` ke Google Drive `1Hiz69eiKqJnw4BzgRmD09RzvlulzAdKl/{slug}/`, update `registry.json` (`1f-Kvl3GJm1u9ZitZ72HTcu3m-Sdo6oMY`) in-place, dan mirror `storyboard.json` ke `olshoperp/docs/qa-docs/_meta/interactive-guides/{slug}/storyboard.json` (nol binary di Git; ikuti `olshoperp/.cursor/rules/28-interactive-guides-supademo.mdc`). Default link release ke `thread 10810` adalah **`https://n8n.olshoperp.com/webhook/guides/{slug}`** — **pastikan URL sudah live `HTTP 200` + gambar tampil bersih** sebelum dikirim (jangan buat workflow n8n baru per menu dan jangan kirim link `staging` ke grup end-user tanpa instruksi eksplisit).
 
 ---
 
@@ -155,6 +169,9 @@ Semua komunikasi ke end user / requestor terkait Request User pada grup utama (`
 ## 5. Template Pesan Ringkas
 
 ### A. Notifikasi `Released` (`thread 10810`)
+
+Gunakan struktur dasar berikut, lalu sesuaikan blok **opsional** `⏱️` *(Estimasi vs Aktual — hanya jika request memiliki estimasi awal tercatat)* dan `📖` *(Supademo — hanya jika memenuhi kriteria Supademo di §3)*:
+
 ```text
 Halo @{requestor} 👋
 
@@ -163,10 +180,29 @@ Request {RQ-xxxxx} ({Nama Menu}) — {Ringkasan singkat fitur} sudah **Released*
 Yang sudah tersedia:
 • {Poin singkat perilaku/fitur yang bisa langsung dipakai}
 
-📖 Panduan Penggunaan: https://n8n.olshoperp.com/webhook/guides/{slug} *(opsional — sertakan hanya jika guide sudah terdaftar di Drive `registry.json` dan terverifikasi HTTP 200)*
+⏱️ {Baris Estimasi vs Aktual — OPSIONAL, pilih salah satu kondisi di bawah jika punya estimasi awal}
+📖 Panduan Penggunaan: https://n8n.olshoperp.com/webhook/guides/{slug}   *(OPSIONAL — hanya jika perlu Supademo & sudah live HTTP 200)*
 
 Jika ada kendala atau feedback setelah dicoba, silakan info di sini ya. Terima kasih!
 ```
+
+**Panduan pengisian baris `⏱️` (Estimasi Awal vs Aktual Selesai):**
+*Hitung durasi aktual `{X}` hari kerja dari tanggal **`Start IT`** (card kerja non-TC pertama masuk `In Progress`) sampai tanggal **`Released`** (dikurangi masa jeda `Pending Discussion` bila ada), lalu bandingkan dengan `{Y}` estimasi awal yang pernah dikomunikasikan. **Jika request tidak memiliki estimasi awal (mis. ad-hoc/hotfix), hapus baris `⏱️` — jangan mengarang estimasi.***
+
+| Kondisi Realisasi | Contoh Kalimat di Notifikasi `Released` |
+|---|---|
+| **Lebih cepat dari estimasi** (`X < Y`) | `⏱️ Selesai dalam {X} hari kerja — lebih cepat {Y-X} hari dari estimasi awal ({Y} hari kerja, mulai Dev {DD/MM/YYYY}).` |
+| **Sesuai estimasi** (`X = Y`) | `⏱️ Selesai sesuai estimasi awal ({Y} hari kerja, mulai Dev {DD/MM/YYYY}).` |
+| **Lebih lama dari estimasi** (`X > Y`) | `⏱️ Selesai dalam {X} hari kerja dari estimasi awal ({Y} hari kerja, mulai Dev {DD/MM/YYYY}) — sedikit lebih lama karena {alasan operasional yang faktual & netral}.` |
+
+**Panduan memilih alasan jika penyelesaian lebih lama dari estimasi (`X > Y`):**
+- **Wajib faktual, transparan, berfokus pada kualitas/keamanan data, dan tidak menyalahkan tim mana pun:**
+  - *Temuan / validasi QA tambahan:* `"memerlukan pengecekan & penyesuaian edge case tambahan saat pengujian QA agar data/perhitungan tetap akurat."`
+  - *Penyesuaian aturan / scope di tengah jalan:* `"ada penyesuaian tambahan aturan bisnis/kebutuhan yang ikut diselaraskan selama pengerjaan."`
+  - *Jeda diskusi kebutuhan (`Pending Discussion`):* `"pengerjaan sempat terjeda sementara menunggu konfirmasi detail alur/keputusan operasional."`
+  - *Dampak ke modul / menu terkait:* `"perlu penyesuaian tambahan pada modul terkait ({nama menu}) agar sinkronisasi datanya aman."`
+  - *Antrean urgent operasional paralel:* `"tim sempat menangani perbaikan kendala operasional yang bersifat urgent secara paralel."`
+- **Dilarang keras** menyebut istilah teknis internal (`card RE-OPEN`, `bug query`, dll.) atau kalimat menyalahkan individu/tim Dev/QA/user.
 
 ### B. Diskusi Requirement / Pertanyaan (`thread 180`)
 ```text
@@ -214,4 +250,5 @@ https://n8n.olshoperp.com/webhook/outstanding-requests
 - [ ] Workflow n8n `dc6omwU5DFezi3AF` sudah di-update & terverifikasi `HTTP 200`
 - [ ] Tabel Registry di `docs/qa/n8n-public-html-artifacts.md` (`Last Updated`) sudah diperbarui
 - [ ] Pengiriman Telegram mengikuti routing `10810` / `180` (atau link khusus prompter), mention sudah tervalidasi, dan sudah mendapat izin/instruksi eksplisit prompter
-- [ ] *(Jika melampirkan Interactive Guide di notif `Released`)* Guide sudah terdaftar di Drive `registry.json` (`1f-Kvl3GJm1u9ZitZ72HTcu3m-Sdo6oMY`), URL `https://n8n.olshoperp.com/webhook/guides/{slug}` terverifikasi `HTTP 200` + gambar tampil bersih (bukan link staging), dan `storyboard.json` ter-mirror di Git
+- [ ] *(Keputusan Supademo)* Sudah dinilai memakai matriks §3; **jika** perlu Supademo: guide terdaftar di Drive `registry.json` (`1f-Kvl3GJm1u9ZitZ72HTcu3m-Sdo6oMY`), URL `https://n8n.olshoperp.com/webhook/guides/{slug}` terverifikasi `HTTP 200` + gambar tampil bersih (bukan link staging), dan `storyboard.json` ter-mirror di Git; **jika** tidak perlu Supademo: baris `📖` dihapus dari notif `Released`
+- [ ] *(Baris Estimasi vs Aktual di notif `Released`)* Jika request memiliki estimasi awal, durasi aktual dihitung dari `Start IT` (minus jeda `Pending Discussion`), dan jika lebih lama sudah memakai alasan faktual & non-teknis sesuai §5A (jika tidak ada estimasi awal, baris `⏱️` dihapus)
