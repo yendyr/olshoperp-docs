@@ -1,0 +1,25 @@
+---
+description: Panduan membuat & membagikan Interactive User Guide (/guides/{slug}, Supademo-style) saat release fitur request user atau mengisi demo user-guide. Baca saat user minta supademo, interactive guide, walkthrough UI, atau release fitur ke user. Twin olshoperp rule 28.
+alwaysApply: false
+---
+
+# Interactive User Guides (`/guides/{slug}` — Supademo-Style)
+
+Fitur panduan langkah demi langkah berbasis **storyboard JSON + screenshot WebP** (tanpa render MP4 dan tanpa mengubah frontend SPA `olshoperp-frontend`). Implementasi & file storyboard berada di repo **`olshoperp`** (`docs/qa-docs/_meta/interactive-guides/`).
+
+## Kapan dipakai
+
+- Saat fitur atau **request user (`RQ-xxxxx`)** berstatus `Released` dan terbantu dengan panduan visual UI untuk end-user (link dapat dilampirkan di notifikasi `Released` Telegram `thread 10810` sesuai [`docs/qa/user-request-summary-e2e-flow.md`](../../docs/qa/user-request-summary-e2e-flow.md) §5A).
+- Saat mengisi placeholder `🎬 [Interactive demo akan ditambahkan di sini]` di `user-guide.md` atau dokumentasi Help Center.
+
+## Sumber teknis & konvensi wajib
+
+Panduan lengkap & schema JSON ada di repo `olshoperp`: `docs/qa-docs/_meta/interactive-guides/README.md` (twin rule: `olshoperp/.cursor/rules/28-interactive-guides-supademo.mdc`). Ringkasan aturan keras:
+
+1. **Nol binary gambar di Git repo:** Simpan `storyboard.json` di `olshoperp/docs/qa-docs/_meta/interactive-guides/{slug}/storyboard.json`. Upload screenshot `.webp` (quality ~85, nama `{slug}-step-{N}.webp`) ke Google Drive folder `1Hiz69eiKqJnw4BzgRmD09RzvlulzAdKl` dalam subfolder `{slug}/`, lalu pakai URL `https://lh3.googleusercontent.com/d/{FILE_ID}` (atau URL S3/CDN `https://...`) di field `image`.
+2. **Capture read-only & aman:** Jalankan browser capture di staging/lokal secara **strictly read-only** (jangan mutasi data), dan sensor/mask data sensitif sebelum screenshot bila diperlukan.
+3. **Bahasa end-user awam:** Ikuti gaya `user-guide.md` — nol nama tabel/kolom DB, class controller, atau ID internal QA di teks `title`/`description`/`tip`.
+4. **Guardrail URL saat share ke user:**
+   - Preview internal / QA: `https://api.staging.olshoperp.com/guides/{slug}`
+   - End-user release (`thread 10810`): `https://api.olshoperp.com/guides/{slug}` — **hanya kirim setelah commit `dev` tersebut ter-deploy ke production dan terverifikasi `HTTP 200`**. Jangan kirim link `staging` ke grup end-user tanpa instruksi eksplisit.
+5. **Verifikasi sebelum push di `olshoperp`:** Cek `php artisan config:cache` + `route:cache` (lalu clear lokal), pastikan JS lolos `node --check`, dan jalankan `tests/Feature/Http/InteractiveGuideTest.php` bila runner tersedia.
