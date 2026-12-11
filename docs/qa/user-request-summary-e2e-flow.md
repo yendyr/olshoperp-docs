@@ -160,7 +160,7 @@ Request {RQ-xxxxx} ({Nama Menu}) — {Ringkasan singkat fitur} sudah **Released*
 Yang sudah tersedia:
 • {Poin singkat perilaku/fitur yang bisa langsung dipakai}
 
-📖 Panduan penggunaan interaktif: https://api.merdian.olshoperp.com/guides/{slug} *(atau `api.tyas.olshoperp.com` — opsional, sertakan hanya jika guide sudah live HTTP 200 di server tujuan)*
+📖 Panduan Penggunaan: https://api.merdian.olshoperp.com/guides/{slug} *(atau `api.tyas.olshoperp.com` — opsional, sertakan hanya jika guide sudah live HTTP 200 di server tujuan)*
 
 Jika ada kendala atau feedback setelah dicoba, silakan info di sini ya. Terima kasih!
 ```
