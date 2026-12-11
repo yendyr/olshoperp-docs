@@ -88,6 +88,12 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake
 - **Progres IT** dihitung dari **card kerja non-TC** (`Improvement`, `Error`, `Change Requirement`, `Task`) dan **mengabaikan status `Cancelled`**.
 - **Skenario uji (TC)** ditampilkan sebagai informasi pendukung (mis. `57/62 skenario Done`), bukan pengganti status card kerja.
 - **Estimasi Durasi Awal (Locked):** estimasi yang sudah dikirim ke end user **tidak boleh diperkecil** saat progres berjalan cepat.
+- **Tanggal Start Progress IT (wajib di report):** diambil dari **tanggal pertama kali card Jira kerja non-TC milik request tersebut masuk status `In Progress`** (bukan tanggal request masuk Lark, bukan tanggal `On Queue`). Jika request belum punya card yang pernah `In Progress`, tampilkan `Belum mulai`.
+  - Cara ambil: changelog status Jira (`In Progress` pertama, paling awal) dari seluruh card `cf[10495] = <recordId>` yang `issuetype != "Test Case"` dan tidak `Cancelled`.
+  - Tampilkan di report sebagai: `Start IT: DD/MM/YYYY (dihitung sejak mulai pengerjaan Dev)`.
+- **Estimasi berjalan dari start:** sejak `Start IT` terisi, durasi estimasi dihitung dari tanggal tersebut.
+- **Jeda estimasi:** saat request berstatus `Pending Discussion`, clock estimasi **dijeda** sampai keputusan/jawaban end user final. Keterangan jeda ditulis di kolom Catatan.
+- **Belum mulai (`Under Review` / `On Queue` / `To Do`):** estimasi ditampilkan dengan keterangan *"(dihitung sejak mulai pengerjaan Dev)"*, tanpa tanggal start.
 - **Bahasa ke End User / QA:** gunakan bahasa operasional sehari-hari (non-teknis); jangan cantumkan nama field teknis (`customfield_*`, JQL, dll.).
 
 ---
@@ -104,6 +110,20 @@ Aturan transisi status mengikuti node `The Judge` di workflow **`OlshopERP | Jir
 | `In Progress` | Ada card aktif berstatus `In Progress` / `OTW DEV` / `QA Review` / `Testing Progress` / `Blocked`, atau campuran `To Do` + `Done` | Otomatis (Jira Events Monitor) atau agent via `update` |
 | `Released` | **Ready to Release:** semua card Jira aktif sudah terminal (`Done`/`Cancelled`/`Closed`/`RE-OPEN`) **dan** minimal ada 1 card `Done` — jika masih ada card `RE-OPEN` namun card lainnya sudah `Done`, tetap sudah boleh masuk kategori Ready to Release (karena tetap melalui gate konfirmasi ke prompter). **Tidak auto-set `Released`** — wajib lewat gate konfirmasi (tombol **RELEASE GATEKEEPER** oleh `@yemimatifani` atau konfirmasi eksplisit prompter ke agent). Pada pesan Release Gatekeeper tersedia 2 tombol khusus `@yemimatifani`: `🚀 Release to User` (ubah Lark → `Released` + kirim notif ke `thread 10810`) dan `✅ Notif Sudah Dikirim` (ubah Lark → `Released` + edit pesan tanpa kirim notif ulang ke `10810` agar tidak dobel dengan agent). | Tombol Release Gatekeeper (`@yemimatifani` only) atau agent setelah konfirmasi eksplisit prompter |
 | `Rejected` / `Cancelled` | Request ditolak atau dibatalkan atas keputusan prompter/tim | Agent via `update` + Notes + kirim notif ke `thread 10810` (§4) |
+
+---
+
+### Urutan Wajib Saat Release / Rejected / Cancelled (1 paket berurutan)
+
+Berlaku saat agent yang mengirim notifikasi (bukan tombol Release Gatekeeper):
+
+1. **Konfirmasi prompter** sudah eksplisit (lihat guardrail §4).
+2. **Update status Lark dulu** via `olshoperp-request-agent` (`action: "update"`, `status: "Released"` atau `"Rejected"` / `"Cancelled"`, `notes` berisi alasan/stempel agent). **Pastikan response `ok: true`.** Jika gagal → STOP, jangan kirim notifikasi.
+3. **Baru kirim notifikasi Telegram** ke `thread 10810` (`chat_id: -1002223489920`).
+4. **Pesan internal Release Gatekeeper** (jika masih ada): `@yemimatifani` klik **`✅ Notif Sudah Dikirim`** agar pesan internal tertutup tanpa kirim notif dobel ke grup onboarding.
+5. Jika langkah 3 gagal, status Lark **tetap** `Released` dan laporkan ke prompter untuk kirim ulang (jangan rollback tanpa instruksi).
+
+> Jika notif dikirim via tombol **`🚀 Release to User`**, status Lark sudah otomatis diubah oleh workflow `OlshopERP | Jira Events Monitor`, jadi agent tidak perlu update lagi.
 
 ---
 
