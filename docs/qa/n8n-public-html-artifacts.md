@@ -2,6 +2,7 @@
 
 > **SoT:** `olshoperp/docs/qa/` (branch `dev`) — ubah di repo `olshoperp` dulu, lalu mirror ke `olshoperp-docs/docs/qa/`. Jangan edit mirror lebih dulu.
 
+
 Panduan standar dan daftar resmi untuk menerbitkan **summary report / dashboard HTML** yang dapat diakses lewat **1 URL permanen** di domain `n8n.olshoperp.com` (pengganti hosting sementara seperti Litterbox yang kedaluwarsa 72 jam, URL selalu berubah, dan rawan *timeout*).
 
 > **Alur end-to-end Request User & Routing Telegram:** lihat [`docs/qa/user-request-summary-e2e-flow.md`](./user-request-summary-e2e-flow.md).
@@ -26,6 +27,7 @@ Gunakan pola ini saat butuh membagikan laporan/ringkasan visual HTML ke end user
 |---|---|---|---|---|---|---|---|
 | `https://n8n.olshoperp.com/webhook/outstanding-requests` | `OlshopERP \| Outstanding Requests Public Page` (`dc6omwU5DFezi3AF`) | Laporan progress & prioritas Outstanding Requests (#1 Released 10/12 + #2–#13 aktif + Pending Discussion + Diskusi & Notulen #1–#7) beserta estimasi durasi & kolom `Update Team IT` terbaru | End User, Manajemen (`@yendyrach`, `@Ilyasabdurrohim`), QA | `scratch/outstanding-requests-enduser.html` | Yemima | 2026-12-10 15:00 WIB (P1 RQ-00961 Released, P2/P3/P9 update) | Active |
 | `https://n8n.olshoperp.com/webhook/pricelist-bundle-bom-mockup` | `OlshopERP \| Pricelist Bundle BOM Mockup Public Page` (`mu7gufMw9hlU4geJ`) | UI Mockup interaktif Price List Auto-SUM Default Price & Margin Default Price untuk Header Bundle & Header BOM (simulasi datalist, breakdown 5 case, perbandingan template Excel lama vs baru, tab Log Pricelist flagging) | End User (`@Damayanti1510`), Manajemen, Lead Tech (`@yendyrach`), QA | `scratch/pricelist-bundle-bom-mockup.html` | Yemima | 2026-12-10 14:15 WIB | Active |
+| `https://n8n.olshoperp.com/webhook/guide-inventory-report` | `OlshopERP \| Inventory Report Guide Public Page` (`IVzu2vopunCGdN2p`) | Panduan Penggunaan interaktif 8 langkah (kondisi awal kosong, Date Range maks. 31 hari, Warehouse wajib, fungsi tiap kolom Opening s/d Ending, Show zero stock, Advanced Filter, & Export Excel) untuk menu baru **Inventory Report** (`RQ-00973`) | End User (`@merdianyp`), Manajemen, QA | `scratch/guide-inventory-report.html` | Yemima | 2026-12-11 13:55 WIB | Active |
 
 ---
 
