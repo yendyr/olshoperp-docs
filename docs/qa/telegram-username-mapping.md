@@ -1,5 +1,7 @@
 # Mapping Username Telegram ↔ Nama ↔ Jira Account ID
 
+> **SoT:** `olshoperp/docs/qa/` (branch `dev`) — ubah di repo `olshoperp` dulu, lalu mirror ke `olshoperp-docs/docs/qa/`. Jangan edit mirror lebih dulu.
+
 Referensi internal untuk agent saat perlu mengubah **nama orang** (mis. "dama", "yoga") menjadi **`@username` Telegram** yang benar, dan untuk tim Dev menjadi **Jira `accountId`**.
 
 **Aturan pakai:**
