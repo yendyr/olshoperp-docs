@@ -92,11 +92,17 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake
 - **Progres IT** dihitung dari **card kerja non-TC** (`Improvement`, `Error`, `Change Requirement`, `Task`) dan **mengabaikan status `Cancelled`**.
 - **Skenario uji (TC)** ditampilkan sebagai informasi pendukung (mis. `57/62 skenario Done`), bukan pengganti status card kerja.
 - **Estimasi Durasi Awal (Locked):** estimasi yang sudah dikirim ke end user **tidak boleh diperkecil** saat progres berjalan cepat.
+- **Tanggal Request Masuk (wajib di report):** tampilkan `Masuk: DD/MM/YYYY` dari field `createdAt` Lark Base (WIB / UTC+7) di bawah nomor `RQ-xxxxx` untuk tracking usia request sejak pertama kali diajukan.
 - **Tanggal Start Progress IT (wajib di report):** diambil dari **tanggal pertama kali card Jira kerja non-TC milik request tersebut masuk status `In Progress`** (bukan tanggal request masuk Lark, bukan tanggal `On Queue`). Jika request belum punya card yang pernah `In Progress`, tampilkan `Belum mulai`.
   - Cara ambil: changelog status Jira (`In Progress` pertama, paling awal) dari seluruh card `cf[10495] = <recordId>` yang `issuetype != "Test Case"` dan tidak `Cancelled`.
   - Tampilkan di report sebagai: `Start IT: DD/MM/YYYY (dihitung sejak mulai pengerjaan Dev)`.
-- **Estimasi berjalan dari start:** sejak `Start IT` terisi, durasi estimasi dihitung dari tanggal tersebut.
-- **Jeda estimasi:** saat request berstatus `Pending Discussion`, clock estimasi **dijeda** sampai keputusan/jawaban end user final. Keterangan jeda ditulis di kolom Catatan.
+- **Rumus Estimasi Total (ke End User — End-to-End Lead Time + Buffer QA):**
+  - `Estimasi Total = Est. Dev + Buffer QA & Fix` (`+40%–50%` dari Est. Dev, atau minimal `+1–2 hari kerja` untuk fitur kecil dan `+3–5 hari kerja` untuk menu baru/kompleks).
+  - Evaluasi internal (Jira) dipecah 2 tahap agar adil antar tim: **Dev Cycle** (`In Progress` → `QA Review` pertama) dan **QA & Fix Cycle** (`QA Review` → `Done/Released`, termasuk antrean QA & card `Error` temuan).
+  - **Estimasi berjalan dari start:** sejak `Start IT` terisi, durasi estimasi dihitung dari tanggal tersebut.
+  - **Jeda estimasi:** saat request berstatus `Pending Discussion`, clock estimasi **dijeda** sampai keputusan/jawaban end user final. Keterangan jeda ditulis di kolom Catatan.
+- **Catatan Antrean QA (wajib jika relevan):** bila card sudah masuk `QA Review` tetapi tester masih menangani prioritas lain di atasnya, wajib tulis catatan transparan di kolom Catatan (mis. `⏳ Antrean QA: Dev sudah selesai, tester masih fokus ke prioritas di atasnya — potensi estimasi bergeser menunggu giliran QA`) agar ekspektasi user tetap terjaga.
+- **Recount Prioritas:** setiap kali ada request yang naik ke blok `Released` / `Siap Release`, urutkan ulang nomor prioritas aktif mulai dari `#1` tanpa lompatan nomor.
 - **Belum mulai (`Under Review` / `On Queue` / `To Do`):** estimasi ditampilkan dengan keterangan *"(dihitung sejak mulai pengerjaan Dev)"*, tanpa tanggal start.
 - **Bahasa ke End User / QA:** gunakan bahasa operasional sehari-hari (non-teknis); jangan cantumkan nama field teknis (`customfield_*`, JQL, dll.).
 
