@@ -1,25 +1,47 @@
 ---
-description: Panduan membuat & membagikan Interactive User Guide (/guides/{slug}, Supademo-style) saat release fitur request user atau mengisi demo user-guide. Baca saat user minta supademo, interactive guide, walkthrough UI, atau release fitur ke user. Twin olshoperp rule 28.
+description: Panduan membuat & membagikan Interactive User Guide (Supademo-style — n8n Hub + Laravel Mirror) saat release fitur request user atau mengisi demo user-guide. Baca saat user minta supademo, interactive guide, walkthrough UI, atau release fitur ke user. Twin olshoperp rule 28.
 alwaysApply: false
 ---
 
-# Interactive User Guides (`/guides/{slug}` — Supademo-Style)
+# Interactive User Guides (Supademo-Style — n8n Hub + Laravel Mirror)
 
-Fitur panduan langkah demi langkah berbasis **storyboard JSON + screenshot WebP** (tanpa render MP4 dan tanpa mengubah frontend SPA `olshoperp-frontend`). Implementasi & file storyboard berada di repo **`olshoperp`** (`docs/qa-docs/_meta/interactive-guides/`).
+Fitur panduan langkah demi langkah berbasis **storyboard JSON + screenshot WebP** (tanpa render MP4 dan tanpa mengubah frontend SPA `olshoperp-frontend`). Implementasi & mirror storyboard berada di repo **`olshoperp`** (`docs/qa-docs/_meta/interactive-guides/`).
 
-## Kapan dipakai
+## Kapan dipakai (Matriks Keputusan Agent)
 
-- Saat fitur atau **request user (`RQ-xxxxx`)** berstatus `Released` dan terbantu dengan panduan visual UI untuk end-user (link dapat dilampirkan di notifikasi `Released` Telegram `thread 10810` sesuai [`docs/qa/user-request-summary-e2e-flow.md`](../../docs/qa/user-request-summary-e2e-flow.md) §5A).
-- Saat mengisi placeholder `🎬 [Interactive demo akan ditambahkan di sini]` di `user-guide.md` atau dokumentasi Help Center.
+Tidak semua release wajib dibuatkan Supademo. Agent **harus menilai dulu** memakai matriks berikut sebelum membuat atau menawarkan Supademo (selaras [`docs/qa/user-request-summary-e2e-flow.md`](../../docs/qa/user-request-summary-e2e-flow.md) §3 & §5A):
+
+| Kriteria Request | Contoh | Keputusan |
+|---|---|---|
+| **Menu / halaman baru** (user belum pernah lihat UI-nya) | Menu baru *Inventory Report* (`RQ-00973`) | **Wajib Supademo** |
+| **Multi-step / Bulk flow** (urutan filter → edit massal → save/process → audit log, atau import/export bertahap) | *Bulk Update Sales Order* | **Disarankan Supademo** |
+| **Aturan UI non-obvious** (kondisi awal tabel kosong sebelum filter wajib terisi, batas max range hari, toggle ubah kolom) | Max date range 31 hari & filter wajib gudang | **Disarankan Supademo** |
+| **Redesign / tombol utama pindah posisi** dari kebiasaan user lama | Pemindahan aksi ke tab/modal baru | **Opsional Supademo** *(nilai apakah berisiko bikin user tanya)* |
+| **Bug fix, performa, backend/cron, atau tweak UI minor** (tambah 1–2 kolom sederhana / label / opsi dropdown yang jelas) | Fix hitung / optimasi query / tambah 1 kolom export | **Tidak perlu Supademo** — cukup jelaskan di bullet point notif `Released` |
+
+> **Tes 10 Detik:** *"Jika fitur ini dirilis tanpa panduan visual, apakah user kemungkinan besar bingung langkah kliknya atau mengira kondisi normal (mis. tabel kosong sebelum filter) sebagai error/bug?"* Jika **Ya** → buatkan Supademo. Jika **Tidak** → cukup poin teks di notif `Released`.
+
+- Juga dipakai saat mengisi placeholder `🎬 [Interactive demo akan ditambahkan di sini]` di `user-guide.md` atau dokumentasi Help Center.
+
+## Arsitektur Utama (Zero-Deploy n8n Dynamic Hub)
+
+**Default production delivery** memakai **1 workflow n8n dinamis** `OlshopERP | Interactive Guides Hub` (Workflow ID: `z3GfOCa0pYiNMuvX`):
+- **Catalog URL:** `https://n8n.olshoperp.com/webhook/guides`
+- **Player URL:** `https://n8n.olshoperp.com/webhook/guides/{slug}` *(juga mendukung `?slug={slug}`)*
+- **Cara kerja:** Webhook membaca `registry.json` (Google Drive File ID `1f-Kvl3GJm1u9ZitZ72HTcu3m-Sdo6oMY`) dan `{slug}-storyboard.json` secara server-side, lalu merender player HTML interaktif dengan gambar `https://lh3.googleusercontent.com/d/{FILE_ID}`.
+- **Keuntungan operasional:** Menambah atau mengupdate panduan baru membutuhkan **0 workflow n8n baru** dan **0 deploy server backend/FE OlshopERP** — cukup update Google Drive (`{slug}/` + `registry.json`) dan mirror JSON ke Git.
+
+*(Route Laravel `GET /guides/{slug}` di repo `olshoperp` tetap dipertahankan sebagai source-of-truth repo & pondasi integrasi native `/docs` di masa depan.)*
 
 ## Sumber teknis & konvensi wajib
 
 Panduan lengkap & schema JSON ada di repo `olshoperp`: `docs/qa-docs/_meta/interactive-guides/README.md` (twin rule: `olshoperp/.cursor/rules/28-interactive-guides-supademo.mdc`). Ringkasan aturan keras:
 
-1. **Nol binary gambar di Git repo:** Simpan `storyboard.json` di `olshoperp/docs/qa-docs/_meta/interactive-guides/{slug}/storyboard.json`. Upload screenshot `.webp` (quality ~85, nama `{slug}-step-{N}.webp`) ke Google Drive folder `1Hiz69eiKqJnw4BzgRmD09RzvlulzAdKl` dalam subfolder `{slug}/`, lalu pakai URL `https://lh3.googleusercontent.com/d/{FILE_ID}` (atau URL S3/CDN `https://...`) di field `image`.
-2. **Capture read-only & aman:** Jalankan browser capture di staging/lokal secara **strictly read-only** (jangan mutasi data), dan sensor/mask data sensitif sebelum screenshot bila diperlukan.
-3. **Bahasa end-user awam:** Ikuti gaya `user-guide.md` — nol nama tabel/kolom DB, class controller, atau ID internal QA di teks `title`/`description`/`tip`.
-4. **Guardrail URL saat share ke user:**
-   - Preview internal / QA: `https://api.staging.olshoperp.com/guides/{slug}`
-   - End-user release (`thread 10810`): `https://api.olshoperp.com/guides/{slug}` — **hanya kirim setelah commit `dev` tersebut ter-deploy ke production dan terverifikasi `HTTP 200`**. Jangan kirim link `staging` ke grup end-user tanpa instruksi eksplisit.
-5. **Verifikasi sebelum push di `olshoperp`:** Cek `php artisan config:cache` + `route:cache` (lalu clear lokal), pastikan JS lolos `node --check`, dan jalankan `tests/Feature/Http/InteractiveGuideTest.php` bila runner tersedia.
+1. **Nol binary gambar di Git repo:** Simpan mirror `storyboard.json` di `olshoperp/docs/qa-docs/_meta/interactive-guides/{slug}/storyboard.json`. Upload screenshot `.webp` (quality ~85, nama `{slug}-step-{N}.webp`) dan `{slug}-storyboard.json` ke Google Drive folder `1Hiz69eiKqJnw4BzgRmD09RzvlulzAdKl/{slug}/`, lalu update `registry.json` (`1f-Kvl3GJm1u9ZitZ72HTcu3m-Sdo6oMY`) in-place via `gdrive mutate update`.
+2. **Satu Hub untuk semua guide baru:** Jangan buat workflow n8n baru per menu; daftarkan slug baru di `registry.json` agar otomatis live di `https://n8n.olshoperp.com/webhook/guides/{slug}`. *(Workflow legacy `IVzu2vopunCGdN2p` / `/webhook/guide-inventory-report` dibiarkan aktif hanya demi kompatibilitas link historis `RQ-00973`.)*
+3. **Capture read-only & aman:** Jalankan browser capture secara **strictly read-only** (jangan mutasi data), jelaskan flow dari kondisi awal kosong hingga output/error/export, dan sensor data sensitif bila ada.
+4. **Bahasa end-user awam:** Ikuti gaya `user-guide.md` — nol nama tabel/kolom DB, class controller, atau ID internal QA di teks `title`/`description`/`tip`.
+5. **Guardrail URL saat share ke user:**
+   - **Default end-user release (`thread 10810`):** `https://n8n.olshoperp.com/webhook/guides/{slug}` — wajib verifikasi `HTTP 200` + gambar tampil bersih sebelum dikirim.
+   - **Alternatif route Laravel native:** `https://api.merdian.olshoperp.com/guides/{slug}` / `https://api.tyas.olshoperp.com/guides/{slug}` — hanya kirim jika commit `dev` tersebut sudah ter-deploy ke server tujuan dan terverifikasi `HTTP 200`. Jangan kirim link `staging` ke grup end-user tanpa instruksi eksplisit.
+6. **Verifikasi sebelum push di `olshoperp`:** Cek `php artisan config:cache` + `route:cache` (hanya jika kode PHP/Blade berubah, lalu clear lokal), verifikasi `https://n8n.olshoperp.com/webhook/guides/{slug}` (`HTTP 200` + 0 broken images), lalu commit & push `storyboard.json`/docs ke `dev`.
