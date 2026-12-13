@@ -3,8 +3,8 @@ doc_type: docs-hub-menu-overview
 menu_slug: accounting-product-coa-group
 menu_name: Product COA Group
 lang: en
-version: 1.0
-last_updated: 2026-10-26
+version: 1.1
+last_updated: 2026-12-13
 status: review
 audience: help-center
 source_type: authored
@@ -108,7 +108,7 @@ Each product type has unique accounting needs. Required slots depend on the sele
 | **Depreciation / Accumulated Depreciation / Disposal Gain-Loss** | — | — | — | Required (form)\*\* |
 
 \* **Return Expense:** Optional on the create form, but **practically required** for *Lost Items* scenarios.  
-\*\* **Depreciation:** Required on Fix Asset forms for structure readiness, even though automated depreciation journals are not live yet.
+\*\* **Depreciation:** Required on Fix Asset forms. The depreciation and accumulated-depreciation slots are used by the daily asset schedule. Disposal gain/loss is required on the form and is not posted yet.
 
 ### ⚙️ How to Use
 
@@ -221,14 +221,14 @@ On save, the system runs a **background job sync**. Updates spread to linked pro
 | **Return Expense** | Loss expense for *Lost Items* on Failed Ship & damaged returns. |
 | **Work In Progress (WIP)** | Temporary inventory during *Assembly*. |
 | **Assets** | Fixed-asset capitalization on Fix Asset receipt. |
-| **Depreciation / Accumulation / Gain-Loss** | *Prepared for fixed-asset depreciation and disposal modules.* |
+| **Depreciation / Accumulation / Gain-Loss** | Depreciation and accumulated depreciation post from the asset schedule. Disposal gain/loss is not posted yet. |
 
 ### 🛑 Known Limitations
 
 * **Purchase Return slot hidden:** The field exists in master data but is **hidden from the UI**. Purchase-return logic uses system/company default accounts.
 * **Sales Return usage:** Required on the form, but sales-return journals currently still post back to **Sales**. Filling the slot remains mandatory for form validation.
 * **Cash/Bank restriction not strict yet:** The system does not auto-block Cash/Bank accounts in inventory/revenue slots. Pick relevant accounts carefully.
-* **Fix Asset depreciation:** Depreciation / Accumulated / Disposal slots are required on Fix Asset forms, but periodic automated depreciation is not executed yet.
+* **Fix Asset depreciation:** Depreciation and accumulated-depreciation slots are required and are used by the daily asset schedule. Disposal gain/loss stays required on the form and is not posted yet. |
 * **Tax (VAT):** Product COA Group does **not** manage tax accounts. Input/output VAT mapping lives in **Tax**.
 * **Export:** Export is *grid-export* (only rows currently visible on screen).
 

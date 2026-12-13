@@ -11,7 +11,7 @@ Menu **Product COA Group** (Finance Accounting → Master) — template mapping 
 | Test Cases | [test-cases/](./test-cases/) | QA | draft (TC-PCG-001…006) |
 
 **PM source:** Product COA Group Source of Truth **v1.0** (5 Agustus 2026)  
-**3 layer version:** 2.0 · **User-guide:** 1.0 (`source_version` 2.0)  
+**Requirement/Technical:** 2.1 · **KB:** 2.0 · **User-guide:** 1.0 (`source_version` 2.0)  
 **Maintenance owner:** QA — Yemima
 
 **UI route:** `/accounting/product-coa-group`
@@ -40,6 +40,7 @@ Menu **Product COA Group** (Finance Accounting → Master) — template mapping 
 
 | Date | Version | Changes |
 |------|---------|---------|
+| 2026-12-13 21:15 | 2.1 | Slot Depreciation dan Depreciation Accumulation dipakai cron jadwal aset. KB tidak berubah |
 | 2026-08-05 | 2.0 | Full 5-file dari SoT v1.0; Gap `GAP-PCG-01..05`; Default = 1 per company |
 | 2026-08-04 | 1.3 | Draft Cash/Bank TO-BE (digantikan) |
 | 2026-08-05 | HC 1.0 | Help Center overview ID + EN dari file authored user (Product COA Group) |

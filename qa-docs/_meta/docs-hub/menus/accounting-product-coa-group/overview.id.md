@@ -3,8 +3,8 @@ doc_type: docs-hub-menu-overview
 menu_slug: accounting-product-coa-group
 menu_name: Product COA Group
 lang: id
-version: 1.0
-last_updated: 2026-10-26
+version: 1.1
+last_updated: 2026-12-13
 status: review
 audience: help-center
 source_type: authored
@@ -221,14 +221,14 @@ Saat Anda menyimpan perubahan akun, sistem menjalankan **background job sync**. 
 | **Return Expense** | Beban kerugian *Lost Items* pada Failed Ship & retur rusak. |
 | **Work In Progress (WIP)** | Persediaan sementara selama *Assembly*. |
 | **Assets** | Kapitalisasi aset tetap saat penerimaan tipe Fix Asset. |
-| **Depreciation / Accumulation / Gain-Loss** | *Disiapkan untuk modul penyusutan dan pelepasan aset tetap.* |
+| **Depreciation / Accumulation / Gain-Loss** | Depreciation dan akumulasinya dipakai jurnal jadwal aset. Laba/rugi pelepasan belum. |
 
 ### 🛑 Keterbatasan yang Diketahui
 
 * **Slot Purchase Return disembunyikan:** Field terdaftar di master data tetapi **disembunyikan dari UI**. Logika retur pembelian memakai konfigurasi akun bawaan sistem/pengaturan umum perusahaan.
 * **Penggunaan Sales Return:** Wajib di form, namun jurnal retur penjualan saat ini masih memposting balik ke slot **Sales**. Pengisian tetap wajib untuk validasi form.
 * **Restriksi akun Kas/Bank belum ketat:** Sistem belum memblokir otomatis jika user memilih akun Kas/Bank ke slot persediaan/pendapatan. Pilih akun yang relevan dengan cermat.
-* **Fitur penyusutan Fix Asset:** Slot Depreciation / Accumulated / Disposal wajib di form Fix Asset, tetapi mesin kalkulasi otomatisasi penyusutan periodik belum dieksekusi.
+* **Fitur penyusutan Fix Asset:** Slot Depreciation dan Depreciation Accumulation wajib di form Fix Asset dan dipakai cron jadwal aset. Slot laba/rugi pelepasan wajib di form, tetapi belum dipakai.
 * **Pengaturan pajak (PPN):** Product COA Group **tidak** mengelola akun pajak. Pemetaan PPN Masukan/Keluaran di menu **Tax**.
 * **Ekspor data:** Fitur Export bersifat *Grid-Export* (hanya baris yang sedang tampil di layar).
 

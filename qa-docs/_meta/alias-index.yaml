@@ -3,11 +3,11 @@
 # Agents (Cursor, Antigravity, others): resolve a user phrase here, then open
 # docs/qa-docs/{slug}/README.md and ONE layer. Do not read full manifest.yaml for Q&A.
 version: 1
-generated: '2026-12-07T07:47:15Z'
+generated: '2026-12-13T14:15:57Z'
 source: docs/qa-docs/_meta/manifest.yaml + per-menu frontmatter + lookup-overrides.yaml
 regenerate: python3 docs/qa-docs/_meta/generate-lookup.py
 menu_count: 139
-alias_count: 897
+alias_count: 906
 ambiguous_count: 36
 aliases:
   3pl: supplychain-delivery-order
@@ -317,6 +317,7 @@ aliases:
   customer invoice: accounting-customer-invoice
   customer invoice api: accounting-customer-invoice
   customer payment: accounting-customer-payment
+  daftar aset: accounting-asset-list
   daily cogs: accounting-product-benchmark-price
   debit note: accounting-debit-note
   debit note payment: accounting-debit-note-refund
@@ -333,6 +334,9 @@ aliases:
   delete variant type: system-product
   delivery order: supplychain-delivery-order
   deposit credit note: accounting-credit-note
+  depreciation category: accounting-asset-category
+  depreciation method: accounting-asset-category
+  depreciation schedule: accounting-asset-list
   detail lines: bulk-update-sales-order
   dev - inventory detail: supplychain-inventory-detail
   dev - product ending stock: supplychain-product-ending-stock
@@ -412,6 +416,7 @@ aliases:
   fifo invalid: omni-unassign-wave
   fifo stock date: omni-unassign-wave
   fiscal period: accounting-fiscal-period
+  fixed asset list: accounting-asset-list
   fs: supplychain-failed-ship
   fulfillment mode:
     slugs:
@@ -462,6 +467,7 @@ aliases:
   grn: supplychain-new-purchase-inbound
   grn requirement: supplychain-new-purchase-inbound
   harga jual sku: businessdevelopment-pricelist-product
+  hide zero balance: accounting-profit-loss
   highest bundle variant: accounting-product-benchmark-price
   history price: businessdevelopment-history-price
   history ubah harga: businessdevelopment-history-price
@@ -517,6 +523,7 @@ aliases:
   is_default: supplychain-variant
   item category: supplychain-item-category
   item coa: accounting-item
+  jadwal depresiasi: accounting-asset-list
   jasa kirim internal: omni-shipping-service
   jasa kirim marketplace: omni-shipping-service-platform
   jenis colli: supplychain-colli-type
@@ -529,6 +536,7 @@ aliases:
   journalprocess: journal
   jurnal: journal
   jurnal akuntansi: journal
+  kategori aset: accounting-asset-category
   kategori harga: businessdevelopment-category-price
   kb store monitor: kb-store-monitor
   kb-store-monitor: kb-store-monitor
@@ -608,6 +616,7 @@ aliases:
     by_slug:
       businessdevelopment-variable-price: BusinessDevelopment = Variable Price (/businessdevelopment/variable-price)
       businessdevelopment-category-price: BusinessDevelopment = Category Price (/businessdevelopment/pricelist-category)
+  metode depresiasi: accounting-asset-category
   modal sales history: businessdevelopment-pricelist-product
   mpl: supplychain-manual-picking-list
   mss: omni-shipping-service

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-product-coa-group
 menu_name: "Product COA Group"
-version: 2.0
-last_updated: 2026-08-05
+version: 2.1
+last_updated: 2026-12-13
 owner: QA - Yemima
 status: review
 aliases: [Product COA Group, PCG, COA Group, product accounting group]
@@ -25,6 +25,7 @@ aliases: [Product COA Group, PCG, COA Group, product accounting group]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.1 | 2026-12-13 | QA - Cursor | Depreciation dan Depreciation Accumulation dipakai cron jadwal aset. Profit Disposal tetap belum |
 | 2.0 | 2026-08-05 | QA - Yemima | Full rewrite dari SoT v1.0; slot per Type; journal how-it-works; Gap `GAP-PCG-01..05`; Default = **1 per company** (bukan per Type) |
 | 1.3 | 2026-08-04 | QA - Yemima | Draft TO-BE Cash/Bank (digantikan) |
 
@@ -120,7 +121,7 @@ Semua slot: leaf only; bukan Current P/L. **Purchase Return** ada di master list
 | Return Expense | Opsional* | Opsional* | — | — | Expense, COGS |
 | Work In Progress | Wajib | Wajib | — | — | Assets |
 | Assets | — | — | — | Wajib | Assets |
-| Depreciation / Accum / Profit Disposal | — | — | — | Wajib | Passiva / Revenue — **belum dipakai JournalProcess** (GAP-PCG-04) |
+| Depreciation / Accum / Profit Disposal | — | — | — | Wajib | Depreciation dan Depreciation Accumulation dipakai cron jadwal aset. Profit Disposal belum (GAP-PCG-04) |
 
 \*Opsional di form; **wajib praktik** untuk Lost Items (GAP-PCG-05).
 
@@ -229,7 +230,7 @@ A: Basic export by design.
 | GAP-PCG-01 | Slot Purchase Return hidden; sumber journal PR tidak jelas | Open |
 | GAP-PCG-02 | Journal Sales/PI value = DPP 11% (coefficient) vs Tax SoT wording UI 12% — perlu sync Tax docs | Open |
 | GAP-PCG-03 | Exclude Cash/Bank dari picker belum live | In Progress |
-| GAP-PCG-04 | Depreciation / Accum / Profit Disposal belum di JournalProcess | Deferred |
+| GAP-PCG-04 | Profit on Asset Disposal belum dipakai. Depreciation dan Depreciation Accumulation dipakai cron jadwal aset, bukan JournalProcess | Partial |
 | GAP-PCG-05 | Return Expense opsional di form, wajib di Lost Items | Open |
 
 ---

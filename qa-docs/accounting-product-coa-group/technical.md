@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-product-coa-group
 menu_name: "Product COA Group"
-version: 2.0
-last_updated: 2026-08-05
+version: 2.1
+last_updated: 2026-12-13
 owner: QA - Yemima
 status: review
 related_docs:
@@ -77,7 +77,8 @@ ProductCoaGroup::where('owned_by', $companyId)->update(['is_default' => 0]);
 | `Inventory Adjustment` | `is_inventory_adjustment` mutations (opname/deduction/addition) |
 | `Return Expense` | Lost-items style deduction — hard fail if missing |
 | `Unbilled Goods` / `Assets` | Inbound / Fix Asset inbound |
-| Depreciation* | **Not** found in JournalProcess |
+| `Depreciation` / `Depreciation Accumulation` | Bukan JournalProcess. Dipakai `accounting:post-asset-depreciation` (debit / kredit) |
+| `Profit on Asset Disposal` | Belum dipakai (GAP-PCG-04) |
 
 Purchase Return journals lean on company COAs (e.g. Deposit of Purchase Return) + existing inventory/unbilled patterns — dedicated PCG slot hidden (GAP-PCG-01).
 

@@ -46,3 +46,4 @@ last_execution:
 
 - Spec: `@TC-ASL-004`
 - Link Asset Code: `target=_blank` — automation navigasi same-tab via href.
+- Sejak 2026-12-13 sidenav juga punya Depreciation Schedule. Spec lama tetap memeriksa empat section di judul. Jadwal ada di TC-ASL-006.

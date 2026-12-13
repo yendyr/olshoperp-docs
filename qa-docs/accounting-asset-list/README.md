@@ -1,13 +1,27 @@
 # Asset List — Dokumentasi
 
-Menu **Asset List** (Accounting) — monitoring fixed asset stock (bukan CRUD).
+Menu **Asset List** (FA → Asset) — pantau aset tetap dan jadwal depresiasinya.
 
 | Dokumen | File | Audience | Status |
 |---------|------|----------|--------|
-| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator | draft |
+| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator | review |
+| Requirement | [requirement.md](./requirement.md) | PM, QA | review |
+| Technical | [technical.md](./technical.md) | Developer | review |
+| User Guide | [user-guide.md](./user-guide.md) | Publish | review |
 | Test Cases | [test-cases/](./test-cases/) | QA | draft |
-| Requirement | requirement.md | PM, QA | pending |
-| Technical | technical.md | Developer | pending |
 
-**Automation:** `tests/specs/asset-list/asset-list-view.spec.ts` · company lumicharmsid  
-**Maintenance owner:** QA — Cursor / Yemima
+**3 layer version:** 1.2 · **User-guide:** 1.0 (`source_version` 1.2)
+
+## Changelog
+
+| Tanggal | Versi | Perubahan |
+|---------|-------|-----------|
+| 2026-12-13 21:15 | 1.2 | Jadwal depresiasi, Generate, kunci setelah jurnal Approved, cron 05:10 WIB |
+| 2026-07-24 | 1.1 | Knowledge base awal dari daftar dan detail stok |
+
+**Help Center:** [ID](../_meta/docs-hub/menus/accounting-asset-list/overview.id.md) · [EN](../_meta/docs-hub/menus/accounting-asset-list/overview.en.md)
+
+## Related menus
+
+- [Asset Category](../accounting-asset-category/README.md) — parameter yang disalin saat Generate
+- [Product COA Group](../accounting-product-coa-group/README.md) — akun beban dan akumulasi depresiasi

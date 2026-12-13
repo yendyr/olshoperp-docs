@@ -2,42 +2,88 @@
 doc_type: knowledge-base
 menu: accounting-asset-list
 menu_name: "Asset List"
-version: 1.1
-last_updated: 2026-07-24
+version: 1.2
+last_updated: 2026-12-13
 owner: QA - Cursor
 status: review
 audience: operator
+aliases: [asset list, fixed asset list, daftar aset, jadwal depresiasi, depreciation schedule]
 ---
 
 # Asset List — Knowledge Base
 
-## Ringkasan
+## Apa ini
 
-**Asset List** (FA → Asset) menampilkan stock item yang ditandai **fixed asset** (`is_fix_asset`), berbasis komponen Stock Monitoring. Bukan master CRUD — tidak ada Create/Edit form kategori.
+**Asset List** (FA → Asset) menampilkan stok yang ditandai aset tetap. Dari sini finance membuka satu aset dan melihat jadwal depresiasinya. Daftar ini tidak punya tombol Create. Aset muncul dari transaksi stok, bukan dari form di menu ini.
 
-**Route:** `/accounting/asset-list` · Detail: `/accounting/asset-list/{item_stock_id}`  
-**API:** `/accounting/asset-list` (+ export-file / export-progress / export-excel)
+## Kapan dipakai
 
-## Fitur UI
+Buka menu ini untuk mengecek aset di suatu gudang, lalu buka detailnya saat jadwal depresiasi belum dibuat atau saat ingin melihat jurnal yang sudah terbit.
 
-### Datalist (`StockMonitoringTable`, `is_asset=true`, `with_price_column=true`)
-- Gate: pilih **Warehouse** + **Apply** (sama pola Stock Monitoring)
-- Tidak ada tombol Create
-- Kolom ekstra: **Asset Code / Trx. Date** (link → detail asset-list)
-- Kolom harga: Unit Price, Price in Primary Unit
-- Kolom qty: Inbound, Transfer, Used, Availability, On Hand, Unit, …
-- **Latest Calculation**
-- Search / advanced filter
-- Klik **Availability** → modal breakdown
-- **Export** (All / Active Page) via ExportFileTable
+## Alur kerja standar
 
-### Detail (read-only)
-- Basic Information
-- Product Trx History (+ filter Choose Status)
-- Certificate
-- Product Interchange
+```mermaid
+flowchart TD
+    buka[Buka Asset List]
+    gudang[Pilih gudang lalu Apply]
+    detail[Buka detail aset]
+    generate[Klik Generate]
+    edit[Ubah tanggal atau nominal lalu Save]
+    cron[Sistem menerbitkan jurnal tiap hari]
+    kunci[Section jadi hanya bisa dilihat]
+    buka --> gudang --> detail
+    detail --> generate --> edit --> cron --> kunci
+```
 
-## Status dokumentasi
+**Keterangan langkah:**
 
-- Knowledge Base: **draft** (dari FE/BE)
-- Test cases: lihat `test-cases/`
+- **Pilih gudang** dulu. Tanpa itu daftar tidak menampilkan aset.
+- **Generate** hanya ada jika aset itu belum punya jadwal. Sekali dibuat, tombol itu hilang.
+- **Save** diterima hanya jika jumlah seluruh nominal sama dengan nilai yang boleh disusutkan.
+- Begitu satu jurnal depresiasi berstatus Approved, tanggal dan nominal tidak bisa diubah lagi. Jurnal bulan berikutnya tetap terbit sendiri.
+
+## Daftar aset
+
+- Pilih **Warehouse**, lalu **Apply**.
+- Tidak ada tombol Create.
+- **Asset Code / Trx. Date** membuka detail aset.
+- Kolom harga dan qty mengikuti stok: masuk, pindah, terpakai, tersedia, on hand.
+- **Export** bisa untuk semua data atau halaman yang sedang tampil.
+
+## Detail aset
+
+Bagian yang sudah ada: **Basic Information**, **Product Trx History**, **Certificate**, dan **Product Interchange**.
+
+**Depreciation Schedule** ada di bawah Basic Information dan terbuka saat halaman dibuka.
+
+| Kolom | Fungsi |
+|-------|--------|
+| No. | Urutan setelah tanggal diurutkan |
+| Schedule Date | Tanggal jurnal periode itu |
+| Depreciation Amount | Nominal periode itu |
+| Accumulated Depreciation | Jumlah berjalan, dihitung sistem |
+| Journal Entry | Kode jurnal, kalau sudah terbit. Klik untuk membuka jurnal |
+
+Sebelum ada jurnal Approved, tanggal dan nominal bisa diubah. Jumlah baris tidak bisa ditambah atau dihapus. Satu tombol **Save** menyimpan semua baris sekaligus.
+
+## Contoh
+
+Aset harga 48.000, kategori salvage 5%, 60 kali setiap bulan, hari posting tanggal 1, masuk gudang 1 Februari 2026. **Generate** membuat 60 baris @ 760, dari 1 Februari 2026 sampai 1 Januari 2031. Nilai yang boleh disusutkan 45.600. Akumulasi baris terakhir 45.600.
+
+Kalau metode kategorinya Manual, Generate tetap membuat tanggalnya, tetapi semua nominal 0. Save baru diterima setelah jumlahnya tepat 45.600 pada contoh yang sama.
+
+## Troubleshooting
+
+| Gejala | Penyebab | Solusi |
+|--------|----------|--------|
+| Tidak ada tombol Generate | Jadwal aset ini sudah pernah dibuat | Ubah baris yang ada, selama belum ada jurnal Approved |
+| Save tidak bisa diklik | Jumlah nominal belum sama dengan target | Sesuaikan nominal sampai total di layar sama dengan target |
+| Seluruh section tidak bisa diubah | Sudah ada satu jurnal depresiasi Approved | Biarkan. Baris berikutnya tetap diterbitkan sistem |
+| Jurnal belum muncul padahal tanggalnya hari ini | Cron jalan pukul 05:10 WIB, atau akun depresiasi / periode fiskal belum siap | Cek esok hari. Baris yang tertinggal ikut terbit di run berikutnya |
+| Nominal 0 tidak pernah jadi jurnal | Baris 0 dilewati | Isi nominal lewat Save dulu, selama belum ada jurnal Approved |
+
+## FAQ
+
+**Apakah mengubah Asset Category mengubah jadwal yang sudah ada?** Tidak. Generate menyalin parameter pada saat itu.
+
+**Apakah jurnal Draft mengunci jadwal?** Tidak. Yang mengunci hanya jurnal Approved.
