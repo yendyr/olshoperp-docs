@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: accounting-asset-list
 menu_name: "Asset List"
-version: 1.2
+version: 1.3
 last_updated: 2026-12-13
 owner: QA - Cursor
 status: review
@@ -19,6 +19,7 @@ aliases: [asset list, depreciation schedule, jadwal depresiasi]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-13 | QA - Cursor | Datalist: akumulasi dan harga setelah depresiasi; kolom pergerakan stok tersembunyi. Detail: kartu rencana dari snapshot dan tiga harga. Harga stok tidak dikurangi jurnal |
 | 1.2 | 2026-12-13 | QA - Cursor | Jadwal depresiasi per item stock, Generate sekali, edit sampai jurnal Approved, cron harian 05:10 WIB |
 
 ## 1. Ringkasan
@@ -67,7 +68,26 @@ Jurnal Draft, Open, atau void tidak mengunci.
 
 ## 4. Form dan field
 
-Section **Depreciation Schedule**, di bawah Basic Information, terbuka saat halaman dibuka.
+### Datalist
+
+Setelah **Unit Price**, dua kolom info:
+
+| Kolom | Isi |
+|-------|-----|
+| Accumulated Depreciation | Jumlah nominal jurnal depresiasi Approved untuk aset itu. 0 jika belum ada |
+| Price After Depreciation | Unit Price dikurangi akumulasi itu |
+
+Unit Price tetap harga perolehan di stok. Jurnal tidak mengurangi harga itu.
+
+Default tersembunyi hanya di datalist aset: Last Move Ref, COLLI Code, Inbound, Transfer, Used, All Reserved, Availability, Unit, Purchase Inbound Date, Price in Primary Unit. Kolom itu tetap ada di Columns Show/Hide. Datalist stok lain tidak ikut berubah.
+
+### Depreciation Schedule
+
+Section di bawah Basic Information, terbuka saat halaman dibuka.
+
+Tiga harga yang sama dengan datalist tampil di atas tabel, termasuk sebelum Generate.
+
+Setelah jadwal ada, kartu rencana menampilkan metode, frekuensi, jumlah posting, salvage persen, dan hari posting dari snapshot header. Bukan dari kategori yang sedang berlaku.
 
 | Field | Wajib | Sumber | Validasi |
 |-------|-------|--------|----------|
@@ -76,7 +96,7 @@ Section **Depreciation Schedule**, di bawah Basic Information, terbuka saat hala
 | Accumulated Depreciation | Tidak diisi | Dihitung ulang saat Save | Jumlah berjalan menurut urutan tanggal |
 | Journal Entry | Tidak diisi | Cron | Tampil jika baris sudah tertaut jurnal |
 
-Jumlah baris tetap. Tidak ada tambah, hapus, atau Generate kedua.
+Jumlah baris tetap. Tidak ada tambah, hapus, atau Generate kedua. Saat masih bisa diedit, tanggal memakai pemilih tanggal dan nominal memakai input angka. Saat terkunci, keduanya teks.
 
 ## 5. How it works
 
@@ -141,4 +161,6 @@ Hari posting 30 dan tanggal masuk 31 Januari 2026: tanggal pertama menjadi 28 Fe
 
 **Q: Apakah qty stok mengalikan harga?** Tidak. Satu baris stok adalah satu aset. Harga yang dipakai adalah harga per unit.
 
-**Q: Apakah jurnal yang sudah Approved bisa diedit dari section ini?** Tidak. Seluruh section menjadi read-only.
+**Q: Apakah jurnal yang sudah Approved bisa diedit dari section ini?** Tidak. Seluruh section menjadi read-only, dan tanggal serta nominal tampil sebagai teks.
+
+**Q: Apakah harga stok berkurang?** Tidak. Yang berubah adalah akumulasi dan harga setelah depresiasi di daftar serta di section.

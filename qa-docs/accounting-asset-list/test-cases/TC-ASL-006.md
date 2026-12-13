@@ -27,14 +27,17 @@ steps:
   - "Buka /accounting/asset-list/{id} aset yang belum punya jadwal."
   - "Verifikasi section Depreciation Schedule terbuka dan tombol Generate ada."
   - "Klik Generate."
+  - "Verifikasi kartu rencana menampilkan metode, frekuensi, jumlah, salvage, dan hari posting yang sama dengan kategori saat Generate."
+  - "Verifikasi Unit Price, Accumulated Depreciation, dan Price After Depreciation. Sebelum jurnal Approved, akumulasi 0 dan harga setelah depresiasi sama dengan Unit Price."
   - "Verifikasi jumlah baris sama dengan Total Number of Depreciation kategori, dan total nominal sama dengan harga dikurangi salvage."
   - "Ubah satu nominal supaya total tidak pas, lalu coba Save."
   - "Kembalikan nominal sampai total pas, lalu Save."
   - "Verifikasi baris terurut menurut tanggal."
   - "Setelah cron atau data uji menautkan satu jurnal Approved, muat ulang detail."
-  - "Verifikasi tanggal dan nominal tidak bisa diubah, dan kode jurnal bisa dibuka."
+  - "Verifikasi tanggal dan nominal tampil sebagai teks, bukan input, dan kode jurnal bisa dibuka."
+  - "Verifikasi Unit Price di datalist tidak berkurang, Accumulated Depreciation bertambah, dan Price After Depreciation mengecil."
 expected_result: |
-  Generate sekali. Save ditolak saat total tidak pas dan diterima saat total pas. Satu jurnal Approved membuat seluruh section read-only.
+  Generate sekali dan kartu rencana memakai salinan kategori. Save ditolak saat total tidak pas dan diterima saat total pas. Satu jurnal Approved membuat section read-only berupa teks. Harga beli di stok tidak berubah.
 test_result:
   status: not_run
   environment: null

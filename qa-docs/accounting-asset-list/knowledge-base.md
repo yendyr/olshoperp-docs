@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: accounting-asset-list
 menu_name: "Asset List"
-version: 1.2
+version: 1.3
 last_updated: 2026-12-13
 owner: QA - Cursor
 status: review
@@ -47,7 +47,10 @@ flowchart TD
 - Pilih **Warehouse**, lalu **Apply**.
 - Tidak ada tombol Create.
 - **Asset Code / Trx. Date** membuka detail aset.
-- Kolom harga dan qty mengikuti stok: masuk, pindah, terpakai, tersedia, on hand.
+- Setelah **Unit Price** ada **Accumulated Depreciation** dan **Price After Depreciation**.
+- Akumulasi adalah jumlah jurnal depresiasi yang sudah Approved. Harga setelah depresiasi = Unit Price dikurangi akumulasi itu.
+- Harga perolehan di stok tidak berkurang saat jurnal terbit.
+- Secara default tersembunyi, dan bisa dinyalakan lewat **Columns Show/Hide**: Last Move Ref, COLLI Code, Inbound, Transfer, Used, All Reserved, Availability, Unit, Purchase Inbound Date, dan Price in Primary Unit.
 - **Export** bisa untuk semua data atau halaman yang sedang tampil.
 
 ## Detail aset
@@ -55,6 +58,10 @@ flowchart TD
 Bagian yang sudah ada: **Basic Information**, **Product Trx History**, **Certificate**, dan **Product Interchange**.
 
 **Depreciation Schedule** ada di bawah Basic Information dan terbuka saat halaman dibuka.
+
+Di atas tabel ada tiga harga yang sama dengan daftar: **Unit Price**, **Accumulated Depreciation**, dan **Price After Depreciation**. Harga itu tetap tampil meski jadwal belum dibuat.
+
+Setelah jadwal ada, kartu rencana menampilkan metode, frekuensi, jumlah posting, salvage, dan hari posting. Angka itu salinan dari kategori pada saat **Generate**, bukan kategori yang sedang berlaku.
 
 | Kolom | Fungsi |
 |-------|--------|
@@ -64,7 +71,7 @@ Bagian yang sudah ada: **Basic Information**, **Product Trx History**, **Certifi
 | Accumulated Depreciation | Jumlah berjalan, dihitung sistem |
 | Journal Entry | Kode jurnal, kalau sudah terbit. Klik untuk membuka jurnal |
 
-Sebelum ada jurnal Approved, tanggal dan nominal bisa diubah. Jumlah baris tidak bisa ditambah atau dihapus. Satu tombol **Save** menyimpan semua baris sekaligus.
+Sebelum ada jurnal Approved, tanggal memakai pemilih tanggal dan nominal memakai input angka. Jumlah baris tidak bisa ditambah atau dihapus. Satu tombol **Save** menyimpan semua baris sekaligus. Setelah terkunci, tanggal dan nominal menjadi teks, bukan input.
 
 ## Contoh
 
@@ -87,3 +94,5 @@ Kalau metode kategorinya Manual, Generate tetap membuat tanggalnya, tetapi semua
 **Apakah mengubah Asset Category mengubah jadwal yang sudah ada?** Tidak. Generate menyalin parameter pada saat itu.
 
 **Apakah jurnal Draft mengunci jadwal?** Tidak. Yang mengunci hanya jurnal Approved.
+
+**Apakah harga di daftar turun setelah jurnal terbit?** Tidak. Yang bertambah adalah akumulasi. Harga setelah depresiasi yang mengecil.

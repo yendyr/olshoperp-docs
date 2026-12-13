@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: accounting-asset-list
 menu_name: "Asset List"
-version: 1.0
+version: 1.1
 last_updated: 2026-12-13
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.2
+source_version: 1.3
 owner: QA - Cursor
 status: review
 ---
@@ -21,8 +21,9 @@ Asset List adalah daftar aset tetap perusahaan. Dari sini kamu membuka satu aset
 1. Pilih gudang dan terapkan filter.
 2. Buka detail aset.
 3. Buat jadwal sekali.
-4. Periksa tanggal dan nominal, lalu simpan.
-5. Sistem menerbitkan jurnalnya sendiri saat tanggalnya tiba.
+4. Baca rencana yang tersalin dari kategori, lalu periksa tanggal dan nominal.
+5. Simpan jika totalnya tepat.
+6. Sistem menerbitkan jurnalnya sendiri saat tanggalnya tiba. Harga beli di daftar tidak berkurang.
 
 | Langkah | Yang terjadi |
 |---------|----------------|
@@ -41,7 +42,7 @@ Asset List adalah daftar aset tetap perusahaan. Dari sini kamu membuka satu aset
 
 ## 4. Setelah Selesai
 
-Jadwal tersimpan di aset itu. Saat tanggal sebuah baris tiba, sistem membuat jurnal yang sudah Approved. Setelah jurnal pertama Approved, jadwal tidak bisa diubah lagi. Baris berikutnya tetap diterbitkan.
+Jadwal tersimpan di aset itu. Saat tanggal sebuah baris tiba, sistem membuat jurnal yang sudah Approved. Harga beli tetap. Yang bertambah adalah akumulasi, dan harga setelah depresiasi mengecil. Setelah jurnal pertama Approved, jadwal tidak bisa diubah lagi dan tanggal serta nominal menjadi teks. Baris berikutnya tetap diterbitkan.
 
 ## 5. Yang Perlu Diperhatikan
 
@@ -49,7 +50,9 @@ Kalau kamu menyimpan nominal yang jumlahnya tidak sama dengan nilai yang boleh d
 
 Kalau metode kategorinya manual, jadwal awal semua nominalnya nol. Kamu harus mengisi sampai totalnya pas sebelum simpan diterima.
 
-Mengubah kategori setelah jadwal dibuat tidak mengubah jadwal yang sudah ada.
+Mengubah kategori setelah jadwal dibuat tidak mengubah jadwal dan tidak mengubah kartu rencana di detail. Kartu itu memakai salinan saat Generate.
+
+Di daftar, kolom pergerakan stok dan harga dalam satuan utama tersembunyi. Nyalakan lewat Columns Show/Hide jika perlu, atau Reset to Default jika tampilan lama masih muncul.
 
 Contoh: harga 48.000, sisa nilai 5%, 60 kali setiap bulan, mulai 1 Februari 2026. Setiap baris 760. Di akhir, akumulasi 45.600.
 
@@ -58,10 +61,11 @@ Contoh: harga 48.000, sisa nilai 5%, 60 kali setiap bulan, mulai 1 Februari 2026
 1. Buka **FA → Asset → Asset List**.
 2. Pilih **Warehouse**, lalu **Apply**.
 3. Klik kode aset untuk membuka detail.
-4. Di **Depreciation Schedule**, klik **Generate** jika jadwal belum ada.
-5. Ubah tanggal atau nominal bila perlu.
-6. Pastikan total di layar sama dengan target, lalu klik **Save**.
-7. Setelah jurnal terbit, kode jurnalnya bisa diklik untuk membuka jurnal.
+4. Lihat **Unit Price**, **Accumulated Depreciation**, dan **Price After Depreciation**.
+5. Di **Depreciation Schedule**, klik **Generate** jika jadwal belum ada.
+6. Baca kartu rencana, lalu ubah tanggal atau nominal bila perlu.
+7. Pastikan total di layar sama dengan target, lalu klik **Save**.
+8. Setelah jurnal terbit, tanggal dan nominal menjadi teks, dan kode jurnalnya bisa diklik.
 
 ## 7. Tips & Hal yang Sering Bikin Bingung
 

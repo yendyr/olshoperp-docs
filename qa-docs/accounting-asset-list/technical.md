@@ -2,7 +2,7 @@
 doc_type: technical
 menu: accounting-asset-list
 menu_name: "Asset List"
-version: 1.2
+version: 1.3
 last_updated: 2026-12-13
 owner: QA - Cursor
 status: review
@@ -22,7 +22,9 @@ status: review
 | Jadwal cron | `app/Console/Kernel.php` command `accounting:post-asset-depreciation` |
 | Model | `Modules/Accounting/Entities/AssetDepreciationSchedule.php` dan `AssetDepreciationScheduleLine.php` |
 | Migrasi | `Modules/Accounting/Database/Migrations/2026_12_13_000000_create_asset_depreciation_schedules_tables.php` |
-| FE | `olshoperp-frontend/src/pages/Accounting/Asset/AssetList/Detail.vue` dan `DepreciationSchedule.vue` |
+| FE detail | `olshoperp-frontend/src/pages/Accounting/Asset/AssetList/Detail.vue` dan `DepreciationSchedule.vue` |
+| FE datalist | `olshoperp-frontend/src/components/project/DataTables/StockMonitoringTable.vue` saat `is_asset` |
+| Angka daftar | `app/Helpers/SupplyChain/ItemStockChecker.php` subquery `accumulated_depreciation` |
 | Tes | `tests/Unit/Modules/Accounting/DepreciationScheduleCalculatorTest.php`, `tests/Unit/Modules/Accounting/AssetDepreciationDueRowTest.php`, `tests/Feature/Accounting/AssetDepreciationScheduleServiceTest.php` |
 
 Datalist tetap `AssetListController` ke Stock Monitoring dengan `is_asset=true`.
@@ -37,7 +39,7 @@ Middleware `auth:sanctum` + `auth_verified`, prefix `api/accounting`.
 | POST | `asset-list/{item_stock}/depreciation-schedule/generate` | update Asset List |
 | PUT | `asset-list/{item_stock}/depreciation-schedule` | update Asset List |
 
-Body PUT: `lines[]` dengan `id`, `schedule_date` (`Y-m-d`), `depreciation_amount`. Envelope sukses: `data.schedule`. `schedule` null jika belum ada jadwal. Tiap baris membawa `journal_id` dan `journal_code`.
+Body PUT: `lines[]` dengan `id`, `schedule_date` (`Y-m-d`), `depreciation_amount`. GET mengembalikan `data.schedule` dan `data.prices`. `schedule` null jika belum ada jadwal. `schedule.plan` adalah snapshot header: metode, frekuensi, jumlah, salvage persen, hari posting, gross, salvage, dan nilai yang boleh disusutkan. `prices` selalu ada: `unit_price` dari `each_price_before_vat`, `accumulated_depreciation` jumlah baris yang jurnalnya Approved, `price_after_depreciation` selisih keduanya. Tiap baris membawa `journal_id` dan `journal_code`.
 
 ## Database
 
@@ -73,6 +75,8 @@ sequenceDiagram
 - `is_locked` benar hanya jika ada `journal_id` yang menunjuk jurnal tidak terhapus dengan `transaction_status_id` Approved (5).
 - Jurnal cron: debit `product_coa_name('Depreciation')`, kredit `product_coa_name('Depreciation Accumulation')`, nilai sama, `exchange_rate` 1, mata uang primer company.
 - `journal_id` ditulis hanya setelah status jurnal Approved.
+- `each_price_before_vat` tidak dikurangi saat jurnal terbit.
+- Akumulasi di datalist dan di `prices` adalah SUM `depreciation_amount` baris yang jurnalnya Approved dan tidak terhapus.
 
 ## Validasi yang diuji
 
@@ -90,7 +94,9 @@ Approval jurnal tidak memanggil `JournalController::approve` karena aksi itu but
 
 ## Frontend
 
-`DepreciationSchedule.vue` memuat GET saat mount. Save dimatikan sampai jumlah sen di layar sama dengan target. Jurnal ditautkan ke `/accounting/journal/edit/{id}`.
+`DepreciationSchedule.vue` memuat GET saat mount. Kartu rencana memakai `schedule.plan`. Tiga harga memakai `prices`. Saat `can_edit`, tanggal adalah `VueDatePicker` (`dd-MM-yyyy`, model `yyyy-MM-dd`) dan nominal adalah `FormInput` `formatNumber`. Saat terkunci, keduanya teks. Save dimatikan sampai jumlah sen di layar sama dengan target. Jurnal ditautkan ke `/accounting/journal/edit/{id}`.
+
+Datalist aset menyembunyikan kolom pergerakan stok dan Price in Primary Unit lewat `visible: is_asset !== true`. Accumulated Depreciation dan Price After Depreciation hanya ditambahkan jika `is_asset`. State kolom di browser tetap dipakai sampai Reset to Default.
 
 ## Known issues
 
