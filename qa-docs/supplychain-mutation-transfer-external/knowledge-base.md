@@ -2,9 +2,9 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.1
-last_updated: 2026-11-20
-owner: QA - Yemima
+version: 2.2
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 audience: operator
 ---
@@ -109,6 +109,9 @@ A: Tidak ada Void. Lanjut sampai Delivered di Transfer Inbound.
 
 **Q: Show Virtual?**  
 A: Tidak dipakai di produksi TF Ext. Dokumen In Transit disembunyikan otomatis.
+
+**Q: Bagaimana jika memindahkan aset tetap (Fix Asset) antar gudang/gedung?**  
+A: Jika aset sudah memakai nomor seri (`1 unit = 1 kode stok`), memindahkan seluruh 1 unit itu sampai diterima di **Transfer Inbound** tetap mempertahankan kode stok dan jadwal depresiasinya di **Asset List**.
 
 **Q: Colli?**  
 A: Belum untuk produksi. Route BETA Colli hanya experimental dan **belum siap end user** — konsep Colli TF External belum dideskripsikan final / belum diputus C-level ([ETM-15919](https://erpintegration.atlassian.net/browse/ETM-15919); banyak GAP). Pakai route produksi tanpa Colli.

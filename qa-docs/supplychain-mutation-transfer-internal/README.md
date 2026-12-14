@@ -16,19 +16,20 @@
 | Legacy (end-user) | `/supplychain/mutation-transfer-internal` |
 | BETA Colli v2 | `/supplychain/new-mutation-transfer-internal` — **not ready for EU** (konsep belum diputus C-level) |
 
-**Layer version:** requirement/KB/technical **2.1** · **Last updated:** 2026-11-20  
+**Layer version:** requirement/KB/technical **2.2** · **User-guide:** 1.1 (`source_version` 2.2) · **Last updated:** 2026-12-14  
 **SOT:** [_meta/sot/supplychain-mutation-transfer-internal-source-of-truth.md](../_meta/sot/supplychain-mutation-transfer-internal-source-of-truth.md) v1.0  
 **Feature Map:** [feature-map.md](./feature-map.md) (tab MenuDoc) · **Shared:** [_meta/shared-capabilities/](../_meta/shared-capabilities/)
 
 **Help Center overview:** [ID](../_meta/docs-hub/menus/supplychain-mutation-transfer-internal/overview.id.md) · [EN](../_meta/docs-hub/menus/supplychain-mutation-transfer-internal/overview.en.md) (`authored` ID + derived EN, review)
 
-**Relasi:** [Failed Ship](../supplychain-failed-ship/README.md) · [Assembly](../supplychain-assembly/README.md) · [New Purchase Inbound Colli v2](../supplychain-new-purchase-inbound/README.md)  
+**Relasi:** [Failed Ship](../supplychain-failed-ship/README.md) · [Assembly](../supplychain-assembly/README.md) · [New Purchase Inbound Colli v2](../supplychain-new-purchase-inbound/README.md) · [Asset List](../accounting-asset-list/README.md)  
 **Colli pending:** [ETM-15915](https://erpintegration.atlassian.net/browse/ETM-15915)
 
 ## Changelog
 
 | Date | Changes |
 |------|---------|
+| 2026-12-14 15:45 | Asset E2E: transfer penuh `Fix Asset` (`qty = 1` ber-serial) menjaga 1 `stock_id` & jadwal depresiasi di Asset List; transfer parsial `qty > 1` memicu baris stok baru tanpa jadwal ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) [yemimadocs] |
 | 2026-11-20 15:33 | Callout Colli BETA **not ready for EU** — belum putusan C-level ([ETM-15915](https://erpintegration.atlassian.net/browse/ETM-15915)) [yemimadocs] |
 | 2026-09-01 12:28 | Help Center Transfer Internal EN translation ditambahkan (derived dari overview ID) |
 | 2026-09-01 11:58 | Help Center Transfer Internal versi Indonesia dari konten user — Legacy vs BETA Colli, FIFO, Virtual WH, troubleshooting |

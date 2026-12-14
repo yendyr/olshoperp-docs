@@ -2,11 +2,11 @@
 doc_type: user-guide
 menu: supplychain-new-purchase-inbound
 menu_name: "BETA - New Purchase Inbound"
-version: 1.4
-last_updated: 2026-09-02
+version: 1.5
+last_updated: 2026-12-14
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.5
-owner: QA - Yemima
+source_version: 2.6
+owner: QA - Hazel (yemimadocs)
 status: review
 ---
 
@@ -187,7 +187,7 @@ Jika colli **baru** belum pernah Approve, hapus semua inbound draft yang memakai
 - **Existing colli kosong?** Cek gudang tujuan (harus sama persis).
 - **Colli hilang setelah hapus draft?** Belum Approve + tidak dipakai inbound lain — normal.
 - **[Service](#sf-lingo:SF-INB-03)** = tidak ada Stock ID; jurnal biaya operasional.
-- **[Fix Asset](#sf-lingo:SF-INB-03)** = ada Stock ID; jurnal Debit Assets.
+- **[Fix Asset](#sf-lingo:SF-INB-03)** = ada Stock ID, jurnal Debit Assets, dan datanya otomatis masuk ke **Asset List** untuk jadwal depresiasi; aktifkan **Serial Number** supaya tiap unit masuk terpisah (`1 pcs = 1 stok`, maks 50 sekaligus).
 - **Void tidak jalan?** Known issue — hubungi admin/dev.
 - **Import:** PO harus approved, SKU di PO, qty ≤ sisa; kolom Colli = numbering / kode existing / kosong.
 
@@ -202,8 +202,8 @@ Jika colli **baru** belum pernah Approve, hapus semua inbound draft yang memakai
 | [requirement.md](./requirement.md) | Aturan bisnis, validasi, gap |
 | [technical.md](./technical.md) | API, Colli v2 FK, jurnal teknis |
 
-**Menu terkait:** Purchase Order · Purchase Invoice · Purchase Inbound (legacy) · Colli Type · Other Inbound
+**Menu terkait:** Purchase Order · Purchase Invoice · Purchase Inbound (legacy) · Colli Type · Other Inbound · [Asset List](../accounting-asset-list/user-guide.md)
 
 ---
 
-*Derivatif dari requirement / knowledge-base / technical v2.4 — tanpa menambah fakta baru di luar sumber. Feature Map v1.1 ditautkan untuk Lingo.*
+*Derivatif dari requirement / knowledge-base / technical v2.6 — tanpa menambah fakta baru di luar sumber. Feature Map v1.1 ditautkan untuk Lingo.*

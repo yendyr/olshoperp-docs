@@ -2,9 +2,9 @@
 doc_type: requirement
 menu: system-product
 menu_name: "System Product"
-version: 2.12
-last_updated: 2026-11-23
-owner: QA - Yemima
+version: 2.13
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [product bundle tax, bundle parent tax hide, bundle pricing proportion, Price Before VAT bundle, coefficient tax bundle, Import Product Images, Google Drive product image, Product Image Sync, product_sync_url, Sync Product Images, Master Variant Default, Set as Default System Product, SKU-(PARENT), leftover variant, Status Restock, Unable to delete Product already has existing relations, Update Variant Product, -DUPLICATE, Add New Variant, delete variant type]
 ---
@@ -21,6 +21,7 @@ aliases: [product bundle tax, bundle parent tax hide, bundle pricing proportion,
 
 **PM sources:** User requirement (chat) · D&W artifact v1.0 (7 Mei 2026)
 
+> **Changelog 2.13 (2026-12-14 15:45 WIB):** §8 & §10.1 TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344) — saat `Product COA Group` bertipe `Fix Asset`, **Serial Number** wajib auto-centang ON dengan confirmation popup dan ditolak jika di-uncheck saat simpan (`GAP-SP-20` In Progress); catat binding `asset_category_id`.  
 > **Changelog 2.12 (2026-11-23 14:20 WIB):** §5.4a TO-BE [ETM-17636](https://erpintegration.atlassian.net/browse/ETM-17636) — picking/transaksi = Unit Default unit line (bukan Trx Default); push/pull = Platform Default; Pricelist = Unit Default primary; GAP-SP-19 Open.  
 > **Changelog 2.11 (2026-11-12 14:10 WIB):** §6.3.2 gate leftover — **tambah saja**; hapus tipe = flow delete (bukan regenerate); ganti in-place = tolak + Add-only; larangan `-DUPLICATE` ([ETM-17304](https://erpintegration.atlassian.net/browse/ETM-17304), [ETM-17377](https://erpintegration.atlassian.net/browse/ETM-17377)).  
 > **Changelog 2.10 (2026-11-09 10:52 WIB):** Tutup GAP-SP-02/05/07 (by design / soft rule); GAP-SP-08 clarify parent variant `-` vs **Bundle tetap angka** + card [ETM-17231](https://erpintegration.atlassian.net/browse/ETM-17231); foto UI teks = recommendation only.  
@@ -36,6 +37,7 @@ aliases: [product bundle tax, bundle parent tax hide, bundle pricing proportion,
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.13 | 2026-12-14 15:45 WIB | QA - Hazel (yemimadocs) | §8 / §10.1 TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344): wajib auto-centang & kunci Serial Number untuk PCG `Fix Asset` (`GAP-SP-20`); relasi `asset_category_id` ke Asset Category & Asset List |
 | 2.12 | 2026-11-23 14:20 WIB | QA - Yemima | §5.4a TO-BE ETM-17636: transaksi+picking = Unit Default unit line; push/pull = Platform Default; Pricelist = Unit Default primary; Trx & Report Default belum di-wire consumer v1; absolute + fallback; variant parent — GAP-SP-19 Open |
 | 2.11 | 2026-11-12 14:10 WIB | QA - Yemima | Gate leftover **add-only**; hapus tipe = delete flow (no regenerate / no `-DUPLICATE`); ganti in-place tolak + Add-only — [ETM-17304](https://erpintegration.atlassian.net/browse/ETM-17304) / [ETM-17377](https://erpintegration.atlassian.net/browse/ETM-17377) |
 | 2.10 | 2026-11-09 10:52 WIB | QA - Yemima | Close SP-02/05/07; SP-08 parent variant vs Bundle + [ETM-17231](https://erpintegration.atlassian.net/browse/ETM-17231); foto recommendation-only copy |
@@ -473,7 +475,7 @@ Import **tidak** dikembangkan untuk leftover. Jika child berelasi dan tipe/group
 | Feature | Behavior |
 |---------|----------|
 | Expired date | Checkbox + warning days |
-| Serial number | Checkbox; auto SN = SKU + sequential |
+| Serial number | Checkbox; auto SN = SKU + sequential. **TO-BE ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)):** jika `Product COA Group` bertipe `Fix Asset`, wajib auto-centang `ON` + muncul confirmation popup (`Fixed Asset SKUs require Serial Number tracking. Clicking Save will be rejected.`); jika di-uncheck saat PCG masih `Fix Asset`, simpan ditolak dengan notifikasi (`The Serial Number feature cannot be unchecked while Product COA Group is set to Fix Asset.`) |
 | Batch number | Checkbox |
 | Min stock qty | Global, base unit |
 | Product warning | Red availability di SCM reports |
@@ -495,9 +497,9 @@ Import **tidak** dikembangkan untuk leftover. Jika child berelasi dan tipe/group
 
 ## 10. Accounting & Tax
 
-### 10.1 Product COA Group binding
+### 10.1 Product COA Group & Asset Category binding
 
-Accordion COA Binding maps `ProductCoaGroup` details ke transaction COA lists per tipe transaksi.
+Accordion COA Binding maps `ProductCoaGroup` details ke transaction COA lists per tipe transaksi. Untuk SKU bertipe `Fix Asset`, produk juga menunjuk `Asset Category` (`asset_category_id`) sebagai sumber parameter jadwal depresiasi di Asset List dan (TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) wajib mengaktifkan `Serial Number` di §8.
 
 ### 10.2 Tax hierarchy (runtime di transaksi)
 
@@ -874,6 +876,7 @@ PO/PR Without PR: System Product **active**, Single/Variant child, punya COA gro
 | **GAP-SP-09** | All D&W table + summary | Artifact AC3–AC4 di main form | Hanya modal Edit Unit per primary/alternate | **Partial — Open** (ditunda) |
 | **GAP-SP-19** | Consumer 3 default D&W | Push/pull = Platform Default; line trx + picking = Unit Default unit line; Pricelist = Unit Default primary; Trx & Report Default belum di-wire v1 — [§5.4a](#54a-consumer-3-default-dw-to-be--etm-17636--gap-sp-19) · [ETM-17636](https://erpintegration.atlassian.net/browse/ETM-17636) | Masih `first()` / `is_primary` | **Open (TO-BE)** |
 | **GAP-SP-18** | Expand leftover (UI) + gate add-only | Expand + child berelasi → confirm leftover → simpan (ETM-15495). Gate §6.3.2a: leftover **tambah saja**; hapus tipe = delete flow; ganti in-place tolak | Path leftover residual `Unable to delete…` ([ETM-17215](https://erpintegration.atlassian.net/browse/ETM-17215)); hapus tipe → `-DUPLICATE` ([ETM-17304](https://erpintegration.atlassian.net/browse/ETM-17304)); in-place → Add-only ([ETM-17377](https://erpintegration.atlassian.net/browse/ETM-17377)) | **Partial — Open residual** |
+| **GAP-SP-20** | Fix Asset wajib Serial Number | PCG tipe `Fix Asset` auto-centang & mengunci `Serial Number` + blok Save jika di-uncheck — §8 · [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344) | `with_default_sn` opsional bebas di-uncheck | **In Progress ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344))** |
 
 ### 19.2 Tabel — Closed / OK (audit 2026-11-09)
 
@@ -968,4 +971,6 @@ Artifact (7 Mei 2026) mensyaratkan tiga section: Unit Configuration ✅, **D&W D
 | Bill of Material | [../bill-of-material/requirement.md](../bill-of-material/requirement.md) |
 | Random SKU | [../random-sku/requirement.md](../random-sku/requirement.md) |
 | Benchmark COGS | [../accounting-product-benchmark-price/requirement.md](../accounting-product-benchmark-price/requirement.md) |
+| Asset Category | [../accounting-asset-category/requirement.md](../accounting-asset-category/requirement.md) — sumber parameter depresiasi `Fix Asset` |
+| Asset List | [../accounting-asset-list/requirement.md](../accounting-asset-list/requirement.md) — jadwal depresiasi per unit aset ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344) / [ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349)) |
 | Stock Remapping | [../accounting-stock-remapping/requirement.md](../accounting-stock-remapping/requirement.md) — remap variant 1 parent (FA) |

@@ -3,13 +3,13 @@ doc_type: docs-hub-menu-overview
 menu_slug: accounting-asset-list
 menu_name: Asset List
 lang: en
-version: 1.1
-last_updated: 2026-12-13
+version: 1.2
+last_updated: 2026-12-14
 status: review
 audience: help-center
 source_type: derived
 source_ref: null
-notes: Derived from qa-docs accounting-asset-list 1.3.
+notes: Derived from qa-docs accounting-asset-list 1.4.
 ---
 
 ### Asset List
@@ -31,7 +31,9 @@ Price 48,000, 5% salvage, 60 monthly rows, starting 1 February 2026. Each row is
 
 ### Keep in mind
 
+- **Fix Asset** products require **Serial Number** tracking so every unit enters as a single asset and stays intact when transferred.
 - Generate runs once.
 - A draft journal does not lock the schedule.
+- Auto-journals cannot post if the accounting period is closed, the schedule date is more than 6 months old, or depreciation accounts in Product COA Group are missing.
 - Editing the asset category after Generate does not change the schedule or the plan card.
 - The stock purchase price does not fall when a journal posts.

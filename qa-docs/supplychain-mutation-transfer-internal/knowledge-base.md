@@ -2,9 +2,9 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-transfer-internal
 menu_name: "Transfer Internal"
-version: 2.1
-last_updated: 2026-11-20
-owner: QA - Yemima
+version: 2.2
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 audience: operator
 ---
@@ -100,6 +100,9 @@ A: Tidak — kosong = barang loose.
 
 **Q: Beda dengan Manual Picking List?**  
 A: PL prefix `PL-*`, auto approve saat Complete Picking — bukan TFI manual. Lihat [requirement § Relasi MPL](./requirement.md).
+
+**Q: Bagaimana jika memindahkan barang aset tetap (Fix Asset)?**  
+A: Jika aset sudah memakai nomor seri (`1 unit = 1 kode stok`), memindahkan seluruh 1 unit itu tetap mempertahankan kode stok dan jadwal depresiasinya di **Asset List**. Pastikan aset sudah ber-serial sejak masuk agar stok tidak terpecah menjadi baris aset baru saat pindah rak.
 
 **Q: Kapan colli muncul di menu Multisku Colli?**  
 A: Setelah transaksi (inbound atau TF) yang membuat colli di-**Approve**.

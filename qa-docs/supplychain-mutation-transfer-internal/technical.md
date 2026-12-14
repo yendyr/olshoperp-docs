@@ -2,9 +2,9 @@
 doc_type: technical
 menu: supplychain-mutation-transfer-internal
 menu_name: "Transfer Internal"
-version: 2.1
-last_updated: 2026-11-20
-owner: QA - Yemima
+version: 2.2
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 related_docs:
   - ./knowledge-base.md
@@ -111,6 +111,8 @@ Detail nested routes: `Modules/SupplyChain/Routes/api.php`.
 ### Item Stock `scm_item_stocks`
 
 `multisku_colli_id` — colli-bound stock excluded from loose FIFO.
+
+**Fix Asset (`is_fix_asset = 1`):** `ItemStockMutation::fullTransferItemStock` (`qty = 1` saat `with_default_sn = 1`) meng-update `item_stock.warehouse_id` & lokasi di baris yang sama sehingga `AssetDepreciationSchedule.item_stock_id` tetap utuh; `partialTransferItemStock` membuat row `ItemStock` baru tanpa jadwal depresiasi (dimitigasi di hulu via [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)).
 
 ## 6. Colli v2 — Implementation Notes
 

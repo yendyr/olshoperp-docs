@@ -2,9 +2,9 @@
 doc_type: technical
 menu: accounting-asset-list
 menu_name: "Asset List"
-version: 1.3
-last_updated: 2026-12-13
-owner: QA - Cursor
+version: 1.4
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 ---
 
@@ -98,6 +98,11 @@ Approval jurnal tidak memanggil `JournalController::approve` karena aksi itu but
 
 Datalist aset menyembunyikan kolom pergerakan stok dan Price in Primary Unit lewat `visible: is_asset !== true`. Accumulated Depreciation dan Price After Depreciation hanya ditambahkan jika `is_asset`. State kolom di browser tetap dipakai sampai Reset to Default.
 
+**Technical notes & TO-BE gaps (2026-12-14):**
+- **GAP-ASL-02 ([ETM-18342](https://erpintegration.atlassian.net/browse/ETM-18342)):** `StockMonitoringTable.vue` memakai `data: "detailed_item_location"` untuk kolom Location (sedangkan `ItemStockChecker.php` menyiapkan `location_formatted`), menyebabkan nilai `NULL` tampil di datalist Asset List.
+- **GAP-ASL-06 ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)):** di `ItemStockMutation::fullTransferItemStock` vs `partialTransferItemStock` dan `TransferExternalApproveService`, transfer penuh (`qty = 1` per `item_stock` saat `with_default_sn = 1`) memindahkan `item_stock.id` yang sama sehingga `AssetDepreciationSchedule.item_stock_id` tetap utuh; transfer parsial membuat baris `ItemStock` baru tanpa jadwal.
+- **TO-BE ([ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349)):** revamp detail aset memisahkan panel `Asset Category` (`captured_at` / `Capture Date dd-mm-yyyy hh:mm`) dan panel `Product COA Group` (read-only list akun); `Generate Depreciation Plan` mengembalikan preview + hasil pre-check `validate_fiscal_period(..., true)`, batas 6 bulan, dan cek `product_coa_name('Depreciation')` / `'Depreciation Accumulation'`; `Save Plan` disabled bila ada baris `Cannot Post`; kolom `Status` (text-only), `Journal Entry` (2-baris `transaction_date` + kode klikable), dan `Notes` dipisah.
+
 ## Known issues
 
-GAP-ASL-01: akun Profit on Asset Disposal belum dipakai poster ini.
+Refer [requirement §8](./requirement.md#8-gap): `GAP-ASL-01` .. `GAP-ASL-06` ([ETM-18342](https://erpintegration.atlassian.net/browse/ETM-18342), [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344), [ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349)).

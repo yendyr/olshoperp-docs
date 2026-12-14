@@ -2,11 +2,11 @@
 doc_type: user-guide
 menu: system-product
 menu_name: "System Product"
-version: 1.8
-last_updated: 2026-11-12
+version: 1.9
+last_updated: 2026-12-14
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.11
-owner: QA - Yemima
+source_version: 2.13
+owner: QA - Hazel (yemimadocs)
 status: review
 ---
 
@@ -97,6 +97,7 @@ Setelah SKU tersimpan:
 - **Tambah tipe** → pakai **+ Add New Variant** (leftover). **Jangan** ganti tipe di dropdown baris yang sudah tersimpan, dan **jangan** hapus tipe dengan harapan sistem “regenerate” SKU. Hapus tipe mengikuti aturan hapus varian: child yang masih dipakai transaksi tidak boleh hilang / berubah jadi SKU `-DUPLICATE` (ETM-17304 / ETM-17377).
 - Ukuran foto **300×300** di petunjuk form = **rekomendasi** saja (bukan penolakan otomatis).
 - Brand bersifat opsional; tidak ada isi otomatis dari Shopee.
+- Kalau produk memakai **Product COA Group** bertipe **Fix Asset**, kamu wajib mengaktifkan **Serial Number** (pada pembaruan berikutnya otomatis dicentang dan tidak bisa dimatikan saat disimpan) serta memilih **Asset Category** supaya tiap unit aset masuk gudang sebagai 1 kode stok tersendiri untuk jadwal penyusutan di Asset List.
 
 ---
 
@@ -123,8 +124,8 @@ Setelah SKU tersimpan:
 
 ### Langkah 4 — Inventori, pajak, simpan
 
-1. Isi flag inventori (expired/serial/batch, min-max) bila relevan.
-2. Cek Accounting & Tax (hidden bila bundle).
+1. Isi flag inventori (expired/serial/batch, min-max) bila relevan. Khusus produk bertipe **Fix Asset**, pastikan **Serial Number** aktif (pada pembaruan berikutnya otomatis dikunci aktif oleh sistem).
+2. Cek Accounting & Tax (hidden bila bundle) serta pilih **Asset Category** jika produk adalah aset tetap.
 3. Simpan; verifikasi di datalist.
 
 ### Langkah 5 — Sync Product Images (opsional, AS-IS)
@@ -168,4 +169,4 @@ Gambar hasil sync ditandai di backend sebagai sync otomatis; foto yang pernah di
 
 ---
 
-*Derivatif dari requirement / knowledge-base / technical v2.2.*
+*Derivatif dari requirement / knowledge-base / technical v2.13.*

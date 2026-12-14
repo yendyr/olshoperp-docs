@@ -2,9 +2,9 @@
 doc_type: knowledge-base
 menu: supplychain-new-purchase-inbound
 menu_name: "BETA - New Purchase Inbound"
-version: 2.5
-last_updated: 2026-09-02
-owner: QA - Yemima
+version: 2.6
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [GRN, goods receipt, purchase inbound, barang masuk, COLLI, colli v2, receiving]
 ---
@@ -129,7 +129,7 @@ Aturan: PO approved, SKU ada di PO, qty ≤ sisa, supplier cocok. Template lama 
 | Serial | 1 baris per 1 pcs; max 50 sekaligus |
 | Pajak | **Tidak** di GRN — di Purchase Invoice |
 | **Service** | **Tidak** generate Stock ID — jurnal biaya operasional |
-| **Fix Asset** | Stock ID + jurnal Debit **Assets** |
+| **Fix Asset** | Stock ID (wajib 1 pcs per baris lewat Serial Number pada pembaruan berikutnya) + jurnal Debit **Assets**, lalu tampil di Asset List |
 | **Barang biasa** | Stock ID + jurnal Debit **Inventory** |
 
 ---
@@ -179,7 +179,7 @@ A: Tidak. PPN di **Purchase Invoice**.
 A: **Tidak.** Jasa tidak generate stok; jurnal biaya operasional + Unbilled Goods.
 
 **Q: SKU Fix Asset?**  
-A: Tetap ada Stock ID; jurnal Debit **Assets** (bukan Inventory).
+A: Tetap ada Stock ID (masuk ke menu **Asset List** untuk jadwal penyusutan) dan jurnal Debit **Assets** (bukan Inventory). Agar tiap unit punya kode stok sendiri, aktifkan **Serial Number** (1 baris = 1 pcs; maks 50 sekaligus), dan inbound aset tetap dilakukan lewat PO (bukan inbound non-PO langsung).
 
 **Q: Random SKU bisa inbound?**  
 A: Tidak.

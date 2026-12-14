@@ -2,9 +2,9 @@
 doc_type: requirement
 menu: supplychain-new-purchase-inbound
 menu_name: "BETA - New Purchase Inbound"
-version: 2.5
-last_updated: 2026-09-02
-owner: QA - Yemima
+version: 2.6
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [GRN requirement, purchase inbound docs, goods receipt, COLLI, colli v2]
 ---
@@ -36,6 +36,7 @@ aliases: [GRN requirement, purchase inbound docs, goods receipt, COLLI, colli v2
 | 2.3 | 2026-07-23 | QA - Yemima | Cross-ref Rounding SoT PO: basis harga GRN = `each_price_before_vat`; VAT hanya di PI |
 | 2.4 | 2026-08-14 | QA - Yemima | Colli v2 (wadah multi-SKU) parity BETA + legacy; takedown Colli ID v1 UX; Gap GAP-CIV2-01..09 |
 | 2.5 | 2026-09-02 | QA - Yemima | Supplier display **code-only** (UI/export; print name exception) — CR ETM-15721 / wiring ETM-15715 |
+| 2.6 | 2026-12-14 | QA - Hazel (yemimadocs) | §11.1.2 / §17 Asset E2E: Stock ID `Fix Asset` masuk **Asset List** (`initial_inbound_mutation_date` + `each_price_before_vat`); wajib Serial Number (`qty = 1` per Stock ID, TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)); direct non-PO mengecualikan `Fix Asset` |
 
 ---
 
@@ -410,7 +411,8 @@ SKU dengan Product COA Group type **`Fix Asset`** tetap **generate Stock ID** se
 
 | Aspek | AS-IS |
 |-------|-------|
-| **Stock ID** | ✅ Dibuat — flag `is_fix_asset` pada `ItemStock` |
+| **Stock ID** | ✅ Dibuat — flag `is_fix_asset` pada `ItemStock`; otomatis tampil di [Asset List](../accounting-asset-list/requirement.md) dengan modal perolehan dari `each_price_before_vat` & `initial_inbound_mutation_date` |
+| **Serial / Qty = 1 (TO-BE)** | [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344): di System Product, PCG `Fix Asset` mewajibkan Serial Number ON sehingga inbound selalu menghasilkan 1 `ItemStock` ber-qty `1` per unit (maks 50 serial per aksi; non-PO direct inbound mengecualikan `Fix Asset`) |
 | **Colli v2** | Wadah multi-SKU; bukan N Stock ID per koli. AS-IS v1 middle masih berlaku sampai takedown |
 | **Validasi approve** | `"Please Configure \"Asset COA\" for this Product: {sku}"` jika Assets COA kosong |
 
@@ -568,7 +570,8 @@ Full spec: [Purchase Invoice requirement](../accounting-supplier-invoice/require
 
 | Menu | Relasi |
 |------|--------|
-| [System Product](../system-product/requirement.md) | Batch/serial/expired flags |
+| [System Product](../system-product/requirement.md) | Batch/serial/expired flags + wajib serial `Fix Asset` ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) |
+| [Asset List](../accounting-asset-list/requirement.md) | Downstream `is_fix_asset` `ItemStock` untuk jadwal depresiasi |
 | [Master Unit](../supplychain-unit/requirement.md) | Unit conversion |
 | [Colli Type](../supplychain-colli-type/requirement.md) | Jenis wadah New Colli |
 | Multisku Colli | List colli code (lifecycle QA; GAP-CIV2-06) |

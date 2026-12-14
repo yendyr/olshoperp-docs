@@ -3,13 +3,13 @@ doc_type: docs-hub-menu-overview
 menu_slug: accounting-asset-list
 menu_name: Asset List
 lang: id
-version: 1.1
-last_updated: 2026-12-13
+version: 1.2
+last_updated: 2026-12-14
 status: review
 audience: help-center
 source_type: derived
 source_ref: null
-notes: Disusun dari qa-docs accounting-asset-list 1.3.
+notes: Disusun dari qa-docs accounting-asset-list 1.4.
 ---
 
 ### Asset List
@@ -31,7 +31,9 @@ Harga 48.000, sisa nilai 5%, 60 kali setiap bulan, mulai 1 Februari 2026. Setiap
 
 ### Yang perlu diingat
 
+- Produk bertipe **Fix Asset** wajib mengaktifkan **Serial Number** agar 1 unit barang tercatat sebagai 1 aset tersendiri dan tetap utuh saat pindah gudang.
 - Generate hanya sekali.
 - Jurnal Draft tidak mengunci jadwal.
+- Jurnal tidak bisa terbit otomatis bila periode akuntansi tutup, tanggal lewat lebih dari 6 bulan, atau akun depresiasi di Product COA Group kosong.
 - Mengubah kategori aset setelah Generate tidak mengubah jadwal dan tidak mengubah kartu rencana.
 - Harga beli di stok tidak berkurang saat jurnal terbit.

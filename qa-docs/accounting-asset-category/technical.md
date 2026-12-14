@@ -2,9 +2,9 @@
 doc_type: technical
 menu: accounting-asset-category
 menu_name: "Asset Category"
-version: 1.2
-last_updated: 2026-12-13
-owner: QA - Cursor
+version: 1.3
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 ---
 
@@ -58,4 +58,5 @@ Gagal simpan kategori tidak menyentuh jadwal. Gagal Generate tidak mengubah bari
 
 ## Known issues
 
-Tidak ada. GAP pemakaian akun pelepasan ada di Asset List sebagai GAP-ASL-01.
+- `GAP-AC-01` (Open — TO-BE [ETM-18348](https://erpintegration.atlassian.net/browse/ETM-18348)): Form `AssetCategory/Form.vue` AS-IS belum memiliki popover ilustrasi 4 metode depresiasi maupun helper satuan/contoh untuk `frequency_of_depreciation` (bulan), `total_number_of_depreciation` (jumlah periode/bulan), `salvage_value_percentage`, dan batas `depreciation_posting_date` (`min:1|max:30` di `AssetCategoryRequest`).
+- GAP pemakaian akun pelepasan ada di Asset List sebagai `GAP-ASL-01`.

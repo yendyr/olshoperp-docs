@@ -2,9 +2,9 @@
 doc_type: requirement
 menu: accounting-product-coa-group
 menu_name: "Product COA Group"
-version: 2.1
-last_updated: 2026-12-13
-owner: QA - Yemima
+version: 2.2
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [Product COA Group, PCG, COA Group, product accounting group]
 ---
@@ -25,6 +25,7 @@ aliases: [Product COA Group, PCG, COA Group, product accounting group]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.2 | 2026-12-14 | QA - Hazel (yemimadocs) | Perbarui deskripsi jurnal Fix Asset (depresiasi aktif via cron Asset List) serta relasi System Product ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) dan Asset List ([ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349)) |
 | 2.1 | 2026-12-13 | QA - Cursor | Depreciation dan Depreciation Accumulation dipakai cron jadwal aset. Profit Disposal tetap belum |
 | 2.0 | 2026-08-05 | QA - Yemima | Full rewrite dari SoT v1.0; slot per Type; journal how-it-works; Gap `GAP-PCG-01..05`; Default = **1 per company** (bukan per Type) |
 | 1.3 | 2026-08-04 | QA - Yemima | Draft TO-BE Cash/Bank (digantikan) |
@@ -141,7 +142,7 @@ Semua slot: leaf only; bukan Current P/L. **Purchase Return** ada di master list
 | **Unbilled Goods** | Credit di Inbound; reverse Debit di PI + Credit AP (AP dari Supplier, bukan PCG) |
 | **Return Expense** | Lost Items (Failed Ship / Sales Return → Stock Deduction): Dr Return Expense / Cr Inventory |
 | **WIP** | Assembly: Dr WIP / Cr Inv (outbound komponen); Dr Inv / Cr WIP (inbound FG) |
-| **Fix Asset** | Inbound: Dr Assets / Cr Unbilled; depresiasi slots deferred |
+| **Fix Asset** | Inbound: Dr Assets / Cr Unbilled Goods; jadwal depresiasi cron `05:10 WIB`: Dr Depreciation / Cr Depreciation Accumulation; `Profit on Asset Disposal` belum terpakai |
 
 ---
 
@@ -183,7 +184,8 @@ Ditolak jika dipakai Product atau adalah Default.
 
 | Menu | Peran |
 |------|-------|
-| System Product | Assign group |
+| System Product | Assign group (TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344): pilih tipe `Fix Asset` auto-centang & kunci Serial Number) |
+| Asset List | Cron jadwal depresiasi membaca `Depreciation` & `Depreciation Accumulation`; TO-BE [ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349) tampilkan link PCG & daftar akun aset di detail aset |
 | SI / OB / Inbound / PI / Assembly / Opname / Remapping | Baca slot via `product_coa_name` |
 | Instant Settlement | Retry journal pakai mapping **terkini** (bukan snapshot gagal pertama) |
 | Failed Ship / Sales Return | Lost Items → Return Expense |

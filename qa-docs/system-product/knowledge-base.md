@@ -2,9 +2,9 @@
 doc_type: knowledge-base
 menu: system-product
 menu_name: "System Product"
-version: 2.12
-last_updated: 2026-11-23
-owner: QA - Yemima
+version: 2.13
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 audience: operator
 sections:
@@ -13,6 +13,7 @@ sections:
 
 # System Product — Knowledge Base
 
+> **2.13 (TO-BE):** Untuk produk dengan **Product COA Group** bertipe **Fix Asset**, opsi **Serial Number** otomatis tercentang dan tidak bisa dimatikan saat disimpan, agar tiap unit aset masuk dengan kode stok masing-masing.
 > **2.12:** TO-BE ([ETM-17636](https://erpintegration.atlassian.net/browse/ETM-17636)): Platform Default akan dipakai kirim & tarik marketplace; Unit Default dari unit di baris dipakai transaksi + Picking List / Manual Picking List (nilai apa adanya, bukan dibagi konversi unit). Trx & Report Default belum dipakai proses mana pun. Sekarang radio sudah ada; pemakaian di luar System Product sedang dikerjakan.  
 > **2.11:** Gate leftover = **tambah tipe/opsi saja**. Hapus tipe = flow hapus varian (bukan regenerate). Ganti tipe in-place ditolak — pakai **+ Add New Variant**. Dilarang SKU `-DUPLICATE` ([ETM-17304](https://erpintegration.atlassian.net/browse/ETM-17304), [ETM-17377](https://erpintegration.atlassian.net/browse/ETM-17377)).  
 > **2.10:** Brand opsional (tanpa default Shopee). Ukuran foto 300×300 = **rekomendasi saja**. Parent variant di datalist seharusnya stok `-` (sedang diperbaiki); **Bundle tetap angka**.  
@@ -174,10 +175,10 @@ Saat order terkirim, stok yang berkurang = **isi paket**, bukan header bundle.
 | Section | Isi |
 |---------|-----|
 | **Sales Management** | Hazardous, warranty, warranty policy, pre-order |
-| **Inventory Management** | Expired date, serial no, batch, min stock, warning merah, min-max per gudang |
+| **Inventory Management** | Expired date, serial no (otomatis tercentang & terkunci untuk produk Fix Asset pada pembaruan berikutnya), batch, min stock, warning merah, min-max per gudang |
 | **Shipping** | Asuransi wajib/opsional |
 | **Processing** | SOP QC packing & checking |
-| **Accounting & Tax** | COA binding + tabel pajak jual/beli — **hidden jika header = Product Bundle** |
+| **Accounting & Tax** | COA binding + kategori aset (untuk Fix Asset) + tabel pajak jual/beli — **hidden jika header = Product Bundle** |
 
 **Pajak saat transaksi:** setting **Company** menang atas setting produk. Jika Company = Default, lihat flag **Auto add trx** di produk.
 
@@ -325,6 +326,9 @@ A: Boleh jadi isi paket. Saat pecah harga header ke isi, pakai **Retail Price** 
 
 **Q: Kenapa Benchmark COGS tidak dipakai buat pecah harga bundle?**  
 A: Benchmark = patokan HPP (untuk random: ambil dari sibling tertinggi). Pecah harga bundle = bagi harga **jual** paket berdasarkan retail eceran — sumber & tujuannya beda.
+
+**Q: Kenapa Serial Number di produk Fix Asset otomatis tercentang dan menolak disimpan jika dimatikan?**  
+A: Agar saat barang masuk gudang, 1 unit fisik selalu tercatat sebagai 1 aset terpisah (1 kode stok = 1 unit), sehingga pindah gudang tidak memecah jadwal penyusutannya di Asset List.
 
 **Q: Dampak ke Instant Settlement?**  
 A: Produk harus **Active**, stok cukup, COA Group terisi. Lihat [Instant Settlement](../accounting-settlement-upload/knowledge-base.md).

@@ -2,15 +2,15 @@
 doc_type: user-guide
 menu: accounting-product-coa-group
 menu_name: "Product COA Group"
-version: 1.0
-last_updated: 2026-08-05
-owner: QA - Yemima
+version: 1.1
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 source_docs:
   - ./requirement.md
   - ./knowledge-base.md
   - ./technical.md
-source_version: 2.0
+source_version: 2.2
 ---
 
 # Panduan Pengguna — Product COA Group
@@ -76,7 +76,7 @@ flowchart LR
 
 ## 5. Yang Perlu Diperhatikan
 
-- Binding produk **hanya** dari menu System Product.  
+- Binding produk **hanya** dari menu System Product. Khusus produk bertipe **Fix Asset**, aktifkan **Serial Number** (pada pembaruan berikutnya otomatis dikunci aktif) agar setiap unit masuk terpisah sebagai 1 aset di Asset List.  
 - Hanya **satu Default** untuk seluruh company (bukan satu per tipe).  
 - Edit group → sync ke semua produk terikat (bisa delay).  
 - Return Expense boleh kosong saat create, tapi **wajib** sebelum Lost Items.  
@@ -103,7 +103,7 @@ flowchart LR
 - **"Configure Sales/Inventory COA."** Buka group SKU → lengkapi slot.  
 - **"Return Expense not configured."** Isi Return Expense di group.  
 - **"Tidak bisa hapus."** Lepas dari produk / ganti Default dulu.  
-- **"Kenapa Fix Asset banyak field depresiasi?"** Belum aktif di jurnal — setup untuk pengembangan nanti.
+- **"Kenapa Fix Asset banyak field depresiasi?"** Akun **Assets** dipakai saat barang masuk gudang, sedangkan **Depreciation** dan **Depreciation Accumulation** sudah dipakai otomatis oleh jadwal penyusutan di Asset List. Hanya **Profit on Asset Disposal** yang belum terpakai.
 
 ---
 

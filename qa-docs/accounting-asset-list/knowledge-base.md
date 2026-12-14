@@ -2,9 +2,9 @@
 doc_type: knowledge-base
 menu: accounting-asset-list
 menu_name: "Asset List"
-version: 1.3
-last_updated: 2026-12-13
-owner: QA - Cursor
+version: 1.4
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 audience: operator
 aliases: [asset list, fixed asset list, daftar aset, jadwal depresiasi, depreciation schedule]
@@ -38,6 +38,7 @@ flowchart TD
 **Keterangan langkah:**
 
 - **Pilih gudang** dulu. Tanpa itu daftar tidak menampilkan aset.
+- Setiap unit aset tetap wajib memakai nomor seri agar **1 kode stok = 1 unit fisik** (pindah gudang tidak memecah jadwal ke stok baru).
 - **Generate** hanya ada jika aset itu belum punya jadwal. Sekali dibuat, tombol itu hilang.
 - **Save** diterima hanya jika jumlah seluruh nominal sama dengan nilai yang boleh disusutkan.
 - Begitu satu jurnal depresiasi berstatus Approved, tanggal dan nominal tidak bisa diubah lagi. Jurnal bulan berikutnya tetap terbit sendiri.
@@ -69,9 +70,11 @@ Setelah jadwal ada, kartu rencana menampilkan metode, frekuensi, jumlah posting,
 | Schedule Date | Tanggal jurnal periode itu |
 | Depreciation Amount | Nominal periode itu |
 | Accumulated Depreciation | Jumlah berjalan, dihitung sistem |
-| Journal Entry | Kode jurnal, kalau sudah terbit. Klik untuk membuka jurnal |
+| Status | Status per baris (akan dipisah menjadi teks polos: Siap / Tidak Bisa Posting / Terjadwal / Gagal / Sudah Disetujui) |
+| Journal Entry | Kode jurnal (+ tanggal transaksi jurnal pada tampilan baru). Klik untuk membuka jurnal |
+| Notes | Alasan kalau jadwal gagal dicek atau gagal terbit oleh sistem |
 
-Sebelum ada jurnal Approved, tanggal memakai pemilih tanggal dan nominal memakai input angka. Jumlah baris tidak bisa ditambah atau dihapus. Satu tombol **Save** menyimpan semua baris sekaligus. Setelah terkunci, tanggal dan nominal menjadi teks, bukan input.
+Sebelum ada jurnal Approved, tanggal memakai pemilih tanggal dan nominal memakai input angka. Jumlah baris tidak bisa ditambah atau dihapus. Satu tombol **Save** menyimpan semua baris sekaligus. Setelah terkunci, tanggal dan nominal menjadi teks (input dinonaktifkan). Pada tampilan revamp berikutnya, kategori aset + waktu salinannya serta daftar akun COA akan tampil langsung di detail aset, dan tombol **Generate Depreciation Plan** akan mengecek periode akuntansi, batas mundur 6 bulan, serta kelengkapan akun sebelum tombol **Save Plan** aktif.
 
 ## Contoh
 
@@ -79,14 +82,17 @@ Aset harga 48.000, kategori salvage 5%, 60 kali setiap bulan, hari posting tangg
 
 Kalau metode kategorinya Manual, Generate tetap membuat tanggalnya, tetapi semua nominal 0. Save baru diterima setelah jumlahnya tepat 45.600 pada contoh yang sama.
 
+Contoh gagal pengecekan periode: aset Rp 10.000.000 masuk tanggal `01-03-2026`, lalu baru akan dibuatkan jadwal pada `14-12-2026`. Karena tanggal rencana bulan Maret–Mei 2026 sudah lebih dari 6 bulan yang lalu (atau periode akuntansi bulan itu sudah tutup), sistem menandai baris tersebut tidak bisa diposting dan menahan tombol simpan sampai tanggal masuk atau periode akuntansi diperbaiki.
+
 ## Troubleshooting
 
 | Gejala | Penyebab | Solusi |
 |--------|----------|--------|
+| Kolom Location di daftar masih kosong (`NULL`) | Bug tampilan kolom lokasi di daftar aset | Sedang dalam perbaikan tim dev; cek gudang utama atau detail aset |
 | Tidak ada tombol Generate | Jadwal aset ini sudah pernah dibuat | Ubah baris yang ada, selama belum ada jurnal Approved |
-| Save tidak bisa diklik | Jumlah nominal belum sama dengan target | Sesuaikan nominal sampai total di layar sama dengan target |
+| Save tidak bisa diklik | Jumlah nominal belum sama dengan target (atau di desain baru, masih ada baris gagal pre-check) | Sesuaikan nominal sampai total sama dengan target, atau perbaiki periode akuntansi / akun yang terblokir |
 | Seluruh section tidak bisa diubah | Sudah ada satu jurnal depresiasi Approved | Biarkan. Baris berikutnya tetap diterbitkan sistem |
-| Jurnal belum muncul padahal tanggalnya hari ini | Cron jalan pukul 05:10 WIB, atau akun depresiasi / periode fiskal belum siap | Cek esok hari. Baris yang tertinggal ikut terbit di run berikutnya |
+| Jurnal belum muncul padahal tanggalnya hari ini | Cron jalan pukul 05:10 WIB, atau akun depresiasi / periode fiskal belum siap / tanggal lebih dari 6 bulan lalu | Cek akun Depreciation & Depreciation Accumulation di Product COA Group serta status periode fiskal. Baris yang tertinggal ikut terbit setelah syarat terpenuhi |
 | Nominal 0 tidak pernah jadi jurnal | Baris 0 dilewati | Isi nominal lewat Save dulu, selama belum ada jurnal Approved |
 
 ## FAQ

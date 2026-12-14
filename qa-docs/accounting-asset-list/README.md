@@ -10,12 +10,13 @@ Menu **Asset List** (FA → Asset) — pantau aset tetap dan jadwal depresiasiny
 | User Guide | [user-guide.md](./user-guide.md) | Publish | review |
 | Test Cases | [test-cases/](./test-cases/) | QA | draft |
 
-**3 layer version:** 1.3 · **User-guide:** 1.1 (`source_version` 1.3)
+**3 layer version:** 1.4 · **User-guide:** 1.2 (`source_version` 1.4)
 
 ## Changelog
 
 | Tanggal | Versi | Perubahan |
 |---------|-------|-----------|
+| 2026-12-14 15:45 | 1.4 | Lengkapi gap E2E depresiasi (`GAP-ASL-01..06`), bug kolom Location NULL ([ETM-18342](https://erpintegration.atlassian.net/browse/ETM-18342)), penutupan serial Fix Asset ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)), dan spesifikasi revamp detail 4-state ([ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349)) [yemimadocs] |
 | 2026-12-13 21:44 | 1.3 | Kolom akumulasi dan harga setelah depresiasi. Kartu rencana dari snapshot. Harga stok tidak dikurangi |
 | 2026-12-13 21:15 | 1.2 | Jadwal depresiasi, Generate, kunci setelah jurnal Approved, cron 05:10 WIB |
 | 2026-07-24 | 1.1 | Knowledge base awal dari daftar dan detail stok |
@@ -25,4 +26,5 @@ Menu **Asset List** (FA → Asset) — pantau aset tetap dan jadwal depresiasiny
 ## Related menus
 
 - [Asset Category](../accounting-asset-category/README.md) — parameter yang disalin saat Generate
-- [Product COA Group](../accounting-product-coa-group/README.md) — akun beban dan akumulasi depresiasi
+- [Product COA Group](../accounting-product-coa-group/README.md) — akun aset, beban, dan akumulasi depresiasi
+- [System Product](../system-product/README.md) — wajib Serial Number ON untuk Fix Asset agar 1 unit = 1 Stock ID ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344))

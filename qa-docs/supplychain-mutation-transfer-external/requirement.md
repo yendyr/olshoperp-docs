@@ -2,9 +2,9 @@
 doc_type: requirement
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.1
-last_updated: 2026-11-20
-owner: QA - Yemima
+version: 2.2
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [TF Ext, transfer external, mutation-transfer-external]
 ---
@@ -33,6 +33,7 @@ aliases: [TF Ext, transfer external, mutation-transfer-external]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.2 | 2026-12-14 | QA - Hazel (yemimadocs) | Tambah aturan Fix Asset E2E (§8): full transfer (`qty = 1` serial) memindahkan `stock_id` yang sama sampai Delivered; partial transfer `qty > 1` membuat baris `ItemStock` baru tanpa jadwal ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) |
 | 2.1 | 2026-11-20 | QA - Yemima | Callout: Colli TF External **not ready for EU** — requirement belum diputus C-level; [ETM-15919](https://erpintegration.atlassian.net/browse/ETM-15919) |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft stub |
 | 2.0 | 2026-09-01 | QA - Yemima | Split SOT v1.0: dual approve, FIFO, import, pairing Inbound; Colli produksi out; Show Virtual TO-BE hide; GAP-TFEXT-01..06 |
@@ -288,6 +289,7 @@ flowchart TB
 | Stock Monitoring | Reserved (draft/open); Transfer setelah approve ke-1; availability destination setelah Delivered |
 | Transfer Internal | Pola FIFO / Available Products mirip; **bukan** pasangan dual-approve |
 | Product Mutation Stock | Receiving Process selama In Transit |
+| [Asset List](../accounting-asset-list/requirement.md) | Full transfer (`qty = 1` serial) menjaga `stock_id` yang sama sampai Delivered agar jadwal depresiasi tidak putus; partial transfer `qty > 1` membuat `ItemStock` baru tanpa jadwal (dimitigasi via [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) |
 
 ## 9. Gaps
 

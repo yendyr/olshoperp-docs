@@ -2,11 +2,11 @@
 doc_type: user-guide
 menu: supplychain-mutation-transfer-internal
 menu_name: "Transfer Internal"
-version: 1.0
-last_updated: 2026-09-01
+version: 1.1
+last_updated: 2026-12-14
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "2.0"
-owner: QA - Yemima
+source_version: "2.2"
+owner: QA - Hazel (yemimadocs)
 status: review
 ---
 
@@ -183,6 +183,9 @@ Aktifkan **Show Virtual WH** di datalist.
 **Import gagal sebagian baris (BETA, colli):**  
 Baris dengan kode colli yang lokasinya tidak cocok bisa gagal; baris lain tetap bisa sukses — baca pesan error per baris.
 
+**Memindahkan aset tetap (Fix Asset):**  
+Kalau 1 unit aset sudah ber-serial sejak masuk gudang, pindah lokasi akan mempertahankan kode stok dan jadwal depresiasinya di Asset List.
+
 ---
 
 ## 8. Referensi
@@ -192,5 +195,6 @@ Baris dengan kode colli yang lokasinya tidak cocok bisa gagal; baris lain tetap 
 | [Knowledge Base](./knowledge-base.md) | Operator & support — troubleshooting |
 | [Requirement](./requirement.md) | QA & PM — aturan lengkap + Colli v2 |
 | [Technical](./technical.md) | Developer — API & file map |
+| [Asset List](../accounting-asset-list/user-guide.md) | Kelangsungan jadwal depresiasi saat aset pindah lokasi |
 
 Versi BETA Colli: lihat juga panduan **Purchase Inbound** (aturan colli master serupa).

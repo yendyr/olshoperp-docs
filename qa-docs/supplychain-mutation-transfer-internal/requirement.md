@@ -2,9 +2,9 @@
 doc_type: requirement
 menu: supplychain-mutation-transfer-internal
 menu_name: "Transfer Internal"
-version: 2.1
-last_updated: 2026-11-20
-owner: QA - Yemima
+version: 2.2
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [TFI, transfer internal, colli v2 TF, mutation-transfer-internal]
 ---
@@ -35,6 +35,7 @@ aliases: [TFI, transfer internal, colli v2 TF, mutation-transfer-internal]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.2 | 2026-12-14 | QA - Hazel (yemimadocs) | Tambah aturan Fix Asset E2E (§11): full transfer (`qty = 1` serial) memindahkan `stock_id` yang sama & menjaga jadwal depresiasi Asset List; partial transfer `qty > 1` membuat `item_stock` baru tanpa jadwal ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) |
 | 2.1 | 2026-11-20 | QA - Yemima | Callout: Colli TF Internal **not ready for EU** — requirement belum diputus C-level; banyak GAP; [ETM-15915](https://erpintegration.atlassian.net/browse/ETM-15915) |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft from codebase |
 | 1.1 | 2026-07-04 | QA - Yemima | Cross-ref Assembly + Master Unit |
@@ -250,6 +251,7 @@ Lihat juga § Relasi Assembly, Master Unit, Manual Picking List di bawah.
 | Assembly | Auto TFI Open → Approve job |
 | Failed Ship / Omni fulfillment | Auto TFI + Show Virtual |
 | Stock Monitoring | Reserved / Transfer |
+| [Asset List](../accounting-asset-list/requirement.md) | Full transfer (`qty = 1` serial) memindahkan `stock_id` yang sama agar jadwal depresiasi tidak putus; partial transfer `qty > 1` pada aset non-serial lama membuat baris `ItemStock` baru tanpa jadwal (ditutup dari hulu oleh [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) |
 | Manual Picking List | Pola Available Product; PL ≠ TFI manual |
 
 ---

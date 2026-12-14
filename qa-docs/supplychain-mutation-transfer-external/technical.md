@@ -2,9 +2,9 @@
 doc_type: technical
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.1
-last_updated: 2026-11-20
-owner: QA - Yemima
+version: 2.2
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 related_docs:
   - ./knowledge-base.md
@@ -126,6 +126,7 @@ sequenceDiagram
 - FE save `with_picking_list=0` selalu.
 - Lost: deduction Open, `process_type=lost`, Trx Ref text/URL = **main TF code**.
 - Broken: TF Internal scrap Open, origin In Transit → scrap WH destination settings — **bukan** auto-approve.
+- Fix Asset (`is_fix_asset = 1`): di `TransferExternalApproveService`, full transfer (`qty = 1` saat `with_default_sn = 1`) meng-update `item_stock.warehouse_id` in-place sehingga `AssetDepreciationSchedule.item_stock_id` tetap utuh; partial transfer (`qty > 1`) membuat split row `ItemStock` baru tanpa jadwal depresiasi (dimitigasi di hulu via [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)).
 
 ## 8. Validation Highlights
 

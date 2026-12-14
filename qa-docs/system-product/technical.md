@@ -2,9 +2,9 @@
 doc_type: technical
 menu: system-product
 menu_name: "System Product"
-version: 2.12
-last_updated: 2026-11-23
-owner: QA - Yemima
+version: 2.13
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 related_docs:
   - ./knowledge-base.md
@@ -13,6 +13,7 @@ related_docs:
 
 # System Product — Technical Documentation
 
+> **2.13 (2026-12-14 15:45 WIB):** TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344) — `ProductCoaGroup::PRODUCT_TYPE_FIX_ASSET` mewajibkan `with_default_sn = 1` + validasi di UI/BE; catat `scm_products.asset_category_id`.  
 > **2.11 (2026-11-12 14:10 WIB):** Gate leftover **add-only** (§6.3.2a) — hapus tipe → delete-variant path (bukan `isChangingGroup` regenerate); ganti in-place tolak; larangan `-DUPLICATE` ([ETM-17304](https://erpintegration.atlassian.net/browse/ETM-17304), [ETM-17377](https://erpintegration.atlassian.net/browse/ETM-17377)).  
 > **2.10 (2026-11-09 10:52 WIB):** GAP-SP-02/05/07 Closed; GAP-SP-08 parent variant `-` vs Bundle numeric ([ETM-17231](https://erpintegration.atlassian.net/browse/ETM-17231)); photo UI recommendation-only.  
 > **2.9 (2026-11-09 10:30 WIB):** GAP-SP-18 residual UI leftover [ETM-17215](https://erpintegration.atlassian.net/browse/ETM-17215); Import Update Variant **out of scope** leftover. Lihat [requirement §6.3.2](./requirement.md) / §19.
@@ -134,6 +135,8 @@ Flags per profile:
 
 Default on create: 1×1×1×1 dimensions; seed tax from `DefaultVat`.
 
+Untuk aset tetap (`ProductCoaGroup.type = 'Fix Asset'` / `ProductCoaGroup::PRODUCT_TYPE_FIX_ASSET`), `scm_products.asset_category_id` menunjuk `accounting_asset_categories.id`, dan flag `with_default_sn` dikelola lewat `ProductDetailController::inventoryManagementUpdate` (TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344): wajib `with_default_sn = 1` selama PCG bertipe `Fix Asset`).
+
 ### 5.3 Bundle BoM
 
 Table: bill of material header/detail pivot. Validation in `BillOfMaterialController::validateBundle()` — invalid if 0 lines or 1 line qty=1; random SKUs exempt.
@@ -244,6 +247,7 @@ Random lines: `SalesOrderDetailRandom` created for random children ~L1596–1617
 | Primary unit lock | `Primary unit cannot be updated because product has relation to transaction` |
 | Bundle invalid | `Detail Bundle requires at least 2 items or 1 item with qty > 1` |
 | Inactive with stock | (availability/ATS check in `updateStatusProduct`) |
+| Fix Asset Serial Number (TO-BE ETM-18344) | `Fixed Asset SKUs require Serial Number tracking. Clicking Save will be rejected.` (popup saat auto-check) / `The Serial Number feature cannot be unchecked while Product COA Group is set to Fix Asset.` (tolak Save) |
 
 ---
 

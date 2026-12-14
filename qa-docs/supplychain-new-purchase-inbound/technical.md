@@ -2,9 +2,9 @@
 doc_type: technical
 menu: supplychain-new-purchase-inbound
 menu_name: "BETA - New Purchase Inbound"
-version: 2.5
-last_updated: 2026-09-02
-owner: QA - Yemima
+version: 2.6
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 ---
 
@@ -190,7 +190,9 @@ Business rules: [requirement.md](./requirement.md).
 | Type | Stock ID? | Debit | Credit |
 |------|-----------|-------|--------|
 | Purchased / Manufactured | Yes | Inventory | Unbilled Goods |
-| Fix Asset | Yes (`is_fix_asset`) | Assets | Unbilled Goods |
+| Fix Asset | Yes (`is_fix_asset = 1`) | Assets | Unbilled Goods |
+
+`StockMutationInboundDetailController::select2ProductForTransaction` (non-PO direct inbound) mengecualikan `ProductCoaGroup::PRODUCT_TYPE_FIX_ASSET`. Untuk GRN PO, `each_price_before_vat` & `initial_inbound_mutation_date` pada `ItemStock` menjadi basis depresiasi di [Asset List](../accounting-asset-list/technical.md); `ETM-18344` mewajibkan `with_default_sn = 1` dari System Product sehingga `generateDetail()` memecah 1 unit = 1 `ItemStock` (`qty = 1`, cap `LIMIT_CREATE_SERIAL_NUMBER = 50`).
 | Service | No | Operational Expense | Unbilled Goods |
 
 **Amount:** `each_price_before_vat` (dari PO, max 4dp) × qty base — **tanpa** baris VAT. Sumber rounding: [PO technical §5](../supplychain-purchase-order/technical.md#5-pricing--decimal-precision-etm-15313--rounding-sot-27-jul).

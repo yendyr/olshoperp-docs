@@ -2,9 +2,9 @@
 doc_type: requirement
 menu: accounting-asset-list
 menu_name: "Asset List"
-version: 1.3
-last_updated: 2026-12-13
-owner: QA - Cursor
+version: 1.4
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [asset list, depreciation schedule, jadwal depresiasi]
 ---
@@ -19,6 +19,7 @@ aliases: [asset list, depreciation schedule, jadwal depresiasi]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.4 | 2026-12-14 | QA - Hazel (yemimadocs) | Lengkapi E2E gap (`GAP-ASL-02..06`), bug datalist Location NULL ([ETM-18342](https://erpintegration.atlassian.net/browse/ETM-18342)), penutupan serial Fix Asset ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)), dan spesifikasi UI/UX revamp TO-BE 4-state ([ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349)) |
 | 1.3 | 2026-12-13 | QA - Cursor | Datalist: akumulasi dan harga setelah depresiasi; kolom pergerakan stok tersembunyi. Detail: kartu rencana dari snapshot dan tiga harga. Harga stok tidak dikurangi jurnal |
 | 1.2 | 2026-12-13 | QA - Cursor | Jadwal depresiasi per item stock, Generate sekali, edit sampai jurnal Approved, cron harian 05:10 WIB |
 
@@ -39,6 +40,7 @@ flowchart LR
 
 - Stok milik company yang sedang login dan bertanda aset tetap.
 - Produk punya Asset Category.
+- **Serial Number (TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)):** produk bertipe `Fix Asset` wajib mengaktifkan Serial Number agar tiap unit fisik terbit sebagai 1 `item_stock` (`qty = 1`) dan transfer memindahkan `stock_id` yang sama utuh tanpa memecah jadwal.
 - Tanggal masuk stok terisi.
 - Harga perolehan, setelah dibulatkan 2 desimal, lebih dari 0.
 - Salvage tidak menghabiskan seluruh harga.
@@ -81,6 +83,8 @@ Unit Price tetap harga perolehan di stok. Jurnal tidak mengurangi harga itu.
 
 Default tersembunyi hanya di datalist aset: Last Move Ref, COLLI Code, Inbound, Transfer, Used, All Reserved, Availability, Unit, Purchase Inbound Date, Price in Primary Unit. Kolom itu tetap ada di Columns Show/Hide. Datalist stok lain tidak ikut berubah.
 
+**Bug AS-IS (`GAP-ASL-02` · [ETM-18342](https://erpintegration.atlassian.net/browse/ETM-18342)):** kolom `Location` pada datalist Asset List saat ini menampilkan nilai `NULL`.
+
 ### Depreciation Schedule
 
 Section di bawah Basic Information, terbuka saat halaman dibuka.
@@ -88,6 +92,24 @@ Section di bawah Basic Information, terbuka saat halaman dibuka.
 Tiga harga yang sama dengan datalist tampil di atas tabel, termasuk sebelum Generate.
 
 Setelah jadwal ada, kartu rencana menampilkan metode, frekuensi, jumlah posting, salvage persen, dan hari posting dari snapshot header. Bukan dari kategori yang sedang berlaku.
+
+**Keterbatasan AS-IS (`GAP-ASL-03..05`):**
+- Detail aset belum menampilkan panel `Asset Category` (tautan ke master kategori dan waktu pengambilan snapshot) maupun panel `Accounting & Product COA Group` (daftar akun `Asset`, `Depreciation`, `Depreciation Accumulation`, `Profit on Asset Disposal`, `Unbilled Goods`).
+- Tombol `Generate` AS-IS belum mengecek periode fiskal tertutup, batas backdate lebih dari 6 bulan, atau kelengkapan akun PCG di UI. Cek tersebut baru berjalan di cron `05:10 WIB` tanpa menampilkan alasan kegagalan per baris di UI.
+
+**TO-BE Revamp UI/UX Detail Asset & 4-State Schedule ([ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349)):**
+1. **Dua panel informasi terpisah di detail aset:**
+   - **Asset Category:** nama kategori sebagai hyperlink langsung ke master kategori (`/accounting/asset-category/edit/{id}`), daftar parameter, serta `Capture Date` (`dd-mm-yyyy hh:mm`) setelah rencana dibuat.
+   - **Accounting & Product COA Group:** nama group sebagai hyperlink langsung ke master Product COA Group (`/accounting/product-coa-group/edit/{id}`) beserta daftar akun COA aset terkait (tanpa badge status tambahan).
+2. **Alur 4-State `Depreciation Schedule` (`Generate Depreciation Plan` ke `Save Plan`):**
+   - *Before Generate (`No Plan Yet`):* preview tabel dan alert merah belum tampil sebelum tombol **Generate Depreciation Plan** diklik.
+   - *Preview + Pre-Check Validation:* klik **Generate Depreciation Plan** memunculkan preview baris beserta pre-check (periode fiskal `Open`, tanggal tidak lebih dari 6 bulan ke belakang, dan akun PCG lengkap). Jika ada baris bermasalah, tampilkan banner merah user-friendly, beri status `Cannot Post` + alasan pada `Notes`, dan **disable** tombol **Save Plan** (terkunci aman sampai tanggal masuk / periode fiskal / akun diperbaiki). Jika semua valid, **Save Plan** aktif.
+   - *Plan Exists (Editable):* input tanggal & nominal aktif inline selama belum ada jurnal `Approved`; tombol **Save Plan** menyimpan perubahan jika total sama dengan target.
+   - *Locked (`Approved Journal Exists`):* begitu ada minimal 1 jurnal `Approved`, seluruh input inline edit tanggal & nominal menjadi disabled/read-only.
+3. **Kolom tabel jadwal TO-BE:**
+   - **Status** dipisah dari Journal Entry, tampil text-only (`Ready`, `Cannot Post`, `Scheduled`, `Failed`, `Posted — Approved`) tanpa background CTA.
+   - **Journal Entry** dipisah menjadi 2 baris dalam 1 kolom: `Trx Date` jurnal di atas, `Journal Code` klikable ke `/accounting/journal/edit/{id}` di bawah (atau `-` jika belum terbit).
+   - **Notes** menampilkan alasan gagal pre-check maupun alasan gagal cron `05:10 WIB`.
 
 | Field | Wajib | Sumber | Validasi |
 |-------|-------|--------|----------|
@@ -129,6 +151,8 @@ Harga 48.000, salvage 5%, 60 posting bulanan, hari posting 1, masuk 1 Februari 2
 
 Hari posting 30 dan tanggal masuk 31 Januari 2026: tanggal pertama menjadi 28 Februari 2026, lalu 30 Maret 2026.
 
+**Contoh kasus pre-check gagal (TO-BE [ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349)):** aset Rp 10.000.000 masuk `01-03-2026`, dicek pada `14-12-2026`. Klik **Generate Depreciation Plan** → baris proyeksi Mar–Mei 2026 melewati batas backdate 6 bulan (atau jatuh di periode fiskal `Closed`). Baris tersebut tampil `Cannot Post` dengan alasan di `Notes`, banner merah muncul, dan tombol **Save Plan** tetap `disabled` agar baris tidak gagal berulang di cron `05:10 WIB`.
+
 ## 6. Validasi
 
 | Kondisi | Hasil |
@@ -155,7 +179,12 @@ Hari posting 30 dan tanggal masuk 31 Januari 2026: tanggal pertama menjadi 28 Fe
 
 | ID | Deskripsi | Status |
 |----|-----------|--------|
-| GAP-ASL-01 | Pelepasan aset dan akun laba/rugi pelepasan belum dipakai jadwal ini | Open |
+| GAP-ASL-01 | Pelepasan aset (penjualan/write-off) dan akun `Profit on Asset Disposal` belum menghentikan atau menyesuaikan jadwal depresiasi | Open |
+| GAP-ASL-02 | Kolom `Location` pada datalist Asset List menampilkan `NULL` ([ETM-18342](https://erpintegration.atlassian.net/browse/ETM-18342)) | Open (Bug) |
+| GAP-ASL-03 | Validasi periode fiskal tertutup, batas backdate lebih dari 6 bulan, dan akun PCG kosong baru jalan di cron `05:10 WIB` (belum pre-check saat Generate) | Open — TO-BE [ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349) |
+| GAP-ASL-04 | Halaman detail Asset List belum menampilkan panel `Asset Category` (tautan master + `Capture Date`) dan panel `Accounting & Product COA Group` | Open — TO-BE [ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349) |
+| GAP-ASL-05 | Tabel jadwal belum memisahkan kolom `Status` (text-only) & `Journal Entry` (`Trx Date` + kode klikable) serta belum menampilkan kolom `Notes` alasan gagal | Open — TO-BE [ETM-18349](https://erpintegration.atlassian.net/browse/ETM-18349) |
+| GAP-ASL-06 | Aset `Fix Asset` non-serial dengan `qty` lebih dari 1 berisiko memecah `item_stock` baru tanpa jadwal saat transfer parsial; ditutup dari hulu lewat wajib Serial Number ON di System Product ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344), menggantikan `ETM-18340`/`ETM-18341` yang dibatalkan) | In Progress ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) |
 
 ## 9. FAQ
 

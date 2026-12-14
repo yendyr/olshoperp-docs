@@ -2,9 +2,9 @@
 doc_type: knowledge-base
 menu: accounting-product-coa-group
 menu_name: "Product COA Group"
-version: 2.0
-last_updated: 2026-08-05
-owner: QA - Yemima
+version: 2.2
+last_updated: 2026-12-14
+owner: QA - Hazel (yemimadocs)
 status: review
 audience: operator
 aliases: [Product COA Group, COA Group, setelan akun produk]
@@ -39,6 +39,8 @@ flowchart TD
 | **Unbilled Goods** | Utang sementara ke supplier sebelum ada tagihan |
 | **WIP** | Nilai barang sedang diproduksi |
 | **Return Expense** | Akun biaya barang hilang (Lost Items) |
+| **Assets** | Akun aset tetap saat barang Fix Asset masuk gudang |
+| **Depreciation / Depreciation Accumulation** | Akun beban penyusutan (debit) dan akumulasi penyusutan (kredit) untuk jadwal aset tetap di Asset List |
 | **COA leaf** | Akun paling bawah (bukan kelompok parent) |
 | **Default** | Group otomatis terpilih saat create System Product baru |
 
@@ -61,6 +63,7 @@ flowchart TD
 | Gejala | Solusi |
 |--------|--------|
 | Approve SI/OB/Inbound: Configure … COA | Lengkapi slot yang disebut di group SKU |
+| Jurnal depresiasi Asset List tidak terbit / gagal | Isi slot **Depreciation** dan **Depreciation Accumulation** pada group bertipe Fix Asset |
 | Failed Ship gagal Return Expense | Isi Return Expense meski sempat dikosongkan |
 | Tidak bisa Delete / Inactive | Masih dipakai Product atau sedang Default |
 | Service/Fix Asset ditolak di Opname | Normal — tipe itu tanpa Inventory |

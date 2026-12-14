@@ -2,11 +2,11 @@
 doc_type: user-guide
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 1.0
-last_updated: 2026-09-01
+version: 1.1
+last_updated: 2026-12-14
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "2.0"
-owner: QA - Yemima
+source_version: "2.2"
+owner: QA - Hazel (yemimadocs)
 status: review
 ---
 
@@ -134,6 +134,7 @@ Setelah Delivered: stok yang diterima bisa dipakai di gudang tujuan.
 - **Qty Available Products ditolak padahal total SKU cukup?** Kamu hanya mengikat satu stock ID.
 - **Colli / Show Virtual?** Produksi tidak memakai keduanya untuk menu ini.
 - **Import gagal?** Cek empat kolom header template persis.
+- **Memindahkan aset tetap (Fix Asset)?** Jika 1 unit aset sudah ber-serial sejak masuk gudang, kode stok dan jadwal depresiasinya di Asset List tetap utuh setelah penerima approve di Transfer Inbound.
 
 ---
 
@@ -143,3 +144,4 @@ Setelah Delivered: stok yang diterima bisa dipakai di gudang tujuan.
 - [Knowledge Base](./knowledge-base.md) — troubleshooting operator  
 - [Technical](./technical.md) — API & file map  
 - [Transfer Inbound](../supplychain-transfer-inbound/user-guide.md) — panduan penerima
+- [Asset List](../accounting-asset-list/user-guide.md) — kelangsungan jadwal depresiasi aset tetap

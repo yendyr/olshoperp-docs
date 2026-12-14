@@ -14,12 +14,13 @@ Menu **Purchase Inbound (GRN)** — UI BETA. **Canonical Colli v2** (wadah multi
 **UI route (BETA):** `/supplychain/new-purchase-inbound`  
 **Help Center overview:** [`_meta/docs-hub/menus/supplychain-new-purchase-inbound/`](../_meta/docs-hub/menus/supplychain-new-purchase-inbound/) (`source_type: authored` — tidak di-overwrite)  
 **SoT Colli v2:** [`_meta/sot/supplychain-purchase-inbound-colli-v2-source-of-truth.md`](../_meta/sot/supplychain-purchase-inbound-colli-v2-source-of-truth.md)  
-**3 layer version:** 2.5 · **User-guide:** v1.4 · `source_version` 2.5 · **Feature Map:** 1.1 · **Last updated:** 2026-09-02 16:30
+**3 layer version:** 2.6 · **User-guide:** v1.5 · `source_version` 2.6 · **Feature Map:** 1.1 · **Last updated:** 2026-12-14 15:45
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.6 | 2026-12-14 15:45 | Asset E2E: setiap unit `Fix Asset` inbound masuk ke **Asset List**; wajib Serial Number ON dari System Product agar 1 Stock ID = 1 unit (`ETM-18344`); direct non-PO inbound tidak menerima `Fix Asset` [yemimadocs] |
 | 2.5 | 2026-09-02 16:30 | Supplier on screen and export shows **code only** (search still finds by name; Print / Print RIR may still show name). Why: privacy / display policy for all roles — no supplier name on UI or Excel. |
 | 1.0 | 2026-06-19 | Initial draft AS-IS |
 | 2.0 | 2026-07-05 | Full PM merge: standard GRN + COLLI, journal, import, gaps |
@@ -37,6 +38,7 @@ Menu **Purchase Inbound (GRN)** — UI BETA. **Canonical Colli v2** (wadah multi
 | Purchase Order | [../supplychain-purchase-order/](../supplychain-purchase-order/) — sumber outstanding |
 | Purchase Inbound (legacy) | [../supplychain-mutation-inbound/](../supplychain-mutation-inbound/) — API sama; Colli v2 parity |
 | Purchase Invoice | [../accounting-supplier-invoice/](../accounting-supplier-invoice/) — tagihan + PPN |
+| Asset List | [../accounting-asset-list/](../accounting-asset-list/) — tujuan otomatis Stock ID `Fix Asset` & jadwal depresiasi |
 | Colli Type | [../supplychain-colli-type/](../supplychain-colli-type/) — jenis wadah New Colli |
 
 **Maintenance owner:** QA — Yemima
