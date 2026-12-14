@@ -1,7 +1,7 @@
 ---
 doc_type: agent-redis
-version: 1.3
-last_updated: 2026-11-09
+version: 1.4
+last_updated: 2026-12-14
 owner: Platform / DevOps
 sync_to: olshoperp-docs/agent-redis/README.md
 ---
@@ -99,7 +99,7 @@ redis-cli -h 172.18.0.1 -p 6379 -a "$PASS" --no-auth-warning PING
 
 ### 2.1a Systemd: Redis setelah Docker (wajib di Tyas & Merdian)
 
-**Masalah:** Setelah reboot terjadwal (~Minggu 01:00), `redis-server` sering start **sebelum** Docker bridge `172.18.0.1` ada → `bind: Cannot assign requested address` → exit 1 → `StartLimit` systemd → Redis mati sampai di-start manual. Horizon/queue/agent Redis ikut down.
+**Masalah:** Setelah reboot terjadwal (Senin 01:00), `redis-server` sering start **sebelum** Docker bridge `172.18.0.1` ada → `bind: Cannot assign requested address` → exit 1 → `StartLimit` systemd → Redis mati sampai di-start manual. Horizon/queue/agent Redis ikut down.
 
 **Perbaikan:** drop-in unit — tunggu `docker.service`, plus `Restart=on-failure` dengan limit lebih longgar. **Tidak** mengubah `redis.conf`.
 

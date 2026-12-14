@@ -3,11 +3,11 @@
 # Agents (Cursor, Antigravity, others): resolve a user phrase here, then open
 # docs/qa-docs/{slug}/README.md and ONE layer. Do not read full manifest.yaml for Q&A.
 version: 1
-generated: '2026-12-13T14:15:57Z'
+generated: '2026-12-14T04:21:44Z'
 source: docs/qa-docs/_meta/manifest.yaml + per-menu frontmatter + lookup-overrides.yaml
 regenerate: python3 docs/qa-docs/_meta/generate-lookup.py
 menu_count: 139
-alias_count: 906
+alias_count: 907
 ambiguous_count: 36
 aliases:
   3pl: supplychain-delivery-order
@@ -618,6 +618,7 @@ aliases:
       businessdevelopment-category-price: BusinessDevelopment = Category Price (/businessdevelopment/pricelist-category)
   metode depresiasi: accounting-asset-category
   modal sales history: businessdevelopment-pricelist-product
+  monday reboot: horizon-jobs
   mpl: supplychain-manual-picking-list
   mss: omni-shipping-service
   mutation inbound: supplychain-mutation-inbound

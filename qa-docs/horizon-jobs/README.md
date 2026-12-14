@@ -31,7 +31,7 @@ Keduanya **melengkapi** `qa-docs/{menu-slug}/` (requirement bisnis tetap di ruma
 
 **Peta zoom-out (banyak menu):** [`_meta/horizon-jobs/index.html`](../_meta/horizon-jobs/index.html)
 
-**Version (3 layer):** technical **1.5** (night schedule + Sunday reboot) · KB/requirement **1.3** · pipeline Skip Wave **1.1** · **Last updated:** 2026-10-12  
+**Version (3 layer):** technical **1.6** (reboot Senin 01:00 + prune Docker 06:15) · KB/requirement **1.3** · pipeline Skip Wave **1.1** · **Last updated:** 2026-12-14  
 **User-guide:** v1.0 · `source_version` 1.3  
 **Feature Map / Lingo:** v1.0 (2026-09-28)  
 **Help Center overview:** belum  
@@ -41,6 +41,7 @@ Keduanya **melengkapi** `qa-docs/{menu-slug}/` (requirement bisnis tetap di ruma
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.6 | 2026-12-14 11:19 | Technical §9: reboot Senin 01:00 WIB; prune image Docker Senin 06:15 |
 | 1.5 | 2026-10-12 | Technical §9.1: reboot Minggu 01:00 WIB (~15 mnt) aman vs stagger mulai 02:05 |
 | 1.4 | 2026-10-11 | Technical §9: night schedule / MariaDB dump window 22:30–01:30 + stagger (Kernel) |
 | fm-1.0 | 2026-09-28 16:20 | Feature Map + 4 kartu Lingo (primary/derived, gerbang batch, redispatch, katalog `/docs/horizon-jobs`) |
