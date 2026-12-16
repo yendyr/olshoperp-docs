@@ -8,8 +8,8 @@ scope: menu
 summary: >-
   Set as Product Bundle menggabungkan beberapa SKU jadi satu paket jual di
   Sales Order. Section Accounting & Tax parent disembunyikan; pajak per komponen.
-version: 1.0
-last_updated: 2026-10-26
+version: 1.1
+last_updated: 2026-12-16
 status: review
 ---
 
@@ -39,6 +39,7 @@ Bundle (`is_bom=0`) adalah paket beberapa SKU yang dijual sebagai satu item di S
 - Bundle tidak bisa inbound langsung; stok = lowest denominator komponen.
 - Toggle terkunci bila SKU sudah punya relasi/transaksi.
 - Distribusi harga di SO memakai basis **Price Before VAT** (lihat requirement §11).
+- **Harga paket otomatis** dari harga isinya; Retail Price tidak bisa diketik. Selisih diatur lewat **Margin Default Price** di Pricelist Product.
 
 ## Contoh
 

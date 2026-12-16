@@ -12,7 +12,7 @@ Menu **System Product** (SCM) — master data SKU, variant, bundle, D&W per unit
 | Capability cards | [capabilities/](./capabilities/) | Semua | draft |
 
 **Help Center:** [`_meta/docs-hub/menus/system-product/`](../_meta/docs-hub/menus/system-product/)  
-**3 layer:** v2.13 · **Technical:** v2.13 · **User Guide:** v1.9 (`source_version` 2.13) · **Feature Map:** v1.2  
+**3 layer:** v2.14 · **Technical:** v2.14 · **User Guide:** v1.10 (`source_version` 2.14) · **Feature Map:** v1.2  
 **Related Jira:** [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344) · [ETM-17636](https://erpintegration.atlassian.net/browse/ETM-17636) · [ETM-17377](https://erpintegration.atlassian.net/browse/ETM-17377) · [ETM-17304](https://erpintegration.atlassian.net/browse/ETM-17304) · [ETM-17231](https://erpintegration.atlassian.net/browse/ETM-17231) · [ETM-17227](https://erpintegration.atlassian.net/browse/ETM-17227) · [ETM-17226](https://erpintegration.atlassian.net/browse/ETM-17226) · [ETM-17215](https://erpintegration.atlassian.net/browse/ETM-17215) · [ETM-17180](https://erpintegration.atlassian.net/browse/ETM-17180) · [ETM-17082](https://erpintegration.atlassian.net/browse/ETM-17082) · [ETM-16668](https://erpintegration.atlassian.net/browse/ETM-16668) · [ETM-15512](https://erpintegration.atlassian.net/browse/ETM-15512) · [ETM-15495](https://erpintegration.atlassian.net/browse/ETM-15495) · [ETM-15529](https://erpintegration.atlassian.net/browse/ETM-15529)  
 **Maintenance owner:** QA — Yemima
 
@@ -22,6 +22,7 @@ Menu **System Product** (SCM) — master data SKU, variant, bundle, D&W per unit
 
 | Date | Version | Changes |
 |------|---------|---------|
+| 2026-12-16 15:45 | 2.14 | AS-IS ETM-18277: Retail Price Header Bundle/BOM otomatis & terkunci; import Update Product menolak [yemimadocs] |
 | 2026-12-14 15:45 | 2.13 | TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344): saat Product COA Group = `Fix Asset`, Serial Number wajib auto-centang & terkunci di Inventory Management agar Inbound `qty = 1` per unit & Transfer menjaga 1 `stock_id`; tambah relasi Asset Category & Asset List [yemimadocs] |
 | 2026-11-23 13:55 | 2.12 | TO-BE: Platform/Trx Default dipakai push+pull platform + Picking/Manual Picking; fallback create; nilai absolute; variant ikut parent — ETM-17636 / GAP-SP-19 |
 | 2026-11-12 14:10 | 2.11 | Gate leftover **add-only**; hapus tipe = delete flow (no `-DUPLICATE`); ganti in-place tolak + Add-only — ETM-17304 / ETM-17377 |

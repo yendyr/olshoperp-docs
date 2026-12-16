@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 2.0
-last_updated: 2026-12-07
+version: 2.1
+last_updated: 2026-12-16
 owner: QA - Yemima
 status: review
 ---
@@ -14,7 +14,7 @@ status: review
 **Wireframe:** https://claude.ai/artifact/CSgXVMhzsztTJqwpeD7f89 (layar F)  
 **E2E final:** [`_meta/sot/variable-price-multi-tier-final-requirement.md`](../_meta/sot/variable-price-multi-tier-final-requirement.md) §2, §5, §7–9  
 **Report Price paket:** [`_meta/sot/businessdevelopment-report-price-source-of-truth.md`](../_meta/sot/businessdevelopment-report-price-source-of-truth.md) · FR https://yemimatifani.github.io/olshoperp-report-price-questions/?v=progress2 · Mockup https://gemini.google.com/share/28917a898194ec5dd1219914dec5a885?skid=541db08a-8f41-41a2-a972-61f1ee3c6e00  
-**Relates:** ETM-16312 · ETM-16313 · **[ETM-16668](https://erpintegration.atlassian.net/browse/ETM-16668)** (auto-recalc weight) · **[ETM-16861](https://erpintegration.atlassian.net/browse/ETM-16861)** (filter Manual Margin) · **[ETM-16835](https://erpintegration.atlassian.net/browse/ETM-16835)** (Max Value) · **[ETM-16882](https://erpintegration.atlassian.net/browse/ETM-16882)** (Applied Store Others di Category) · **[ETM-16883](https://erpintegration.atlassian.net/browse/ETM-16883)** (User Set Margin + tooltips) · **[ETM-16884](https://erpintegration.atlassian.net/browse/ETM-16884)** (calc Others/NULL + Sync + stack Manual Price) · **[ETM-17002](https://erpintegration.atlassian.net/browse/ETM-17002)** (optimasi Update to Pricelist) · **[ETM-17071](https://erpintegration.atlassian.net/browse/ETM-17071)** (kolom Images) · **[ETM-17072](https://erpintegration.atlassian.net/browse/ETM-17072)** (default Aktif + Show archived data) · **[ETM-17149](https://erpintegration.atlassian.net/browse/ETM-17149)** (Audit Log Global Search Platform/SKU/User) · **[ETM-16258](https://erpintegration.atlassian.net/browse/ETM-16258)** (Sync All via Job — pending diskusi EU) · **[ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831)** (Benchmark COGS + Persentase Profit di datalist) · **[ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011)** (Modal Sales Order History) · [ETM-18012](https://erpintegration.atlassian.net/browse/ETM-18012) · [ETM-18014](https://erpintegration.atlassian.net/browse/ETM-18014)
+**Relates:** ETM-16312 · ETM-16313 · **[ETM-16668](https://erpintegration.atlassian.net/browse/ETM-16668)** (auto-recalc weight) · **[ETM-16861](https://erpintegration.atlassian.net/browse/ETM-16861)** (filter Manual Margin) · **[ETM-16835](https://erpintegration.atlassian.net/browse/ETM-16835)** (Max Value) · **[ETM-16882](https://erpintegration.atlassian.net/browse/ETM-16882)** (Applied Store Others di Category) · **[ETM-16883](https://erpintegration.atlassian.net/browse/ETM-16883)** (User Set Margin + tooltips) · **[ETM-16884](https://erpintegration.atlassian.net/browse/ETM-16884)** (calc Others/NULL + Sync + stack Manual Price) · **[ETM-17002](https://erpintegration.atlassian.net/browse/ETM-17002)** (optimasi Update to Pricelist) · **[ETM-17071](https://erpintegration.atlassian.net/browse/ETM-17071)** (kolom Images) · **[ETM-17072](https://erpintegration.atlassian.net/browse/ETM-17072)** (default Aktif + Show archived data) · **[ETM-17149](https://erpintegration.atlassian.net/browse/ETM-17149)** (Audit Log Global Search Platform/SKU/User) · **[ETM-16258](https://erpintegration.atlassian.net/browse/ETM-16258)** (Sync All via Job — pending diskusi EU) · **[ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831)** (Benchmark COGS + Persentase Profit di datalist) · **[ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011)** (Modal Sales Order History) · [ETM-18012](https://erpintegration.atlassian.net/browse/ETM-18012) · [ETM-18014](https://erpintegration.atlassian.net/browse/ETM-18014) · **[ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277)** (Default Price otomatis Header Bundle/BOM) · **[ETM-18278](https://erpintegration.atlassian.net/browse/ETM-18278)** (hitung ulang data lama)
 
 ---
 
@@ -22,6 +22,7 @@ status: review
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.1 | 2026-12-16 15:45 WIB | **AS-IS** (rilis 16 Des 2026, QA berjalan) [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277): Default Price Header Bundle/BOM = otomatis dari komponen + Margin Default Price, terkunci, cascade, banner harga 0, import/export, log. [ETM-18278](https://erpintegration.atlassian.net/browse/ETM-18278): hitung ulang data lama (§4.7) |
 | 2.0 | 2026-12-07 | **TO-BE** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011): Modal **Sales Order History** saat klik SKU (fase 1 hanya Pricelist). Beda dari History Qty 30 hari OOS ETM-17831. Cross-ref Show Price / History Price |
 | 1.9 | 2026-11-27 | **TO-BE** [ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831): kolom **Benchmark COGS** (COGS efektif) + **Persentase Profit** setelah System Product SKU / sebelum Weight; History Qty 30 hari out of scope phase 1 |
 | 1.8 | 2026-11-19 | **TO-BE pending** [ETM-16258](https://erpintegration.atlassian.net/browse/ETM-16258): Sync All Master Pricelist via background job (OOM); mekanisme chunking/status/retry masih perlu diskusi end user |
@@ -43,7 +44,8 @@ status: review
 Cell bawah = **User Set Margin**: hanya angka jika **Manual Price** (edit user); selain itu **`-`**. Orange = penanda edited-by-user.  
 **Update to Pricelist:** row Manual Price → **jangan** timpa User Set Margin; Final = Default + User Set Margin + Category tier.  
 **Sync** (row + header + Sync All): hanya jika Applied Store category mengandung ≥1 store **platform**.  
-Calc Final tetap untuk Applied Store **NULL** / **Others** (ETM-16884).
+Calc Final tetap untuk Applied Store **NULL** / **Others** (ETM-16884).  
+**Default Price** SKU **Header Bundle / Header BOM** tidak diketik: dihitung otomatis dari komponen + **Margin Default Price** (§4.7).
 
 ---
 
@@ -57,6 +59,12 @@ Calc Final tetap untuk Applied Store **NULL** / **Others** (ETM-16884).
 | A-20 | Kolom **Persentase Profit** setelah Benchmark COGS: `((Default Price − Benchmark COGS) / Default Price) × 100`; Default Price 0 → 0; boleh **minus** jika COGS > Default Price; acuan **Default Price** (bukan Final); sort/filter/export boleh; read-only; tanpa modal phase 1 | **TO-BE** ETM-17831 |
 | A-21 | History Qty Penjualan 30 hari + modal history **tidak** dikerjakan di ETM-17831 (ditunda diskusi Lukas) | **Out of scope** ETM-17831 |
 | A-22 | Klik **System Product SKU** di datalist membuka modal **Sales Order History** (info produk + Total Sales, Total qty, Price Per Unit, tren harian). Sumber order **platform + general**; status Approved/Completed/setara; exclude Draft/Cancelled/Void. Filter periode quick 7/30/60/90 + range; **default 7 hari** & toko **All**. Fase 1 **hanya** di Pricelist (EU 3=C). Close menutup modal | **TO-BE** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011) |
+| A-23 | Default Price Header Bundle / Header BOM = jumlah (Default Price komponen × qty dalam satuan utama) + Margin Default Price; tidak bisa diedit manual dari Pricelist, System Product, maupun import | **AS-IS** ETM-18277 |
+| A-24 | Margin Default Price boleh plus/minus, hanya untuk Header; simpan ditolak bila hasil Default Price < 0 | **AS-IS** ETM-18277 |
+| A-25 | Perubahan harga komponen, resep, satuan, status produk, atau sibling Random menghitung ulang semua Header terkait; tercatat di Log Pricelist & History Price; Category Price tidak ikut berubah | **AS-IS** ETM-18277 |
+| A-26 | Resep berputar (A memakai B, B memakai A, langsung atau tidak langsung) ditolak | **AS-IS** ETM-18277 |
+| A-27 | Banner jumlah SKU Default Price = 0 + filter cepat | **AS-IS** ETM-18277 |
+| A-28 | Header existing dihitung ulang satu kali (backfill) dan tercatat di Log | **AS-IS** ETM-18278 |
 | A-03 | Weight kosong/0 → warning "No weight" + skip tier by Weight | **TO-BE** |
 | A-04 | Hover User Set Margin / breakdown → komponen calc readable (default, tiers, final; + manual/stack bila ada) | **TO-BE** ETM-16883 |
 | A-05 | Edit Final atau User Set Margin = Manual Price; label **User Set Margin**; orange hanya jika edited | **TO-BE** ETM-16883 |
@@ -253,6 +261,98 @@ Datalist Pricelist memakai switch yang sama dengan menu Product.
 
 ---
 
+### 4.7 Default Price Header Bundle / Header BOM (AS-IS · ETM-18277)
+
+Sumber: [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277) · [ETM-18278](https://erpintegration.atlassian.net/browse/ETM-18278). Rilis Staging & production 16 Des 2026; QA berjalan.
+
+**SKU yang termasuk**
+
+| Jenis | Cakupan |
+|-------|---------|
+| Header BOM | SKU yang punya header di Bill of Material, termasuk BOM **Inactive** dan **Nested** (BOM yang berisi BOM lain) |
+| Header Bundle | Product Bundle yang punya komponen, serta SKU **Random** yang berstatus bundle |
+| Bukan Header | Single dan varian biasa: Default Price tetap diketik manual |
+
+**Rumus**
+
+```
+Default Price Header = Σ (Default Price komponen × qty dalam satuan utama komponen) + Margin Default Price
+```
+
+| Kondisi komponen | Harga yang dipakai |
+|------------------|--------------------|
+| SKU biasa | Default Price komponen |
+| Sub-BOM (Nested) | Default Price sub-BOM, sudah termasuk margin-nya |
+| SKU **Random** | Default Price **terendah** di antara sibling non-random yang **Aktif** (varian multi-dimensi: hanya sibling dengan pilihan tetap yang sama). Terendah 0 berarti 0 |
+| Satuan alternatif | Qty dikonversi ke satuan utama komponen; hasil 4 desimal |
+
+Bila qty hasil di header BOM bukan 1 satuan utama, jumlah komponen dibagi qty hasil tersebut.
+
+**Default Price terkunci**
+
+- Pricelist: ikon gembok; arahkan kursor untuk melihat rincian komponen.
+- System Product: **Retail Price** (nilai yang sama dengan Default Price) tidak bisa diisi, termasuk form varian; harga massal di induk varian melewati varian Header.
+- Import **Update Product** menolak baris harga untuk Header.
+
+**Margin Default Price**
+
+| Item | Aturan |
+|------|--------|
+| Berlaku | Hanya Header Bundle / Header BOM; SKU lain tampil `-` |
+| Nilai | Plus atau minus; tampil **orange** bila tidak 0; kosongkan = reset 0 |
+| Validasi | `Save failed: Margin {nilai} results in a negative Default Price ({hasil}).` |
+| Hak akses | Sama dengan hak ubah Pricelist Product |
+| Harga komponen turun sesudahnya | Margin dipertahankan; Default Price tidak pernah minus (tampil 0) — perilaku saat ini; menunggu hasil QA |
+
+**Kapan dihitung ulang (otomatis)**
+
+- Default Price komponen berubah (lewat Pricelist, System Product, atau import).
+- Komponen ditambah, diubah qty/satuan, atau dihapus (Bill of Material, Product Bundle di System Product, atau import).
+- Konversi satuan atau status produk berubah.
+- Harga atau status sibling Random berubah.
+
+Header di atasnya ikut terhitung (bertingkat). **Category Price / Final Price tidak ikut berubah** sampai Update to Pricelist dijalankan. **Persentase Profit** mengikuti Default Price baru.
+
+**Header dihapus** (resep BOM/Bundle dihilangkan): Margin direset, Default Price bisa diedit lagi, angkanya memakai nilai terakhir (perilaku saat ini; menunggu hasil QA); Header lain yang memakainya dihitung ulang.
+
+**Resep berputar ditolak** saat tambah/ubah detail Master BOM dan saat import BOM: `Circular BOM reference detected (A -> B -> A). A BOM cannot reference itself directly or indirectly.`
+
+**Banner harga 0**
+
+`Warning — SKUs with Default Price = 0` menampilkan jumlah SKU berharga 0 (termasuk Header dengan sibling termurah 0; induk varian tidak dihitung). Tombol **Filter Default Price = 0** menyaring, **Show All SKUs** mengembalikan. Jumlah mengikuti **Show archived data**.
+
+**Import / Export**
+
+Template berisi: Product ID, System Product SKU, System Product Name, **SKU Type** (baca saja), **Default Price** dengan sub-kolom `Default Price` dan `Margin Default Price`, lalu kolom category. Export All juga memuat SKU Type dan Margin Default Price (`-` bila kosong).
+
+| Isian di file | Hasil |
+|---------------|-------|
+| Default Price Header diubah | Ditolak: `Default Price for Header Bundle/BOM cannot be edited manually; use the Margin Default Price column instead.` |
+| Margin pada SKU bukan Header | Ditolak: `Margin Default Price is only applicable for Header Bundle / Header BOM.` |
+| Margin membuat harga < 0 | Ditolak: `Margin results in a negative Default Price (< 0).` |
+| Margin diisi `-` | Margin direset 0 |
+| Sel margin dikosongkan | Margin tidak berubah (perilaku saat ini; menunggu hasil QA) |
+| Satu baris ditolak | **Seluruh file** tidak masuk (perilaku saat ini; menunggu hasil QA) |
+| Template lama (tanpa SKU Type) | Ditolak; unduh template terbaru |
+| Harga komponen dan margin Header diubah dalam satu file | Header dihitung dengan harga komponen yang baru |
+
+**Log Pricelist & History Price**
+
+Price Category = **Default Price**. Trigger Flag: **Manual Margin**, **Auto-Update Component**, **Auto-Update Random**, **Auto-Update Nested BOM**, **Recipe Change**, **Backfill Recalculation**.
+
+**Hitung ulang data lama ([ETM-18278](https://erpintegration.atlassian.net/browse/ETM-18278))**
+
+Dijalankan sekali untuk semua Header existing (production: 16 Des 2026). Margin awal 0. Company yang punya resep berputar dilewati dan SKU-nya dilaporkan. Perubahan tercatat sebagai **Backfill Recalculation**.
+
+**Contoh**
+
+| Kasus | Hasil |
+|-------|-------|
+| Bundle 2 × A (10.000) + 1 × B (5.000), margin +3.000 | 28.000 |
+| A naik jadi 12.000 | 32.000, margin tetap 3.000 |
+| Bundle 2 × SKU Random; sibling 12.000 / 9.000 / 15.000 | 18.000 |
+| Jumlah komponen 20.000, margin diisi -30.000 | Ditolak |
+
 ## 5. Update to Pricelist (dari Category)
 
 Recalc baris category; konfirmasi keras di Category; log Pricelist (user + category sumber). Tidak auto saat master/category berubah (kecuali path ETM-16668).
@@ -323,6 +423,7 @@ Master & band lengkap: final §7.
 | GAP-PL-13 | Audit Log Global Search Platform/SKU/User | **Closed AS-IS** ETM-17149 (`filterColumn` + performa) |
 | GAP-PL-14 | Kolom Benchmark COGS + Persentase Profit di datalist | **Open (TO-BE)** [ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831) — §4.0c; History Qty 30 hari ditunda |
 | GAP-PL-15 | Modal Sales Order History klik SKU | **Open (TO-BE)** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011) — §4.0d; map status order GAP-RP-01 |
+| GAP-PL-16 | Belum diatur di card: sel margin dikosongkan saat import, satu baris salah menolak seluruh file, harga setelah Header dihapus, margin minus melebihi jumlah komponen | **Open** — menunggu hasil QA ETM-18277 |
 
 ---
 

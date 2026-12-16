@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: system-product
 menu_name: "System Product"
-version: 2.13
-last_updated: 2026-12-14
+version: 2.14
+last_updated: 2026-12-16
 owner: QA - Hazel (yemimadocs)
 status: review
 audience: operator
@@ -13,6 +13,7 @@ sections:
 
 # System Product — Knowledge Base
 
+> **2.14:** Harga (Retail Price) SKU bundle dan barang rakitan sekarang **otomatis dari isinya** dan tidak bisa diketik.  
 > **2.13 (TO-BE):** Untuk produk dengan **Product COA Group** bertipe **Fix Asset**, opsi **Serial Number** otomatis tercentang dan tidak bisa dimatikan saat disimpan, agar tiap unit aset masuk dengan kode stok masing-masing.
 > **2.12:** TO-BE ([ETM-17636](https://erpintegration.atlassian.net/browse/ETM-17636)): Platform Default akan dipakai kirim & tarik marketplace; Unit Default dari unit di baris dipakai transaksi + Picking List / Manual Picking List (nilai apa adanya, bukan dibagi konversi unit). Trx & Report Default belum dipakai proses mana pun. Sekarang radio sudah ada; pemakaian di luar System Product sedang dikerjakan.  
 > **2.11:** Gate leftover = **tambah tipe/opsi saja**. Hapus tipe = flow hapus varian (bukan regenerate). Ganti tipe in-place ditolak — pakai **+ Add New Variant**. Dilarang SKU `-DUPLICATE` ([ETM-17304](https://erpintegration.atlassian.net/browse/ETM-17304), [ETM-17377](https://erpintegration.atlassian.net/browse/ETM-17377)).  
@@ -193,6 +194,7 @@ Saat order terkirim, stok yang berkurang = **isi paket**, bukan header bundle.
 | Ganti Primary Unit | Tidak bisa jika sudah transaksi |
 | Inactive | Total stok **0** di semua gudang |
 | Bundle inbound | **Tidak** — inbound komponen masing-masing |
+| Harga bundle / barang rakitan | **Otomatis** dari harga isi; selisih diatur lewat **Margin Default Price** di Pricelist Product |
 | Bundle di SO | Bisa; harga detail dipecah dari harga header berdasarkan **Retail Price** tiap komponen → **Price Before VAT** (termasuk retail **random**). Bukan Benchmark COGS |
 
 ---
@@ -268,6 +270,8 @@ Fitur **terpisah** dari Import Product Images dan upload manual. Dipakai saat co
 | SKU duplicate error | SKU sama di company yang sama | Ubah SKU atau cek Data Owner |
 | Tidak bisa inactive | Masih ada stok / reserved | Pastikan Availability & ATS = 0 |
 | Bundle tidak bisa active | Resep invalid (1 item qty 1) | Tambah item atau naikkan qty ≥ 2 |
+| Retail Price tidak bisa diisi | SKU bundle atau barang rakitan | Ubah harga isinya, atau atur **Margin Default Price** di Pricelist Product |
+| Import Update Product ditolak *cannot be edited manually* | File mengubah harga SKU bundle / rakitan | Hapus isian harga pada baris itu, lalu upload ulang |
 | Primary unit locked | Sudah ada PR/PO/inbound | Expected — buat SKU baru jika perlu ganti satuan |
 | Platform sync dimensi salah | Platform Default belum di-set | Set Platform Default di D&W profil yang benar |
 | Video upload gagal | Format mkv | Konversi ke **mp4** |

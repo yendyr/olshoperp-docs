@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: system-product
 menu_name: "System Product"
-version: 2.13
-last_updated: 2026-12-14
+version: 2.14
+last_updated: 2026-12-16
 owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [product bundle tax, bundle parent tax hide, bundle pricing proportion, Price Before VAT bundle, coefficient tax bundle, Import Product Images, Google Drive product image, Product Image Sync, product_sync_url, Sync Product Images, Master Variant Default, Set as Default System Product, SKU-(PARENT), leftover variant, Status Restock, Unable to delete Product already has existing relations, Update Variant Product, -DUPLICATE, Add New Variant, delete variant type]
@@ -21,6 +21,7 @@ aliases: [product bundle tax, bundle parent tax hide, bundle pricing proportion,
 
 **PM sources:** User requirement (chat) · D&W artifact v1.0 (7 Mei 2026)
 
+> **Changelog 2.14 (2026-12-16 15:45 WIB):** §6.2, §6.4, §13, §17 AS-IS [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277) — Retail Price Header Bundle/BOM terkunci dan dihitung otomatis.  
 > **Changelog 2.13 (2026-12-14 15:45 WIB):** §8 & §10.1 TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344) — saat `Product COA Group` bertipe `Fix Asset`, **Serial Number** wajib auto-centang ON dengan confirmation popup dan ditolak jika di-uncheck saat simpan (`GAP-SP-20` In Progress); catat binding `asset_category_id`.  
 > **Changelog 2.12 (2026-11-23 14:20 WIB):** §5.4a TO-BE [ETM-17636](https://erpintegration.atlassian.net/browse/ETM-17636) — picking/transaksi = Unit Default unit line (bukan Trx Default); push/pull = Platform Default; Pricelist = Unit Default primary; GAP-SP-19 Open.  
 > **Changelog 2.11 (2026-11-12 14:10 WIB):** §6.3.2 gate leftover — **tambah saja**; hapus tipe = flow delete (bukan regenerate); ganti in-place = tolak + Add-only; larangan `-DUPLICATE` ([ETM-17304](https://erpintegration.atlassian.net/browse/ETM-17304), [ETM-17377](https://erpintegration.atlassian.net/browse/ETM-17377)).  
@@ -37,6 +38,7 @@ aliases: [product bundle tax, bundle parent tax hide, bundle pricing proportion,
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.14 | 2026-12-16 15:45 WIB | QA - Yemima | AS-IS [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277): Retail Price Header Bundle/BOM terkunci; import Update Product menolaknya; perubahan isi bundle menghitung ulang harga |
 | 2.13 | 2026-12-14 15:45 WIB | QA - Hazel (yemimadocs) | §8 / §10.1 TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344): wajib auto-centang & kunci Serial Number untuk PCG `Fix Asset` (`GAP-SP-20`); relasi `asset_category_id` ke Asset Category & Asset List |
 | 2.12 | 2026-11-23 14:20 WIB | QA - Yemima | §5.4a TO-BE ETM-17636: transaksi+picking = Unit Default unit line; push/pull = Platform Default; Pricelist = Unit Default primary; Trx & Report Default belum di-wire consumer v1; absolute + fallback; variant parent — GAP-SP-19 Open |
 | 2.11 | 2026-11-12 14:10 WIB | QA - Yemima | Gate leftover **add-only**; hapus tipe = delete flow (no regenerate / no `-DUPLICATE`); ganti in-place tolak + Add-only — [ETM-17304](https://erpintegration.atlassian.net/browse/ETM-17304) / [ETM-17377](https://erpintegration.atlassian.net/browse/ETM-17377) |
@@ -325,6 +327,7 @@ Upload foto auto-trigger saat edit via `POST {menuBaseUrl}/{id}/detail`.
 
 - Barcode default = SKU (editable); max 128, unique di `scm_products`  
 - Retail price di form basic / variant modal
+- **AS-IS [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277):** Untuk **Header Bundle / Header BOM**, Retail Price **tidak bisa diisi**: nilainya dihitung dari komponen (sama dengan Default Price di Pricelist Product). Form varian bertuliskan `(Auto-SUM in Pricelist)`. Harga massal di induk varian melewati varian Header. Field lain tetap bisa disimpan.
 
 ### 6.3 Variant Configuration
 
@@ -445,6 +448,8 @@ Import **tidak** dikembangkan untuk leftover. Jika child berelasi dan tipe/group
 **AS-IS UI:** `FormProductComponent.vue` — accordion Accounting & Tax sudah `v-if="!enable_bundle"` saat bundle aktif. QA verify create **dan** edit bundle header.
 
 **Related:** Distribusi harga bundle di SO → [§11](#11-bundle-pricing-distribution-sales-order--to-be) · Detail modal & capture → [sales-order-general §10](../sales-order-general/requirement.md#10-product-bundle--proporsi-harga-price-before-vat).
+
+**Harga bundle (AS-IS [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277)):** Retail Price header = jumlah (harga komponen × qty) + **Margin Default Price** (diatur di Pricelist Product). Tambah, ubah qty, atau hapus komponen (form maupun import) langsung menghitung ulang. Komponen SKU Random memakai harga sibling aktif terendah. Aturan lengkap: [Pricelist Product §4.7](../businessdevelopment-pricelist-product/requirement.md).
 
 ### 6.5 Random SKU dalam bundle & nested random
 
@@ -645,6 +650,8 @@ Saat **Send to Default Waves** / fulfillment: child random diganti **SKU asli** 
 
 Logs: `import-log`, `import-history`.
 
+**Harga Header Bundle/BOM (AS-IS [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277)):** **Update Product** menolak baris yang mengubah harga Header: `Default Price / Retail Price for Header Bundle/BOM cannot be edited manually.` Perubahan harga komponen lewat import menghitung ulang Header.
+
 ### 13.0 Kunci import bersamaan per company (ETM-17180)
 
 Satu company hanya satu import produk yang masih berjalan. Kunci ini mengikuti company, jadi User 2 di company yang sama ikut terkunci; company lain tidak terpengaruh.
@@ -832,6 +839,10 @@ SKU pada baris SO settlement → `product_id`. Produk inactive/PARENT block appr
 ### Assembly & Bill of Material
 
 Header BOM Active → FG di Assembly. Bundle ≠ BOM. Detail: [supplychain-assembly](../supplychain-assembly/requirement.md) · [bill-of-material](../bill-of-material/requirement.md).
+
+### Pricelist Product
+
+Retail Price = Default Price. Perubahan harga, satuan konversi, status, isi bundle, atau varian di sini dapat menghitung ulang Header Bundle/BOM. Detail: [businessdevelopment-pricelist-product](../businessdevelopment-pricelist-product/requirement.md).
 
 ### Master Unit
 

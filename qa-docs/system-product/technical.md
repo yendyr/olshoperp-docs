@@ -2,8 +2,8 @@
 doc_type: technical
 menu: system-product
 menu_name: "System Product"
-version: 2.13
-last_updated: 2026-12-14
+version: 2.14
+last_updated: 2026-12-16
 owner: QA - Hazel (yemimadocs)
 status: review
 related_docs:
@@ -13,6 +13,7 @@ related_docs:
 
 # System Product — Technical Documentation
 
+> **2.14 (2026-12-16 15:45 WIB):** AS-IS [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277) — `price` Header Bundle/BOM dikunci dan dihitung `BundleBomPricelistService`; kolom baru `scm_products.default_price_margin`; hook `saving` lama `stock_conversion_rate` di `Product` dihapus. Detail: [Pricelist technical §3a](../businessdevelopment-pricelist-product/technical.md).  
 > **2.13 (2026-12-14 15:45 WIB):** TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344) — `ProductCoaGroup::PRODUCT_TYPE_FIX_ASSET` mewajibkan `with_default_sn = 1` + validasi di UI/BE; catat `scm_products.asset_category_id`.  
 > **2.11 (2026-11-12 14:10 WIB):** Gate leftover **add-only** (§6.3.2a) — hapus tipe → delete-variant path (bukan `isChangingGroup` regenerate); ganti in-place tolak; larangan `-DUPLICATE` ([ETM-17304](https://erpintegration.atlassian.net/browse/ETM-17304), [ETM-17377](https://erpintegration.atlassian.net/browse/ETM-17377)).  
 > **2.10 (2026-11-09 10:52 WIB):** GAP-SP-02/05/07 Closed; GAP-SP-08 parent variant `-` vs Bundle numeric ([ETM-17231](https://erpintegration.atlassian.net/browse/ETM-17231)); photo UI recommendation-only.  
@@ -246,6 +247,7 @@ Random lines: `SalesOrderDetailRandom` created for random children ~L1596–1617
 | Random in SKU | `Random sku is not allowed` |
 | Primary unit lock | `Primary unit cannot be updated because product has relation to transaction` |
 | Bundle invalid | `Detail Bundle requires at least 2 items or 1 item with qty > 1` |
+| Harga Header Bundle/BOM (import Update Product) | `Default Price / Retail Price for Header Bundle/BOM cannot be edited manually.` |
 | Inactive with stock | (availability/ATS check in `updateStatusProduct`) |
 | Fix Asset Serial Number (TO-BE ETM-18344) | `Fixed Asset SKUs require Serial Number tracking. Clicking Save will be rejected.` (popup saat auto-check) / `The Serial Number feature cannot be unchecked while Product COA Group is set to Fix Asset.` (tolak Save) |
 

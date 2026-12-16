@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 2.0
-last_updated: 2026-12-07
+version: 2.1
+last_updated: 2026-12-16
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "2.0"
+source_version: "2.1"
 owner: QA - Yemima
 status: review
 ---
@@ -54,6 +54,23 @@ Harga yang tidak berubah tidak ditulis ulang, jadi Sync tidak mengirim ulang bar
 3. Ganti periode lewat 7 / 30 / 60 / 90 hari atau rentang tanggal.  
 4. Close untuk menutup.  
 5. Menu **Show Price** / **History Price** adalah report terpisah (bukan modal ini).
+
+---
+
+## 2c. Harga bundle dan BOM dihitung otomatis
+
+SKU paket (bundle) dan barang rakitan (BOM) punya ikon gembok pada Default Price: angkanya adalah jumlah harga isinya.
+
+1. Arahkan kursor ke Default Price untuk melihat isi dan hitungannya.
+2. Kalau harga paket perlu beda, klik **Margin Default Price**, isi angka plus atau minus, lalu Enter. Kosongkan untuk reset.
+3. Kalau harga isi atau resepnya berubah, harga paket ikut berubah sendiri.
+4. Jalankan **Update to Pricelist** supaya harga per category memakai angka baru.
+
+Contoh: isi 2 × 10.000 + 1 × 5.000, margin +3.000 → **28.000**. Kalau margin minus membuat harga di bawah nol, simpan ditolak.
+
+Banner **SKUs with Default Price = 0** memberi tahu berapa SKU belum berharga. Klik **Filter Default Price = 0** untuk melihatnya.
+
+Saat import Excel, unduh template terbaru. Harga paket diubah lewat kolom **Margin Default Price**, bukan kolom Default Price. Kalau ada baris yang ditolak, seluruh file tidak masuk: cek Import Log, perbaiki, lalu upload ulang.
 
 ---
 

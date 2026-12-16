@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: system-product
 menu_name: "System Product"
-version: 1.9
-last_updated: 2026-12-14
+version: 1.10
+last_updated: 2026-12-16
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.13
+source_version: "2.14"
 owner: QA - Hazel (yemimadocs)
 status: review
 ---
@@ -85,6 +85,7 @@ Setelah SKU tersimpan:
 
 - Kalau parent variant tidak muncul di PO/SO, itu normal—pilih **child**.
 - Kalau bundle tidak bisa activate, resep invalid (1 item qty 1); tambah item atau naikkan qty ≥2.
+- Kalau **Retail Price** tidak bisa diisi, SKU itu bundle atau barang rakitan: harganya otomatis dari isinya. Selisih harga diatur lewat **Margin Default Price** di Pricelist Product.
 - Kalau tidak bisa inactive, pastikan Availability & ATS = 0 di semua gudang.
 - Kalau primary unit terkunci, SKU sudah dipakai transaksi—buat SKU baru bila perlu ganti satuan.
 - Kalau dimensi salah di marketplace, cek **Platform Default** D&W.
@@ -149,6 +150,7 @@ Gambar hasil sync ditandai di backend sebagai sync otomatis; foto yang pernah di
 - **Weight → Pricelist (ETM-16668):** hanya D&W **default**; cek Log Pricelist setelah ubah weight. Detail: [Pricelist Product](../businessdevelopment-pricelist-product/).
 - **Platform/Trx Default global:** pilih di satu unit otomatis lepas di unit lain.
 - **Stok bundle:** ikut komponen paling sedikit.
+- **Harga bundle:** jumlah harga isinya; berubah sendiri saat isi atau harganya berubah.
 - **Import massal:** hanya di menu full — kebanyakan tipe max 5000 baris; **Import Product Images** max **1000**.
 - **Import Product Images:** isi **SKU Code** + link **Google Drive publik**; hanya mengganti foto **default**; SKU duplikat di file akan gagal (SKU unik tetap masuk).
 - **Sync Product Images:** tombol di datalist — tarik path foto dari API sumber by SKU; setting di General Setting → Application; butuh privilege create.
@@ -169,4 +171,4 @@ Gambar hasil sync ditandai di backend sebagai sync otomatis; foto yang pernah di
 
 ---
 
-*Derivatif dari requirement / knowledge-base / technical v2.13.*
+*Derivatif dari requirement / knowledge-base / technical v2.14.*

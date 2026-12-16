@@ -2,8 +2,8 @@
 doc_type: technical
 menu: bill-of-material
 menu_name: "Bill of Material"
-version: 1.1
-last_updated: 2026-10-09
+version: 1.2
+last_updated: 2026-12-16
 owner: QA - Yemima
 status: review
 related_docs:
@@ -103,6 +103,17 @@ Assembly (backend: `WorkOrder`) consumes live BoM via `detail_product_bom()` and
 | Unit lock | Same as `Unit::haveRelations()` when unit used in BoM detail |
 
 Cross-ref: [Master Unit technical §10](../supplychain-unit/technical.md).
+
+## 9. Pricelist Default Price (AS-IS · ETM-18277)
+
+| Titik | Perilaku |
+|-------|----------|
+| `BillOfMaterialController` `store_detail` / `update_detail` (`is_bom=1`) | `validateNoCircularBom`, lalu `cascadeFromProductChange` |
+| `destroy_detail` | cascade Default Price |
+| `BillOfMaterialHeaderController::destroy` | reset `default_price_margin`, cascade ke induk setelah commit |
+| `BillOfMaterialImport`, `BillofMaterialDetailImport` | cek resep berputar |
+
+Detail: [Pricelist Product technical §3a](../businessdevelopment-pricelist-product/technical.md).
 
 ## Related Documents
 

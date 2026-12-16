@@ -2,8 +2,8 @@
 doc_type: technical
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 2.0
-last_updated: 2026-12-07
+version: 2.1
+last_updated: 2026-12-16
 owner: QA - Yemima
 status: review
 related_docs:
@@ -32,6 +32,7 @@ related_docs:
 **TO-BE pending Sync All job:** [ETM-16258](https://erpintegration.atlassian.net/browse/ETM-16258) — Sync All via queue/job (hindari OOM); chunking/status/retry/UI **belum dikunci** (diskusi EU). Stub di requirement §4.4a.  
 **TO-BE Benchmark COGS + Persentase Profit:** [ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831) — requirement §4.0c; sumber COGS efektif = menu Benchmark COGS.  
 **TO-BE Modal Sales Order History:** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011) — requirement §4.0d; FE klik SKU di `DataList` → modal; API agregasi order platform+general (status penjualan valid). Paket report: Show Price ETM-18012 · History Price ETM-18014. FR: https://yemimatifani.github.io/olshoperp-report-price-questions/?v=progress2
+**AS-IS Default Price Header Bundle/BOM:** [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277) · backfill [ETM-18278](https://erpintegration.atlassian.net/browse/ETM-18278) — §3a.
 
 ---
 
@@ -95,6 +96,35 @@ Untuk tiap tier snapshot di Category:
 | Modal Sales Order History (18011) | FE: SKU cell clickable → modal (periode default 7d, toko All, quick 7/30/60/90). BE: agregasi order platform+general status penjualan valid. Fase 1 host = Pricelist saja. Lihat requirement §4.0d |
 
 **Known behaviour (ETM-17072):** `updateBulkMarginPricelist` tetap hanya memproses produk Aktif (`status = 1`); tidak ikut switch. `export()` tetap `PricelistCategoryExport` (template category), tidak diubah — **kecuali** ETM-17831 mewajibkan kolom Benchmark COGS + Persentase Profit ikut export datalist/export yang dipakai operator (ikut export yang ada di menu).
+
+---
+
+## 3a. Default Price Header Bundle / BOM (AS-IS · ETM-18277)
+
+| Area | File / route |
+|------|--------------|
+| Service | `Modules/BusinessDevelopment/Services/BundleBomPricelistService.php` — `classifyProducts`, `calculateHeaderBreakdownsBatch`, `resolveRandomMinSibling`, `updateHeaderMargin`, `cascadeFromProductChange`, `validateNoCircularBom`, `countZeroDefaultPrice` |
+| Kolom | `scm_products.price` (Default Price / Retail Price), `scm_products.default_price_margin` |
+| Routes | `POST businessdevelopment/pricelist/updateDefaultPriceMargin` (update); `GET .../zero-default-price-count` (viewAny); datalist param `zero_default_price` |
+| Penguncian | `PricelistController::updateDefaultPrice` 422 untuk Header; `ProductSpecificationController`; `UpdateProductImport` |
+| Trigger cascade | `BillOfMaterialController` (detail), `BillOfMaterialHeaderController::destroy`, `ProductController`, `ProductVariantController`, import BOM / Bundle / alternate unit / Update Product |
+| Import / export | `PricelistCategoryImport`, `PriceListCategoryImportJob`, `PricelistCategoryExport`, `PricelistExport` |
+| Backfill | `php artisan temp:backfill-bundle-bom-default-price` (`app/Console/Commands/Temp/`) |
+| FE | `Pricelist/DataList.vue`, `components/PricelistDefaultPriceInput.vue`, `components/PricelistProfitCell.vue` |
+
+**Invariants**
+
+- Header: `price = max(0, round(base_sum + default_price_margin, 4))`.
+- Margin hanya bisa disimpan pada Header; hasil negatif ditolak saat input.
+- Cascade mengubah `price` saja, tidak menyentuh Category Price; log/history hanya saat harga berubah.
+- Cascade diurutkan dari komponen ke induk (topological), kedalaman maks 25.
+
+**Failure modes**
+
+- Simpan margin dibungkus satu transaksi; gagal = rollback.
+- Hapus header BOM: header dihapus dan margin direset dulu (commit), cascade berjalan **setelahnya**; bila cascade gagal, harga Header induk bisa tertinggal.
+- Backfill: transaksi per company; company dengan resep berputar dilewati dan command keluar `FAILURE`.
+- Import: satu baris tidak valid menggagalkan seluruh file.
 
 ---
 

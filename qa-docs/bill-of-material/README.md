@@ -16,6 +16,7 @@ Menu **Bill of Material** (SCM) — definisi komponen BOM untuk Assembly.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2 | 2026-12-16 15:45 | AS-IS ETM-18277: resep berputar ditolak; perubahan resep menghitung ulang Default Price di Pricelist Product [yemimadocs] |
 | HC 1.0 | 2026-07-30 | Help Center overview authored id/en: metode create, Composition Rule, snapshot Assembly, batasan, troubleshooting, dan FAQ |
 
 ## Legacy source
@@ -29,6 +30,7 @@ Menu **Bill of Material** (SCM) — definisi komponen BOM untuk Assembly.
 
 ## Related menus
 
+- [businessdevelopment-pricelist-product](../businessdevelopment-pricelist-product/) — Default Price Header BOM mengikuti resep
 - [system-product](../system-product/) — prerequisite SKU header/detail
 - [supplychain-assembly](../supplychain-assembly/) — consumer utama; snapshot BoM saat Open/Approve
 - [supplychain-unit](../supplychain-unit/) — primary/alternate unit untuk detail BoM

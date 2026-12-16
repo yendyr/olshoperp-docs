@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: bill-of-material
 menu_name: "Bill of Material"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.2
+last_updated: 2026-12-16
 owner: QA - Yemima
 status: review
 audience: operator
@@ -52,6 +52,14 @@ Menu untuk flag SKU sebagai **Header BOM** (barang jadi siap di-assembling) dan 
 - Default unit = primary unit. Alternate unit boleh dipilih (sesuai setup di system product)
 - Qty input: **integer only**, tidak boleh decimal/koma, tidak boleh zero/negative
 
+### Resep tidak boleh berputar
+
+Kalau BOM A sudah berisi B, maka BOM B tidak bisa diisi A, langsung maupun lewat BOM lain. Sistem menolak dan menyebut urutan SKU-nya (`Circular BOM reference detected (A -> B -> A). A BOM cannot reference itself directly or indirectly.`). Berlaku juga saat import.
+
+### Harga jual ikut resep
+
+Default Price barang jadi di **Pricelist Product** dihitung dari harga komponennya. Begitu resep diubah, harga ikut berubah dan tercatat di **Log Pricelist**. Selisih harga diatur lewat **Margin Default Price** di Pricelist Product, bukan di menu ini.
+
 ### Composition Rule (Active Status Gate)
 
 Total komposisi detail BOM harus memenuhi:
@@ -94,6 +102,7 @@ Artinya: BOM **tidak valid** jika hanya ada 1 SKU detail dengan qty tepat 1.
 | **Master System Product (Bundle toggle)** | Cross-validation: SKU yg ter-flag Header BOM tidak bisa di-switch bundle = YES. Akan muncul notif gagal. |
 | **Master Variant** | Sumber options variant saat Create New BOM dengan toggle Variations ON. |
 | **Master Unit** | Sumber primary/alternate unit untuk Detail BOM. Unit yang sudah ter-relasi di BOM **tidak boleh dihapus** — baik dari Master Unit maupun dari setup unit di System Product. Lihat [Master Unit](../supplychain-unit/requirement.md). |
+| **Pricelist Product** | Default Price Header BOM dihitung dari komponen; perubahan resep menghitung ulang harga (AS-IS ETM-18277). Lihat [Pricelist Product](../businessdevelopment-pricelist-product/knowledge-base.md). |
 | **Assembly Transaction** | Konsumer utama BOM. Hanya SKU dengan status Header BOM = Active yang muncul sebagai opsi FG. Saat Open → snapshot ke `scm_work_order_bill_of_materials`. Saat Approve → generate TFI + Outbound WIP + Other Inbound FG. Nested BOM **sequential** — sub-assembly harus di-Assembly dulu. Lihat [Assembly](../supplychain-assembly/requirement.md). |
 | **Random SKU** | SKU `-random` tetap ter-generate by system saat Create New BOM dengan Variants ON, tapi di-exclude dari flagging Header BOM. Tidak valid untuk Header maupun Detail BOM. |
 

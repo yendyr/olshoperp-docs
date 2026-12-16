@@ -2,11 +2,11 @@
 doc_type: knowledge-base
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 2.0
-last_updated: 2026-12-07
+version: 2.1
+last_updated: 2026-12-16
 owner: QA - Yemima
 status: review
-aliases: [Pricelist Product, product pricelist, harga jual SKU, tier breakdown, Manual Margin, User Set Margin, Benchmark COGS, Persentase Profit, Sales Order History, modal sales history]
+aliases: [Pricelist Product, product pricelist, harga jual SKU, tier breakdown, Manual Margin, User Set Margin, Benchmark COGS, Persentase Profit, Sales Order History, modal sales history, Margin Default Price, harga bundle otomatis, harga BOM, Default Price terkunci]
 ---
 
 # Pricelist Product — Knowledge Base
@@ -54,6 +54,20 @@ Klik kode **System Product SKU** di daftar → modal ringkasan penjualan (Total 
 Ini **bukan** menu History Price (itu report terpisah). Fase pertama modal hanya di Pricelist; Show Price / History Price menyusul nanti.
 
 Cek angka: bandingkan Benchmark COGS di baris ini dengan COGS di menu **Benchmark COGS** untuk SKU yang sama.
+
+## Harga bundle dan BOM (otomatis)
+
+Untuk SKU **paket (bundle)** dan **barang rakitan (BOM)**, Default Price tidak diketik lagi. Sistem menjumlahkan harga isinya, supaya harga paket tidak tertinggal saat harga isi berubah. Ada ikon gembok; arahkan kursor untuk melihat rincian.
+
+**Kalau harga paket harus beda dari jumlah isinya:** isi **Margin Default Price** (boleh plus atau minus). Contoh: isi 2 × 10.000 + 1 × 5.000 = 25.000, margin +3.000 → Default Price **28.000**. Kosongkan untuk kembali ke jumlah isi.
+
+| Yang perlu diketahui | Penjelasan |
+|----------------------|------------|
+| Isi berupa SKU Random | Dipakai harga varian **termurah** yang aktif |
+| Harga atau resep isi berubah | Harga paket ikut berubah sendiri dan tercatat di Log Pricelist |
+| Harga per Category | **Tidak** ikut berubah; jalankan **Update to Pricelist** |
+| Banner harga 0 | Menunjukkan jumlah SKU berharga 0; klik **Filter Default Price = 0** |
+| Import Excel | Ubah harga paket lewat kolom **Margin Default Price**; isi `-` untuk reset. Unduh template terbaru |
 
 ## Kolom Weight
 
@@ -116,5 +130,11 @@ Switch ini hanya mengubah isi daftar, bukan mengaktifkan kembali produk.
 | Global Search Audit Log kosong untuk Platform/SKU/User | Harusnya sudah jalan (ETM-17149). Coba kata lebih pendek; bila masih kosong → laporkan bug regresi |
 | Benchmark COGS di Pricelist beda dengan menu Benchmark COGS | Bandingkan SKU yang sama; harus COGS **efektif** yang sama (ETM-17831). Beda → laporkan |
 | Persentase Profit terlihat aneh / selalu 0 | Cek Default Price dan Benchmark COGS baris itu; rumus `(Default − COGS) / Default × 100` |
+| Default Price terkunci / ada ikon gembok | SKU bundle atau BOM. Ubah **Margin Default Price**, atau ubah harga isinya |
+| Harga bundle jadi 0 | Ada isi berharga 0 (SKU Random: varian termurah 0). Isi harga komponennya |
+| `Save failed: Margin ... results in a negative Default Price` | Margin minus lebih besar dari jumlah isi. Kecilkan angkanya |
+| Import gagal seluruhnya | Cek Import Log: baris Header yang mengubah Default Price, margin pada SKU biasa, atau template lama. Perbaiki lalu upload ulang |
+| `Circular BOM reference detected` | Resep menunjuk balik ke dirinya. Periksa urutan SKU pada pesan |
+| Harga category belum berubah padahal harga bundle sudah | Jalankan **Update to Pricelist** dari Category Price |
 
 Detail: [requirement.md](./requirement.md)

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: bill-of-material
 menu_name: "Bill of Material"
-version: 1.1
-last_updated: 2026-07-04
+version: 1.2
+last_updated: 2026-12-16
 owner: QA - Yemima
 status: review
 ---
@@ -16,6 +16,7 @@ status: review
 |---------|------|--------|---------|
 | 1.0 | 2026-06-19 | QA - Yemima | Migrated from legacy KB to structured requirement |
 | 1.1 | 2026-07-04 | QA - Yemima | Cross-reference Relasi Assembly + Master Unit |
+| 1.2 | 2026-12-16 15:45 WIB | QA - Yemima | **AS-IS** ETM-18277: resep berputar ditolak; perubahan BoM menghitung ulang Default Price Header |
 
 **UI route:** `/supplychain/bill-of-material`  
 **Module:** Supply Chain
@@ -42,6 +43,8 @@ Menu untuk flag SKU sebagai **Header BOM** (barang jadi) dan mendefinisikan **De
 | A-08 | Inactive BOM → SKU tidak muncul di selector Assembly |
 | A-09 | Audit log: create, edit detail, toggle active, delete |
 | A-10 | Export datalist (.xls) header + detail |
+| A-11 | Resep berputar (langsung atau lewat beberapa tingkat) ditolak saat tambah/ubah detail dan saat import |
+| A-12 | Tambah, ubah, atau hapus detail menghitung ulang Default Price Header di Pricelist Product |
 
 ---
 
@@ -68,6 +71,7 @@ Menu untuk flag SKU sebagai **Header BOM** (barang jadi) dan mendefinisikan **De
 | V-10 | Nested BOM allowed | Header BOM lain boleh jadi detail |
 | V-11 | Qty integer only | Tidak decimal, tidak zero/negative |
 | V-12 | Unit dari primary/alternate product | Lock jika unit dipakai di BOM |
+| V-13 | Tidak boleh berputar (A memakai B, B memakai A, atau lewat C) — AS-IS [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277) | `Circular BOM reference detected (A -> B -> A). A BOM cannot reference itself directly or indirectly.` |
 
 ---
 
@@ -141,6 +145,14 @@ Detail section: autosave per row; hyperlink ke System Product edit.
 
 ---
 
+## Relasi Pricelist Product (AS-IS · ETM-18277)
+
+**Dampak dari menu ini:** Default Price Header BOM = jumlah (Default Price komponen × qty dalam satuan utama) + Margin Default Price. Menambah, mengubah, atau menghapus detail (termasuk lewat import) menghitung ulang Header dan semua BOM di atasnya. BOM **Inactive** tetap ikut dihitung. Menghapus header mereset Margin Default Price dan membuat harga SKU bisa diedit manual lagi. Berbeda dari snapshot Assembly, harga selalu mengikuti resep terbaru.
+
+**Aturan lengkap:** [Pricelist Product §4.7](../businessdevelopment-pricelist-product/requirement.md) · [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277)
+
+---
+
 ## 8. QA Test Notes
 
 | Skenario | Expected |
@@ -151,6 +163,8 @@ Detail section: autosave per row; hyperlink ke System Product edit.
 | Edit BOM saat Assembly in-progress | Assembly pakai snapshot lama |
 | Delete BOM used in Assembly | Blocked |
 | Nested BOM (sub-assembly) | Allowed |
+| Detail B pada BOM A, lalu A pada BOM B | Ditolak (resep berputar) |
+| Ubah qty detail | Default Price Header di Pricelist ikut berubah |
 
 ---
 
