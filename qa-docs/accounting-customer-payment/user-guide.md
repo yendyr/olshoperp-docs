@@ -2,15 +2,15 @@
 doc_type: user-guide
 menu: accounting-customer-payment
 menu_name: "Account Receive"
-version: 1.9
-last_updated: 2026-11-19
+version: 1.10
+last_updated: 2026-12-16
 owner: QA - Yemima
 status: review
 source_docs:
   - requirement.md
   - knowledge-base.md
   - technical.md
-source_version: 2.15
+source_version: 2.16
 ---
 
 # Account Receive — User Guide
@@ -139,6 +139,8 @@ Dalam satu baris isi salah satu saja — Debit atau Credit, tidak boleh dua-duan
 **"Dokumen AR muncul sendiri, dari mana?"** Kalau Anda menyetujui batch di menu Instant Settlement, sistem otomatis membuat dokumen pelunasan untuk tagihan hasil batch itu. Tagihan yang sudah Anda lunasi manual tidak akan dibuatkan lagi. Tanggal AR mengikuti tanggal Sales Invoice (semua SI di batch harus hari yang sama); jam AR mengambil jam SI paling akhir di batch.
 
 **"Kenapa tagihan settlement hilang dari pilihan?"** Kalau batch Instant Settlement sedang dihapus, tagihannya tidak bisa dipilih atau di-import ke Account Receive sampai proses hapus selesai (atau batch sudah tidak ada).
+
+**"Tagihan 139.499,9999 dibayar 139.500 — ditolak?"** Selisih di bawah Rp1 (bukan tepat Rp1) dengan mata uang utama company dilunasi otomatis: tagihan jadi lunas, selisih masuk akun Cash Diff. Pastikan akun Cash Diff di pengaturan company sudah diisi. Mata uang asing atau beda currency tetap aturan lama.
 
 **"Saya sudah pilih invoice, kenapa Receiving Destination kosong?"** Tunggu section itu selesai dimuat ulang, lalu cek lagi. Jumlahnya harus sama dengan tagihan yang baru dipilih.
 

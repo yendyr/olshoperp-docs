@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-customer-payment
 menu_name: "Account Receive"
-version: 2.15
-last_updated: 2026-11-19
+version: 2.16
+last_updated: 2026-12-16
 owner: QA - Yemima
 status: review
 ---
@@ -14,12 +14,13 @@ status: review
 **UI route:** `/accounting/customer-payment`
 **Audience:** PM, Operations, QA, Support, Developer
 
-**Related Improvement:** [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) (Done) · [ETM-17198](https://erpintegration.atlassian.net/browse/ETM-17198) (Done) · [ETM-16644](https://erpintegration.atlassian.net/browse/ETM-16644) (Done — Summary) · **[ETM-17298](https://erpintegration.atlassian.net/browse/ETM-17298)** (jam import 23:59:00) · **[ETM-17325](https://erpintegration.atlassian.net/browse/ETM-17325)** (autosave default Open) · **[ETM-17326](https://erpintegration.atlassian.net/browse/ETM-17326)** (audit log readable) · **[ETM-17477](https://erpintegration.atlassian.net/browse/ETM-17477)** (kunci SI Instant Settlement `deleting`)
+**Related Improvement:** [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) (Done) · [ETM-17198](https://erpintegration.atlassian.net/browse/ETM-17198) (Done) · [ETM-16644](https://erpintegration.atlassian.net/browse/ETM-16644) (Done — Summary) · **[ETM-17298](https://erpintegration.atlassian.net/browse/ETM-17298)** (jam import 23:59:00) · **[ETM-17325](https://erpintegration.atlassian.net/browse/ETM-17325)** (autosave default Open) · **[ETM-17326](https://erpintegration.atlassian.net/browse/ETM-17326)** (audit log readable) · **[ETM-17477](https://erpintegration.atlassian.net/browse/ETM-17477)** (kunci SI Instant Settlement `deleting`) · **[ETM-18426](https://erpintegration.atlassian.net/browse/ETM-18426)** (Auto Clearing selisih &lt; Rp1)
 
 ## 0. Metadata & Changelog
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.16 | 2026-12-16 | QA - Yemima | **[ETM-18426](https://erpintegration.atlassian.net/browse/ETM-18426):** Auto Clearing selisih pelunasan &lt; Rp1 per SI (import & manual); currency primary only; Cash Diff; penanda UI — §5.6.1 |
 | 2.15 | 2026-11-19 | QA - Yemima | **AS-IS** [ETM-17477](https://erpintegration.atlassian.net/browse/ETM-17477): SI dari Instant Settlement `deleting`/soft-deleted tidak di Select Invoice / Available / Import / simpan detail (§5.8) |
 | 2.14 | 2026-11-12 | QA - Yemima | **AS-IS** alur manual lengkap dari narasi QA: Datalist (§4.4), Create/autosave + Basic Info (§5.0), Detail / Available SI / Single Use (§5.9), Receiving Destination (§5.9.1); **GAP-AR-09 Closed** |
 | 2.13 | 2026-11-11 | QA - Yemima | **AS-IS** validasi Approve AR lengkap (§6.4.1); jurnal Approve (§5.11); audit log gap + TO-BE readable (§5.12 / [ETM-17326](https://erpintegration.atlassian.net/browse/ETM-17326)); TO-BE autosave Open [ETM-17325](https://erpintegration.atlassian.net/browse/ETM-17325); Description Adjustment locked wajib ikut kode |
@@ -114,7 +115,7 @@ Satu baris = satu Sales Invoice yang dilunasi.
 | Kolom | Wajib | Sumber | Validasi |
 |---|---|---|---|
 | Sales Invoice No | Ya | Sales Invoice | Terdaftar, status Approved/Processed, currency primary |
-| Invoice Paid Amount | Ya | Input user | Angka; tidak boleh melebihi outstanding invoice |
+| Invoice Paid Amount | Ya | Input user | Angka; tidak boleh melebihi outstanding invoice, kecuali Auto Clearing selisih &lt; Rp1 (§5.6.1) |
 | Cash Bank Identification Row | Ya | Input user | Nomor baris Excel fisik di sheet Bank Mutation |
 
 ### 4.3 Sheet "Adjustment"
@@ -265,6 +266,71 @@ Ketimpangan dilaporkan lengkap dengan nomor sheet dan baris yang timpang (pesan 
 
 Outstanding invoice sama dengan nilai grand total setelah VAT dikurangi jumlah prepared dan processed. Jika satu invoice muncul di beberapa baris dalam satu file, seluruh nilai bayarnya diakumulasikan lebih dulu sebelum dibandingkan ke outstanding — mencegah kelebihan bayar lolos karena dicek baris per baris. Pesan error menyebut adanya dokumen AR Draft atau Open yang masih menggantung bila memang ada.
 
+Pengecualian selisih sangat kecil (&lt; Rp1) mengikuti **§5.6.1** — bukan ditolak sebagai *Paid amount exceeds…* dan bukan menyisakan sisa yang tidak pernah lunas.
+
+### 5.6.1 Auto Clearing selisih hampir lunas (&lt; Rp1) — ETM-18426
+
+Nominal sistem disimpan hingga 4 desimal; tampilan user biasanya 2 desimal. Pembagian bundle/platform/qty dapat membuat total SI meleset sangat kecil dari angka bulat. **Tidak** ada aturan pembulatan di sumber order. Selisih kecil diselesaikan di pelunasan AR lewat mekanisme **Clearing** yang sudah ada → akun **Cash Diff**.
+
+**Definisi**
+
+| Istilah | Arti |
+|---------|------|
+| Selisih | `sisa_tagihan_SI − total_bayar_untuk_SI` (setelah akumulasi baris SI yang sama pada import) |
+| Hampir lunas | `0 < \|selisih\| < 1` (**tepat Rp1 tidak ikut**) |
+| Arah | Dua arah: bayar sedikit di atas outstanding **atau** sedikit di bawah (sisa &lt; Rp1) |
+
+**Syarat wajib Auto Clearing**
+
+1. `0 < |selisih| < 1` per invoice.
+2. Currency **header AR = primary** company **dan** currency **SI (detail) = primary**. Foreign–foreign atau beda currency → **aturan lama** (tanpa auto clearing).
+3. Company **Cash Diff. COA** wajib terisi. Kosong → import/simpan **ditolak** dengan pesan jelas (konfigurasi Cash Diff).
+
+**Berlaku di**
+
+| Jalur | Perilaku |
+|-------|----------|
+| **Import AR** | Setelah akumulasi bayar per SI: jika syarat terpenuhi → auto clearing (`is_full_amount` / Clearing), SI lunas, selisih ke Cash Diff (Debit/Credit sesuai arah). Sheet 3 **tidak wajib** untuk kasus ini. Validasi keseimbangan Sheet 1 vs Sheet 2±3 **tetap memakai nilai bayar input user** (tidak diubah oleh auto clearing). |
+| **Manual** | Single Use / Select Invoice / bulk: jika amount menghasilkan selisih &lt; Rp1 terhadap outstanding dengan syarat currency → Clearing otomatis; SI lunas. **Edit** amount sehingga `\|selisih\| ≥ 1` → Clearing otomatis **dilepas**. |
+
+**UI detail AR**
+
+- Tampilkan baris **CASH DIFF** + penanda bahwa ini **Auto clearing selisih &lt; Rp1**.
+- Jurnal saat **Approve** mengikuti jurnal Clearing yang sudah ada (arah Cash Diff benar; jurnal seimbang).
+
+**Contoh**
+
+| Kasus | Outstanding SI | Bayar | Hasil |
+|-------|----------------|-------|--------|
+| Lebih bayar &lt; Rp1 | 139.499,9999 | 139.500 | Lolos; SI lunas; Cash Diff **Credit** 0,0001 |
+| Kurang bayar &lt; Rp1 | 117.000,0002 | 117.000 | SI lunas; Cash Diff **Debit** 0,0002 |
+| Selisih tepat 1 | — | — | **Tidak** auto clearing; pesan/aturan lama |
+| Selisih 0,9999 | — | — | Auto clearing berlaku |
+| Kurang bayar ≥ Rp1 tanpa Sheet 3 | — | — | Bayar sebagian / aturan lama (bukan auto clearing) |
+| Header+SI USD/USD atau beda currency | — | — | Tidak auto clearing |
+
+**Di luar scope card ini**
+
+- Pembersihan data lama (SI Approved tersisa &lt; Rp1 di Tyas/Merdian) → card terpisah.
+- Pembulatan di sumber order (SO/SI).
+- Supplier Payment (AP).
+
+| ID | Kriteria |
+|----|----------|
+| AR-AC-01 | Import: SI primary 139.499,9999 bayar 139.500 → lolos, SI lunas, Cash Diff Credit 0,0001 |
+| AR-AC-02 | Import: SI primary 117.000,0002 bayar 117.000 → SI lunas, Cash Diff Debit 0,0002 |
+| AR-AC-03 | Import: selisih tepat 1 → tidak auto clearing |
+| AR-AC-04 | Import: selisih 0,9999 → auto clearing |
+| AR-AC-05 | Import: multi-baris SI sama diakumulasi; auto clearing sekali |
+| AR-AC-06 | Import: kurang bayar ≥ Rp1 tanpa Sheet 3 → perilaku lama |
+| AR-AC-07 | Foreign–foreign / beda currency → tidak auto clearing |
+| AR-AC-08 | Manual Single Use hampir lunas &lt; Rp1 → tersimpan Clearing tanpa error outstanding |
+| AR-AC-09 | Edit amount Clearing otomatis jadi \|selisih\| ≥ 1 → Clearing dilepas |
+| AR-AC-10 | Cash Diff. COA kosong → import/simpan ditolak pesan jelas |
+| AR-AC-11 | Approve AR → jurnal seimbang; arah Cash Diff benar |
+| AR-AC-12 | Matching Sheet 1 vs 2±3 tidak berubah (nilai bayar input) |
+| AR-AC-13 | Detail AR tampil CASH DIFF + penanda auto clearing |
+
 ### 5.7 Satu proses import per waktu
 
 Hanya boleh ada satu proses import AR berjalan. Upload kedua ditolak dengan pemberitahuan bahwa import sedang diproses sesi lain.
@@ -313,6 +379,7 @@ Section Detail dipakai pada AR yang masih bisa diubah (**Draft** / **Open**).
 
 - Input amount dalam **currency header AR** (label dinamis, bukan hardcode IDR).
 - **Allocate Full Amount (Clearing):** isi = seluruh remaining/outstanding SI (hingga desimal), dikonversi ke currency header bila beda.
+- **Auto Clearing &lt; Rp1 (§5.6.1):** jika amount menghasilkan `0 < |selisih| < 1` dan currency header AR + SI = primary, sistem menerapkan Clearing otomatis (SI lunas; selisih ke Cash Diff) tanpa error *exceeds outstanding*. Edit amount hingga `|selisih| ≥ 1` → Clearing otomatis dilepas.
 - Save → baris masuk ke Detail Account Receive.
 - Copy UI memakai wording **Receive** (bukan Payment): judul *Use this to Receive Process*, Prepared/Processed to Receive, Amount to Receive, Receive/Header Exchange Rate — FE `SingleUseModal.vue` + `OutstandingCustomerInvoice.vue`.
 
@@ -324,7 +391,7 @@ Section Detail dipakai pada AR yang masih bisa diubah (**Draft** / **Open**).
 |---|---|
 | Trx Code | Kode Sales Invoice |
 | Total Invoice | Total SI |
-| Paid Amount | Inline edit; tidak boleh melebihi outstanding |
+| Paid Amount | Inline edit; tidak boleh melebihi outstanding kecuali Auto Clearing §5.6.1 |
 | Action Delete | Hapus baris SI dari detail → **prepared** SI dikembalikan (decrement); outstanding bergerak. **Receiving Destination tidak ikut terhapus otomatis** (AS-IS kode) — user hapus/sesuaikan RD manual bila perlu |
 | Footer | SUM Paid Amount |
 
@@ -463,7 +530,7 @@ Format pesan: `Row {baris} at Sheet {nomor sheet}: {Kolom} {pesan}`. Nomor sheet
 | Invoice belum Approved | `Row X at Sheet 2: Sales Invoice {kode} is not approved` |
 | Invoice sudah Void | `Row X at Sheet 2: Sales Invoice {kode} has already been voided` |
 | Invoice currency bukan primary | `Row X at Sheet 2: Multi-currency import not supported. Please use manual settlement.` |
-| Nilai bayar melebihi outstanding | `Row X at Sheet 2: Paid amount exceeds the current outstanding for {kode}` — ditambah `(Reason: There is pending DRAFT/OPEN AR documents for {nilai})` bila ada |
+| Nilai bayar melebihi outstanding | `Row X at Sheet 2: Paid amount exceeds the current outstanding for {kode}` — ditambah `(Reason: There is pending DRAFT/OPEN AR documents for {nilai})` bila ada. **Pengecualian:** Auto Clearing §5.6.1 (`0 < \|selisih\| < 1`, currency primary) → tidak error; SI lunas + Cash Diff |
 | Nilai bayar melebihi outstanding CN | `Row X at Sheet 2: Paid Amount is greater than Credit Note Outstanding.` |
 | Identification Row tidak ada di Sheet 1 | `Row X at Sheet 2: Identification Row {N} does not exist or refers to an empty row in Sheet 1` |
 | Invoice beda customer dalam satu mutasi | `Row X at Sheet 2: unable to use invoices from different customers in a single bank mutation.` |
@@ -602,6 +669,8 @@ flowchart TB
 | GAP-AR-MEM-01 | Datalist pagination & memori | Maks 50; load/tooltip hemat | — | **Closed — AS-IS** [ETM-17198](https://erpintegration.atlassian.net/browse/ETM-17198) Done |
 
 ## 9. FAQ
+
+**Bayar 139.500 untuk tagihan 139.499,9999 — ditolak atau lunas?** Lunas via Auto Clearing (§5.6.1) jika currency primary: SI lunas, selisih 0,0001 ke Cash Diff Credit. Selisih tepat Rp1 atau currency foreign/beda → aturan lama.
 
 **Kenapa dua baris dengan bank dan tanggal sama jadi dua dokumen AR?** Karena pemisahan dokumen mengikuti baris mutasi bank, bukan kombinasi bank dan tanggal.
 

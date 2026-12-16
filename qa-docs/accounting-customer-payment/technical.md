@@ -2,15 +2,16 @@
 doc_type: technical
 menu: accounting-customer-payment
 menu_name: "Account Receive"
-version: 2.15
-last_updated: 2026-11-19
+version: 2.16
+last_updated: 2026-12-16
 owner: QA - Yemima
 status: review
 ---
 
 # Account Receive — Technical
 
-**Behavior SoT:** [requirement.md](./requirement.md) v2.15  
+**Behavior SoT:** [requirement.md](./requirement.md) v2.16  
+**Auto Clearing &lt; Rp1:** [ETM-18426](https://erpintegration.atlassian.net/browse/ETM-18426) — [requirement §5.6.1](./requirement.md)  
 **IS SI lock while deleting (AS-IS):** [ETM-17477](https://erpintegration.atlassian.net/browse/ETM-17477) — outstanding list + `PaymentDetailController::store` + `ReceiveValidateDetailSheet`  
 
 **Summary UI (AS-IS Done):** [ETM-16644](https://erpintegration.atlassian.net/browse/ETM-16644) — `summary` endpoint + FE `Summary.vue`  
@@ -194,6 +195,7 @@ Sign rule AR: journal **Cr → +**, **Dr → −**. See [requirement §6.5](./re
 | Dr Deposit/CN | `payment_detail_deposits.coa_id` (stamp saat pakai CN — SR → Deposit of Sales Return; regular → Customer Deposit) |
 | Dr/Cr Adjustment | `payment_detail_adjustments.coa_id` + deskripsi baris digabung ke desc detail |
 | Exchange / Cash Diff | Company `Exchange Diff. COA` / `Cash Diff. COA` (wajib terkonfigurasi atau throw) |
+| Auto Clearing selisih &lt; Rp1 (ETM-18426) | Setelah hitung `selisih = remaining − paid` (import: akumulasi per SI): bila `0 < abs(selisih) < 1` **dan** currency header AR + SI = primary → set Clearing / `is_full_amount`, SI lunas, selisih ke `Cash Diff. COA` (Debit jika remaining &gt; paid, Credit jika paid &gt; remaining). `abs(selisih) >= 1` atau non-primary → jalur outstanding lama. Matching Sheet 1 vs 2±3 tetap pada nilai bayar input. FE detail: label CASH DIFF + penanda auto clearing |
 
 Detail line default desc: `Auto-Journal from Payment from Customer: {AR code}. Customer Name: {name}`.
 

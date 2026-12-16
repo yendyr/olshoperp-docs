@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-customer-payment
 menu_name: "Account Receive"
-version: 2.15
-last_updated: 2026-11-19
+version: 2.16
+last_updated: 2026-12-16
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,6 +11,7 @@ audience: operator
 
 # Account Receive — Knowledge Base
 
+> **2.16:** Selisih pelunasan sangat kecil (&lt; Rp1) dilunasi otomatis lewat Clearing ke akun Cash Diff — [ETM-18426](https://erpintegration.atlassian.net/browse/ETM-18426).  
 > **2.15:** Tagihan dari Instant Settlement yang sedang dihapus **tidak bisa** dipilih di sini — [ETM-17477](https://erpintegration.atlassian.net/browse/ETM-17477).
 
 ## Apa itu menu ini
@@ -119,6 +120,7 @@ Kalau lolos: status **Approved**, muncul di **Approval Log**, dan sistem membuat
 | Seluruh file ditolak padahal cuma satu baris salah | Sistem memang membatalkan semuanya kalau ada satu kesalahan, supaya tidak ada pelunasan yang masuk separuh | Buka panel **Import Log**, perbaiki semua baris yang dilaporkan sekaligus, lalu upload ulang |
 | Muncul keluhan angka tidak cocok | Per nomor baris pengikat: uang masuk (sheet 1) harus = total bayar tagihan (sheet 2) **ditambah** selisih di sheet 3. Di sheet 3, angka Credit menambah, angka Debit mengurangi | Jumlahkan ulang per nomor pengikat. Contoh: uang 550.000, tagihan 500.000, Credit Note 50.000 → cocok. Lupa isi sheet 3 → sistem bilang timpang |
 | Tagihan ditolak karena melebihi sisa, padahal terlihat belum dibayar | Ada dokumen pelunasan lain yang masih Open dan sudah memesan sebagian nilainya | Cek dokumen AR lain untuk tagihan itu; pesan errornya menyebutkan nilai yang tertahan |
+| Bayar selisih sangat kecil (mis. tagihan 139.499,9999 dibayar 139.500) ditolak / tersisa 0,000x | Dulu: lebih bayar kecil ditolak; kurang bayar kecil menyisakan sisa | Sekarang: jika selisih **&lt; Rp1** (bukan tepat Rp1) dan mata uang primary, sistem **melunasi otomatis** lewat Clearing ke **Cash Diff**. Pastikan akun Cash Diff di pengaturan company sudah diisi. Mata uang asing / beda currency tetap aturan lama |
 | Kode bank ditolak walau ada di master | Akun atau data banknya sedang nonaktif | Aktifkan kembali akun bank tersebut lalu ulangi |
 | Muncul keluhan input dikenali sebagai dua hal sekaligus | Ada kode akun bank dan nomor Credit Note yang kebetulan persis sama | Ubah salah satu penamaannya |
 | Upload ditolak karena ada proses lain | Hanya boleh ada satu proses import berjalan | Tunggu sampai import sebelumnya selesai |

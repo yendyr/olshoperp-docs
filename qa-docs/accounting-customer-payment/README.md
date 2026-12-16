@@ -8,6 +8,7 @@ Menu **Account Receive** (Accounting).
 | Requirement | [requirement.md](./requirement.md) | PM, QA | review |
 | Technical | [technical.md](./technical.md) | Developer | review |
 | User Guide | [user-guide.md](./user-guide.md) | End user | review |
+| Feature Map / Lingo | [feature-map.md](./feature-map.md) · [capabilities/](./capabilities/) | Operator, Docs | review |
 | Test Cases | [test-cases/README.md](./test-cases/README.md) | QA, Manual Tester | review |
 
 **Menu terkait:** [Sales Invoice](../accounting-customer-invoice/README.md) (sumber piutang yang dilunasi) · [Credit Note](../accounting-credit-note/README.md) (sumber dana deposit sekaligus hasil kelebihan bayar) · [Credit Note Refund](../accounting-credit-note-refund/README.md) (memakai sisa Credit Note yang sama — refund mengurangi sisa yang bisa dipakai AR) · [Instant Settlement](../accounting-settlement-upload/README.md) (Approve settlement membentuk dokumen AR otomatis)
@@ -25,14 +26,15 @@ Menu **Account Receive** (Accounting).
 | Test Case Library | `/test-case-library?menu=accounting-customer-payment` |
 
 **Open CR:** [ETM-17298](https://erpintegration.atlassian.net/browse/ETM-17298) — jam import AR 23:59:00  
-**Open Improvement:** [ETM-17325](https://erpintegration.atlassian.net/browse/ETM-17325) — autosave create default Open · [ETM-17326](https://erpintegration.atlassian.net/browse/ETM-17326) — audit log readable (Qudum, High)  
-**Layer version:** requirement **2.15** · user-guide **1.9** · **Last updated:** 2026-11-19 16:20
-**Related Jira:** [ETM-17477](https://erpintegration.atlassian.net/browse/ETM-17477) · [ETM-16644](https://erpintegration.atlassian.net/browse/ETM-16644) · [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) · [ETM-16991](https://erpintegration.atlassian.net/browse/ETM-16991) · [ETM-17102](https://erpintegration.atlassian.net/browse/ETM-17102) · [ETM-17198](https://erpintegration.atlassian.net/browse/ETM-17198) · [ETM-17298](https://erpintegration.atlassian.net/browse/ETM-17298) · [ETM-17325](https://erpintegration.atlassian.net/browse/ETM-17325) · [ETM-17326](https://erpintegration.atlassian.net/browse/ETM-17326)
+**Open Improvement:** [ETM-17325](https://erpintegration.atlassian.net/browse/ETM-17325) — autosave create default Open · [ETM-17326](https://erpintegration.atlassian.net/browse/ETM-17326) — audit log readable (Qudum, High) · [ETM-18426](https://erpintegration.atlassian.net/browse/ETM-18426) — Auto Clearing selisih &lt; Rp1  
+**Layer version:** requirement **2.16** · user-guide **1.10** · **Last updated:** 2026-12-16 15:30
+**Related Jira:** [ETM-18426](https://erpintegration.atlassian.net/browse/ETM-18426) · [ETM-17477](https://erpintegration.atlassian.net/browse/ETM-17477) · [ETM-16644](https://erpintegration.atlassian.net/browse/ETM-16644) · [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) · [ETM-16991](https://erpintegration.atlassian.net/browse/ETM-16991) · [ETM-17102](https://erpintegration.atlassian.net/browse/ETM-17102) · [ETM-17198](https://erpintegration.atlassian.net/browse/ETM-17198) · [ETM-17298](https://erpintegration.atlassian.net/browse/ETM-17298) · [ETM-17325](https://erpintegration.atlassian.net/browse/ETM-17325) · [ETM-17326](https://erpintegration.atlassian.net/browse/ETM-17326)
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.16 | 2026-12-16 15:30 | ETM-18426 — Auto Clearing selisih pelunasan &lt; Rp1 (import & manual, primary currency, Cash Diff); Feature Map + Lingo SF-AR-AC-01 |
 | 2.15 | 2026-11-19 16:20 | AS-IS ETM-17477 — SI Instant Settlement `deleting` dikunci dari Select Invoice / Available / Import |
 | 2.14 | 2026-11-12 08:40 | Alur manual lengkap (datalist/create/detail/RD) dari narasi QA; GAP-AR-09 Closed |
 | 2.13 | 2026-11-11 15:20 | Approve validations §6.4.1; jurnal Approve §5.11; audit TO-BE §5.12 / ETM-17326; ETM-17325 autosave Open; Description Adjustment wajib ikut kode |
