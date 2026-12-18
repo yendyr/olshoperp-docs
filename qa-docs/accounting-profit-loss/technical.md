@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-profit-loss
 menu_name: "Profit & Loss"
-version: 1.1
-last_updated: 2026-12-07
+version: 1.2
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 related_docs:
@@ -21,6 +21,7 @@ related_docs:
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-18 | QA - Yemima | TO-BE ETM-18550 (RQ-00984): opsi filter Tanpa Store (`store_id` / without-store mode) di indexV2, Export, & JournalReport |
 | 1.1 | 2026-12-07 | QA - Yemima | TO-BE ETM-18114 Hide Zero Balance — FE checkbox + filter rows/export; persist preference |
 | 1.0 | 2026-08-12 | QA - Yemima | indexV2, JournalReport, export jobs, FE PeriodFilter/TableByPeriod |
 
@@ -84,6 +85,17 @@ related_docs:
 | Persist | Ingat pilihan user (pola konsisten DataTables checkbox / local query state — pilih implementasi yang selaras existing) |
 | Apply | Boleh filter client-side setelah load atau server-side param; export harus konsisten |
 | Gap | GAP-PL-18 |
+
+---
+
+## 4b. Filter Store & "Tanpa Store" (TO-BE · ETM-18550)
+
+| Item | Catatan |
+|------|---------|
+| UI | Dropdown Store di toolbar menambahkan opsi **Tanpa Store** selain All/kosong & daftar Store aktif |
+| API & Export | `ProfitLossController@indexV2`, `ProfitLossExportController@export`, dan `ProfitLossExportChunkJob` mendukung mode without-store (`whereDoesntHave('stores')` / `whereNotExists` pada `accounting_journal_store_pivots`) |
+| `JournalReport` | `getInPeriodAmount`, `getInPeriodDebitParent`, `getInPeriodCreditParent`, dan `getInPeriodProfitLoss` harus membedakan cache key dan query antara `all`, `without_store`, dan `store_id` spesifik |
+| Current P/L | Pada mode `without_store`, query `getInPeriodProfitLoss` memakai jalur join `accounting_journals` (`APPROVED_ID`) + `whereNotExists` pivot (bukan history agregat) |
 
 ---
 

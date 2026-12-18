@@ -2,8 +2,8 @@
 doc_type: user-guide
 menu: accounting-profit-loss
 menu_name: "Profit & Loss"
-version: 1.2
-last_updated: 2026-12-07
+version: 1.3
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 source_docs:
@@ -11,7 +11,7 @@ source_docs:
   - ./knowledge-base.md
   - ./technical.md
   - ./feature-map.md
-source_version: 1.1
+source_version: 1.2
 ---
 
 # Panduan Pengguna — Profit & Loss
@@ -89,6 +89,7 @@ Menu ini **tidak punya status dokumen**. Yang penting: journal sumber harus **Ap
 5. Baca tabel per class akun; hover amount untuk melihat penjelasan periode. Cek **[%](#sf-lingo:SF-PL-04)** antar kolom.  
 6. Opsional **[Export All](#sf-lingo:SF-PL-05)** → tunggu file Excel siap.  
 7. **(TO-BE)** Centang **Hide Zero Balance** untuk menyembunyikan akun yang semua angkanya 0 di kolom yang tampil. Kalau semua anak 0, induk ikut hilang. Export ikut pilihan ini. Pilihan diingat saat kamu kembali ke menu.
+8. **(TO-BE)** Gunakan filter **Store** untuk melihat laba rugi satu toko, atau pilih **Tanpa Store** untuk melihat transaksi yang belum terhubung ke toko mana pun. Export All ikut filter yang dipilih.
 
 🎬 [Interactive demo akan ditambahkan di sini]
 
@@ -98,7 +99,7 @@ Menu ini **tidak punya status dokumen**. Yang penting: journal sumber harus **Ap
 
 - **Ini bukan Dev Profit & Loss** — menu produksi punya bandingkan periode + export.  
 - **Bulan kalender penuh** (mis. 1–31 Maret) dibandingkannya per bulan, bukan “jumlah hari yang sama” — beda sedikit dari jendela tanggal bebas.  
-- **Filter toko/tag** belum ada di menu ini.  
+- **Filter toko/tag** (TO-BE): pilih Store di toolbar, atau pilih **Tanpa Store** untuk melihat transaksi yang tidak memiliki Store dan mencocokkan total perusahaan.  
 - **Tidak ada baris Laba Kotor / Laba Bersih** terpisah saat ini — yang ada total per class akun.  
 - Butuh detail journal → buka menu **Journal** untuk periode yang sama.
 

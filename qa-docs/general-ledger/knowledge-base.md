@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: general-ledger
 menu_name: "General Ledger Report"
-version: 1.2
-last_updated: 2026-09-02
+version: 1.3
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 audience: operator

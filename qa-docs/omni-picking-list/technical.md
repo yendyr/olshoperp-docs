@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.0
-last_updated: 2026-09-29
+version: 1.1
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 audience: developer
@@ -92,6 +92,12 @@ Implementasi fix building = alignment query join ke warehouse process order, buk
 | Review Unpicked | Lost / New PL only; qty read-only | Auto-create New PL; no quantity edit API |
 | Yay / Summary | Copy + Orders block + Print Packing List | Summary payload SO/qty/status |
 | Incomplete SO count | Pill badge | Fix empty count query |
+
+### 7.1 Split Lost Stock Deduction per Store (TO-BE · ETM-18548)
+
+- `PickingListController::syncLostStockDeduction`: resolve `$so_detail->sales_order->store_id` untuk tiap baris `lost_in_base_unit > 0`, lookup/create `StockMutationDeduction` per `(picking_list_id, warehouse_origin, store_id)`, simpan `store_id` di header deduction serta simpan `SalesOrderDetail::class` / `id` pada `outbound_mutation_details`.
+- `PickingListController::getCompletionSummary`, `printCompletionSummary`, dan `ManualPickingListController::getCompletionSummary`: ubah query Stock Deduction dari `->first()` ke `->get()` agar semua dokumen `AO` per Store tampil.
+- COA pada `JournalProcess::stockOutboundAutoJournal` tetap `Inventory Adjustment` (tidak masuk cabang `Return Expense`), dan untuk `ManualPickingList` tanpa link `SalesOrderDetail` nilai `store_id` tetap `null`.
 
 ---
 

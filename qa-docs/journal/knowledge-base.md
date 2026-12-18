@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: journal
 menu_name: "Journal"
-version: 1.2
-last_updated: 2026-09-02
+version: 1.4
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 aliases: [journal, accounting journal, jurnal, GL journal, jurnal akuntansi, manual journal]

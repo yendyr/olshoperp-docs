@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-sales-return
 menu_name: "Sales Return"
-version: 3.2
-last_updated: 2026-11-12
+version: 3.3
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 audience: operator

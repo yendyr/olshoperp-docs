@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-profit-loss
 menu_name: "Profit & Loss"
-version: 1.1
-last_updated: 2026-12-07
+version: 1.2
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 aliases: [P&L, profit and loss, income statement, laba rugi, Hide Zero Balance]
@@ -27,6 +27,7 @@ Sibling: [Dev - Profit & Loss](../accounting-profit-loss-v1/) · Sumber angka: [
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-18 | QA - Yemima | **TO-BE** [ETM-18550](https://erpintegration.atlassian.net/browse/ETM-18550) (RQ-00984): opsi filter **Tanpa Store** di filter Store P&L v2 + Export Excel untuk rekonsiliasi (`GAP-PL-14` diselaraskan dengan ETM-18545..18550) |
 | 1.1 | 2026-12-07 | QA - Yemima | **TO-BE** [ETM-18114](https://erpintegration.atlassian.net/browse/ETM-18114): checkbox **Hide Zero Balance** (default unchecked; zero = semua kolom periode+compared 0; semua child 0 → parent hide; export ikut; preferensi diingat) |
 | 1.0 | 2026-08-12 | QA - Yemima | Full 5-file dari SoT v1.0; Gap GAP-PL-01..17 |
 
@@ -188,9 +189,13 @@ Produksi = **raw debit − credit** (tidak flip seperti Dev P&L). Revenue credit
 
 AS-IS: 4 row-group class + footer total. **Tidak ada** baris computed Laba Kotor / Laba Bersih (GAP-PL-06).
 
-### 6.6 Tag / store (AC8)
+### 6.6 Filter Store & "Tanpa Store" (AC8 · TO-BE ETM-18550)
 
-Belum ada di P&L v2 (GAP-PL-14).
+- **AS-IS:** Filter `store_id` sudah tersedia (single Store). Saat `store_id` kosong, laporan menampilkan **Semua Store (Perusahaan)**. Jurnal dari Stock Addition, Stock Deduction manual, Stock Opname, serta lost items Picking List belum membawa Store sehingga tidak muncul saat difilter per Store.
+- **TO-BE ([ETM-18550](https://erpintegration.atlassian.net/browse/ETM-18550) · RQ-00984):**
+  - Tambahkan opsi **`Tanpa Store`** pada dropdown filter Store di toolbar (baik tabel v2 maupun Export All Excel).
+  - Saat **`Tanpa Store`** dipilih, laporan hanya menghitung jurnal **Approved** yang **tidak memiliki relasi Store** (memudahkan rekonsiliasi: *Total semua Store + Tanpa Store = P&L Perusahaan*, selama tidak ada jurnal multi-store).
+  - Input Store transaksi non-order ditangani di menu Approval ([Stock Addition Approval](../accounting-adjustment-inbound/requirement.md), [Stock Deduction Approval](../accounting-adjustment-outbound/requirement.md), [Stock Opname Approval](../accounting-stock-opname-approval/requirement.md)) serta auto-split lost items [Picking List](../omni-picking-list/requirement.md) dan fallback [Sales Return](../accounting-sales-return/requirement.md).
 
 ### 6.7 Export
 
@@ -267,6 +272,7 @@ Request ID: `reczz28iZc7YSvqL` · Card: [ETM-18114](https://erpintegration.atlas
 | PL-05 | Export async; empty message; privilege viewAny |
 | PL-06 | Gap registry OI + contradiction terdokumentasi |
 | PL-07 | **TO-BE** Hide Zero Balance: checkbox default off; zero = semua kolom periode+compared 0; semua child 0 → parent hide; export ikut; preferensi diingat (ETM-18114) |
+| PL-08 | **TO-BE** Filter Store menyediakan opsi **Tanpa Store** (tabel + Export All Excel, menghormati Hide Zero Balance) untuk rekonsiliasi (ETM-18550) |
 
 ---
 
@@ -312,7 +318,7 @@ A: **TO-BE** ETM-18114 — checkbox; default off; zero = semua kolom (termasuk c
 | GAP-PL-11 | OI-06: Warna % by nature akun? | Pending Decision — Yemima |
 | GAP-PL-12 | OI-07: Basis “Terakhir diperbarui” | Pending Decision — Yemima |
 | GAP-PL-13 | OI-08: Fungsi Template | Pending Decision — Yemima |
-| GAP-PL-14 | OI-09/10: Tag store — input & treatment non-SI/OB | Pending Decision — Yemima |
+| GAP-PL-14 | OI-09/10: Tag store — input & treatment non-SI/OB | **In Progress (TO-BE)** — Request RQ-00984 (`ETM-18545`..`ETM-18550`): single-select Store di Approval Addition/Deduction/Opname, pecah Deduction Picking List per Store, fallback Sales Return, & filter **Tanpa Store** di P&L |
 | GAP-PL-15 | OI-11: Mitigasi performa MVP (max range / job / lazy) | Pending Decision — Yemima + Dev |
 | GAP-PL-16 | `indexV2` tanpa authorize viewAny eksplisit | Open — note for Dev |
 | GAP-PL-17 | Framing “belum multi-period” vs AS-IS sudah Compared Period | **Resolved** — treat as enhance v2 |

@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-sales-return
 menu_name: "Sales Return"
-version: 3.2
-last_updated: 2026-11-12
+version: 3.3
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 related_docs:
@@ -124,6 +124,7 @@ Selects open platform returns older than `open_to_approve_duration`, dispatches 
 3. Billed path → Credit Note row in DB
 4. Unbilled path → no CN, journal has only Return Inventory / COGS lines (no Sales/AR)
 5. Lost without Return Expense COA → 422 on approve
+5a. **(TO-BE · ETM-18549)** `JournalProcess::stockOutboundAutoJournal` (cabang `SalesReturn::class`) fallback ke `$sales_return->sales_order->store_id` bila `platform_return` null, dan `SalesReturnDetail::generateMissingDeduction` mengisi `store_id` pada `StockMutationDeduction` (`LOST_ID`)
 6. Tax reversal via `customer_invoice_detail_taxes` pivot
 7. SKU row 0/0/0 saves; approve 422 only when every detail qty is 0 (ETM-17054)
 

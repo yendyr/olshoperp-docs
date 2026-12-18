@@ -2,8 +2,8 @@
 doc_type: technical
 menu: general-ledger
 menu_name: "General Ledger Report"
-version: 1.2
-last_updated: 2026-09-02
+version: 1.3
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 related_docs:
@@ -21,7 +21,7 @@ Read-only report. Data from approved `JournalDetail` rows grouped by COA, with o
 
 **No create/update** — `GeneralLedgerController` except `index`, `exportExcel`, export file endpoints.
 
-**Store column (ETM-15666):** derived from `journal.stores` many-to-many via `accounting_journal_store_pivots` — not from polymorphic transaction reference directly.
+**Store column (ETM-15666; TO-BE RQ-00984 / ETM-18545..18549):** derived from `journal.stores` many-to-many via `accounting_journal_store_pivots` — not from polymorphic transaction reference directly. Cakupan pengisian otomatis `JournalStorePivot` mencakup Stock Addition/Deduction/Opname Approval, Picking List SO lost items split per `store_id`, dan Sales Return General fallback `SalesOrder.store_id` (prospektif tanpa backfill).
 
 ## 2. Frontend
 

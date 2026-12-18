@@ -1,11 +1,22 @@
-# Stock Opname Approval  — Dokumentasi
+# Stock Opname Approval — Dokumentasi
 
-Menu **Stock Opname Approval ** (Accounting).
+Menu **Stock Opname Approval** (Accounting) — review & approve hasil Stock Opname serta penerbitan dokumen Addition/Deduction & auto-journal terkait.
 
 | Dokumen | File | Audience | Status |
 |---------|------|----------|--------|
-| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator | pending |
-| Requirement | requirement.md | PM, QA | pending |
-| Technical | technical.md | Developer | pending |
+| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator | review |
+| Requirement | [requirement.md](./requirement.md) | PM, QA | review |
+| Technical | [technical.md](./technical.md) | Developer | review |
 
+**UI route:** `/accounting/stock-opname-approval`  
+**Upstream SCM:** [Stock Opname](../supplychain-stock-opname/README.md)  
+**3 layer version:** 1.1 · **Last updated:** 2026-12-18 11:15  
+**Jira TO-BE:** [ETM-18547](https://erpintegration.atlassian.net/browse/ETM-18547) (RQ-00984)  
 **Maintenance owner:** QA — Yemima
+
+## Changelog
+
+| Date | Version | Changes |
+|------|---------|---------|
+| 2026-12-18 11:15 | 1.1 | TO-BE ETM-18547 (RQ-00984): input single-select Store opsional di Stock Opname Approval (non-Opening Stock), simpan saat klik Approve tanpa Save All, wariskan & kunci ke Addition/Deduction turunan |
+| 2026-06-19 | 1.0 | Placeholder dokumentasi awal menu |

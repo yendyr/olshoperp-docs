@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: journal
 menu_name: "Journal"
-version: 1.3
-last_updated: 2026-09-02
+version: 1.4
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 aliases: [journal, accounting journal, jurnal, GL journal, jurnal akuntansi]
@@ -28,6 +28,7 @@ Hanya journal **Approved** yang masuk laporan keuangan (GL, Trial Balance, Balan
 | 1.1 | 2026-07-15 | QA - Yemima | SoT v1.1: auto-generate value 0 tetap terbit detail COA (bukan header-only); GAP-JRN-01 backfill historical |
 | 1.2 | 2026-09-01 | QA - Yemima | Store di header journal ↔ GL kolom Store; aturan pivot + gap AR/CN/DN (cross-ref [general-ledger §9](../general-ledger/requirement.md#9-kolom-store--aturan-bisnis--gap-implementasi)); GAP-JRN-02 |
 | 1.3 | 2026-09-02 | QA - Yemima | Supplier display **code-only** — UI mask vs auto-journal description AS-IS (ETM-15730 / foundation ETM-15721); §11 |
+| 1.4 | 2026-12-18 | QA - Yemima | **TO-BE (RQ-00984 / ETM-18545..18549):** Sumber otomatis `JournalStorePivot` diperluas ke Stock Addition Approval, Stock Deduction Approval, Stock Opname Approval (inherit ke child), Picking List lost items split per `store_id` Sales Order, dan fallback Sales Return non-platform (berlaku prospektif tanpa backfill) |
 
 ---
 
@@ -281,6 +282,9 @@ flowchart TB
 | Sumber journal | Pivot store |
 |----------------|-------------|
 | Sales Invoice, Outbound, Sales Return (platform) | ✅ |
+| Sales Return (non-platform / General lost items) — TO-BE ETM-18549 | ✅ Auto dari `SalesOrder.store_id` |
+| Stock Addition Approval (`ETM-18545`), Stock Deduction Approval (`ETM-18546`), Stock Opname Approval (`ETM-18547`) — TO-BE | ✅ Single-select opsional di Accounting Approval (prospektif tanpa backfill) |
+| Picking List SO lost items (`ETM-18548`) — TO-BE | ✅ Pecah deduction per `store_id` SO; COA tetap *Inventory Adjustment* |
 | Manual Journal, Import (kolom Store) | ✅ |
 | Account Receive (AR), Credit Note, Debit Note (actor Store) | ⚠️ **Gap** — lihat GAP-JRN-02 & [GL §9](../general-ledger/requirement.md#9-kolom-store--aturan-bisnis--gap-implementasi) |
 

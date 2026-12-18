@@ -2,16 +2,16 @@
 doc_type: requirement
 menu: general-ledger
 menu_name: "General Ledger Report"
-version: 1.2
-last_updated: 2026-09-02
+version: 1.3
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 ---
 # General Ledger Report — Requirement Detail (AS-IS & TO-BE)
 
 **Modul:** Accounting  
-**Versi Dokumen:** 1.2  
-**Tanggal:** 2 September 2026  
+**Versi Dokumen:** 1.3  
+**Tanggal:** 18 Desember 2026  
 **Audience:** PM, QA, Support, Developer (Backend & Frontend)  
 **Scope:** UI General Ledger, Export Excel, helper `JournalReport`, relasi journal & COA
 
@@ -581,7 +581,10 @@ UNTUK setiap journal_detail dalam COA (urut transaction_date ASC):
 |----------------|---------------------------|--------------------------------|
 | Customer Invoice (dari SO) | `customerInvoiceAutoJournal` | ✅ Unik `sales_order.store_id` per baris |
 | Outbound / Stock mutation (dari SO) | Outbound auto-journal block | ✅ Unik `store_id` dari SO / platform return / failed ship |
+| Picking List SO lost items | Outbound auto-journal block | 🔄 **TO-BE (`ETM-18548`)** — pecah `StockMutationDeduction` per `store_id` SO sehingga `JournalStorePivot` terisi otomatis; Manual Picking List tanpa link SO tetap `-` (opsional di Deduction Approval) |
 | Sales Return (platform) | `stockSalesReturnAutoJournal` | ✅ `platform_return.store_id` |
+| Sales Return (non-platform / General) | `stockSalesReturnAutoJournal` | 🔄 **TO-BE (`ETM-18549`)** — fallback otomatis dari `SalesOrder.store_id` saat approve lost items |
+| Stock Addition / Deduction / Opname Approval | Inbound / Outbound / Opname auto-journal | 🔄 **TO-BE (`ETM-18545`, `ETM-18546`, `ETM-18547`)** — single-select Store opsional di Accounting Approval (Opname mewariskan ke child Addition & Deduction; berlaku prospektif tanpa backfill) |
 | Manual Journal | `JournalController@store` / `@update` | ✅ Multiselect `store_id[]` |
 | Journal Import | Via `JournalController@store` | ✅ Jika kolom Store diisi |
 | Customer Payment / AR Receive | `customerPaymentAutoJournal` | ⚠️ **Gap** — store dipakai untuk COA/deskripsi, pivot **tidak** di-insert |

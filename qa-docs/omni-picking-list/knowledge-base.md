@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.0
-last_updated: 2026-09-29
+version: 1.1
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 audience: operator
@@ -60,6 +60,8 @@ Time Duration: `-` sebelum start; saat berjalan `N picked | M unpicked`; setelah
 1. Buka PL dari Action → Start Picking  
 2. Pick / Unpick per baris SKU (lokasi inline jika masih unpicked)  
 3. Complete → Review Unpicked (jika ada yang belum) → Yay → Completion Summary  
+
+**Catatan Barang Hilang (Lost Stock — TO-BE):** Jika dalam 1 Picking List terdapat item hilang dari beberapa Store berbeda, sistem akan otomatis membuatkan dokumen Stock Deduction terpisah per Store asal pesanan sehingga pencatatan kerugian di laporan keuangan tetap sesuai Store masing-masing.
 
 **Incomplete SO Picklist** di process = filter/slideover POV **order**, bukan status dokumen PL.
 

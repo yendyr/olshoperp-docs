@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.0
-last_updated: 2026-09-29
+version: 1.1
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 aliases: [picking list, PL, incomplete so picklist, scm picking list]
@@ -25,6 +25,7 @@ Related: [Manual Picking List](../supplychain-manual-picking-list/requirement.md
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-18 | QA - Yemima | **TO-BE** [ETM-18548](https://erpintegration.atlassian.net/browse/ETM-18548) (RQ-00984): lost items di Review Unpicked otomatis dipecah menjadi Stock Deduction per `store_id` Sales Order asal (COA Inventory Adjustment); Completion Summary tampilkan seluruh kode Deduction |
 | 1.0 | 2026-09-29 | QA - Yemima | Initial dari AS-IS Yemima + codebase; TO-BE ETM-16131 + gap building/multi-store |
 
 ---
@@ -139,6 +140,14 @@ Sumber: handoff Melly + Artifact wireframe. **Tidak mengubah** generate PL / Man
 | 5 Incomplete SO | Slideover: Order No, Store, Status, Qty, items, Action; close X / click-out / Esc |
 
 Bug in card: pill Incomplete SO count kosong.
+
+### 6.1 Lost Stock Deduction per Store (TO-BE · ETM-18548)
+
+- Saat Picking List di-Complete/Approve dengan item **Lost Stock**:
+  - Jika item lost berasal dari **Sales Order** (1 Store maupun campuran >1 Store dalam 1 PL), sistem **memecah dokumen Stock Deduction (`AO`) per `store_id` asal Sales Order** dan mengunci Store-nya di [Stock Deduction Approval](../accounting-adjustment-outbound/requirement.md).
+  - Jurnal Deduction hasil lost items Picking List **tetap memakai COA Inventory Adjustment** (bukan *Return Expense*).
+  - **Completion Summary & Print Summary** menampilkan seluruh dokumen Stock Deduction (`AO`) yang terbentuk (jika lebih dari 1).
+  - Untuk **Manual Picking List** (tanpa referensi SO), Stock Deduction tetap terbit tanpa Store (*Tanpa Store*) dan dapat dipilih manual sebelum Approve.
 
 ---
 

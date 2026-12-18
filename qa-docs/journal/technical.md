@@ -2,8 +2,8 @@
 doc_type: technical
 menu: journal
 menu_name: "Journal"
-version: 1.3
-last_updated: 2026-09-02
+version: 1.4
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 aliases: [journal API, journal code, JournalProcess, GL journal]
@@ -13,7 +13,7 @@ aliases: [journal API, journal code, JournalProcess, GL journal]
 
 **API prefix:** `accounting/journal`  
 **Module:** `Modules/Accounting`  
-**Behavior:** [requirement.md](./requirement.md) v1.3
+**Behavior:** [requirement.md](./requirement.md) v1.4
 
 ---
 
@@ -268,6 +268,7 @@ Full registry: [requirement §9](./requirement.md#9-gap-registry).
 | Pivot table | `accounting_journal_store_pivots` (`JournalStorePivot`) |
 | Manual | `JournalController@store` / `@update` — `store_id[]` multiselect → sync pivot |
 | Auto — OK | `customerInvoiceAutoJournal`, outbound block, `stockSalesReturnAutoJournal` → `JournalStorePivot::insert` |
+| Auto — TO-BE (RQ-00984) | `ETM-18545` (Stock Addition Approval), `ETM-18546` (Stock Deduction Approval), `ETM-18547` (Stock Opname Approval inherit ke child), `ETM-18548` (Picking List lost items split `StockMutationDeduction` per `store_id` SO), `ETM-18549` (Sales Return General fallback `SalesOrder.store_id`) → `JournalStorePivot::insert` |
 | Auto — gap | `customerPaymentAutoJournal`, `creditNoteAutoJournal`, `debitNoteAutoJournal` — store dipakai COA/deskripsi, **tanpa** pivot insert |
 | GL consumer | `GeneralLedgerController` — `journal.stores` → `store_formatted` / export kolom D |
 

@@ -14,8 +14,8 @@ Menu **Profit & Loss** (Accounting / Report) — Income Statement multi-period d
 **PM source:** Profit & Loss Source of Truth **v1.0** (12 Agustus 2026)  
 **SoT:** [`_meta/sot/accounting-profit-loss-source-of-truth.md`](../_meta/sot/accounting-profit-loss-source-of-truth.md)  
 **UI route:** `/accounting/profit-loss`  
-**3 layer version:** 1.1 · **User-guide:** 1.2 · **Feature Map:** 1.0 · **Last updated:** 2026-12-07 15:25  
-**Jira TO-BE:** [ETM-18114](https://erpintegration.atlassian.net/browse/ETM-18114) — Hide Zero Balance  
+**3 layer version:** 1.2 · **User-guide:** 1.3 · **Feature Map:** 1.0 · **Last updated:** 2026-12-18 11:15  
+**Jira TO-BE:** [ETM-18114](https://erpintegration.atlassian.net/browse/ETM-18114) (Hide Zero Balance) · [ETM-18550](https://erpintegration.atlassian.net/browse/ETM-18550) (Filter Tanpa Store — RQ-00984)  
 **Maintenance owner:** QA — Yemima
 
 **Help Center overview:** [ID](../_meta/docs-hub/menus/accounting-profit-loss/overview.id.md) · [EN](../_meta/docs-hub/menus/accounting-profit-loss/overview.en.md) (authored v1.0)
@@ -24,6 +24,7 @@ Menu **Profit & Loss** (Accounting / Report) — Income Statement multi-period d
 
 | Date | Version | Changes |
 |------|---------|---------|
+| 2026-12-18 11:15 | 1.2 | TO-BE ETM-18550 (RQ-00984): tambah opsi filter "Tanpa Store" di filter Store P&L v2 + Export Excel untuk rekonsiliasi Store (relasi ETM-18545..18549) |
 | 2026-12-07 15:25 | 1.1 | TO-BE ETM-18114: checkbox Hide Zero Balance (default off; semua kolom 0; semua child 0 → parent hide; export ikut; preferensi diingat) |
 | 2026-08-12 22:25 | HC 1.0 | Help Center overview ID + EN dari file authored user (Profit & Loss) |
 | 2026-08-12 21:05 | 1.0b | Feature Map + 5 Lingo cards (SF-PL-01..05); UG v1.1 SF tags |

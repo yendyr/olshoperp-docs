@@ -14,7 +14,7 @@ Menu **Sales Return** di modul **Finance Accounting** — review harga/COGS dan 
 **UI route:** `/accounting/sales-return`  
 **Help Center overview:** [`_meta/docs-hub/menus/accounting-sales-return/`](../_meta/docs-hub/menus/accounting-sales-return/)  
 **Canonical E2E:** [supplychain-sales-returns/](../supplychain-sales-returns/)  
-**3 layer version:** 3.2 · **User-guide:** v1.4 · `source_version` 3.2 · **Feature Map:** 1.0 · **Last updated:** 2026-11-12
+**3 layer version:** 3.3 · **User-guide:** v1.4 · `source_version` 3.3 · **Feature Map:** 1.0 · **Last updated:** 2026-12-18 11:15
 
 **Maintenance owner:** QA — Yemima
 
@@ -24,6 +24,7 @@ Menu **Sales Return** di modul **Finance Accounting** — review harga/COGS dan 
 
 | Date | Version | Changes |
 |------|---------|---------|
+| 2026-12-18 11:15 | 3.3 | TO-BE ETM-18549 (RQ-00984): fallback `sales_order.store_id` untuk lost items Sales Return non-platform (General) agar otomatis mengisi Store di Stock Deduction & Journal (terkunci) |
 | 2026-11-12 | 3.2 | TO-BE akun Deposit of Sales Return order platform dibaca dari setting Store (ETM-17378 setting baru di Store, ETM-17379 sumber baca); AS-IS tetap sampai rilis |
 | 2026-11-12 | 3.1 | Penjelasan end to end retur order platform: pemilik Store, akun Deposit of Sales Return per jenis order, contoh nyata Staging, keputusan terbuka slot di Store (SCM §7.5) |
 | 2026-11-12 | 3.0 | Koreksi jurnal retur Billed: jurnal retur hanya Return Inventory / COGS, Credit Note dokumen terpisah dengan jurnal Sales COA (D) / Deposit of Sales Return (K), AR turun saat CN dipakai di Account Receive. Contoh nyata SR-5V116RYM / CN-5V11936P |

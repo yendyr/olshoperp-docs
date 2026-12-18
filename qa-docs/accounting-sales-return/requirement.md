@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-sales-return
 menu_name: "Sales Return"
-version: 3.2
-last_updated: 2026-11-12
+version: 3.3
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 ---
@@ -24,6 +24,7 @@ status: review
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 3.3 | 2026-12-18 | **TO-BE (ETM-18549 / RQ-00984):** Lengkapi fallback store auto-journal lost items Sales Return non-platform (`General`) dari `SalesOrder.store_id` agar `JournalStorePivot` konsisten terisi saat approve lost items seperti jalur Platform Return (AC item 6a) |
 | 3.2 | 2026-11-12 | SCM §7.5 bagian E: slot Deposit of Sales Return di Store dan pembacaan akun dari Store untuk Credit Note order platform diputuskan sebagai TO-BE (card ETM-17378 Improvement: field baru di Store, pilihan COA wajib dari company Default Owner Data dan dicek di backend; card ETM-17379 Change Requirement: sumber baca dipindah ke Store). Perilaku saat ini (slot company) tetap berlaku sampai rilis |
 | 3.1 | 2026-11-12 | Tambah SCM §7.5: retur order platform dari setting Store sampai jurnal, termasuk dua jenis pemilik Store (owned_by vs Default Owner Data), larangan ganti owner setelah ada transaksi, tabel akun Deposit of Sales Return per jenis order (customer general memakai slot customer; platform memakai slot company pemilik transaksi; Store tidak punya slot), contoh nyata Staging (CN-5V11936P; Store 30 / SO-698ACD90) dan keputusan terbuka slot Deposit of Sales Return di Store |
 | 3.0 | 2026-11-12 | Koreksi jurnal retur Billed: jurnal retur hanya Return Inventory (D) / COGS (K); Credit Note adalah dokumen terpisah (otomatis Approved) dengan jurnal sendiri Sales COA (D) / Deposit of Sales Return (K), bukan "Credit Note (D) / AR (K)"; piutang turun saat CN dipakai di Account Receive, bukan saat Complete. Contoh nyata Billed: SO-5V1113IU / SR-5V116RYM / CN-5V11936P. Catatan: hapus SR Unbilled lama tidak mengembalikan prepared_to_amount_return di SI |
@@ -160,6 +161,7 @@ Finance harus aware: SR open lebih lama dari duration bisa auto-approved tanpa m
 4. Approve unbilled (belum ada SI) → jurnal hanya Return Inventory (D) / COGS (K), tanpa Sales/AR dan tanpa CN (parity Purchase Return Unbilled; ETM-17291)
 5. Definisi Billed/Unbilled tidak memakai status payment/AR (parity Purchase Return; ETM-17064)
 6. Lost qty tanpa Return Expense COA → approve blocked
+6a. **TO-BE (ETM-18549 / RQ-00984):** Lost items pada Sales Return non-platform (`General`) yang terhubung ke Sales Order wajib mengisi header Store journal (`JournalStorePivot`) otomatis dan terkunci dari `SalesOrder.store_id` saat approve, sejajar dengan jalur Platform Return
 7. COGS return value = average outbound (bukan latest stock date)
 8. Partial return → remainder omni return duplicated
 9. Baris SKU 0/0/0 tersimpan; Complete ditolak hanya jika tidak ada satupun qty lebih dari 0 di dokumen (ETM-17054)

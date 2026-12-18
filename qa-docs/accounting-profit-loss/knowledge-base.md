@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-profit-loss
 menu_name: "Profit & Loss"
-version: 1.1
-last_updated: 2026-12-07
+version: 1.2
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 audience: operator
@@ -46,6 +46,7 @@ flowchart LR
 | **Whole-month** | Kalau filter pas 1 bulan kalender penuh, bandingkan per bulan (bukan jumlah hari sama) |
 | **Current Profit/Loss** | Akun khusus laba rugi berjalan (path berbeda dari akun biasa) |
 | **Hide Zero Balance** (TO-BE) | Checkbox untuk menyembunyikan akun yang semua angkanya 0 di periode yang tampil |
+| **Tanpa Store** (TO-BE) | Opsi di filter Store untuk menampilkan hanya transaksi yang jurnalnya tidak memiliki Store |
 
 ---
 
@@ -68,6 +69,7 @@ flowchart TD
 4. Baca kolom amount + % (hijau naik / merah turun vs periode lebih lama).  
 5. **Export All** jika perlu Excel (async — cek progress/log).  
 6. **(TO-BE)** Centang **Hide Zero Balance** bila ingin menyembunyikan akun yang semua kolomnya 0 (termasuk compared). Default tidak dicentang. Kalau semua anak akun 0, induknya ikut hilang. Export ikut pilihan ini. Pilihan checkbox diingat setelah kamu reload / kembali ke menu.
+7. **(TO-BE)** Gunakan filter **Store** untuk melihat laba rugi per toko, atau pilih **Tanpa Store** untuk melihat transaksi yang belum/tidak terhubung ke Store mana pun (berguna untuk mencocokkan total per Store terhadap total perusahaan). Export Excel mengikuti filter Store yang dipilih.
 
 ---
 
@@ -92,7 +94,7 @@ flowchart TD
 | Revenue terlihat negatif | Laporan pakai debit − credit mentah | Normal AS-IS; beda dari Dev P&L yang di-flip — konfirmasi ke Finance jika butuh tampilan “pendapatan positif” |
 | Export gagal | Tidak ada data / privilege / queue | Baca pesan “no data”; cek akses menu; coba lagi |
 | Kolom periode “aneh” (bukan full month) | Kemungkinan beda hitung hari FE vs BE | Catat tanggal header vs angka; laporkan ke Dev |
-| Butuh P&L per toko / SKU | Bukan scope menu ini | Pakai Product / Sales Order Profit Loss (sampai filter tag P&L ada) |
+| Butuh P&L per toko / cek selisih rekonsiliasi | Filter Store di menu ini | Pilih Store tertentu di dropdown Store, atau pilih **Tanpa Store** (TO-BE) untuk melihat transaksi tanpa Store; jika butuh per SKU/SO pakai Product / Sales Order Profit Loss |
 
 ---
 

@@ -46,6 +46,7 @@ Menu **General Ledger Report** (Accounting) — laporan buku besar per COA.
 
 | Date | Changes |
 |------|---------|
+| 2026-12-18 11:15 | **TO-BE (RQ-00984 / ETM-18545..18549):** Sumber pengisian `JournalStorePivot` pada tabel §9.2 diperbarui dengan jalur Stock Addition Approval, Stock Deduction Approval, Stock Opname Approval (inherit ke child), Picking List lost items split per Store SO, dan Sales Return non-platform (General) |
 | 2026-09-02 16:30 | Supplier di layar GL: kode saja bila ada kolom terstruktur; deskripsi journal otomatis tetap apa adanya — tidak diubah (ETM-15731) |
 | 2026-09-01 14:40 | Help Center General Ledger ID (authored) + EN translation — grouping COA, kolom Store, opening/ending, export async |
 | 2026-09-01 12:55 | User guide v1.0; Feature Map + 3 capability Lingo (Store column/filter/export); Help Center ditunda sesi terpisah |

@@ -2,8 +2,8 @@
 doc_type: README
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.0
-last_updated: 2026-09-29
+version: 1.1
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 ---
@@ -18,7 +18,14 @@ Menu operasional **picking list** gudang: datalist PL + halaman process (start �
 | **Sidebar** | Supply Chain › Processing › Picking List |
 | **Modul** | SupplyChain / OmniChannel |
 | **SoT** | [`_meta/sot/omni-picking-list-source-of-truth.md`](../_meta/sot/omni-picking-list-source-of-truth.md) v1.0 |
-| **Improvement** | [ETM-16131](https://erpintegration.atlassian.net/browse/ETM-16131) (UI/UX process) |
+| **Improvement** | [ETM-16131](https://erpintegration.atlassian.net/browse/ETM-16131) (UI/UX process) · [ETM-18548](https://erpintegration.atlassian.net/browse/ETM-18548) (TO-BE Split Lost Stock Deduction per Store SO — RQ-00984) |
+
+## Changelog
+
+| Date | Version | Changes |
+|------|---------|---------|
+| 2026-12-18 11:15 | 1.1 | TO-BE ETM-18548 (RQ-00984): lost items Picking List berbasis SO otomatis dipecah menjadi Stock Deduction per Store asal SO (COA Inventory Adjustment) + Completion Summary tampilkan seluruh AO |
+| 2026-09-29 | 1.0 | Dokumentasi awal dari SoT v1.0 & ETM-16131 |
 
 ## Bukan menu ini
 

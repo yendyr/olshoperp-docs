@@ -3,11 +3,11 @@
 # Agents (Cursor, Antigravity, others): resolve a user phrase here, then open
 # docs/qa-docs/{slug}/README.md and ONE layer. Do not read full manifest.yaml for Q&A.
 version: 1
-generated: '2026-12-14T04:21:44Z'
+generated: '2026-12-18T04:08:56Z'
 source: docs/qa-docs/_meta/manifest.yaml + per-menu frontmatter + lookup-overrides.yaml
 regenerate: python3 docs/qa-docs/_meta/generate-lookup.py
 menu_count: 139
-alias_count: 907
+alias_count: 913
 ambiguous_count: 36
 aliases:
   3pl: supplychain-delivery-order
@@ -106,6 +106,8 @@ aliases:
   ad-hoc picking: supplychain-manual-picking-list
   add new variant: system-product
   add sku: bulk-update-sales-order
+  adjustment inbound: accounting-adjustment-inbound
+  adjustment outbound: accounting-adjustment-outbound
   advance package: omni-sales-platform
   ai assistant: ai-kb-assistant
   ai kb assistant: ai-kb-assistant
@@ -326,6 +328,7 @@ aliases:
   debit note refund code: accounting-debit-note-refund
   default pajak: accounting-default-vat
   default ppn: accounting-default-vat
+  default price terkunci: businessdevelopment-pricelist-product
   default tax: accounting-default-vat
   default vat: accounting-default-vat
   default wave: omni-unassign-wave
@@ -466,6 +469,8 @@ aliases:
   google drive product image: system-product
   grn: supplychain-new-purchase-inbound
   grn requirement: supplychain-new-purchase-inbound
+  harga bom: businessdevelopment-pricelist-product
+  harga bundle otomatis: businessdevelopment-pricelist-product
   harga jual sku: businessdevelopment-pricelist-product
   hide zero balance: accounting-profit-loss
   highest bundle variant: accounting-product-benchmark-price
@@ -594,6 +599,7 @@ aliases:
   mapping settlement: accounting-settlement-mapping
   margin by amount: businessdevelopment-variable-price
   margin by weight: businessdevelopment-variable-price
+  margin default price: businessdevelopment-pricelist-product
   marketplace sales order: omni-sales-platform
   master brand: supplychain-master-brand
   master coa: accounting-chart-of-account

@@ -1,11 +1,22 @@
 # Stock Deduction Approval — Dokumentasi
 
-Menu **Stock Deduction Approval** (Accounting).
+Menu **Stock Deduction Approval** (Accounting) — review & approve penyesuaian pengurangan stok serta penerbitan auto-journal kerugian/penyesuaian persediaan.
 
 | Dokumen | File | Audience | Status |
 |---------|------|----------|--------|
-| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator | pending |
-| Requirement | requirement.md | PM, QA | pending |
-| Technical | technical.md | Developer | pending |
+| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator | review |
+| Requirement | [requirement.md](./requirement.md) | PM, QA | review |
+| Technical | [technical.md](./technical.md) | Developer | review |
 
+**UI route:** `/accounting/adjustment-outbound`  
+**Upstream SCM:** [Stock Deduction](../supplychain-adjustment-deduction/README.md)  
+**3 layer version:** 1.1 · **Last updated:** 2026-12-18 11:15  
+**Jira TO-BE:** [ETM-18546](https://erpintegration.atlassian.net/browse/ETM-18546) (RQ-00984)  
 **Maintenance owner:** QA — Yemima
+
+## Changelog
+
+| Date | Version | Changes |
+|------|---------|---------|
+| 2026-12-18 11:15 | 1.1 | TO-BE ETM-18546 (RQ-00984): input single-select Store opsional di menu Approval, simpan saat klik Approve tanpa Save All, auto-fill & lock untuk turunan Opname/Failed Ship/Sales Return/Picking List SO, tulis pivot Store ke auto-journal |
+| 2026-06-19 | 1.0 | Placeholder dokumentasi awal menu |
