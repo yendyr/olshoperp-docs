@@ -44,7 +44,8 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake
        │
        ▼
 [4] Perbarui Artifact Lokal & Publish ke URL Permanen n8n
-    • Update `scratch/outstanding-requests-enduser.html` (+ snapshot JSON)
+    • Update data di `scratch/outstanding-requests-gen/generate.py` lalu generate
+      `scratch/outstanding-requests-enduser.html` (`python3 -I generate.py <out> --real`)
     • Kunci estimasi durasi awal — JANGAN diperkecil saat progres maju
     • Update node `Respond HTML` di workflow `dc6omwU5DFezi3AF`
     • Verifikasi HTTP 200 di `https://n8n.olshoperp.com/webhook/outstanding-requests`
@@ -96,14 +97,23 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake
 - **Tanggal Start Progress IT (wajib di report):** diambil dari **tanggal pertama kali card Jira kerja non-TC milik request tersebut masuk status `In Progress`** (bukan tanggal request masuk Lark, bukan tanggal `On Queue`). Jika request belum punya card yang pernah `In Progress`, tampilkan `Belum mulai`.
   - Cara ambil: changelog status Jira (`In Progress` pertama, paling awal) dari seluruh card `cf[10495] = <recordId>` yang `issuetype != "Test Case"` dan tidak `Cancelled`.
   - Tampilkan di report sebagai: `Start IT: DD/MM/YYYY (dihitung sejak mulai pengerjaan Dev)`.
-- **Rumus Estimasi Total (ke End User — End-to-End Lead Time + Buffer QA):**
-  - `Estimasi Total = Est. Dev + Buffer QA & Fix` (`+40%–50%` dari Est. Dev, atau minimal `+1–2 hari kerja` untuk fitur kecil dan `+3–5 hari kerja` untuk menu baru/kompleks).
-  - Evaluasi internal (Jira) dipecah 2 tahap agar adil antar tim: **Dev Cycle** (`In Progress` → `QA Review` pertama) dan **QA & Fix Cycle** (`QA Review` → `Done/Released`, termasuk antrean QA & card `Error` temuan).
-  - **Estimasi berjalan dari start:** sejak `Start IT` terisi, durasi estimasi dihitung dari tanggal tersebut.
-  - **Jeda estimasi:** saat request berstatus `Pending Discussion`, clock estimasi **dijeda** sampai keputusan/jawaban end user final. Keterangan jeda ditulis di kolom Catatan.
-- **Catatan Antrean QA (wajib jika relevan):** bila card sudah masuk `QA Review` tetapi tester masih menangani prioritas lain di atasnya, wajib tulis catatan transparan di kolom Catatan (mis. `⏳ Antrean QA: Dev sudah selesai, tester masih fokus ke prioritas di atasnya — potensi estimasi bergeser menunggu giliran QA`) agar ekspektasi user tetap terjaga.
+- **Estimasi 2 Tahap (berlaku sejak 18/12/2026, menggantikan rumus `Est. Dev + Buffer QA & Fix`):** estimasi dan realisasi dihitung **per tahap** dalam **hari kerja** (Senin–Jumat di luar libur nasional/cuti bersama), agar waktu antre tidak membuat tim tampak delay.
+
+  | Tahap | Jam mulai | Jam berhenti | Estimasi |
+  |---|---|---|---|
+  | **Dev** | card kerja non-TC pertama masuk `In Progress` | card kerja non-TC pertama masuk `QA Review` | Est. Dev |
+  | **Uji & fix** | `TESTING PROGRESS` pertama (card kerja atau TC) | semua card kerja non-TC terminal (`Done`/`Closed`/`Cancelled`) | Est. Uji |
+
+  - Card `Error` temuan, `RE-OPEN`, dan putaran perbaikan masuk ke tahap **Uji & fix** (bukan Dev), sesuai pemisahan **Dev Cycle** vs **QA & Fix Cycle** di evaluasi internal.
+  - **Antre tidak dihitung sebagai delay**, tetapi wajib ditampilkan: **Antre Dev** (`To Do` → `In Progress`) dan **Antre Uji** (`QA Review` → `TESTING PROGRESS`), mis. `sempat antre 1 hari kerja`.
+  - **Status per tahap (otomatis di halaman):** `Hari ke-N dari M`, `Hari terakhir`, `Delay N hari`, `Selesai N/M hari` (lebih cepat / lebih lama), `Antre N hari kerja`, `Dijeda`. Jika estimasi belum ditetapkan, tampil `Berjalan hari ke-N` / `Selesai dalam N hari kerja`.
+  - **Estimasi ke End User** = Est. Dev + Est. Uji (antre ditampilkan terpisah). Est. Dev dan Est. Uji **dikunci** saat dikomunikasikan.
+  - **Penetapan Est. Dev / Est. Uji:** *(belum diputuskan — konfirmasi `@yemimatifani` siapa yang menetapkan, QA atau Dev)*. Sebelum ditetapkan, halaman menampilkan `Belum diestimasi`.
+  - **Jeda estimasi:** saat request berstatus `Pending Discussion`, atau saat tahap tertahan menunggu input end user (mis. contoh format Excel), clock tahap tersebut **dijeda** (`⏸ Dijeda, menunggu user`) sampai jawaban final. Keterangan jeda ditulis di kolom Catatan / pesan status.
+- **Catatan Antrean Uji (wajib jika relevan):** bila card sudah masuk `QA Review` tetapi tester masih menangani prioritas lain di atasnya, tampilkan catatan transparan (mis. `⏳ Antrean uji: Dev sudah selesai, tester masih fokus ke prioritas di atasnya. Estimasi uji baru dihitung saat uji benar-benar dimulai`) agar ekspektasi user tetap terjaga.
 - **Recount Prioritas:** setiap kali ada request yang naik ke blok `Released` / `Siap Release`, urutkan ulang nomor prioritas aktif mulai dari `#1` tanpa lompatan nomor.
-- **Belum mulai (`Under Review` / `On Queue` / `To Do`):** estimasi ditampilkan dengan keterangan *"(dihitung sejak mulai pengerjaan Dev)"*, tanpa tanggal start.
+- **Belum mulai (`Under Review` / `On Queue` / `To Do`):** tahap Dev tampil `Antre sejak {tanggal}` / `Belum mulai`, tanpa tanggal start; estimasi dihitung sejak tahap benar-benar mulai.
+- **Struktur halaman publik (sejak 18/12/2026):** hero 3 angka (total / sedang dikerjakan IT / menunggu jawaban user), daftar isi sticky, `Summary Update Progress {tanggal}`, section `Released hari ini` (dinamis, tampil hanya di tanggal rilis; kosong = disembunyikan), request berjalan per prioritas, request menunggu user (umur dihitung `N bulan N hari lalu` di browser), catatan meeting. Label kolom pengusul = **Requestor**.
 - **Bahasa ke End User / QA:** gunakan bahasa operasional sehari-hari (non-teknis); jangan cantumkan nama field teknis (`customfield_*`, JQL, dll.).
 
 ---
