@@ -23,7 +23,7 @@ Referensi internal untuk agent saat perlu mengubah **nama orang** (mis. "dama", 
 | `@Damayanti1510` | Dama | Cocok untuk input "dama" |
 | `@egadirga` | ed | Dev |
 | `@Jeiniiii` | ❥ ⒿⒺⓃⓃⒾ (Jeini) | Dev |
-| `@rizkyoctavia` | Kiky | |
+| `@rizkyoctavia` | Kiky | Alias: "Kiki" / "Kiky" (dikonfirmasi prompter 18/12/2026; requestor RQ-00983) |
 | `@LUKASTAN94` | Lukas | |
 
 ---
