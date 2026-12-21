@@ -21,7 +21,7 @@
 | Field | ID |
 |---|---|
 | Menu Name | `customfield_10429` |
-| Request ID | `customfield_10495` — sah: Lark `rec…` **atau** `none`; **bukan** `REQ-…` / `-` / kosong |
+| Request ID | `customfield_10495` — sah: key RQ (`RQ-36`), Lark lama `rec…` pada card sebelum cutover, **atau** `none`; **bukan** `REQ-…` / `-` / kosong |
 | Story Points | `customfield_10043` |
 | Actual Result (TC) | `customfield_10203` |
 | Test Result | `customfield_10202` |

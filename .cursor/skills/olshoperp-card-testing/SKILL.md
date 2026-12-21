@@ -91,7 +91,7 @@ Urutan: (1) `test-results/**/error-context.md` bila Playwright gagal → (2) jeb
    - Relates ke **TC ini** + ke **origin** (Improvement/CR/Story yang dilink).
    - Assignee Error = **assignee origin** (bukan tester).
    - Origin Improvement/CR → **RE-OPEN tanpa clone**, lalu Error baru di atas.
-   - Request ID / Menu Name / Story Points / labels pada Error baru ikut HARD rule `12` (salin hanya Lark `rec…`; **jangan** salin `REQ-…` / `-` / kosong → else `none`). Setelah create, verifikasi GET di rule `12` sebelum lanjut.
+   - Request ID / Menu Name / Story Points / labels pada Error baru ikut HARD rule `12` (salin key RQ atau `rec…` lama; **jangan** salin `REQ-…` / `-` / kosong → else `none`). Setelah create, verifikasi GET di rule `12` sebelum lanjut.
    - **Satu Error per akar penyebab.** Beberapa TC gagal karena akar yang sama → satu Error, Relates ke semua TC itu (+ origin). Jangan dobel Error untuk akar yang sama; cek dulu Error yang sudah ada.
    - Jangan Done-kan origin yang masih gagal tanpa tindak lanjut ini.
 
@@ -108,8 +108,8 @@ Site Jira: **hanya ETM** (`erpintegration.atlassian.net`). Jangan eduqat.
 1. Uji sesuai Expected di description (+ matriks §2). Bukti di **komentar Jira** — field Actual/Test Result **tidak tampil** di tipe card ini. Bila uji fix: cek deploy (§2) dulu.
 2. **Lulus** (semua poin matriks) → komentar bukti → transisi ke Done (lewat QA Review bila ada; id di reference §A; `GET transitions` hanya bila gagal). Cakupan sebagian → komentar sebut poin belum; **jangan** klaim lulus penuh (Done hanya jika user meminta Done pada cakupan itu).
 3. **Gagal** → jangan Done. Ikuti jalur:
-   - **Error / Bug origin:** RE-OPEN origin → **Clone** origin → judul clone `RE-OPEN [Menu] - {desc}`. Copy Menu / Story Points / labels. Request ID HARD rule `12` (salin hanya `rec…`; **jangan** wariskan `REQ-…` → else `none`). Assignee clone = assignee origin. Setelah create/clone, verifikasi GET di rule `12`. Retest berikutnya = **clone**, bukan origin yang sudah RE-OPEN.
-   - **Improvement / Change Requirement / Story / Task:** RE-OPEN origin **tanpa** clone → buat card **Error baru** (format lengkap: Summary, Environment, Precondition, Steps, Expected, Actual di *description*, Additional Context) → Relates ke origin (+ TC penemu jika ada) → assignee = assignee origin. Request ID HARD rule `12` (`rec…` atau `none`), Menu Name, Story Points, labels wajib; setelah create verifikasi GET di rule `12`.
+   - **Error / Bug origin:** RE-OPEN origin → **Clone** origin → judul clone `RE-OPEN [Menu] - {desc}`. Copy Menu / Story Points / labels. Request ID HARD rule `12` (salin key RQ atau `rec…` lama; **jangan** wariskan `REQ-…` → else `none`). Assignee clone = assignee origin. Setelah create/clone, verifikasi GET di rule `12`. Retest berikutnya = **clone**, bukan origin yang sudah RE-OPEN.
+   - **Improvement / Change Requirement / Story / Task:** RE-OPEN origin **tanpa** clone → buat card **Error baru** (format lengkap: Summary, Environment, Precondition, Steps, Expected, Actual di *description*, Additional Context) → Relates ke origin (+ TC penemu jika ada) → assignee = assignee origin. Request ID HARD rule `12` (key RQ, `rec…` lama, atau `none`), Menu Name, Story Points, labels wajib; setelah create verifikasi GET di rule `12`.
 4. Expected bersyarat data → uji **kedua** kondisi (ada / tidak ada) dan sebut data per kondisi.
 5. Scope E2E / cross-menu sangat panjang & ragu: tanya Yemima dulu sebelum automasi RE-OPEN massal.
 6. Pakai peta status di reference §A; `GET .../transitions` **hanya bila** call gagal.

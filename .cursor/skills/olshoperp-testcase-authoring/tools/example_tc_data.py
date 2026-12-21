@@ -2,7 +2,7 @@
 #   python3 tools/tc_lib.py contoh.py create   -> buat card Jira + link ke origin (jeda minimum 3 dtk antar create)
 #   python3 tools/tc_lib.py contoh.py update   -> perbarui description card yang sudah ada
 CFG = dict(
-    origin="ETM-00000", request_id="recXXXXXXXXXXXXXX",      # Hanya Lark rec… atau literal none. Dilarang REQ-… / "-" / kosong (rule 12 HARD)
+    origin="ETM-00000", request_id="RQ-36",      # Key RQ, Lark rec… lama, atau literal none. Dilarang REQ-… / "-" / kosong (rule 12 HARD)
     menu_label="Nama Menu",                                    # nama menu persis di aplikasi (field Menu / customfield_10429)
     # assignee="Firda",  # opsional; kosong = gantian Firda <-> Jeiniffer (assignee_start="Jeiniffer" untuk mulai dari dia)
     company_label="Dev Staging (kode DEV-STG)",

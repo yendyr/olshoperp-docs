@@ -460,7 +460,7 @@ Khusus issue bertipe **`Test Case`**. Twin di `olshoperp/.cursor/rules/17-jira-t
 - [ ] Jika fixture staging accessible: URL **edit** ada di Environment / Precondition / Steps?
 - [ ] Tidak ada jargon teknis di section utama (Summary/Steps/Expected/Actual)?
 - [ ] Expected Result sudah divalidasi dari requirement.md?
-- [ ] Request ID valid (`rec…` Lark **atau** `none` — **bukan** `REQ-…` / `-` / kosong) dan sudah dicek GET setelah create?
+- [ ] Request ID valid (key RQ `RQ-…`, ID Lark lama `rec…` pada card lama, **atau** `none` — **bukan** `REQ-…` / `-` / kosong) dan sudah dicek GET setelah create?
 - [ ] Menu (`customfield_10429`) terisi dan sama persis dengan `[Nama Menu]` di judul, dan sudah dicek GET setelah create?
 - [ ] Additional Context kosong ditulis "(tidak ada catatan tambahan)", bukan dihapus?
 
@@ -468,24 +468,29 @@ Khusus issue bertipe **`Test Case`**. Twin di `olshoperp/.cursor/rules/17-jira-t
 
 Berlaku untuk **setiap** pembuatan / clone / update field Request ID pada card ETM (Error / Test Case / Improvement / Change Requirement / Story / Task). Field: `Request ID`, tipe `string`. Layar create **Test Case tidak menampilkan** field ini — tetap di-set lewat API.
 
-**Nilai valid** hanya salah satu (regex ketat):
+**Nilai valid** hanya salah satu (regex ketat). Sejak **21/12/2026** request user ada di Jira project **RQ**, bukan Lark:
 
-1. **Lark Bitable record ID** — cocok `^rec[A-Za-z0-9]+$` (contoh: `recvqWrTHZ1dOV`, `reczz28QJt9r7Xhq`), atau
-2. Literal **`none`** (tanpa request Lark: notulen, inisiatif internal, origin tanpa `rec…`).
+1. **Key Jira RQ** — cocok `^RQ-[0-9]+$` (contoh card baru: `RQ-36`). Ini Request ID card **baru** dari request user. Nomor yang disebut ke user = key itu, bukan nomor lama berpadding (`RQ-00980`).
+2. **Lark Bitable record ID lama** — cocok `^rec[A-Za-z0-9]+$` (contoh: `recvqWrTHZ1dOV`, `reczz28QJt9r7Xhq`). Hanya untuk card yang sudah terbit sebelum cutover, atau clone / TC / RE-OPEN dari card lama yang Request ID-nya masih `rec…`. **Jangan** memakai `rec…` pada card baru dari request RQ.
+3. Literal **`none`** (tidak terkait request user: notulen, inisiatif internal, origin tanpa Request ID valid).
+
+Card baru dari request user: isi key RQ, lalu Relates ke issue RQ itu. Lookup list/update: rule `28`.
 
 **DILARANG KERAS** (insiden Nov 2026: label `REQ-NOTULEN-27OKT` di ETM-16865 → n8n `RecordIdNotFound` / crash node JS):
 
 - Label buatan manusia / kode internal: `REQ-…`, `REQ-NOTULEN-…`, `REQ-TYAS-…`, `REQ-MERDIAN-…`, dll.
 - Placeholder: `-`, kosong, spasi saja, `n/a`, `null`, `NONE` (kecuali literal tepat `none`)
-- ID Notion / Airtable / slug lain yang **bukan** `rec…`
+- ID Notion / Airtable / slug lain, ID internal submit (`n8n-…`), atau `recordId` yang **bukan** key RQ dan **bukan** `rec…`
 - Mengarang Request ID dari judul, notulen, atau ringkasan meeting
+- Mengisi card baru dengan nomor lama `RQ-00980` padahal key RQ saat ini sudah diketahui
 
 **Salin dari origin / Relates:**
 
-- Origin atau card Relates punya Request ID **`rec…` valid** → **copy nilai persis**.
-- Origin berisi `REQ-…` / `-` / kosong / nilai lain yang tidak cocok regex → **jangan salin**. Cari `rec…` valid di origin-nya origin atau Relates lain. Tidak ketemu → isi **`none`** dan catat di laporan.
-- Card baru / mandiri / dari notulen tanpa Lark request → **`none`**.
-- RE-OPEN / clone / TC dari origin → Request ID **sama aturan** (ikut `rec…` origin yang valid, atau `none` — jangan wariskan `REQ-…`).
+- Origin atau card Relates punya Request ID **key RQ valid** → **copy nilai persis**.
+- Origin lama punya **`rec…` valid** dan tidak ada key RQ → **copy `rec…` persis** (card lama).
+- Origin berisi `REQ-…` / `-` / kosong / nilai lain yang tidak cocok regex → **jangan salin**. Cari key RQ atau `rec…` valid di origin-nya origin atau Relates lain. Tidak ketemu → isi **`none`** dan catat di laporan.
+- Card baru / mandiri / dari notulen tanpa request user → **`none`**.
+- RE-OPEN / clone / TC dari origin → Request ID **sama aturan** (ikut key RQ atau `rec…` origin yang valid, atau `none` — jangan wariskan `REQ-…`).
 - **Gotcha API:** `getJiraIssue` tanpa `fields=*` sering hanya me-render field standar. Jangan simpulkan Request ID kosong dari payload ringkas — cek `customfield_10495` secara eksplisit.
 
 ## Cek setelah create & sebelum Done (WAJIB)

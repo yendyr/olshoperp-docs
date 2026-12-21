@@ -3,13 +3,17 @@
 > **SoT:** `olshoperp/docs/qa/` (branch `dev`) — ubah di repo `olshoperp` dulu, lalu mirror ke `olshoperp-docs/docs/qa/`. Jangan edit mirror lebih dulu.
 
 
-Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake (manual atau auto-submit), menyilang-cek progres di **Jira ETM**, memperbarui **artifact HTML publik permanen** di `n8n.olshoperp.com`, serta mengirim notifikasi / diskusi / summary report ke **topic Telegram yang tepat**.
+Panduan end-to-end bagi agent untuk memproses **Request User** dari **Jira project RQ**: intake (manual atau auto-submit), menyilang-cek progres card kerja di **Jira ETM**, memperbarui **artifact HTML publik permanen** di `n8n.olshoperp.com`, serta mengirim notifikasi / diskusi / summary report ke **topic Telegram yang tepat**.
+
+> **Sumber data sejak 21/12/2026:** antrian request ada di Jira **RQ**, bukan Lark. Jangan buka Lark, jangan cari tabel Lark, dan jangan anggap `recordId` sebagai nomor request.
+>
+> Rule webhook `28`, Request ID card, dan skill card sudah memakai Jira RQ. Jika katalog n8n di `qa-docs/` masih menulis Lark / ID `rec…`, teks katalog itu **sudah usang** untuk laporan request. Nomor yang disebut ke user adalah key RQ (`RQ-36`), bukan nomor lama `RQ-00980`. Card lama boleh masih berisi `rec…`.
 
 > **Dokumen terkait:**
 > - Playbook & Registry URL HTML permanen: [`docs/qa/n8n-public-html-artifacts.md`](./n8n-public-html-artifacts.md)
 > - Mapping username Telegram ↔ nama ↔ Jira `accountId`: [`docs/qa/telegram-username-mapping.md`](./telegram-username-mapping.md)
-> - Spesifikasi payload webhook Lark Request Agent: `.cursor/rules/28-n8n-request-agent-webhooks.mdc`
-> - Format & aturan Jira ETM (`customfield_10495`): `.cursor/skills/olshoperp-jira-card/SKILL.md`
+> - Payload webhook request agent: rule `.cursor/rules/28-n8n-request-agent-webhooks.mdc` (repo `olshoperp-docs`) dan §1 playbook ini.
+> - Card kerja tetap di project **ETM**. Request ID card baru = key RQ.
 
 ---
 
@@ -17,9 +21,10 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake
 
 | Sistem | Endpoint / Site | Kunci Relasi | Catatan Penting |
 |---|---|---|---|
-| **Lark (Request User) — baca & ubah** | `POST https://n8n.olshoperp.com/webhook/olshoperp-request-agent` | `recordId` (`rec…`) & `requestNumber` (`RQ-xxxxx`) | Action: `list`, `update` |
-| **Lark (Request User) — intake baru** | `POST https://n8n.olshoperp.com/webhook/olshoperp-agent-submit` | `recordId` dari response | Membuat record Lark dengan status awal `Under Review` (lihat §2A) |
-| **Jira ETM** | `https://erpintegration.atlassian.net` (`cloudId: 44cc9820-3372-4c12-884c-698b1397173c`) | `customfield_10495` (**WAJIB Lark `recordId`**, **BUKAN** `RQ-xxxxx`) | Hanya project **ETM** |
+| **Jira RQ (Request User) — baca & ubah** | `POST https://n8n.olshoperp.com/webhook/olshoperp-request-agent` | `requestNumber` / `jiraKey` = key RQ (`RQ-36`). `oldRequestNumber` = nomor lama (`RQ-00980`) bila ada | Action: `list`, `update`. Response `source` harus `jira-rq`. Nama workflow n8n masih memuat kata Lark; itu label lama |
+| **Jira RQ — intake baru** | `POST https://n8n.olshoperp.com/webhook/olshoperp-agent-submit` | `requestNumber` dari response = key RQ | Membuat issue RQ status awal `Under Review` (lihat §2A). Bukan record Lark |
+| **Jira ETM (card kerja)** | `https://erpintegration.atlassian.net` (`cloudId: 44cc9820-3372-4c12-884c-698b1397173c`) | Card baru: `customfield_10495` = key RQ (`RQ-36`). Card lama bisa masih berisi ID Lark `rec…` | Cari card lewat key RQ, **atau** `recordId` lama, **atau** link Relates ke issue RQ. Jangan hanya pakai `rec…` |
+| **Jira RQ — baca langsung** | site ETM yang sama, project **RQ** | Issue key `RQ-…` | Site hanya `erpintegration.atlassian.net`. Jangan pakai site lain |
 | **Artifact HTML Permanen** | `https://n8n.olshoperp.com/webhook/outstanding-requests` | Workflow n8n `dc6omwU5DFezi3AF` | User cukup refresh 1 URL yang sama |
 | **Interactive User Guide (Supademo)** | **Utama (Zero-Deploy n8n Hub):** `https://n8n.olshoperp.com/webhook/guides/{slug}` *(katalog: `/webhook/guides`)* <br>**Mirror Laravel (post-deploy):** `https://api.tyas.olshoperp.com/guides/{slug}` / `https://api.merdian.olshoperp.com/guides/{slug}` | `{slug}` di Google Drive `registry.json` (`1f-Kvl3GJm1u9ZitZ72HTcu3m-Sdo6oMY`) + mirror `olshoperp/docs/qa-docs/_meta/interactive-guides/` | Panduan UI interaktif untuk end-user saat `Released`. Default share memakai n8n Hub `z3GfOCa0pYiNMuvX` (0 deploy server & 0 workflow baru). SOP: `olshoperp/docs/qa-docs/_meta/interactive-guides/README.md` + rule `28` |
 | **Telegram** | Bot token di `olshoperp/.env` (`TELEGRAM_BOT_TOKEN`) | `chat_id` + `message_thread_id` | Ikuti tabel routing §4 |
@@ -32,15 +37,18 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake
 [0] (Opsional) Intake request baru dari requirement yang sudah FINAL
        │  ── gate: requirement final di docs + konfirmasi prompter (§2A)
        ▼
-[1] Tarik daftar Request aktif dari Lark (webhook action: "list")
+[1] Tarik daftar Request aktif dari Jira RQ (webhook action: "list")
+    • Pastikan response source = "jira-rq"
+    • Pakai requestNumber / jiraKey sebagai nomor request
        │
        ▼
-[2] Cross-check Jira ETM via cf[10495] in (<list recordId>)
+[2] Cross-check card kerja Jira ETM
+    • Cari cf[10495] = key RQ, atau cf[10495] = recordId lama, atau Relates ke issue RQ
     • Pisahkan Card Kerja (issuetype != "Test Case") vs Test Case
     • Abaikan card berstatus "Cancelled" dari pembilang & penyebut
        │
        ▼
-[3] (Jika diminta) Sinkronkan status / Notes di Lark (action: "update")
+[3] (Jika diminta) Sinkronkan status / Notes di issue RQ (action: "update")
        │
        ▼
 [4] Perbarui Artifact Lokal & Publish ke URL Permanen n8n
@@ -56,7 +64,7 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake
     • Wajib cek konfirmasi prompter dulu, kecuali sudah eksplisit diminta kirim
 ```
 
-### 2A. Auto-Submit Request (Requirement Final → Lark)
+### 2A. Auto-Submit Request (Requirement Final → Jira RQ)
 
 **Gate sebelum submit (semua wajib):**
 1. Requirement untuk menu tersebut sudah **final** di docs, dan agent **tidak** mengubah `requirement.md` sendiri (hanya Yemima, atau Hazel dengan `yemimadocs`).
@@ -78,24 +86,27 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake
 1. Jika ada pesan permintaan asli di Telegram, ambil **pengirim pesan yang di-reply** (ini pengusul asli). Aturan ini sama dengan node `The Brain` di Feedback User Automation.
 2. Jika tidak ada reply, ambil dari nama yang **disebut prompter**, lalu cocokkan **exact match** ke tabel [`telegram-username-mapping.md`](./telegram-username-mapping.md).
 3. Jika tidak ketemu, atau cocok lebih dari satu baris, atau entri bertanda ⚠️ → **agent bertanya ke prompter**, tidak menebak.
-4. Jangan pakai banyak nama sekaligus kecuali prompter menyebut eksplisit (format field Lark mendukung banyak requestor, mis. `mas @egadirga , @Ilyasabdurrohim`).
+4. Jangan pakai banyak nama sekaligus kecuali prompter menyebut eksplisit (field Requestor bisa memuat banyak nama, mis. `mas @egadirga , @Ilyasabdurrohim`).
 
 **Catatan teknis:**
 - `submitter` (`pic_submitter`) **selalu** `@Ilyasabdurrohim` karena di-hardcode di n8n. Ini bukan tanda bahwa Ilyas yang mengajukan.
 - Status awal selalu `Under Review`.
-- Response `requestNumber` bisa `null` saat create. Ambil `recordId` dari response, lalu ambil `requestNumber` lewat `action: "list"`.
+- `type: Request` menjadi issue type **Request User**. `type: Bug` menjadi **[System] Problem**.
+- Response submit yang sukses mengembalikan `requestNumber` = key RQ (contoh `RQ-36`). Pakai key itu. Jangan menunggu nomor Lark.
+- Submit lewat webhook agent **tidak** mengirim tombol **Create Jira Card** di grup internal. Tombol itu muncul pada jalur Telegram `/submitrequest`.
 - Jika response `400`, baca `missing` lalu minta prompter melengkapi, jangan submit ulang dengan data tebakan.
 
-**Setelah Lark terbentuk (jika requirement final dan diminta):**
-- Buat card Jira **Improvement** di ETM dengan `customfield_10495` = `recordId` (bukan `RQ-xxxxx`), mengikuti skill `olshoperp-jira-card`.
+**Setelah issue RQ terbentuk (jika requirement final dan diminta):**
+- Buat card Jira **Improvement** di ETM dengan `customfield_10495` = key RQ (`RQ-36`), lalu tautkan Relates ke issue RQ itu.
+- Jangan isi Request ID card baru dengan ID Lark `rec…`.
 
 ### Aturan Perhitungan Progres & Estimasi
 - **Progres IT** dihitung dari **card kerja non-TC** (`Improvement`, `Error`, `Change Requirement`, `Task`) dan **mengabaikan status `Cancelled`**.
 - **Skenario uji (TC)** ditampilkan sebagai informasi pendukung (mis. `57/62 skenario Done`), bukan pengganti status card kerja.
 - **Estimasi Durasi Awal (Locked):** estimasi yang sudah dikirim ke end user **tidak boleh diperkecil** saat progres berjalan cepat.
-- **Tanggal Request Masuk (wajib di report):** tampilkan `Masuk: DD/MM/YYYY` dari field `createdAt` Lark Base (WIB / UTC+7) di bawah nomor `RQ-xxxxx` untuk tracking usia request sejak pertama kali diajukan.
-- **Tanggal Start Progress IT (wajib di report):** diambil dari **tanggal pertama kali card Jira kerja non-TC milik request tersebut masuk status `In Progress`** (bukan tanggal request masuk Lark, bukan tanggal `On Queue`). Jika request belum punya card yang pernah `In Progress`, tampilkan `Belum mulai`.
-  - Cara ambil: changelog status Jira (`In Progress` pertama, paling awal) dari seluruh card `cf[10495] = <recordId>` yang `issuetype != "Test Case"` dan tidak `Cancelled`.
+- **Tanggal Request Masuk (wajib di report):** tampilkan `Masuk: DD/MM/YYYY` di bawah key RQ. Untuk request hasil migrasi, `createdAt` dari list bisa tanggal pindah ke RQ, **bukan** tanggal user mengajukan. Jika deskripsi issue RQ memuat `Dibuat di Lark: ...`, pakai tanggal itu. Jika tidak ada tanggal asli, pakai `createdAt` dan sebutkan sumbernya. Jangan mengarang tanggal.
+- **Tanggal Start Progress IT (wajib di report):** diambil dari **tanggal pertama kali card Jira kerja non-TC milik request tersebut masuk status `In Progress`** (bukan tanggal issue RQ dibuat, bukan tanggal `On Queue`). Jika request belum punya card yang pernah `In Progress`, tampilkan `Belum mulai`.
+  - Cara ambil: changelog status Jira (`In Progress` pertama, paling awal) dari seluruh card kerja request itu yang `issuetype != "Test Case"` dan tidak `Cancelled`. Card dicari dengan key RQ, `recordId` lama, atau Relates ke issue RQ.
   - Tampilkan di report sebagai: `Start IT: DD/MM/YYYY (dihitung sejak mulai pengerjaan Dev)`.
 - **Estimasi 2 Tahap (berlaku sejak 18/12/2026, menggantikan rumus `Est. Dev + Buffer QA & Fix`):** estimasi dan realisasi dihitung **per tahap** dalam **hari kerja** (Senin–Jumat di luar libur nasional/cuti bersama), agar waktu antre tidak membuat tim tampak delay.
 
@@ -119,9 +130,17 @@ Panduan end-to-end bagi agent untuk memproses **Request User** dari Lark: intake
 
 ---
 
-## 3. Status Lark & Kriteria Perubahan
+## 3. Status Jira RQ & Kriteria Perubahan
 
-Aturan transisi status mengikuti node `The Judge` di workflow **`OlshopERP | Jira Events Monitor`** (`ZvaT4E7rfjNVyeot`):
+Status request dibaca dan diubah pada issue project **RQ**. Nama di webhook memakai `Pending Discussion`; di Jira status itu tertulis `PENDING DISCUSSION`. Aturan kapan status boleh berubah tetap mengikuti kriteria di bawah. Sinkron otomatis dari card ETM mengikuti workflow **`OlshopERP | Jira Events Monitor`** (`ZvaT4E7rfjNVyeot`), yang sekarang menulis ke RQ, bukan Lark:
+
+| Field update webhook | Isi |
+|---|---|
+| `requestNumber` | Key RQ (`RQ-36`) atau nomor lama (`RQ-00980`) |
+| `recordId` | Boleh diisi jika key tidak ada. Untuk request baru, `recordId` bisa sama dengan key RQ atau ID Request internal. Jangan pakai ini sebagai nomor yang disebut ke user |
+| `status` | Salah satu: `Under Review`, `Pending Discussion`, `On Queue`, `In Progress`, `Testing Ongoing`, `Released`, `Rejected`, `Cancelled` |
+| `notes` | Ditulis ke custom field **Notes** di issue RQ, bukan ke komentar Jira |
+| `notesMode` | `append` (default) atau `replace` |
 
 | Status | Arti & Kriteria | Siapa / Kapan mengubah |
 |---|---|---|
@@ -129,7 +148,7 @@ Aturan transisi status mengikuti node `The Judge` di workflow **`OlshopERP | Jir
 | `Pending Discussion` | Ada card aktif berstatus `Pending Discussion` atau menunggu jawaban end user / keputusan | Otomatis (Jira Events Monitor) atau agent via `update` + Notes |
 | `On Queue` | Semua card aktif berstatus `To Do` | Otomatis (Jira Events Monitor) atau agent via `update` |
 | `In Progress` | Ada card aktif berstatus `In Progress` / `OTW DEV` / `QA Review` / `Testing Progress` / `Blocked`, atau campuran `To Do` + `Done` | Otomatis (Jira Events Monitor) atau agent via `update` |
-| `Released` | **Ready to Release:** semua card Jira aktif sudah terminal (`Done`/`Cancelled`/`Closed`/`RE-OPEN`) **dan** minimal ada 1 card `Done` — jika masih ada card `RE-OPEN` namun card lainnya sudah `Done`, tetap sudah boleh masuk kategori Ready to Release (karena tetap melalui gate konfirmasi ke prompter). **Tidak auto-set `Released`** — wajib lewat gate konfirmasi (tombol **RELEASE GATEKEEPER** oleh `@yemimatifani` atau konfirmasi eksplisit prompter ke agent). Pada pesan Release Gatekeeper tersedia 2 tombol khusus `@yemimatifani`: `🚀 Release to User` (ubah Lark → `Released` + kirim notif ke `thread 10810`) dan `✅ Notif Sudah Dikirim` (ubah Lark → `Released` + edit pesan tanpa kirim notif ulang ke `10810` agar tidak dobel dengan agent). | Tombol Release Gatekeeper (`@yemimatifani` only) atau agent setelah konfirmasi eksplisit prompter |
+| `Released` | **Ready to Release:** semua card Jira aktif sudah terminal (`Done`/`Cancelled`/`Closed`/`RE-OPEN`) **dan** minimal ada 1 card `Done` — jika masih ada card `RE-OPEN` namun card lainnya sudah `Done`, tetap sudah boleh masuk kategori Ready to Release (karena tetap melalui gate konfirmasi ke prompter). **Tidak auto-set `Released`** — wajib lewat gate konfirmasi (tombol **RELEASE GATEKEEPER** oleh `@yemimatifani` atau konfirmasi eksplisit prompter ke agent). Pada pesan Release Gatekeeper tersedia 2 tombol khusus `@yemimatifani`: `🚀 Release to User` (ubah issue RQ → `Released` + kirim notif ke `thread 10810`) dan `✅ Notif Sudah Dikirim` (ubah issue RQ → `Released` + edit pesan tanpa kirim notif ulang ke `10810` agar tidak dobel dengan agent). | Tombol Release Gatekeeper (`@yemimatifani` only) atau agent setelah konfirmasi eksplisit prompter |
 | `Rejected` / `Cancelled` | Request ditolak atau dibatalkan atas keputusan prompter/tim | Agent via `update` + Notes + kirim notif ke `thread 10810` (§4) |
 
 ---
@@ -139,12 +158,12 @@ Aturan transisi status mengikuti node `The Judge` di workflow **`OlshopERP | Jir
 Berlaku saat agent yang mengirim notifikasi (bukan tombol Release Gatekeeper):
 
 1. **Konfirmasi prompter** sudah eksplisit (lihat guardrail §4).
-2. **Update status Lark dulu** via `olshoperp-request-agent` (`action: "update"`, `status: "Released"` atau `"Rejected"` / `"Cancelled"`, `notes` berisi alasan/stempel agent). **Pastikan response `ok: true`.** Jika gagal → STOP, jangan kirim notifikasi.
+2. **Update status issue RQ dulu** via `olshoperp-request-agent` (`action: "update"`, `requestNumber` = key RQ, `status: "Released"` atau `"Rejected"` / `"Cancelled"`, `notes` berisi alasan/stempel agent). **Pastikan response `ok: true`.** Jika gagal → STOP, jangan kirim notifikasi.
 3. **Baru kirim notifikasi Telegram** ke `thread 10810` (`chat_id: -1002223489920`).
 4. **Pesan internal Release Gatekeeper** (jika masih ada): `@yemimatifani` klik **`✅ Notif Sudah Dikirim`** agar pesan internal tertutup tanpa kirim notif dobel ke grup onboarding.
-5. Jika langkah 3 gagal, status Lark **tetap** `Released` dan laporkan ke prompter untuk kirim ulang (jangan rollback tanpa instruksi).
+5. Jika langkah 3 gagal, status issue RQ **tetap** `Released` dan laporkan ke prompter untuk kirim ulang (jangan rollback tanpa instruksi).
 
-> Jika notif dikirim via tombol **`🚀 Release to User`**, status Lark sudah otomatis diubah oleh workflow `OlshopERP | Jira Events Monitor`, jadi agent tidak perlu update lagi.
+> Jika notif dikirim via tombol **`🚀 Release to User`**, status issue RQ sudah otomatis diubah oleh workflow `OlshopERP | Jira Events Monitor`, jadi agent tidak perlu update lagi.
 
 #### Keputusan Wajib Sebelum Kirim Notif `Released`: Perlu Supademo atau Tidak?
 
@@ -179,7 +198,7 @@ Semua komunikasi ke end user / requestor terkait Request User pada grup utama (`
 - **Konfirmasi sebelum kirim:** Agent **wajib meminta konfirmasi** ke prompter (tampilkan draf pesan + target topic) sebelum mengirim pesan ke topic `10810` / `180`, **kecuali** prompter sudah secara eksplisit memerintahkan pengiriman pada prompt sesi tersebut.
 - **Anti-salah kamar:** Jangan kirim diskusi requirement ke `10810`, dan jangan kirim pengumuman `Released` atau summary report rutin ke `180`.
 - **Mention wajib dicocokkan** ke tabel mapping; mention username yang tidak tervalidasi tidak boleh dikirim.
-- **Bot tidak bisa membaca riwayat chat lama.** Agent hanya bisa memakai pesan yang diberikan di prompt atau yang sudah tercatat di Lark/Jira.
+- **Bot tidak bisa membaca riwayat chat lama.** Agent hanya bisa memakai pesan yang diberikan di prompt atau yang sudah tercatat di Jira RQ / Jira ETM.
 
 ---
 
@@ -249,7 +268,8 @@ https://n8n.olshoperp.com/webhook/outstanding-requests
 ### Penanganan Error Webhook (`olshoperp-request-agent`, `olshoperp-agent-submit`, n8n publish)
 - **HTTP `400` / `404` (payload/data tidak valid atau tidak ketemu):** **jangan retry**. Langsung berhenti dan laporkan field yang kurang/salah ke prompter.
 - **Timeout / HTTP `5xx` (gangguan server/jaringan):** **maksimal 2x retry** dengan jeda **3–5 detik**. Jika tetap gagal → **STOP** dan laporkan error terakhir ke prompter.
-- **Jangan lanjut ke langkah berikutnya** (mis. jangan kirim notifikasi Telegram `Released` atau summary report) jika update Lark atau update halaman n8n belum berhasil (`HTTP 200`).
+- **Jangan lanjut ke langkah berikutnya** (mis. jangan kirim notifikasi Telegram `Released` atau summary report) jika update issue RQ atau update halaman n8n belum berhasil (`HTTP 200`).
+- **Halaman publik outstanding adalah snapshot HTML.** Sebelum mengutip angka ke user, bandingkan dengan `action: "list"`. Jika halaman lebih lama dari data RQ, pakai data list dan perbarui halaman dulu. Jangan anggap snapshot lama sebagai data live.
 
 ### Ruang Lingkup & Catatan Terbuka
 - **Mapping Dev ↔ Jira:** konflik `accountId` di [`telegram-username-mapping.md`](./telegram-username-mapping.md) §3 dibiarkan dulu — **jangan** dipakai untuk auto-assign Jira sebelum diverifikasi.
@@ -262,7 +282,8 @@ https://n8n.olshoperp.com/webhook/outstanding-requests
 - [ ] Gate auto-submit terpenuhi (requirement final, konfirmasi prompter, tidak ada duplikat)
 - [ ] `requestor` ditentukan lewat aturan §2A dan tervalidasi di tabel mapping (atau sudah dikonfirmasi prompter)
 - [ ] `topicId` untuk submit sudah diisi eksplisit
-- [ ] Data Lark (`action: "list"`) & Jira ETM (`cf[10495]` = Lark `recordId`) sudah sinkron
+- [ ] Data Jira RQ (`action: "list"`, `source: "jira-rq"`) & card ETM (key RQ, `recordId` lama, atau Relates) sudah sinkron
+- [ ] Nomor yang dilaporkan adalah key RQ, bukan nomor lama `RQ-009xx`, kecuali sedang menjelaskan riwayat migrasi
 - [ ] Estimasi durasi awal di HTML tidak diperkecil
 - [ ] Workflow n8n `dc6omwU5DFezi3AF` sudah di-update & terverifikasi `HTTP 200`
 - [ ] Tabel Registry di `docs/qa/n8n-public-html-artifacts.md` (`Last Updated`) sudah diperbarui
