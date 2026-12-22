@@ -33,6 +33,7 @@ Referensi internal untuk agent saat perlu mengubah **nama orang** (mis. "dama", 
 | Username Telegram | Nama / Alias | Catatan |
 |---|---|---|
 | `@apriliakarina30` | April | Alias: "april", "mba april". Finance. Dikonfirmasi prompter 22/12/2026 |
+| `@mina` | Mina | Alias: "mina", "bu mina". Username lama tertulis `Min@` (tidak valid), diganti `@mina`. Dikonfirmasi prompter 22/12/2026 |
 | `@merdianyp` | — | Requestor di beberapa RQ (mis. RQ-00948, RQ-00949, RQ-00973) |
 | `@arlinkharisma` | — | |
 | `@dapirdaa` | Dapirda | Dev |
@@ -55,7 +56,6 @@ Referensi internal untuk agent saat perlu mengubah **nama orang** (mis. "dama", 
 | Nama yang disebut | Masalah | Tindakan |
 |---|---|---|
 | Naufal | Tidak ada username. `@naufal` saat diketik muncul sebagai teks biasa | Minta prompter konfirmasi username yang benar |
-| `Min@` (ditulis `@min@`) | Format tidak valid sebagai username Telegram | ⚠️ Cek ulang, jangan dipakai untuk mention |
 | fadia anugerah | Tidak ada username | Minta prompter konfirmasi |
 | Wayanpuji | Tidak jelas apakah ini username atau nama | ⚠️ Cek ulang |
 | Purchasing Garment | Nama departemen/grup, bukan orang | Jangan dipakai sebagai mention |
