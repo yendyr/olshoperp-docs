@@ -32,7 +32,7 @@ Referensi internal untuk agent saat perlu mengubah **nama orang** (mis. "dama", 
 
 | Username Telegram | Nama / Alias | Catatan |
 |---|---|---|
-| `@apriliakarina30` | — | |
+| `@apriliakarina30` | April | Alias: "april", "mba april". Finance. Dikonfirmasi prompter 22/12/2026 |
 | `@merdianyp` | — | Requestor di beberapa RQ (mis. RQ-00948, RQ-00949, RQ-00973) |
 | `@arlinkharisma` | — | |
 | `@dapirdaa` | Dapirda | Dev |
