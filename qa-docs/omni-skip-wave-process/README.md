@@ -12,8 +12,8 @@ Menu **Skip Wave Process** (SupplyChain / OmniChannel).
 | Capability Lingo | [capabilities/](./capabilities/) | Operator (modal cards) | review |
 
 **SoT:** `skip-wave-process-sot.md` v1.0 (20 Jul 2026)  
-**User-guide:** v1.5 · `source_version` 1.6  
-**Version (3 layer):** **1.6** · **Last updated:** 2026-10-15  
+**User-guide:** v1.6 · `source_version` 1.7  
+**Version (3 layer):** **1.7** · **Last updated:** 2026-12-23 11:48  
 **Feature Map / Lingo:** v1.0 (2026-09-28)  
 **Horizon jobs (kanonik):** [../horizon-jobs/pipelines/skip-wave-process.md](../horizon-jobs/pipelines/skip-wave-process.md)  
 **Help Center overview:** [overview.id.md](../_meta/docs-hub/menus/omni-skip-wave-process/overview.id.md) · [overview.en.md](../_meta/docs-hub/menus/omni-skip-wave-process/overview.en.md)  
@@ -25,6 +25,8 @@ Menu **Skip Wave Process** (SupplyChain / OmniChannel).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.7 | 2026-12-23 11:48 | TO-BE RQ-40: cek pemegang saat upload & job, job gagal hanya mengembalikan SO miliknya, Skip Wave Date kosong tetap kosong, notifikasi batch gagal (ETM-18714, 18717, 18719) [yemimadocs] |
+| ug-1.6 | 2026-12-23 11:48 | Sync user-guide ke sumber 1.7 (3 poin aturan baru) |
 | 1.6 | 2026-10-15 | TO-BE ETM-16582: tanpa limit file; delay 10 menit complete/failed → next in_queue; ETM-16443 gate commented; Help Center overview sync |
 | 1.5 | 2026-10-12 | AS-IS ETM-16443: cap 9 `in_queue` + 1 pending/processing (global 10 aktif); Import disabled + tooltip EN; GAP-SW-06 |
 | fm-1.0 | 2026-09-28 16:20 | Feature Map + 6 kartu Lingo (Upload, Processing Date, All-or-nothing, Progress, Redispatch, Log Data) |

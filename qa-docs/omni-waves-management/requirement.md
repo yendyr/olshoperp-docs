@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 2.1
-last_updated: 2026-11-05
+version: 2.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [waves management, wave management, automated distribution, default waves, generate pick list wave]
@@ -27,6 +27,7 @@ aliases: [waves management, wave management, automated distribution, default wav
 | 1.1 | 2026-06-23 | QA - Yemima | Cross-ref Instant Settlement |
 | 2.0 | 2026-07-20 | QA - Yemima | Rewrite dari SoT v1.0 + verifikasi matching/revert/transfer/gaps |
 | 2.1 | 2026-11-05 | QA - Yemima | FAQ: Void Sales Order yang masih di wave mengeluarkan order dari wave dan melepas reserved. Aturan lengkap di Sales Platform / Dev - Sales Order (ETM-17110) |
+| 2.2 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40**: §6.5 Generate Pick List & Remove from Wave cek pemegang (Skip Processing / Skip Wave), satu kunci tahap Wave & Pick, tanggal PL manual, notifikasi Remove gagal; GAP-WM-07..09 · ETM-18715, 18721, 18701 |
 
 ---
 
@@ -238,6 +239,28 @@ Berlaku company-wide (bukan per-wave UI). Hanya pill SO. Backend belum enforce t
 
 Tanpa flag With Picking List → tidak lewat menu ini.
 
+
+### 6.5 Satu order satu pemegang — bentrokan antar menu (TO-BE · RQ-40)
+
+Konsep hasil diskusi 18 Des 2026 (Lukas, Merdian, PIC Ilyas), request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**. Menu atau user lain yang mencoba memproses order yang sama **ditolak dengan pesan jelas**. Processing Date ditangkap saat klik/upload, kosong tetap kosong, dan proses yang gagal wajib memberi tahu alasannya. Status: **TO-BE**, dikerjakan di cabang `so-processing-date`; belum naik ke Merdian sampai stabil di Staging. Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
+
+| Aturan | Detail | Card |
+|--------|--------|------|
+| Generate Pick List manual cek pemegang | Memeriksa kunci Skip Processing dan Skip Wave; SO yang dipegang dilewati dengan alasan; tidak ada PL ganda | [ETM-18715](https://erpintegration.atlassian.net/browse/ETM-18715) |
+| Remove from Wave cek pemegang | SO yang sedang di-Skip Processing tidak dikeluarkan; user diberi tahu | [ETM-18715](https://erpintegration.atlassian.net/browse/ETM-18715) |
+| Satu kunci per order | Tahap Wave dan Pick memakai satu nama kunci per order | [ETM-18715](https://erpintegration.atlassian.net/browse/ETM-18715) |
+| Tanggal Pick List manual | Processing Date order terisi → PL dan dokumen lanjutan memakai tanggal itu (+10 detik per dokumen). Kosong → jam klik, lalu disimpan ke order | [ETM-18701](https://erpintegration.atlassian.net/browse/ETM-18701) · [ETM-18716](https://erpintegration.atlassian.net/browse/ETM-18716) |
+| Notifikasi Remove gagal | Per SO + alasan, contoh *SO-3001 tidak dikeluarkan: sedang di-Skip Processing oleh Admin B.* SO yang berhasil tetap dilaporkan berhasil | [ETM-18721](https://erpintegration.atlassian.net/browse/ETM-18721) |
+| Remove from Wave berhasil (AS-IS, TC ETM-18407) | Order kembali ke Unassign Wave, stok yang ditahan dilepas, Processing Date order dikosongkan. Order yang dokumen gudangnya sudah terbit tidak bisa dikeluarkan (TC ETM-18408) | — |
+
+**Contoh dari uji Staging 23 Des 2026 (AS-IS, company 13):**
+
+| Uji | Hasil |
+|-----|-------|
+| Generate Pick List + Skip Processing bersamaan, 10 SO (SO-5VGB50RJ dkk) | 10 dari 10 hanya 1 PL — aman karena urutan job, bukan karena pengecekan pemegang |
+| Remove from Wave + Skip Processing bersamaan, 5 SO (SO-5VGB56FV dkk) | 2 Remove menang, 3 Skip menang sampai DO, 0 dari 5 setengah jadi; 3 Remove yang kalah tidak memberi alasan (SO-5VGB58ME, SO-5VGB59O6, SO-5VGB5B64) |
+| Generate Pick List manual untuk order ber-Processing Date 21-12-2026 08:00 | PL bertanggal waktu klik (PL-NHS0JG6I 22-12-2026 14:33:58; PL-NHS606PW 22-12-2026 17:03:22) — 2 dari 2 order |
+
 ---
 
 ## 7. Validasi
@@ -316,6 +339,9 @@ flowchart TB
 | GAP-WM-04 | SKU Qty Min di Pick List Rules bisa membuat SKU tidak pernah masuk PL. Usulan: hanya Max | SKU “nyangkut” | Open |
 | GAP-WM-05 | Bisnis: Revert wajib toggle OFF. AS-IS hanya UI disable; backend `revert-all` tanpa cek pause | Revert bisa dipicu tanpa pause | Open |
 | GAP-WM-06 | Tab Transfer: label “Qty Total” AS-IS = distinct SKU; pola label beda dari tab SO | Operator bingung arti kolom | Open |
+| GAP-WM-07 | Generate Pick List manual dan Remove from Wave tidak membaca kunci Skip Processing / Skip Wave; kunci tahap Wave dan Pick berbeda nama | Data aman hanya karena urutan job; berisiko PL ganda / setengah jadi | TO-BE — [ETM-18715](https://erpintegration.atlassian.net/browse/ETM-18715) |
+| GAP-WM-08 | Generate Pick List manual memakai waktu klik, bukan Processing Date tersimpan di order | Tanggal PL beda dari tanggal cek stok; beda hasil jalur manual vs Skip | Open — [ETM-18701](https://erpintegration.atlassian.net/browse/ETM-18701) |
+| GAP-WM-09 | Remove from Wave gagal hanya "Failed to remove … please try again later" tanpa alasan per SO | User tidak tahu kenapa gagal | TO-BE — [ETM-18721](https://erpintegration.atlassian.net/browse/ETM-18721) |
 
 ---
 
@@ -342,6 +368,12 @@ A: Harus With Picking List + sudah approve, belum punya PL.
 **Q: Order hilang dari wave setelah di-Void?**  
 A (TO-BE · ETM-17110): Ya. Void Sales Order yang masih di wave mengeluarkan order itu dari wave dan mengembalikan stok yang ditahan. Aturan lengkap di [Dev - Sales Platform](../omni-sales-platform/requirement.md) dan [Dev - Sales Order](../sales-order-general/requirement.md).
 
+**Q: Generate Pick List / Remove from Wave bersamaan dengan rekan yang Skip Processing — siapa menang?**
+A: **TO-BE (RQ-40):** yang lebih dulu memegang order. Yang kalah dilewati dengan alasan (GAP-WM-07, GAP-WM-09).
+
+**Q: Tanggal Pick List manual kok waktu klik, bukan Processing Date order?**
+A: AS-IS (GAP-WM-08). **TO-BE:** memakai Processing Date order; kalau kosong baru waktu klik.
+
 ---
 
 ## 11. Changelog (file)
@@ -350,3 +382,4 @@ A (TO-BE · ETM-17110): Ya. Void Sales Order yang masih di wave mengeluarkan ord
 |---------|------|---------|
 | 2.0 | 2026-07-20 | Rewrite SoT v1.0 + AS-IS gaps WM-01…06 |
 | 2.1 | 2026-11-05 | FAQ void SO di wave melepas reserved (ETM-17110); kanonik Sales Platform |
+| 2.2 | 2026-12-23 | TO-BE RQ-40 §6.5; GAP-WM-07..09; contoh uji Staging 23 Des 2026 |

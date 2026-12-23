@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.5
-last_updated: 2026-10-15
+version: 1.6
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.6
+source_version: 1.7
 owner: QA - Yemima
 status: review
 ---
@@ -101,6 +101,9 @@ Pastikan:
 - Tidak ada tombol “lanjutkan hanya yang sukses” — perbaikan = upload ulang.
 - Batch bisa menunggu lama jika ada batch lain yang masih jalan (termasuk dari company lain).
 - Satu batch macet di Processing bisa menahan **semua** file yang menunggu.
+- **Aturan baru (sedang dikerjakan):** kalau order di file kamu sudah lebih dulu dikirim rekan lewat Unassign Wave, order itu ditolak saat upload dengan alasannya — bukan diterima lalu gagal belakangan.
+- **Aturan baru:** kalau batch kamu punya order yang gagal, kamu mendapat notifikasi berisi kode order dan alasannya.
+- **Aturan baru:** kalau **Skip Wave Date** dikosongkan, dokumen bertanggal waktu tiap tahap dikerjakan, bukan waktu upload. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 ---
 

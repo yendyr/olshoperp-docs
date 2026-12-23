@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.2
-last_updated: 2026-09-28
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [skip processing API, SkipProcessingJob, ProcessingService skip, processing date]
@@ -161,6 +161,9 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 | INV-SP-04 | `prepared_to_do + processed_to_do <= so_qty_base`; `processed_to_do <= prepared` path setelah move |
 | INV-SP-05 | Duplicate lock: miss any SO → release all → error V2 |
 | INV-SP-06 | Sequential stages tanpa skip gap pada path sukses |
+| INV-SP-07 | **TO-BE RQ-40 (ETM-18720):** SO yang berhenti memicu notifikasi ke user pemicu dengan alasan = pesan di `scm_skip_processing_logs` |
+| INV-SP-08 | **TO-BE (ETM-18720):** SO yang dikeluarkan dari wave tidak berlabel "SO Completed" |
+| INV-SP-09 | Per SO hanya 1 rantai PL..DO walau Skip Processing bentrok dengan Generate Pick List manual / Remove from Wave; 0 SO setengah jadi (PL tanpa wave, atau keluar wave dengan PL) |
 
 ---
 
@@ -211,6 +214,7 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 - Cover: lock duplicate, resume mid-stage, deadlock retry, WH contention, DO qty, Echo progress, Retry from failed log.
 - GAP-SP-01: cek description string di mutation/DO setelah skip.
 - Tidak ada feature test dedicated terdeteksi — `[VERIFY]`.
+- **RQ-40 (23 Des 2026):** 4 TC bentrokan job & data rusak — ETM-18763, ETM-18764, ETM-18765, ETM-18766 (Not Execute; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
 
 ---
 
@@ -221,6 +225,10 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 | GAP-SP-01 | Approve merge “Auto approved by system” vs `getSkipProcessingDescription()` |
 | GAP-SP-02 | Company vs wave-not-processed message similarity |
 | GAP-SP-03 | Column/parity vs Order Process + mode query on card filters |
+| GAP-SP-04 | Pesan sukses `TransferSummaryController::bulkSkipProcessing` terbaca seperti tolak; alasan berhenti hanya di `scm_skip_processing_logs`; `ProcessingService::runBatchFinally` tanpa notifikasi — ETM-18720 |
+| GAP-SP-05 | Setting dibaca per order saat job jalan — ETM-18699 |
+| GAP-SP-06 | Tanggal Skip tidak ditulis ke `omni_sales_order_other_infos.processing_date` — ETM-18698 |
+| GAP-SP-07 | Tidak ada validasi tanggal < `transaction_date` SO — ETM-18697 |
 
 ---
 
@@ -228,6 +236,7 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3 | 2026-12-23 | TO-BE RQ-40: INV-SP-07..09; Known Issues GAP-SP-04..07 |
 | 1.2 | 2026-09-28 | Promote review; §4c Processing Date / `now()`; FE readonly picker; supersede SO+10m docs |
 | 1.1 | 2026-09-25 | Optimized skip flow (`*ListLogic` + `approveSkipTransfer`); DO idempotency/deadlock guards (ETM-16006, 15988, 15999, 16037) |
 | 1.0 | 2026-07-20 | Initial dari SoT + ProcessingService map |

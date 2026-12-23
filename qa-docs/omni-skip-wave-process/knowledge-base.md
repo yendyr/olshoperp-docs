@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.6
-last_updated: 2026-10-15
+version: 1.7
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [skip wave process, skip wave upload, upload order to wave and ship, processing order date, processing date]
@@ -131,6 +131,8 @@ Riwayat perubahan data user (termasuk ubah Processing Date).
 | File tidak bisa didownload | Lewat 24 jam | Simpan salinan file sendiri sejak awal |
 | Tidak bisa ubah Processing Date | Periode akuntansi tertutup / tanggal future | Pilih tanggal di periode terbuka, tidak di masa depan |
 | Order lama gagal padahal stok baru ada | Tanggal processing masih sebelum stok ready | Set **Processing Date** ke tanggal stok ready lalu upload ulang |
+| Upload bilang valid, tapi batch Failed semua | Order sudah lebih dulu dikirim rekan lewat Unassign Wave | Cek log batch. Aturan baru: order seperti ini ditolak saat upload dengan alasannya dan Anda mendapat notifikasi |
+| Pesan tolak "Must be Approved or Processed" padahal order Approved | Tampilan status di pesan belum benar | Perbaikan terdaftar; cek status order di Unassign Wave |
 
 ---
 
@@ -162,3 +164,9 @@ A: Kuota file aktif penuh — maks 9 In Queue + 1 Pending/Processing (semua comp
 
 **Q: Kenapa file berikutnya tidak langsung jalan setelah Completed? (TO-BE ETM-16582)**  
 A: Ada jeda **10 menit** setelah batch selesai sebelum In Queue berikutnya start — menjaga beban server.
+
+**Q: Siapa yang memproses kalau saya upload dan rekan menekan Send di Unassign Wave bersamaan?**
+A: Aturan baru (sedang dikerjakan tim IT): kalau dua orang atau dua menu memproses order yang sama, yang lebih dulu mengeksekusi yang memproses. Yang kedua ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
+
+**Q: Skip Wave Date tidak saya isi — dokumen bertanggal apa? (aturan baru)**
+A: Batch tidak bertanggal; tiap tahap (wave, pick, check, pack, kirim) memakai waktu saat tahap itu dikerjakan, bukan waktu upload.

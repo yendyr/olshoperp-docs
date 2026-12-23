@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-unassign-wave
 menu_name: "Unassign Wave"
-version: 1.5
-last_updated: 2026-11-05
+version: 1.6
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [unassign wave, unassign waves, send to default waves, default wave, send wave logs, processing order date, processing date, unavailable stock, last checked, FIFO invalid, void wave reserved]
@@ -23,6 +23,7 @@ aliases: [unassign wave, unassign waves, send to default waves, default wave, se
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.6 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40** satu order satu pemegang: §6.7 (cek pemegang, klik ganda, tanggal ditangkap saat klik, kosong tetap kosong, kolom Send Wave Logs); GAP-UW-08..12 · ETM-18713, 18716, 18718, 18700, 18701, 18703 |
 | 1.5 | 2026-11-05 | QA - Yemima | Cross-ref: setelah Send to Default Waves, void SO wajib lepas reserved (hapus detail TF Wave) — [SP §5.8.1](../omni-sales-platform/requirement.md#581-reserved-transfer-wave-saat-void-to-be--etm-17109) · ETM-17110 |
 | 1.4 | 2026-09-28 | QA - Yemima | Processing Date: default kosong = `now()` (bukan UI 23:59:59); align Skip Wave v1.4; field boleh clear |
 | 1.2 | 2026-09-08 | QA - Yemima | GAP-UW-04 **Decided**: cek stok FIFO / Error Flag / Refresh memakai Processing Order Date (NULL → now); GAP-UW-06 Last Checked tooltip harus = tanggal evaluasi stok (bukan wall-clock job) |
@@ -171,6 +172,8 @@ Alias docs lama: **Processing Order Date**. Shared component FE: `SalesOrderProc
 
 **Contoh:** Order trx 27 Jul 2026, stok baru ready 28 Jul → set Processing Date = 28 Jul 2026 (jam sesuai kebutuhan) → Send / cek stok memakai 28 Jul.
 
+> **TO-BE (cabang `so-processing-date`):** Processing Date dipisah per menu (Unassign Wave, Skip Processing, Skip Wave Process) dan dikunci per order saat diproses — [ETM-18364](https://erpintegration.atlassian.net/browse/ETM-18364). Tanggal ditangkap saat tombol Send ditekan ([ETM-18700](https://erpintegration.atlassian.net/browse/ETM-18700)); kosong saat Send = Processing Date order tetap kosong ([ETM-18716](https://erpintegration.atlassian.net/browse/ETM-18716)). Detail §6.7.
+
 ### 5.1a Tanggal evaluasi stok FIFO & tooltip Last Checked
 
 | Aspek | Aturan |
@@ -251,6 +254,34 @@ Histori tiap attempt send (dari Unassign Wave **atau** Skip Wave Process). Satu 
 
 Skip Wave Process = shortcut batch yang menggabungkan send-to-default-wave + skip processing sampai shipped. Validasi wave memakai jalur job yang sama (`SOApproveToWave`); log muncul di Send Wave Logs yang sama.
 
+
+### 6.7 Satu order satu pemegang — bentrokan antar menu (TO-BE · RQ-40)
+
+Konsep hasil diskusi 18 Des 2026 (Lukas, Merdian, PIC Ilyas), request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**. Menu atau user lain yang mencoba memproses order yang sama **ditolak dengan pesan jelas**. Processing Date ditangkap saat klik/upload, kosong tetap kosong, dan proses yang gagal wajib memberi tahu alasannya. Status: **TO-BE**, dikerjakan di cabang `so-processing-date`; belum naik ke Merdian sampai stabil di Staging. Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
+
+| Aturan | Detail | Card |
+|--------|--------|------|
+| Cek pemegang sebelum Send | Send satuan & bulk memeriksa apakah SO sedang dipegang proses lain: batch Skip Wave Process berstatus In Queue/Processing (termasuk job yang belum mulai), Skip Processing, atau antrean Pick List. Dipegang → SO tidak diproses; pesan menyebut kode SO, menu pemegang, dan user pemegang. Contoh: *SO-X sedang diproses di Skip Wave Process (batch SW-…) oleh Admin A.* | [ETM-18713](https://erpintegration.atlassian.net/browse/ETM-18713) |
+| Send bulk | SO yang dipegang dilewati dan dilaporkan; SO lain tetap diproses | [ETM-18713](https://erpintegration.atlassian.net/browse/ETM-18713) |
+| Klik ganda / dua user | Hanya 1 permintaan diproses per SO; permintaan kedua ditolak. Tiap SO punya 1 log sukses, 1 baris wave, dan stok ter-reserve = qty SO | [ETM-18703](https://erpintegration.atlassian.net/browse/ETM-18703) |
+| Tanggal ditangkap saat klik | Semua order dari satu klik memakai Processing Date yang berlaku saat tombol ditekan, walau setting diganti user lain saat antrean masih berjalan | [ETM-18700](https://erpintegration.atlassian.net/browse/ETM-18700) |
+| Kosong tetap kosong | Send tanpa Processing Date → Processing Date order tetap kosong. Tanggal baru terisi saat Generate Pick List (jam klik) atau Skip Processing (Processing Date Skip Processing atau jam proses), lalu disimpan ke order | [ETM-18716](https://erpintegration.atlassian.net/browse/ETM-18716) (keputusan K6, 23 Des 2026) |
+| Tanggal tersimpan dipakai Pick List manual | Processing Date order terisi → Generate Pick List manual dan dokumen lanjutan memakai tanggal itu (+10 detik per dokumen) | [ETM-18701](https://erpintegration.atlassian.net/browse/ETM-18701) |
+| Send Wave Logs | Kolom baru **Queued At** (waktu klik / job dibuat) dan **Processing Date (Captured)** (tanggal yang ditangkap; "–" bila kosong), keduanya bertooltip, bisa dicari di Advanced Filter, ikut Export | [ETM-18718](https://erpintegration.atlassian.net/browse/ETM-18718) |
+
+**Contoh dari uji Staging 23 Des 2026 (AS-IS, company Dev Staging / 13):**
+
+| Uji | Hasil |
+|-----|-------|
+| Send satuan terkirim 2 kali bersamaan untuk 10 SO | 2 dari 10 SO (20%) masuk wave 2 kali; reserved 45 pcs untuk kebutuhan 43 pcs (SO-5VGALCUP, SO-5VGALGEC) |
+| 30 SO di-Send bulk 09:16:41, lalu upload Skip Wave 09:16:42 | Upload diterima "30 orders are valid"; job Skip Wave menolak 30 dari 30 belakangan (batch SW-20261223091642387-WU Failed) tanpa memberi tahu user |
+| Send tanpa tanggal 10:38:19, Skip Processing 10:43:02 | PL sampai TFI bertanggal 10:38:19 sampai 10:38:59 — mundur 4–5 menit ke jam masuk wave (SO-5VGB58ME, SO-5VGB59O6, SO-5VGB5B64) |
+| Processing Date diganti user lain 3 detik setelah Send 100 SO | 12 order (12%) memakai tanggal lama, 88 order (88%) memakai tanggal baru |
+
+**Started At (AS-IS):** waktu job mulai memproses order, bukan waktu tombol diklik — saat antrean padat bisa lebih lambat beberapa detik sampai menit.
+
+Halaman teknis internal (Dev & QA, daftar card terkait): https://n8n.olshoperp.com/webhook/omni-order-entry-points-processing-date
+
 ---
 
 ## 7. Validasi
@@ -324,6 +355,11 @@ flowchart TB
 | GAP-UW-04 | Error Flag / Refresh Availability Stock: acuan tanggal cek stok | Icon stock bisa “unavailable” meski stok physical already ada di tanggal lain | **Decided (2026-09-08):** cek stok memakai **Processing Order Date**; NULL → **now**. Lihat §5.1a |
 | GAP-UW-06 | Tooltip **Last Checked** pada Unavailable Stock menampilkan `error_info.updated_at` (wall-clock job), bukan tanggal evaluasi stok (POD / now) | Operator mengira cek memakai “hari ini” padahal FIFO memakai POD lama — Last Checked tampak tidak valid | Open — Expected di §5.1a |
 | GAP-UW-07 | (Cross-menu) Setelah Send, void SO tidak lepas reserved Wave — kanonik SP GAP-SPD-02 / ETM-17110 | Available tersumbat meski SO void | Open (tracked di SP/SOG/ASO) |
+| GAP-UW-08 | Send satuan tanpa kunci baris: klik ganda atau dua user bisa memasukkan 1 SO ke wave 2 kali dan stok ter-reserve dobel | Stok tersumbat; risiko barang diambil 2 kali | Open — [ETM-18703](https://erpintegration.atlassian.net/browse/ETM-18703) |
+| GAP-UW-09 | Send tidak memeriksa pemegang order (batch Skip Wave In Queue, Skip Processing, antrean Pick List) | Batch Skip Wave gagal belakangan; risiko SO dobel | TO-BE — [ETM-18713](https://erpintegration.atlassian.net/browse/ETM-18713) |
+| GAP-UW-10 | Processing Date dibaca saat tiap order diproses, bukan saat tombol ditekan | Satu klik menghasilkan order dengan dua tanggal | Open — [ETM-18700](https://erpintegration.atlassian.net/browse/ETM-18700) |
+| GAP-UW-11 | Processing Date kosong diisi jam masuk wave | Dokumen Skip Processing bertanggal mundur; tanggal pilihan user dan tanggal otomatis tidak bisa dibedakan | TO-BE — [ETM-18716](https://erpintegration.atlassian.net/browse/ETM-18716) |
+| GAP-UW-12 | Send Wave Logs belum punya waktu klik dan tanggal tangkapan; Started At = waktu job mulai | Operator tidak tahu kapan order dikirim dan tanggal apa yang dipakai | TO-BE — [ETM-18718](https://erpintegration.atlassian.net/browse/ETM-18718) |
 
 ---
 
@@ -356,12 +392,22 @@ A: Proses gagal → kembali not in queue. Cek Send Wave Logs.
 **Q: Beda Unassign Wave vs Skip Wave Process?**  
 A: Skip Wave = shortcut batch sampai shipped; validasi wave dan log-nya sama dengan Unassign Wave.
 
+**Q: Dua admin menekan Send untuk order yang sama — apa yang terjadi?**
+A: **TO-BE (RQ-40):** permintaan pertama diproses, yang kedua ditolak dengan pesan yang menyebut pemegangnya. AS-IS bisa masuk wave 2 kali (GAP-UW-08).
+
+**Q: Order sudah di-upload rekan di Skip Wave Process, lalu saya Send di Unassign Wave?**
+A: **TO-BE:** Send ditolak karena order dipegang batch Skip Wave. AS-IS: Send diterima dan batch Skip Wave gagal belakangan (GAP-UW-09).
+
+**Q: Processing Date kosong saat Send — dokumen gudang bertanggal apa?**
+A: **TO-BE:** order tetap tanpa tanggal; Generate Pick List manual = jam klik; Skip Processing = Processing Date Skip Processing atau jam proses (GAP-UW-11).
+
 ---
 
 ## 11. Changelog (file)
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.6 | 2026-12-23 | TO-BE RQ-40 §6.7; GAP-UW-08..12; contoh uji Staging 23 Des 2026 |
 | 1.4 | 2026-09-28 | Processing Date: kosong → `now()` (bukan 23:59:59); boleh clear; align Skip Wave |
 | 1.2 | 2026-09-08 | GAP-UW-04 Decided (FIFO = POD / NULL→now); §5.1a Last Checked Expected; GAP-UW-06; contoh SO-5UDIYQLW |
 | 1.1 | 2026-07-28 | Processing Order Date per company (TO-BE); GAP-UW-04 open |

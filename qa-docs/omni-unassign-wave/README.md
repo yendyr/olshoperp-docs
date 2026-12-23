@@ -12,8 +12,8 @@ Menu **Unassign Wave** (SupplyChain / OmniChannel).
 | Capability Lingo | [capabilities/](./capabilities/) | Operator (modal cards) | review |
 
 **SoT:** `unassign-waves-source-of-truth.md` v1.0 (18 Jul 2026)  
-**User-guide:** v1.3 · `source_version` 1.5  
-**Version (3 layer):** **1.5** · **Last updated:** 2026-11-05 17:30  
+**User-guide:** v1.4 · `source_version` 1.6  
+**Version (3 layer):** **1.6** · **Last updated:** 2026-12-23 11:48  
 **Feature Map / Lingo:** v1.0 (2026-09-28)  
 **Help Center overview:** [overview.id.md](../_meta/docs-hub/menus/omni-unassign-wave/overview.id.md) · [overview.en.md](../_meta/docs-hub/menus/omni-unassign-wave/overview.en.md) (`authored` dari file user)
 
@@ -21,6 +21,8 @@ Menu **Unassign Wave** (SupplyChain / OmniChannel).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.6 | 2026-12-23 11:48 | TO-BE RQ-40 satu order satu pemegang: cek pemegang, klik ganda, tanggal ditangkap saat klik, kosong tetap kosong, kolom Send Wave Logs (ETM-18713, 18716, 18718, 18700, 18701, 18703) [yemimadocs] |
+| ug-1.4 | 2026-12-23 11:48 | Sync user-guide ke sumber 1.6 (3 poin aturan baru di Yang Perlu Diperhatikan) |
 | 1.5 | 2026-11-05 17:30 | Cross-ref void setelah Send wajib lepas reserved (ETM-17110 / SP §5.8a); GAP-UW-07 [yemimadocs] |
 | hc-1.0 | 2026-10-11 19:05 | Help Center overview ID + EN: antrean Default Wave, 9 Error Flag, Processing Date + cek stok, Last Checked, Send Wave Logs, bulk vs single failure |
 | fm-1.0 | 2026-09-28 16:20 | Feature Map + 5 kartu Lingo (Send Wave, Processing Date, Error Flag, Refresh Stock, Send Wave Logs) |

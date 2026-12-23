@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: omni-unassign-wave
 menu_name: "Unassign Wave"
-version: 1.3
-last_updated: 2026-09-28
+version: 1.4
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.4
+source_version: 1.6
 owner: QA - Yemima
 status: review
 ---
@@ -119,6 +119,9 @@ Ada jalur shortcut **Skip Wave Process** yang bisa memproses banyak order sekali
 - Kalau setting proses ke wave **dimatikan**, order General tidak bisa dikirim lewat menu ini.
 - Satu order gagal dalam kirim massal **tidak** menghentikan order lain yang sudah masuk antrian proses (kecuali gagal di pengecekan awal sebelum antrian dibuat).
 - Setelah batch selesai, order yang “nyangkut” di sedang-proses akan dikembalikan ke siap kirim supaya tidak menggantung.
+- **Aturan baru (sedang dikerjakan):** kalau kamu dan rekan menekan **Send to Default Waves** untuk order yang sama, hanya yang pertama diproses; yang kedua mendapat pesan siapa pemegangnya. Sampai aturan ini rilis, hindari klik ganda.
+- **Aturan baru:** kalau kamu tidak mengisi **Processing Date**, order tetap tanpa tanggal; tanggal dokumen gudang mengikuti waktu Pick List dibuat atau Skip Processing dijalankan.
+- **Aturan baru:** kalau rekan mengganti **Processing Date** saat antrean masih jalan, order dari klikmu tetap memakai tanggal saat kamu klik. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.2
-last_updated: 2026-09-28
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [skip processing, bulk skip processing, skip picking packing, skip processing log, processing date]
@@ -25,6 +25,7 @@ Related: [Unassign Wave](../omni-unassign-wave/requirement.md) · [Skip Wave Pro
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40**: §6.7 bentrokan dengan Generate Pick List / Remove from Wave, notifikasi saat berhenti, pesan klik bukan penolakan; tanggal (ETM-18697..18699); GAP-SP-04..07 · ETM-18720 |
 | 1.2 | 2026-09-28 | QA - Yemima | Promote review; §6.5 trx date = Processing Date / `now()` (bukan SO+10m); Processing Date readonly di UI; cross-ref optim Sep 2026 |
 | 1.0 | 2026-07-20 | QA - Yemima | Initial 5-file dari SoT v1.0 + verifikasi ProcessingService / jobs / locks |
 
@@ -175,9 +176,30 @@ Cascade antar dokumen berurutan dalam rantai skip: **+10 detik** (bukan SO trx +
 
 Docs lama yang menyebut “tanggal transaksi SO + 10 menit” **tidak berlaku** untuk path `is_skip_process`.
 
+> **TO-BE (cabang `so-processing-date`):** Skip Processing punya Processing Date sendiri ([ETM-18364](https://erpintegration.atlassian.net/browse/ETM-18364)). Order yang sudah menyimpan Processing Date memakai tanggal itu; order tanpa tanggal memakai Processing Date Skip Processing atau jam proses, lalu tanggal itu disimpan ke order ([ETM-18698](https://erpintegration.atlassian.net/browse/ETM-18698)). Tanggal ditangkap saat tombol ditekan ([ETM-18699](https://erpintegration.atlassian.net/browse/ETM-18699)); tanggal lebih awal dari tanggal transaksi SO ditolak ([ETM-18697](https://erpintegration.atlassian.net/browse/ETM-18697)).
+
 ### 6.6 Proteksi klik ganda
 
 Lock per SO begitu request diterima; klik ulang / user lain → pesan duplikat (V2).
+
+
+### 6.7 Satu order satu pemegang — bentrokan antar menu (TO-BE · RQ-40)
+
+Konsep hasil diskusi 18 Des 2026 (Lukas, Merdian, PIC Ilyas), request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**. Menu atau user lain yang mencoba memproses order yang sama **ditolak dengan pesan jelas**. Processing Date ditangkap saat klik/upload, kosong tetap kosong, dan proses yang gagal wajib memberi tahu alasannya. Status: **TO-BE**, dikerjakan di cabang `so-processing-date`; belum naik ke Merdian sampai stabil di Staging. Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
+
+| Aturan | Detail | Card |
+|--------|--------|------|
+| Kalah dari Pick List manual | SO yang PL-nya sudah dibuat lewat Generate Pick List manual → Skip Processing berhenti (log *At Skip Checking: Picking list created manually cannot be processed using skip processing.*). TO-BE: user pemicu mendapat notifikasi berisi kode SO + alasan | [ETM-18720](https://erpintegration.atlassian.net/browse/ETM-18720) |
+| Kalah dari Remove from Wave | SO yang sudah dikeluarkan dari wave → AS-IS log *SO skipped because SO Completed or no further process needed.* (menyesatkan). TO-BE: alasan *SO sudah dikeluarkan dari wave* + notifikasi | [ETM-18720](https://erpintegration.atlassian.net/browse/ETM-18720) |
+| Notifikasi saat berhenti | Saat batch selesai dengan SO berhenti: kode SO + alasan. Contoh: *Skip Processing SO-2001 dihentikan: Picking List sudah dibuat manual di Waves Management.* | [ETM-18720](https://erpintegration.atlassian.net/browse/ETM-18720) |
+| Menu lain menghormati kunci Skip Processing | Generate Pick List manual, Remove from Wave, Send Unassign Wave, dan upload Skip Wave memeriksa kunci Skip Processing | [ETM-18715](https://erpintegration.atlassian.net/browse/ETM-18715) · [ETM-18713](https://erpintegration.atlassian.net/browse/ETM-18713) · [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714) |
+
+**Contoh dari uji Staging 23 Des 2026 (AS-IS, company 13):**
+
+| Uji | Hasil |
+|-----|-------|
+| Generate Pick List manual + Skip Processing bersamaan, 10 SO (SO-5VGB50RJ dkk) | 10 dari 10 SO hanya punya 1 PL (data aman); Skip Processing berhenti di log, user tidak diberi tahu |
+| Remove from Wave + Skip Processing bersamaan, 5 SO (SO-5VGB56FV sampai SO-5VGB5B64) | Remove menang 2 SO, Skip Processing menang 3 SO sampai DO; 0 dari 5 setengah jadi. 3 SO hasil Skip bertanggal mundur ke jam masuk wave 10:38, padahal Skip jalan 10:43 |
 
 ---
 
@@ -197,7 +219,7 @@ Lock per SO begitu request diterima; klik ulang / user lain → pesan duplikat (
 | V8 | Sudah selesai ship / gagal ship final | …no further process needed |
 | V9 | Fatal | A fatal error occurred |
 
-Accept request: “currently being processed. Please wait…”
+Accept request: “currently being processed. Please wait…” — ini pesan **diterima** (proses dimulai), bukan penolakan. TO-BE ETM-18720: diganti kalimat yang jelas, contoh *Skip Processing untuk 5 order sedang berjalan.*
 
 ### 7.2 Kegagalan di log
 
@@ -243,6 +265,10 @@ flowchart TB
 | GAP-SP-01 | Auto description “Auto-completed via Skip Processing…” belum dikonfirmasi di semua dokumen transfer/DO (AS-IS ada beberapa string approve) | Audit trail dokumen kurang jelas | Open |
 | GAP-SP-02 | Pesan V3 vs V4 (company vs wave/stock) redaksi mirip — mapping belum eksplisit | QA salah uji skenario | Open |
 | GAP-SP-03 | Baseline kolom datalist = Order Process belum terdokumentasi penuh | Section 4 belum 100% | Open |
+| GAP-SP-04 | Skip Processing berhenti tanpa notifikasi; pesan klik terbaca seperti penolakan; SO yang dikeluarkan dari wave berlabel "SO Completed" | User mengira proses jalan / ditolak; alasan hanya di log | TO-BE — [ETM-18720](https://erpintegration.atlassian.net/browse/ETM-18720) |
+| GAP-SP-05 | Processing Date dibaca saat tiap order diproses, bukan saat tombol ditekan | Satu klik menghasilkan dua tanggal bila setting diganti | Open — [ETM-18699](https://erpintegration.atlassian.net/browse/ETM-18699) |
+| GAP-SP-06 | Processing Date tidak tersimpan ke order setelah Skip Processing | Kolom Processing Date order tetap kosong | Open — [ETM-18698](https://erpintegration.atlassian.net/browse/ETM-18698) |
+| GAP-SP-07 | Processing Date lebih awal dari tanggal transaksi SO diterima | Dokumen gudang terbit bertanggal sebelum order | Open — [ETM-18697](https://erpintegration.atlassian.net/browse/ETM-18697) |
 
 ---
 
@@ -257,11 +283,18 @@ flowchart TB
 **Q: Warna icon?** Abu draft · kuning in progress · hijau approved.  
 **Q: Retry?** Ya dari detail Failed — lanjut dari tahap terakhir sukses.
 
+**Q: Setelah klik muncul "This order is currently being processed. Please wait…" — ditolak?**
+A: Tidak. Itu tanda permintaan diterima dan proses dimulai (TO-BE: kalimat diganti, GAP-SP-04).
+
+**Q: Skip Processing berhenti tanpa pemberitahuan?**
+A: Biasanya kalah dari rekan yang lebih dulu membuat Pick List manual atau mengeluarkan order dari wave. Cek Skip Processing Log. **TO-BE (RQ-40):** notifikasi berisi kode SO + alasan.
+
 ---
 
 ## 11. Changelog (file)
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3 | 2026-12-23 | TO-BE RQ-40 §6.7; pesan klik = diterima; GAP-SP-04..07; contoh uji Staging 23 Des 2026 |
 | 1.2 | 2026-09-28 | Promote review; Processing Date / `now()` untuk trx skip; readonly UI; supersede SO+10m |
 | 1.0 | 2026-07-20 | Dari SoT v1.0 ke qa-docs-standard |

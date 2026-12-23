@@ -10,13 +10,15 @@ Menu **Waves Management** (SupplyChain / OmniChannel).
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal (Notion/Lark) | review |
 
 **SoT:** `waves-management-source-of-truth.md` v1.0 (19 Jul 2026)  
-**User-guide:** v1.1 · `source_version` 2.1 · generate atas permintaan (3 layer sumber masih draft — exception disetujui user)  
-**Version (3 layer):** 2.1 · **Last updated:** 2026-11-05 16:55
+**User-guide:** v1.2 · `source_version` 2.2 · generate atas permintaan (3 layer sumber masih draft — exception disetujui user)  
+**Version (3 layer):** 2.2 · **Last updated:** 2026-12-23 11:48
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.2 | 2026-12-23 11:48 | TO-BE RQ-40: Generate Pick List & Remove from Wave cek pemegang, satu kunci Wave & Pick, tanggal PL manual, notifikasi Remove gagal (ETM-18715, 18721, 18701) [yemimadocs] |
+| ug-1.2 | 2026-12-23 11:48 | Sync user-guide ke sumber 2.2 (2 poin) |
 | 2.1 | 2026-11-05 16:55 | Void Sales Order yang masih di wave mengeluarkan order dari wave dan mengembalikan stok yang ditahan (ETM-17110) |
 | status | 2026-08-12 | Promote 5-file ke **review** (Tier 1 — isi sudah lengkap dari SoT) |
 | 1.0–1.1 | 2026-06 | Draft AS-IS awal (struktur lama) |

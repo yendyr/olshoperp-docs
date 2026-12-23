@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.6
-last_updated: 2026-10-15
+version: 1.7
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [skip wave process API, SkipWaveProcessJob, SkipWaveLogic, processing order date, processing date, skip wave horizon jobs]
@@ -182,6 +182,11 @@ Fan-out Horizon: [horizon-jobs/pipelines/skip-wave-process.md](../horizon-jobs/p
 | INV-SW-03 | Terminal `completed`/`failed` tidak kembali ke pending/processing |
 | INV-SW-04 | ≤1000 data rows per file |
 | INV-SW-05 | DO count ≤ unique shippers in successful set (grouping) |
+| INV-SW-06 | **TO-BE RQ-40 (ETM-18714):** upload menolak SO dengan `unassign_wave_status` ≠ NOT_IN_QUEUE atau yang memegang kunci Skip Processing, dengan alasan per SO |
+| INV-SW-07 | **TO-BE (ETM-18714):** job mengklaim SO dengan update bersyarat (status lama masih NOT_IN_QUEUE); affected 0 → SO dilewati + alasan |
+| INV-SW-08 | **TO-BE (ETM-18714):** `failed()` hanya mereset SO yang diklaim batch ini; SO milik Unassign Wave tidak berubah |
+| INV-SW-09 | **TO-BE (ETM-18717):** `skip_wave_date` kosong saat upload → `processing_date` batch NULL; tiap tahap memakai `now()` saat dikerjakan |
+| INV-SW-10 | **TO-BE RQ-40:** per SO maksimal 1 `WaveDetailSO` dan 1 rantai PL..DO, juga saat upload dan Send Unassign Wave terjadi di detik yang sama |
 
 ---
 
@@ -269,6 +274,7 @@ Shared Skip Processing validations.
 - ETM-16443: upload rejected at 9 `in_queue` / total 10 aktif (AS-IS → dormant).
 - **TO-BE ETM-16582:** no file-count reject; assert ≥10 min gap between terminal status of active batch and next `pending`; cap helpers remain in codebase commented.
 - Related docs Unassign/Skip Processing harus tetap konsisten saat ubah shared jobs / shared date component.
+- **RQ-40 (23 Des 2026):** 9 TC bentrokan job & data rusak — ETM-18754, ETM-18755, ETM-18756, ETM-18757, ETM-18758, ETM-18759, ETM-18760, ETM-18761, ETM-18762 (Not Execute; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
 
 ---
 
@@ -284,6 +290,10 @@ Shared Skip Processing validations.
 | — | ImportJob imports `SkipWaveProcessJob` but does not dispatch it |
 | — | `runBatchFinally` early-return: Create/Approve DO jobs dead code; DO di `skipShipping` |
 | — | Job turunan (audit/ending stock/sync) — lihat horizon-jobs pipeline § Derived |
+| GAP-SW-08 | `SkipWaveProcessImport` 225/236 menerima NOT_IN_QUEUE dan IN_QUEUE — ETM-18714 |
+| GAP-SW-09 | `SkipWaveProcessJob` 176-181 update IN_QUEUE tanpa syarat status lama; `failed()` 241-246 reset tanpa cek pemilik; cek di 114-120 — ETM-18714 |
+| GAP-SW-10 | `SkipWaveProcessController` 1852-1856 `parseDate(skip_wave_date) ?: now()` — ETM-18717 |
+| GAP-SW-11 | `SkipWaveProcessImport` 259 memakai `$so` tak terdefinisi → "Current Status: -"; alasan gagal hanya di log batch — ETM-18719 |
 
 ---
 
@@ -291,6 +301,7 @@ Shared Skip Processing validations.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.7 | 2026-12-23 | TO-BE RQ-40: INV-SW-06..10; Known Issues GAP-SW-08..11 (petunjuk kode cabang `so-processing-date`, dibaca 23 Des 2026) |
 | 1.6 | 2026-10-15 | TO-BE ETM-16582: INV-SW-01c delay 10m; ETM-16443 gate dormant; GAP-SW-07 |
 | 1.5 | 2026-10-12 | AS-IS ETM-16443: INV-SW-01b, upload reject + FE disable/tooltip EN; GAP-SW-06 |
 | 1.4 | 2026-09-28 | AS-IS Processing Date (`ScmSetting` + batch snapshot `now()`); POD3 Wave fail; export headings; mime without max size; FE tooltip note |

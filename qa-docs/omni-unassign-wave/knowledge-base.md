@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-unassign-wave
 menu_name: "Unassign Wave"
-version: 1.5
-last_updated: 2026-11-05
+version: 1.6
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [unassign wave, send to default waves, default wave queue, send wave logs, failed process wave, processing order date, processing date, unavailable stock, last checked]
@@ -151,6 +151,9 @@ Buka **Log Data** untuk melihat histori kirim ke Default Wave: sukses/gagal, pes
 | Order lama gagal padahal stok baru ada | Tanggal processing masih di tanggal order lama | Set **Processing Order Date** ke tanggal stok ready |
 | Angka pill Failed Process beda dengan jumlah baris filter | Perbedaan cakupan hitungan vs filter | Percaya isi tabel setelah filter; perbaikan konsistensi sudah terdaftar |
 | Order sudah void setelah Send tapi stok masih reserved | Void belum melepas reserve wave (AS-IS) | Eskalasi tech/QA — ETM-17110; data orphan ETM-17109 |
+| Order masuk wave dua kali / stok ditahan melebihi jumlah order | Tombol **Send to Default Waves** terkirim dua kali bersamaan (klik ganda atau dua admin) | Laporkan kode SO ke tim IT — perbaikan sudah terdaftar. Klik sekali, tunggu pesan muncul |
+| (Aturan baru) Send ditolak "sedang diproses di Skip Wave Process" | Order sudah dipegang batch Skip Wave milik rekan | Biarkan batch itu yang memproses; pantau di Skip Wave Process |
+| Tanggal dokumen gudang beda dari Processing Date yang saya isi | Rekan mengganti Processing Date saat antrean Send masih berjalan | Sepakati satu orang yang mengubah tanggal; tunggu On Process selesai sebelum mengganti. Aturan baru: tanggal ikut saat tombol diklik |
 
 ---
 
@@ -170,3 +173,12 @@ A: Cek Order Process Setting — jika proses ke wave dimatikan, hanya order Plat
 
 **Q: Processing Order Date diubah kolega saya — kenapa ikut berubah?**  
 A: Nilai per company, bukan per user. Semua user company yang sama memakai tanggal yang sama.
+
+**Q: Siapa yang menang kalau dua admin atau dua menu memproses order yang sama?**
+A: Aturan baru (sedang dikerjakan tim IT): kalau dua orang atau dua menu memproses order yang sama, yang lebih dulu mengeksekusi yang memproses. Yang kedua ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
+
+**Q: Processing Date tidak saya isi — order bertanggal apa?**
+A: Aturan baru: order tetap tanpa tanggal sampai Pick List dibuat (tanggal = waktu klik **Generate Pick List**) atau di-Skip Processing (tanggal Skip Processing atau waktu proses).
+
+**Q: Apa arti kolom Queued At dan Processing Date (Captured) di Send Wave Logs? (aturan baru)**
+A: **Queued At** = waktu Anda klik Send. **Started At** bisa lebih lambat saat antrean padat. **Processing Date (Captured)** = tanggal yang dipakai order itu; tanda "–" berarti tidak diisi.

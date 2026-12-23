@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.2
-last_updated: 2026-09-28
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [skip processing, bulk skip, skip picking, skip processing log, retry skip, processing date]
@@ -93,6 +93,9 @@ Setiap order yang kamu pilih harus masuk Success **atau** Failed — tidak boleh
 | Stuck / gagal di tengah | Struktur lokasi sementara gudang kurang, atau shipper belum ikat 3PL | Baca Messages di Failed log; koordinasi setup gudang/binding |
 | Error duplicate | Klik berulang / user lain proses order sama | Tunggu proses selesai; jangan spam klik |
 | Progress lama | Batch besar / antrian | Pantau progress bar; wajar |
+| Setelah klik muncul "This order is currently being processed. Please wait…" | Ini tanda permintaan **diterima**, bukan ditolak | Tunggu dan pantau **Skip Progress**. Aturan baru mengganti kalimatnya |
+| Skip Processing berhenti tanpa pemberitahuan | Rekan lebih dulu membuat Pick List manual atau mengeluarkan order dari wave | Buka Skip Processing Log. Aturan baru: Anda mendapat notifikasi berisi kode order dan alasannya |
+| Log "SO Completed or no further process needed" padahal order belum dikirim | Order sudah dikeluarkan dari wave oleh rekan | Cek order di Unassign Wave; label akan diperbaiki |
 
 ---
 
@@ -106,3 +109,6 @@ A: Ya. Sistem lanjut dari tahap berikutnya yang belum selesai.
 
 **Q: Beda dengan Order Process?**  
 A: Order Process = pantau + Generate Pick List + resi. Skip Processing = loncat otomatis sampai shipped.
+
+**Q: Siapa yang menang kalau saya Skip Processing dan rekan membuat Pick List / mengeluarkan order dari wave bersamaan?**
+A: Aturan baru (sedang dikerjakan tim IT): kalau dua orang atau dua menu memproses order yang sama, yang lebih dulu mengeksekusi yang memproses. Yang kedua ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

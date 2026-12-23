@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 2.1
-last_updated: 2026-11-05
+version: 2.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [waves management, automated distribution, default waves, revert wave, generate pick list]
@@ -116,6 +116,9 @@ Saat Create/Edit, isi aturan kelompok (nama, store wajib, label group, platform/
 | Transfer tidak muncul | Belum approve, atau tanpa opsi picking list, atau sudah punya PL | Cek flag & status transfer |
 | Label angka di tab Transfer membingungkan | Penamaan kolom beda dari tab SO | Percaya tooltip/konteks; perbaikan label sudah terdaftar |
 | Order sudah void tapi stok masih reserved / masih “nempel” di wave | Void belum membersihkan reserve wave (AS-IS) | Eskalasi tech/QA — perbaikan di menu Sales Order (ETM-17110); jangan generate PL ulang untuk SO void |
+| **Remove from Wave** gagal "Failed to remove … please try again later" | Order sedang di-Skip Processing rekan, atau dokumen gudangnya sudah terbit | Cek order di Skip Processing. Aturan baru: notifikasi per order dengan alasannya |
+| Tanggal Pick List manual = waktu klik, bukan Processing Date order | Perbaikan sudah terdaftar | Catat kode PL dan laporkan bila tanggal dipakai untuk laporan |
+| Generate Pick List bersamaan dengan rekan yang Skip Processing | Hanya satu yang jalan (data aman), tapi yang kalah tidak diberi tahu | Aturan baru: order dilewati dengan alasan |
 
 ---
 
@@ -135,3 +138,6 @@ A: Unassign Wave = kirim order ke Default Waves. Waves Management = kelompokkan 
 
 **Q: Order hilang dari wave setelah di-Void?**  
 A: Ya. Void Sales Order yang masih di wave mengeluarkan order itu dari wave dan mengembalikan stok yang ditahan supaya bisa dijual lagi (ETM-17110).
+
+**Q: Siapa yang menang kalau saya Generate Pick List / Remove from Wave dan rekan Skip Processing order yang sama?**
+A: Aturan baru (sedang dikerjakan tim IT): kalau dua orang atau dua menu memproses order yang sama, yang lebih dulu mengeksekusi yang memproses. Yang kedua ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

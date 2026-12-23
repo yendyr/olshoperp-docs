@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.1
-last_updated: 2026-09-28
+version: 1.2
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.2
+source_version: 1.3
 owner: QA - Yemima
 status: review
 ---
@@ -92,6 +92,8 @@ Pastikan:
 - Order di Delivery Order yang berisi banyak order lain bisa ditolak skip.
 - Progress bisa lama untuk batch besar — pantau kolom **Skip Progress**.
 - Menu ini **bukan** tempat Generate Pick List biasa atau cetak resi (itu Order Process / Waves).
+- Kalau setelah klik muncul pesan *This order is currently being processed. Please wait…*, maka permintaanmu **diterima** — bukan ditolak.
+- **Aturan baru (sedang dikerjakan):** kalau Skip Processing berhenti karena rekan lebih dulu membuat Pick List manual atau mengeluarkan order dari wave, kamu mendapat notifikasi berisi kode order dan alasannya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 ---
 

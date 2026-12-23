@@ -12,8 +12,8 @@ Menu **Skip Processing** (SupplyChain / OmniChannel).
 | Capability Lingo | [capabilities/](./capabilities/) | Operator (modal cards) | review |
 
 **SoT:** `omni-skip-processing-sot.md` v1.0 (19 Jul 2026)  
-**User-guide:** v1.1 · `source_version` 1.2  
-**Version (3 layer):** **1.2** · **Last updated:** 2026-09-28  
+**User-guide:** v1.2 · `source_version` 1.3  
+**Version (3 layer):** **1.3** · **Last updated:** 2026-12-23 11:48  
 **Feature Map / Lingo:** v1.0 (2026-09-28)  
 **Help Center overview:** [overview.id.md](../_meta/docs-hub/menus/omni-skip-processing/overview.id.md) · [overview.en.md](../_meta/docs-hub/menus/omni-skip-processing/overview.en.md) (`authored` dari file user)
 
@@ -21,6 +21,8 @@ Menu **Skip Processing** (SupplyChain / OmniChannel).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3 | 2026-12-23 11:48 | TO-BE RQ-40: bentrokan dengan Pick List manual / Remove from Wave, notifikasi saat berhenti, pesan klik = diterima; tanggal ETM-18697..18699 (ETM-18720) [yemimadocs] |
+| ug-1.2 | 2026-12-23 11:48 | Sync user-guide ke sumber 1.3 (2 poin) |
 | hc-1.0 | 2026-10-11 19:17 | Help Center overview ID + EN: bulk skip dari daftar, resume/retry, Success=Shipped, lock klik ganda, Processing Date readonly |
 | fm-1.0 | 2026-09-28 16:20 | Feature Map + 4 kartu Lingo (aksi Skip, Progress, Log+Retry, Processing Date readonly) |
 | 1.2 | 2026-09-28 11:08 | Promote 4 layer ke **review**; Processing Date / `now()` untuk trx skip; readonly UI; supersede SO+10m |

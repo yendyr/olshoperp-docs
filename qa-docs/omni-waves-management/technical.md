@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 2.1
-last_updated: 2026-11-05
+version: 2.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [waves management API, GenerateWaveJob, wave automation technical]
@@ -163,6 +163,10 @@ sequenceDiagram
 | INV-WM-06 | Transfer + PL selalu ke MIX-TF lalu picklist |
 | INV-WM-07 | Keanggotaan SO hanya pindah antar wave — tidak hilang dari `wave_detail_so` tanpa tujuan, kecuali Void SO yang masih di wave (INV-WM-08) |
 | INV-WM-08 | TO-BE ETM-17110: Void SO (platform atau general) yang masih punya detail TF Wave menghapus `wave_detail_so` SO itu dan melepas reserved (available naik sebesar qty yang dilepas). Bukan Revert. Panggilan dari `SalesOrderApprovalController::handleVoid` → `WaveController::deleteDetailTransferWave`. Kanonik: [Sales Platform technical](../omni-sales-platform/technical.md) |
+| INV-WM-09 | **TO-BE RQ-40 (ETM-18715):** Generate Pick List manual dan Remove from Wave tidak memproses SO yang memegang kunci Skip Processing / Skip Wave; SO dilewati + alasan |
+| INV-WM-10 | **TO-BE (ETM-18715):** satu format kunci per SO untuk tahap Wave dan Pick |
+| INV-WM-11 | Per SO maksimal 1 PL aktif. Remove sukses = tanpa PL, tanpa `wave_detail_so`, reserved dilepas, `processing_date` NULL — semua atau tidak sama sekali |
+| INV-WM-12 | **TO-BE (ETM-18701):** PL manual `trx_date` = `processing_date` order bila terisi; NULL → `now()` lalu disimpan ke order |
 
 ---
 
@@ -217,6 +221,7 @@ Race lock company: `[VERIFY: CODEBASE]` selain `job_batches` name uniqueness.
 - Cover: start/pause gate edit, matching any/all/exact, revert partial failure, transfer→MIX-TF→PL.
 - Regresi gaps: priority order (WM-01), `minimum_order` ignored (WM-02), NULL priority (WM-03), revert tanpa pause (WM-05), Transfer column labels (WM-06).
 - Ubah response/aggregates → update mock FE bila ada.
+- **RQ-40 (23 Des 2026):** 6 TC bentrokan job & data rusak — ETM-18767, ETM-18768, ETM-18769, ETM-18770, ETM-18771, ETM-18772 (Not Execute; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
 
 ---
 
@@ -230,6 +235,9 @@ Race lock company: `[VERIFY: CODEBASE]` selain `job_batches` name uniqueness.
 | GAP-WM-04 | `min_qty_sku` di PicklistService |
 | GAP-WM-05 | `revertWave()` tanpa cek `WaveGenerateStatus` |
 | GAP-WM-06 | FE Transfer “Qty Total” = `sku_total_formatted` (distinct product) |
+| GAP-WM-07 | `TransferPickingController` 346-380 & 655+ hanya `claimPicklistQueue`; `RemoveOrderFromWaveJob` 72-79 hanya `isPicklistQueued`; kunci `SOApproveToWave` 149 `wh_process:…:so:{id}` vs `ProcessingService` 269/351 `wh_process:…:sales_order_id:{id}` — ETM-18715 |
+| GAP-WM-08 | `PicklistService::generatePicklistHeader` 1390-1405: tanggal setting/stock_date hanya bila `is_skip_process`, selain itu `now()` — ETM-18701 |
+| GAP-WM-09 | `RemoveOrderFromWaveJob` `notifyPageError` tanpa alasan per SO — ETM-18721 |
 
 ---
 
@@ -240,3 +248,4 @@ Race lock company: `[VERIFY: CODEBASE]` selain `job_batches` name uniqueness.
 | 2.0 | 2026-07-20 | Rewrite SoT + file map transfer/automation/gaps |
 | 2.1 | 2026-11-05 | INV-WM-08: void SO removes that SO from `wave_detail_so` and releases reserved (ETM-17110) |
 | 1.0 | 2026-06-19 | Initial AS-IS draft |
+| 2.2 | 2026-12-23 | TO-BE RQ-40: INV-WM-09..12; Known Issues GAP-WM-07..09 |

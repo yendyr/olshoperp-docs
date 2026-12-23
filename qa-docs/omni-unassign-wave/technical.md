@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-unassign-wave
 menu_name: "Unassign Wave"
-version: 1.5
-last_updated: 2026-11-05
+version: 1.6
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [unassign wave API, SOApproveToWave, send wave logs technical, processing order date, processing date, FIFO stock date, Last Checked]
@@ -214,6 +214,11 @@ sequenceDiagram
 | INV-UW-09 | Send single/bulk + FIFO stock check memakai `scm_settings.sales_order_processing_date` (NULL → `now()`) — bukan `SO.transaction_date` |
 | INV-UW-10 | **TO-BE:** PUT processing date gagal jika `validate_fiscal_period` reject; nilai DB tidak berubah |
 | INV-UW-11 | Tooltip Last Checked Expected = tanggal evaluasi stok (`getStockDate()`); AS-IS FE = `error_info.updated_at` (GAP-UW-06) |
+| INV-UW-11 | **TO-BE RQ-40 (ETM-18703):** per SO maksimal 1 `WaveDetailSO` aktif dan Σ reserved = qty SO, juga saat 2 request Send datang bersamaan (beda user / klik ganda) |
+| INV-UW-12 | **TO-BE (ETM-18713):** Send tidak mengubah `unassign_wave_status` SO yang memegang `skip_wave_batch_lock:{so}`, kunci Skip Processing, atau antrean picklist; bulk melewati SO itu dan melaporkannya |
+| INV-UW-13 | **TO-BE (ETM-18700):** processing date dibaca sekali saat request dan dikirim ke job; semua SO dari satu klik menyimpan tanggal yang sama |
+| INV-UW-14 | **TO-BE (ETM-18716):** setting NULL saat klik → `omni_sales_order_other_infos.processing_date` tetap NULL setelah masuk Default Wave |
+| INV-UW-15 | **TO-BE (ETM-18718):** log menyimpan waktu dispatch (Queued At) dan tanggal tangkapan; Queued At ≤ Started At ≤ Completed At |
 
 ---
 
@@ -270,6 +275,7 @@ sequenceDiagram
 - Feature coverage disarankan: eligibility filter, `process_to_wave` gate, single/bulk send, batch finally reset, refresh stock hanya clear stock errors, log per SO, **GET/PUT processing date + fiscal reject + company isolation**.
 - Regresi GAP-UW-02: bandingkan `count-failed-process` vs `POST index?failed_process=true` untuk SO `transaction_status = processed`.
 - Setelah ubah response shape / status wave: update mock FE di `olshoperp-frontend` jika ada.
+- **RQ-40 (23 Des 2026):** 13 TC bentrokan job & data rusak — ETM-18741, ETM-18742, ETM-18743, ETM-18744, ETM-18745, ETM-18746, ETM-18747, ETM-18748, ETM-18749, ETM-18750, ETM-18751, ETM-18752, ETM-18753 (Not Execute; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
 
 ---
 
@@ -282,6 +288,11 @@ sequenceDiagram
 | GAP-UW-03 | UI disable vs API reject — pastikan DataTablesV3 menonaktifkan action saat `in queue` |
 | GAP-UW-04 | **Decided:** stock date = `sales_order_processing_date` / `now()` via `getStockDate()` |
 | GAP-UW-06 | Last Checked UI = `error_info.updated_at`; Expected = stock evaluation date |
+| GAP-UW-08 | `UnassignWaveController::processSOtoWave` 1444-1447 membaca status, 1482-1488 update + dispatch tanpa `lockForUpdate` (bulk 1548-1552 sudah); `MoveToDefaultWaveLogic::handle` 36-53 hanya menolak di cabang PROCESSED; `RejectRapidDuplicateRequest` 32-35 `exists`+`setex` tidak atomik, kunci memuat user + IP — ETM-18703 |
+| GAP-UW-09 | Send tidak membaca `skip_wave_batch_lock:{so}` (dipasang `SkipWaveProcessImportJob` 164-178) — ETM-18713 |
+| GAP-UW-10 | Job membaca setting saat dijalankan, bukan nilai saat klik — ETM-18700 |
+| GAP-UW-11 | `MoveToDefaultWaveLogic` 117-119 `processing_date = stock_date ?: now()` — ETM-18716 |
+| GAP-UW-12 | Baris log dibuat di dalam job (`SOApproveToWave` 79) sehingga Started At = job mulai; FE `LogTables.vue` 44-51 tanpa kolom tangkapan — ETM-18718 |
 
 ---
 
@@ -289,6 +300,7 @@ sequenceDiagram
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.6 | 2026-12-23 | TO-BE RQ-40: INV-UW-11..15; Known Issues GAP-UW-08..12 (petunjuk kode cabang `so-processing-date`, dibaca 23 Des 2026) |
 | 1.4 | 2026-09-28 | Processing Date AS-IS: `supplychain/settings` + NULL→`now()` (bukan 23:59:59); FE shared tooltip |
 | 1.3 | 2026-09-25 | Document `error_retriable` on wave logs + link Skip Wave redispatch (ETM-16032) |
 | 1.2 | 2026-09-08 | GAP-UW-04 Decided (`getStockDate`); GAP-UW-06 Last Checked; file map ScmSetting / CheckOrderFlags / RefreshAvailabilityStock |
