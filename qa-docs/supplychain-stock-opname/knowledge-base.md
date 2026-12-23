@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-stock-opname
 menu_name: "Stock Opname"
-version: 1.1
-last_updated: 2026-09-18
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,128 +11,91 @@ audience: operator
 
 # Stock Opname — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.3 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira (ETM-13904, 14014, 14490, 14734, 15100, 15968, 16086, 17341, 17535, 17536). Banner DRAFT dicabut.
 
 ## Ringkasan
 
-**Stock Opname** digunakan untuk mencatat hasil perhitungan fisik stok di gudang dan menyesuaikan selisih ke sistem. Dokumen disimpan sebagai `StockMutation` dengan flag `is_opname = 1` (kode prefix `SP`).
+**Stock Opname** mencatat hasil hitung fisik stok dan menyesuaikan selisihnya ke sistem. Kode dokumen **SP**.
+
+Sejak ETM-14490 tugasnya dipisah:
+- **SCM (menu ini)** — buat dokumen, isi lokasi dan qty fisik.
+- **Finance (Stock Opname Approval)** — isi **Unit Price**, pilih Store, lalu approve.
 
 | Item | Nilai |
 |------|-------|
-| Menu SCM | Supply Chain → Stock Opname |
-| Route UI | `/supplychain/stock-opname` |
-| Menu Finance (approval) | Accounting → Stock Opname Approval |
-| Route Finance | `/accounting/stock-opname-approval` |
-| Tabel header | `scm_stock_mutations` (`is_opname = 1`) |
-| Tabel detail | `scm_opname_details` |
+| Menu SCM | SCM → Stock Opname (`/supplychain/stock-opname`) |
+| Menu Finance | Accounting → Stock Opname Approval (`/accounting/stock-opname-approval`) |
+| Dokumen turunan | 1 Stock Addition (selisih lebih) dan/atau 1 Stock Deduction (selisih kurang) |
 
 ## Kapan dipakai
 
-- Audit fisik stok periodik di satu **warehouse origin**.
-- Mencatat selisih antara stok sistem vs hitungan fisik per SKU/lokasi.
-- Menghasilkan otomatis **Adjustment Addition** (selisih lebih) dan **Adjustment Deduction** (selisih kurang).
+- Audit fisik stok periodik di satu Building.
+- Mencatat selisih stok sistem vs hitung fisik per SKU dan lokasi.
 
 ## Langkah operasional (SCM)
 
-### 1. Buat dokumen opname
-
-1. Buka **Stock Opname** → **Create**.
-2. Isi: tanggal transaksi, **warehouse origin** (gudang induk opname).
-3. Simpan — status `open` atau `draft`.
-
-### 2. Isi detail opname
-
-Untuk setiap produk/lokasi:
-
-1. Pilih produk & warehouse destination (rak/lokasi).
-2. Input **qty fisik** (opname quantity) — **bilangan bulat** (input manual tidak boleh desimal).
-3. Sistem hitung selisih vs stok sistem saat tanggal transaksi:
-   - Selisih **positif** → adjustment **in** (butuh harga unit)
-   - Selisih **negatif** → adjustment **out**
-
-Detail bisa ditambah manual, bulk dari available warehouse, atau **import Excel**.
-
-### 3. Review adjustment otomatis
-
-Saat detail disimpan, sistem membuat draft:
-
-- **Adjustment Addition** — untuk baris `adjustment_type = in`
-- **Adjustment Deduction** — untuk baris `adjustment_type = out`
-
-Cek di panel terkait sebelum approve.
-
-### 4. Approve (SCM)
-
-1. Pastikan semua baris punya warehouse destination aktif.
-2. Pastikan produk bukan tipe **Service**.
-3. **Harga unit (adjustment in):**
-   - **AS-IS:** harus **bilangan bulat** (desimal ditolak).
-   - **TO-BE (rencana):** boleh desimal seperti di Purchase Order — lihat requirement §3.4 GAP-SOPNAME-01.
-4. Klik **Approve**.
-5. Sistem approve adjustment addition/deduction terkait, lalu approve header opname.
-
-### 5. Approval Finance (jika dipakai)
-
-Menu paralel **Stock Opname Approval** (`accounting/stock-opname-approval`) memakai entity `StockOpnameFA` — alur approve sama, audience finance/akuntansi.
+1. **Create** → isi Transaction Date, **Building Origin**, Description (maks. 150 karakter), lampiran. Field wajib terisi otomatis dari transaksi terakhir dan tetap bisa diubah (ETM-13904).
+2. Tambah baris: pilih produk dan **Location** (lokasi di bawah Building Origin), isi qty fisik (**bilangan bulat**). Bisa lewat input manual, panel **Available Warehouse** (centang lalu Use), atau **Import** Excel.
+3. Sistem menghitung selisih: lebih → baris masuk Stock Addition; kurang → baris masuk Stock Deduction. Kedua dokumen dibuat otomatis dan terkunci.
+4. Set status **Open** → Finance melanjutkan di Stock Opname Approval.
 
 ## Bisa / Tidak bisa
 
-| Aksi | AS-IS | TO-BE (setelah GAP-SOPNAME-01) |
-|------|-------|--------------------------------|
-| Input unit price bulat (`12500`) | Bisa | Bisa |
-| Input unit price desimal (`12500.50`) | Tidak — ditolak | Bisa (max 4 desimal) |
-| Input qty fisik desimal manual (`1.5`) | Tidak | Tidak (tetap whole) |
-| Qty hasil konversi unit / selisih sistem | Sesuai hitung sistem | Tidak berubah |
-| Pakai fallback Benchmark COGS | Bisa | Bisa (lebih selaras jika harga benchmark desimal) |
+| Aksi | Bisa? |
+|------|-------|
+| SKU sama di lokasi berbeda (masih satu Building) | Bisa (ETM-14014) |
+| SKU + lokasi sama di baris lain dokumen yang sama | Tidak — "This location and SKU already exist in another row of this transaction." |
+| SKU + lokasi sama di Stock Opname lain yang masih open | Tidak — "Location already in use for {SKU} in another open stock opname..." |
+| SKU yang sedang dipakai transaksi stok lain yang masih open | Tidak — "...is used in an open ... Please finalize or remove it..." |
+| Qty fisik desimal | Tidak — bilangan bulat |
+| Lebih dari 500 baris (termasuk baris Stock Deduction turunan) | Tidak — pesan dibedakan per kasus (ETM-17536) |
+| Produk Service atau ber-COA Asset | Tidak |
+| Isi Unit Price di menu SCM | Tidak — kolom disembunyikan, diisi Finance (ETM-14490, ETM-14734) |
+| Ganti gudang / tanggal setelah ada baris | Tidak |
+| Cetak label Colli | Bisa untuk baris dengan selisih > 0; QR Stock ID hanya setelah Approved |
+
+## Unit Price (diisi Finance)
+
+- Kode `dev` sudah **menerima harga desimal** (pengecekan bilangan bulat di input, import, dan approve dimatikan, commit ETM-15968) dan **harga 0**. Card ETM-15968 dan ETM-14258 masih **RE-OPEN** — cek di server masing-masing sebelum mengandalkannya.
+- Bila harga kosong, sistem memakai Benchmark COGS.
 
 ## Status dokumen
 
 | Status | Arti |
 |--------|------|
-| `draft` / `open` | Masih bisa edit detail |
-| `approved` | Opname selesai; adjustment sudah diproses |
-| `rejected` | Ditolak |
+| Draft / Open | Masih bisa diubah |
+| Approved | Selisih sudah masuk stok (lewat Addition/Deduction) |
+| Rejected | Ditolak |
 
-## Panel penting
-
-| Panel | Fungsi |
-|-------|--------|
-| Header | Tanggal, warehouse origin |
-| Tree Detail / Datalist Detail | Baris opname per produk |
-| Available Warehouse | Bulk tambah produk dari stok tersedia |
-| Link Adjustment | Referensi ke dokumen addition/deduction auto-generated |
-| Approval Eligibility / Log | Workflow approval |
+Menghapus dokumen Open juga menghapus Addition/Deduction turunannya dan melepas reserved (ETM-16086, ETM-17516).
 
 ## Troubleshooting
 
 | Gejala | Penyebab | Tindakan |
 |--------|----------|----------|
-| "failed to generate addition or deduction" | Qty adjustment tidak match dokumen auto-generated | Hapus & buat ulang detail bermasalah |
-| Warehouse inactive | `warehouse_destination` nonaktif di master | Pilih warehouse aktif |
-| Service product error | Produk tipe service tidak boleh opname | Ganti produk |
-| Decimal unit price ditolak | **AS-IS:** guard whole number aktif | **Sementara:** bulatkan ke integer. **Setelah TO-BE:** harga desimal diterima — jangan paksa bulat |
-| Destination warehouse empty | `warehouse_destination_id` null | Lengkapi lokasi per baris |
-| Update in progress | Cache update detail aktif | Tunggu import/update selesai |
-| Qty desimal ditolak | Input manual qty harus bilangan bulat | Isi qty bulat; biarkan sistem hitung selisih |
+| "...must be entered with a quantity in whole numbers not decimals." | Qty desimal | Isi bilangan bulat |
+| "Location already in use for ... in another open stock opname..." | Lokasi + SKU dipakai opname lain | Pilih lokasi lain atau selesaikan opname itu |
+| "The selected warehouse must be a descendant of the origin warehouse." | Lokasi di luar Building Origin | Pilih lokasi di bawah Building Origin |
+| "Please wait, other import is being process" | Import sebelumnya belum selesai | Tunggu |
+| "Destination Warehouse field cannot be empty..." (saat approve) | Ada baris tanpa lokasi | Lengkapi Location |
+| "Warehouse ... is inactive in Master Warehouse Structure..." | Lokasi nonaktif | Pilih lokasi aktif |
+| "This document has details that failed to generate addition or deduction." | Dokumen turunan tidak cocok | Hapus dan buat ulang baris bermasalah |
+| "No stock difference, no stock addition or deduction generated" | Qty fisik = stok sistem | Normal |
 
 ## Relasi menu
 
-| Menu | Route | Hubungan |
-|------|-------|----------|
-| Stock Opname Approval | `accounting/stock-opname-approval` | Mirror finance — entity `StockOpnameFA` |
-| Adjustment Addition | `supplychain/adjustment-addition` | Auto-generated untuk selisih lebih |
-| Adjustment Deduction | `supplychain/adjustment-deduction` | Auto-generated untuk selisih kurang |
-| Warehouse Structure | `supplychain/warehouse-structure` | Master lokasi destination |
-| Real Stock | `supplychain/real-stock` | Referensi stok aktual |
-| Opening Stock | `accounting/opening-stock` | Engine & validasi harga shared |
-| Purchase Order | `supplychain/purchase-order` | Pola referensi unit price desimal |
+| Menu | Hubungan |
+|------|----------|
+| [Stock Opname Approval](../accounting-stock-opname-approval/) | Finance isi Unit Price, Store, approve |
+| [Stock Addition](../supplychain-adjustment-addition/) | Turunan otomatis selisih lebih |
+| [Stock Deduction](../supplychain-adjustment-deduction/) | Turunan otomatis selisih kurang |
+| [Warehouse Structure](../supplychain-warehouse-structure/) | Master lokasi |
+| [Opening Stock](../accounting-opening-stock/) | Memakai engine yang sama |
 
-## Istilah
+## Related Documents
 
-| Istilah | Arti |
-|---------|------|
-| Opname Qty | Qty hasil hitung fisik |
-| Adjustment In/Out | Penambahan / pengurangan stok akibat selisih |
-| Warehouse Origin | Gudang induk sesi opname |
-| Warehouse Destination | Lokasi/rak spesifik per baris detail |
-| Unit Price | Harga per unit untuk baris surplus (adjustment in) |
+| Doc | Path |
+|-----|------|
+| Requirement | [requirement.md](./requirement.md) |
+| Technical | [technical.md](./technical.md) |
+| User Guide | [user-guide.md](./user-guide.md) |

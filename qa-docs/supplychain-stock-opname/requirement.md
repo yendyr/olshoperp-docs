@@ -2,15 +2,21 @@
 doc_type: requirement
 menu: supplychain-stock-opname
 menu_name: "Stock Opname"
-version: 1.2
-last_updated: 2026-09-18
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # Stock Opname — Requirement Detail
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.3 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Banner DRAFT dicabut.
+>
+> - **Pemisahan peran (ETM-14490):** SCM isi qty + lokasi; Unit Price disembunyikan di SCM dan di template import SCM (ETM-14734); Finance isi Unit Price, Store, dan approve di Stock Opname Approval. Tombol Approve di SCM hanya muncul bila role punya izin approval (tidak di-hardcode).
+> - **Aturan lokasi (ETM-14014):** SKU sama boleh beda lokasi dalam satu Building; lokasi + SKU sama ditolak di baris lain dokumen yang sama dan di opname lain yang masih open. Label kolom "Location Destination" → "Location".
+> - **Batas 500 baris** termasuk baris Stock Deduction turunan; 1 Stock Opname = 1 Stock Addition dan/atau 1 Stock Deduction; pesan dibedakan per kasus (ETM-17341, ETM-17536).
+> - **GAP-SOPNAME-01 (§3.4):** semua pengecekan harga bilangan bulat (store, update, import, approve) sudah di-comment di `dev` (commit `2daacfd680`, ETM-15968, 18 Sep 2026); harga 0 juga diterima. Card ETM-15968 dan ETM-14258/14309/14320 masih **RE-OPEN** → status TO-BE di §3.4 dibaca sebagai "kode sudah, menunggu card ditutup".
+> - Masih terbuka: ETM-13940 (import history, RE-OPEN), ETM-14018 (opsi lokasi hilang saat interaksi cepat, RE-OPEN), ETM-13973 (Colli untuk Addition, PENDING DISCUSSION).
 
 **Modul:** SupplyChain + Accounting  
 **Audience:** PM, Operations, QA, Support, Developer  
@@ -18,6 +24,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card: pemisahan SCM/Finance, aturan lokasi, batas 500 baris, status GAP-SOPNAME-01 (kode dev sudah menerima desimal & 0, card RE-OPEN); banner DRAFT dicabut; user guide v1.0 |
 | 1.2 | 2026-09-18 | QA - Yemima | GAP-SOPNAME-01: AS-IS vs TO-BE unit price desimal (selaras PO); qty manual tetap whole |
 | 1.1 | 2026-07-09 | QA - Yemima | Relasi Benchmark COGS v1.1 · cross-ref Stock Remapping |
 
@@ -189,7 +196,9 @@ flowchart TD
 | Concurrent update | Cache `Stock Opname Update` |
 | Fiscal period | `validate_fiscal_period()` |
 
-### 3.4 GAP-SOPNAME-01 — Unit price desimal (TO-BE)
+### 3.4 GAP-SOPNAME-01 — Unit price desimal (TO-BE → sudah di kode `dev`, card ETM-15968 RE-OPEN)
+
+> **Update 23 Des 2026:** keempat guard di bawah sudah di-comment di `dev` (commit `2daacfd680`). Kolom "AS-IS (production)" di tabel ini adalah kondisi sebelum commit tersebut; cek server tujuan sebelum menguji.
 
 **Tujuan:** selaraskan kontrak harga Stock Opname dengan **Purchase Order**: unit price boleh diinput desimal; qty input manual tetap bilangan bulat.
 

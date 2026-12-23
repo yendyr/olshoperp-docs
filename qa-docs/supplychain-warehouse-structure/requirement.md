@@ -2,21 +2,29 @@
 doc_type: requirement
 menu: supplychain-warehouse-structure
 menu_name: "Warehouse Structure"
-version: 1.0
-last_updated: 2026-07-09
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # Warehouse Structure — Requirement Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Banner DRAFT dicabut.
+>
+> - Form: Basic Information (Code ≤50 tanpa spasi, Name ≤150, Type, Parent Group Name, Owned By, Manage By, Description, toggle Active / Show for all company / **Show in Store** / Drop Off), Other Information (alamat, phone, lat/long), Child Warehouse Generator, Child Virtual Warehouse.
+> - **Show in Store** = nama baru "Include ATS" (ETM-14339); tidak bisa dimatikan bila lokasi jadi Warehouse Process di Store/Platform Binding.
+> - Virtual child dari `VirtualWarehouseTemplate` (pick, check, pack, ship/**Shipped** ETM-10754, in transit, wave, scrap, voided order); ikut nonaktif bila induk nonaktif (ETM-11133) dan ikut terhapus bila induk dihapus (ETM-17356).
+> - Lokasi 3PL/Shipper tidak tampil di menu ini (ETM-11092). Daftar & pohon mengikuti Warehouse Area user (ETM-17926, ETM-18166, ETM-18254).
+> - Rules tambahan: induk tidak boleh diri sendiri; Type harus di antara level induk dan anak; induk tidak boleh lokasi Out Rack/Scrap/Return Warehouse Setting; Drop Off wajib punya anak; generator tidak boleh paralel; prefix huruf & unik.
+> - Masih terbuka: ETM-14941 (initial data company baru, RE-OPEN; clone ETM-14967 Done), ETM-11082 (search audit log, RE-OPEN), ETM-17926 (Warehouse Area di User, RE-OPEN).
 
 ## 0. Metadata & Changelog
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
+| 1.1 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card: form & toggle (Show in Store), virtual child (Shipped), aturan induk/hapus/generator, scope Warehouse Area; banner DRAFT dicabut; user guide v1.0 |
 
 ## 1. Ringkasan Eksekutif
 
@@ -101,6 +109,7 @@ flowchart TB
 
 | Doc | Path |
 |-----|------|
+| User Guide | [user-guide.md](./user-guide.md) |
 | Knowledge Base | [knowledge-base.md](./knowledge-base.md) |
 | Technical | [technical.md](./technical.md) |
 | Warehouse Level | [../supplychain-warehouse-type/requirement.md](../supplychain-warehouse-type/requirement.md) |

@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-stock-opname
 menu_name: "Stock Opname"
-version: 1.1
-last_updated: 2026-09-18
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Stock Opname — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.3 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.3. Guard harga bilangan bulat di §9.1 sudah di-comment (commit `2daacfd680`, ETM-15968): `StockOpnameDetailController` store/update, `StockOpnameController@approve`, `StockOpnameDetailImport::validationUnitPrice`. Guard qty bilangan bulat tetap aktif.
 
 **Stack:** Laravel 13 API · Vue 3 SPA  
 **Primary module:** `Modules/SupplyChain` (+ `Modules/Accounting` for finance approval)  
@@ -264,7 +264,7 @@ Approve cache helpers: `addCacheApproveStockMutation()`, `deleteCacheApproveStoc
 
 Requirement: [requirement.md §3.4](./requirement.md#34-gap-sopname-01--unit-price-desimal-to-be).
 
-### 9.1 AS-IS guards (hapus / relax saat implementasi)
+### 9.1 Guard lama (sudah di-comment di `dev`, commit `2daacfd680`)
 
 | Lokasi | Method / area | Check |
 |--------|---------------|-------|
@@ -298,3 +298,11 @@ Qty manual tetap di-guard dengan `ctype_digit` / pesan *quantity in whole number
 
 - `PurchaseOrderDetailController`: `each_price_*` → `numeric` + `roundHalfDown(..., 4)` — **tidak** ada floor-whole pada unit price.
 - Qty manual PO: whole; import boleh desimal qty — Opname **tidak** mengikuti longgarnya import qty PO; Opname qty manual tetap whole.
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.3 | 2026-12-23 | Lockstep requirement v1.3: guard harga desimal sudah di-comment di `dev` |
+| 1.1 | 2026-09-18 | §9 GAP-SOPNAME-01 |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |

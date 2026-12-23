@@ -2,10 +2,10 @@
 
 | Layer | File | Status | Version |
 |-------|------|--------|---------|
-| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | draft | 1.1 |
-| Requirement | [requirement.md](./requirement.md) | draft | 1.2 |
-| Technical | [technical.md](./technical.md) | draft | 1.1 |
-| User Guide | — | pending | — |
+| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | review | 1.3 |
+| Requirement | [requirement.md](./requirement.md) | review | 1.3 |
+| Technical | [technical.md](./technical.md) | review | 1.3 |
+| User Guide | [user-guide.md](./user-guide.md) | review | 1.0 |
 
 **Menu:** Stock Opname · **Route:** `supplychain/stock-opname` · **Module:** SupplyChain  
 **Related:** [Stock Opname Approval](../accounting-stock-opname-approval/) · [Opening Stock](../accounting-opening-stock/) (engine shared)
@@ -14,6 +14,7 @@
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3 · UG 1.0 | 2026-12-23 18:25 | Diverifikasi ke kode `dev` + card: pemisahan SCM (qty) / Finance (harga + approve), aturan lokasi SKU, batas 500 baris, GAP-SOPNAME-01 sudah di kode dev (card ETM-15968 RE-OPEN); User Guide v1.0 [yemimadocs] |
 | 1.2 | 2026-09-18 09:45 | GAP-SOPNAME-01: unit price desimal TO-BE (selaras Purchase Order); qty manual tetap bilangan bulat; cross-ref Opening Stock |
 | 1.1 | 2026-07-09 | Relasi Benchmark COGS · Stock Remapping |
 | 1.0 | 2026-06-19 | Draft awal dari codebase |
