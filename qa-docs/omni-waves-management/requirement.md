@@ -251,11 +251,11 @@ Konsep hasil diskusi 18 Des 2026 (Lukas, Merdian, PIC Ilyas), request [RQ-40](ht
 | Generate Pick List manual cek pemegang | Memeriksa kunci Skip Processing dan Skip Wave; SO yang dipegang dilewati dengan alasan; tidak ada PL ganda | [ETM-18715](https://erpintegration.atlassian.net/browse/ETM-18715) |
 | Remove from Wave cek pemegang (catatan internal dev, tidak diuji QA langsung) | SO yang sedang di-Skip Processing tidak dikeluarkan; pengaman internal | [ETM-18715](https://erpintegration.atlassian.net/browse/ETM-18715) |
 | Satu kunci per order | Tahap Wave dan Pick memakai satu nama kunci per order | [ETM-18715](https://erpintegration.atlassian.net/browse/ETM-18715) |
-
-> **Catatan internal dev (23 Des 2026):** Remove from Wave bukan fitur yang diuji QA atau dipakai user secara langsung. Tombol Remove from Wave disembunyikan di FE dev sejak 16 Des 2026; aturan pemegang order tetap dikerjakan sebagai pengaman internal. TC Remove from Wave dibatalkan (ETM-18409, 18410, 18764, 18768, 18769, 18772, 18797).
 | Tanggal Pick List manual | Processing Date order terisi → PL dan dokumen lanjutan memakai tanggal itu (+10 detik per dokumen). Kosong → jam klik, lalu disimpan ke order | [ETM-18701](https://erpintegration.atlassian.net/browse/ETM-18701) · [ETM-18716](https://erpintegration.atlassian.net/browse/ETM-18716) |
 | Notifikasi Remove gagal | Per SO + alasan, contoh *SO-3001 tidak dikeluarkan: sedang di-Skip Processing oleh Admin B.* SO yang berhasil tetap dilaporkan berhasil | [ETM-18721](https://erpintegration.atlassian.net/browse/ETM-18721) |
 | Remove from Wave berhasil (AS-IS, TC ETM-18407) | Order kembali ke Unassign Wave, stok yang ditahan dilepas, Processing Date order dikosongkan. Order yang dokumen gudangnya sudah terbit tidak bisa dikeluarkan (TC ETM-18408) | — |
+
+> **Catatan internal dev (23 Des 2026):** Remove from Wave bukan fitur yang diuji QA atau dipakai user secara langsung. Tombol Remove from Wave disembunyikan di FE dev sejak 16 Des 2026; aturan pemegang order tetap dikerjakan sebagai pengaman internal. TC Remove from Wave dibatalkan (ETM-18409, 18410, 18764, 18768, 18769, 18772, 18797).
 
 **Contoh dari uji Staging 23 Des 2026 (AS-IS, company 13):**
 
