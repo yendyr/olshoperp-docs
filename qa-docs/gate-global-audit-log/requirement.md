@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: gate-global-audit-log
 menu_name: "Global Audit Log"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -16,6 +16,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-23 | QA - Yemima | Koreksi AS-IS dari kode: menu di grup **Developer Setting** (GateMenuSeeder `group`); filter **Select Period** (`created_period`, default 1 bulan terakhir di FE); daftar kolom datalist (F-04, F-05) |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
 
 ## 1. Ringkasan Eksekutif
@@ -49,12 +50,15 @@ Tidak ada form input — hanya query filters.
 | F-01 | user_formatted filter | Search | gate_users or hr_employees name |
 | F-02 | trx_code_formatted | Search | Exists audit_codes |
 | F-03 | old/new value JSON search | SearchBuilder logic | Subquery on JSON columns |
+| F-04 | Select Period (`created_period`) | Custom filter FE | Default 1 bulan terakhir s.d. hari ini; dikirim `start,end` ke index |
+| F-05 | Kolom datalist | FE `DataList.vue` | Date, Trx Code, USER, USER ID (hidden), Action, Old Value, New Value, Source; tanpa kolom action |
 
 ## 5. Permission & Dependencies
 
 - Entity: `Modules/Gate/Entities/GlobalAuditLog` (virtual/policy model)
 - Policy: `GlobalAuditLogPolicy`
 - Trait: `App\Traits\AuditHandlerTrait`
+- Menu: grup **Developer Setting**, id 253, add/update/delete/print = 0
 
 ## 6. QA Test Notes
 

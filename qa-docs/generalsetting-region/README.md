@@ -4,9 +4,10 @@ Menu **Master Region** — hierarki wilayah administratif (provinsi/kota/kecamat
 
 | Dokumen | File | Audience | Status |
 |---------|------|----------|--------|
-| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator | draft |
-| Requirement | [requirement.md](./requirement.md) | PM, QA, Dev | draft |
-| Technical | [technical.md](./technical.md) | Developer | draft |
+| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator | review |
+| Requirement | [requirement.md](./requirement.md) | PM, QA, Dev | review |
+| Technical | [technical.md](./technical.md) | Developer | review |
+| User Guide | [user-guide.md](./user-guide.md) | End-user publish | review |
 
 **Maintenance owner:** QA — Yemima
 
@@ -19,3 +20,9 @@ Menu **Master Region** — hierarki wilayah administratif (provinsi/kota/kecamat
 
 - Group: **General Setting**
 - `menu_link`: `generalsetting/region`
+
+## Changelog
+
+| Date | Version | Changes |
+|------|---------|---------|
+| 2026-12-23 17:01 | UG 1.0 | User Guide v1.0 dibuat (8 bagian, diagram + versi teks) |

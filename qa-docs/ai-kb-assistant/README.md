@@ -4,9 +4,10 @@ Menu **AI Assistant** di grup **Documentation Assistant** — chat floating (FAB
 
 | Dokumen | File | Audience | Status |
 |---------|------|----------|--------|
-| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator, support | draft |
-| Requirement | [requirement.md](./requirement.md) | PM, QA | draft |
-| Technical | [technical.md](./technical.md) | Developer | draft |
+| Knowledge Base | [knowledge-base.md](./knowledge-base.md) | Operator, support | review |
+| Requirement | [requirement.md](./requirement.md) | PM, QA | review |
+| Technical | [technical.md](./technical.md) | Developer | review |
+| User Guide | [user-guide.md](./user-guide.md) | End-user publish | review |
 
 **Maintenance owner:** QA — Yemima
 
@@ -24,3 +25,9 @@ Menu **AI Assistant** di grup **Documentation Assistant** — chat floating (FAB
 ## Legacy / suplemen
 
 - [Modules/AI/docs/kb-assistant.md](../../../Modules/AI/docs/kb-assistant.md) — referensi developer (SmartAircraft port notes)
+
+## Changelog
+
+| Date | Version | Changes |
+|------|---------|---------|
+| 2026-12-23 17:01 | UG 1.0 | User Guide v1.0 dibuat (8 bagian, diagram + versi teks) |

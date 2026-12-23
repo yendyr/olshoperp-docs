@@ -2,8 +2,8 @@
 doc_type: technical
 menu: gate-global-audit-log
 menu_name: "Global Audit Log"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -32,7 +32,7 @@ flowchart LR
 
 | File | Role | Key API |
 |------|------|---------|
-| `DataList.vue` | Read-only datalist | `GET gate/global-audit-log` |
+| `DataList.vue` | Read-only datalist; custom filter **Select Period** (`date_range`, default 1 bulan) dikirim sebagai `created_period=start,end`; `advanced_filter` aktif | `GET gate/global-audit-log` |
 
 **Router:** `/gate/global-audit-log` (name: `gate_global_audit_log_index`)
 
@@ -69,3 +69,10 @@ Registered as `Route::resource('global-audit-log', GlobalAuditLogController::cla
 ## 7. Related db-schema docs
 
 - `audits`, `audit_codes`
+
+## 8. Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 | Lockstep requirement v1.1: `created_period` di `AuditHandlerTrait::renderDatalist` (estimasi baris per rentang); menu group Developer Setting |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |
