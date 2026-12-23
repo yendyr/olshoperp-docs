@@ -23,6 +23,7 @@
 
 | Date | Changes |
 |------|---------|
+| 2026-12-23 | Requirement 2.4: menu **External - In Transit** sudah rilis (card asal RE-OPEN); §8A.1 Advanced Filter, Export (Remaining, Delivery Status), Qty Received akumulasi, alokasi item Group, kunci stok In Transit, Transit di Real Time Stock (ETM-18538/18583/18585/18607/18608/18659/18660/18662/18663/18676/18679/18681/18702/18712) |
 | 2026-12-14 15:45 | Asset E2E: full transfer `Fix Asset` (`qty = 1` ber-serial) menjaga 1 `stock_id` & jadwal depresiasi di Asset List setelah Transfer Inbound selesai; partial transfer `qty > 1` membuat baris stok baru tanpa jadwal ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) [yemimadocs] |
 | 2026-11-20 15:33 | Callout Colli BETA **not ready for EU** — belum putusan C-level ([ETM-15919](https://erpintegration.atlassian.net/browse/ETM-15919)) [yemimadocs] |
 | 2026-09-01 16:55 | Feature Map v1.0 + 6 capability Lingo cards (dual approve, FIFO, import, Show Virtual TO-BE) |

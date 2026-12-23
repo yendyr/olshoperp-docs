@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 2.1
-last_updated: 2026-12-18
+version: 2.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [TF Inbound, transfer inbound, penerimaan TF Ext]
@@ -25,8 +25,9 @@ Share datalist/form produksi TF External dengan flag inbound. **Tidak ada Create
 ## 0. Metadata & Changelog
 
 | Version | Date | Author | Changes |
-| 2.1 | 2026-12-18 | QA - Yemima | §8A TO-BE Transfer Inbound baru: terima bertahap + Received Date (RQ-00983, ETM-18536/37/38); GAP-TFINB-06..10 |
 |---------|------|--------|---------|
+| 2.2 | 2026-12-23 | QA - Yemima | §8A status: **sudah rilis** sebagai menu **New Transfer Inbound** (card asal RE-OPEN). §8A.1 perilaku hasil perbaikan: cari by kode Transfer External, tombol pengingat + Create, unit kirim, Remaining setelah approve, Save All lalu Approve langsung, Lost/Broken membentuk AO/TFS, Stock History 1× masuk + In Transit tertutup ([ETM-18661](https://erpintegration.atlassian.net/browse/ETM-18661), [ETM-18680](https://erpintegration.atlassian.net/browse/ETM-18680), [ETM-18710](https://erpintegration.atlassian.net/browse/ETM-18710), [ETM-18711](https://erpintegration.atlassian.net/browse/ETM-18711), [ETM-18727](https://erpintegration.atlassian.net/browse/ETM-18727)). GAP-TFINB-07/08 **Closed** (keputusan 23/12) |
+| 2.1 | 2026-12-18 | QA - Yemima | §8A TO-BE Transfer Inbound baru: terima bertahap + Received Date (RQ-00983, ETM-18536/37/38); GAP-TFINB-06..10 |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft stub |
 | 2.0 | 2026-09-01 | QA - Yemima | Split SOT v1.0: approval ke-2; Lost/Broken Open; pairing TF Ext; GAP-TFINB-01..05 |
 
@@ -174,7 +175,7 @@ flowchart TB
 
 ## 8A. TO-BE — Terima Bertahap (Partial Receipt) · RQ-00983
 
-> **Status:** requirement final 18/12/2026 (notulen meeting 07/12/2026 #5, requestor @rizkyoctavia, PIC @Ilyasabdurrohim). **Belum live** — perilaku produksi tetap seperti §1–§8 sampai fitur baru rilis. Card: [ETM-18536](https://erpintegration.atlassian.net/browse/ETM-18536) (Transfer External baru) · [ETM-18537](https://erpintegration.atlassian.net/browse/ETM-18537) (Transfer Inbound baru) · [ETM-18538](https://erpintegration.atlassian.net/browse/ETM-18538) (kunci stok In Transit). Mockup referensi: https://claude.ai/artifact/EqVsNzPgGXWVapuafkDs8t (dev ikut standar UI OlshopERP, tanpa komponen baru).
+> **Status:** requirement final 18/12/2026 (notulen meeting 07/12/2026 #5, requestor @rizkyoctavia, PIC @Ilyasabdurrohim). **Sudah rilis (update 23/12/2026):** kode masuk Staging dan branch produksi (Tyas/Merdian) 18–23/12/2026 sebagai menu **New Transfer Inbound** (`/supplychain/new-transfer-inbound`); card asal ETM-18536/18537 masih **RE-OPEN**. Detail perilaku: §8A.1. Transfer Inbound lama (§1–§8) tetap jalan untuk Transfer External lama. Card: [ETM-18536](https://erpintegration.atlassian.net/browse/ETM-18536) (Transfer External baru) · [ETM-18537](https://erpintegration.atlassian.net/browse/ETM-18537) (Transfer Inbound baru) · [ETM-18538](https://erpintegration.atlassian.net/browse/ETM-18538) (kunci stok In Transit). Mockup referensi: https://claude.ai/artifact/EqVsNzPgGXWVapuafkDs8t (dev ikut standar UI OlshopERP, tanpa komponen baru).
 
 **Prinsip:** fitur **baru dan terpisah** — menu Transfer External baru + Transfer Inbound baru. Struktur Transfer External sekarang **tidak diubah** (masih dipakai). Setelah fitur baru jalan, approval ke-2 / menu lama di-takedown.
 
@@ -196,7 +197,24 @@ flowchart TB
 
 **Data pendukung (produksi, baca saja):** Merdian WNA 630 Transfer External (13 Nov–17 Des 2026), 189 (30,0%) diterima di tanggal berbeda dari tanggal dokumen, maks 15 hari; Tyas Tanrise 498 Transfer External, 4 (0,8%) memakai Lost/Broken; Tyas SOMURAH 17 Transfer External masih In Transit sejak 7 Agu (3.875 qty).
 
-Gap terbuka fitur ini: GAP-TFINB-06..10 di §9.
+Gap terbuka fitur ini: GAP-TFINB-06, 09, 10 di §9 (07 dan 08 Closed 23/12/2026).
+
+### 8A.1 Menu New Transfer Inbound — perilaku setelah rilis (update 23/12/2026)
+
+Menu pengirim: **External - In Transit** ([Transfer External §8A.1](../supplychain-mutation-transfer-external/requirement.md#8a1-menu-external---in-transit--perilaku-setelah-rilis-update-23122026)). Semua card di bawah Error Done.
+
+| Bagian | Aturan | Card |
+|--------|--------|------|
+| Toolbar datalist | Tombol **You have {count} transfers waiting to be received** dan **Create** tampil untuk user yang berhak Create | [ETM-18661](https://erpintegration.atlassian.net/browse/ETM-18661) |
+| Kolom Trx. Status | Menampilkan status sebenarnya (mis. Approved), bukan `-` | [ETM-18661](https://erpintegration.atlassian.net/browse/ETM-18661) |
+| Cari referensi | Mencari kode Transfer External (mis. `TFE-5VGB8LZ0`) menampilkan semua `TIB-` yang terhubung | [ETM-18727](https://erpintegration.atlassian.net/browse/ETM-18727) |
+| Unit | Detail memakai dan mengonversi qty dalam **unit kirim** Transfer External (mis. Kilo Gram), bukan base unit (Gram). Terima 60 + 40 dari 100 Kg → Delivery Status **Delivered** | [ETM-18661](https://erpintegration.atlassian.net/browse/ETM-18661) |
+| Kolom Remaining | Setelah `TIB-` di-Approve, Remaining langsung menampilkan sisa **setelah** penerimaan itu (contoh 100 → 40 setelah terima 60 → 0 setelah terima 40) | [ETM-18711](https://erpintegration.atlassian.net/browse/ETM-18711) |
+| Save All lalu Approve | User bisa klik Save All lalu langsung Approve tanpa tertahan `Duplicate request detected` (HTTP 422) | [ETM-18711](https://erpintegration.atlassian.net/browse/ETM-18711) |
+| Approve dengan Lost/Broken | Approve berhasil. Lost → 1 **Stock Deduction** (`AO-`) Open dari gudang In Transit; Broken → 1 **Transfer Internal** scrap (`TFS-`) Open ke gudang scrap; keduanya bertanggal **Received Date** (sebelumnya gagal 422 `This product does not match with the selected warehouse origin`) | [ETM-18680](https://erpintegration.atlassian.net/browse/ETM-18680) |
+| Stock History gudang tujuan | Tiap penerimaan tercatat **1×** Product In sebesar qty terima, bertanggal Received Date (bukan 2×) | [ETM-18710](https://erpintegration.atlassian.net/browse/ETM-18710) |
+| Stock History In Transit | Gudang In Transit berkurang sebesar tiap penerimaan (+ Lost/Broken) sampai saldo kiriman itu **0** | [ETM-18710](https://erpintegration.atlassian.net/browse/ETM-18710), [ETM-18727](https://erpintegration.atlassian.net/browse/ETM-18727) |
+| Balik ke Transfer External | Detail Transfer External menampilkan akumulasi Qty Received / Lost / Broken dan Delivery Status terbaru | [ETM-18727](https://erpintegration.atlassian.net/browse/ETM-18727), [ETM-18660](https://erpintegration.atlassian.net/browse/ETM-18660) |
 
 ## 9. Gaps
 
@@ -208,8 +226,8 @@ Gap terbuka fitur ini: GAP-TFINB-06..10 di §9.
 | GAP-TFINB-04 | Lost reference class live vs controller lama; **kode/URL** tetap TF Ext utama. | Unverified | Cari by class | Lihat GAP-TFEXT-05 |
 | GAP-TFINB-05 | Lost/Broken bertanda required di modal padahal 0/kosong sah. | Contradiction UI | Behavior: 0 sah jika received = transferred | Pending Decision — Yemima |
 | GAP-TFINB-06 | (RQ-00983) Aset bernomor seri yang tidak tiba lengkap — boleh Lost/Broken atau perlakuan khusus? Sementara Lost/Broken untuk aset **dikunci** di Transfer Inbound baru. | Pending Decision | Aset partial tertahan di In Transit | Open — tunggu end user |
-| GAP-TFINB-07 | (RQ-00983) Batal (cancel/void) Transfer Inbound yang sudah approve, mis. salah input qty. | Missing Behavior | Koreksi setelah approve belum ada jalur | Open — tunggu end user |
-| GAP-TFINB-08 | (RQ-00983) Jurnal untuk barang In Transit (saat ini transfer tidak membuat jurnal). | Pending Decision | Nilai persediaan di perjalanan tidak terjurnal | Open — tunggu end user |
+| GAP-TFINB-07 | (RQ-00983) Batal (cancel/void) Transfer Inbound yang sudah approve, mis. salah input qty. | Missing Behavior | Koreksi setelah approve belum ada jalur | **Closed 23/12/2026** — tanpa tanggapan end user: tidak ada alur batal, tidak dibuat. Transfer External wajib diselesaikan sampai semua barang tercatat Received / Lost / Broken ([ETM-18538](https://erpintegration.atlassian.net/browse/ETM-18538)) |
+| GAP-TFINB-08 | (RQ-00983) Jurnal untuk barang In Transit (saat ini transfer tidak membuat jurnal). | Pending Decision | Nilai persediaan di perjalanan tidak terjurnal | **Closed 23/12/2026** — tidak ada jurnal In Transit ([ETM-18538](https://erpintegration.atlassian.net/browse/ETM-18538)) |
 | GAP-TFINB-09 | (RQ-00983) Aturan import detail Transfer Inbound baru. | Missing Behavior | Penerimaan banyak SKU manual | Open — dibahas terpisah |
 | GAP-TFINB-10 | (RQ-00983) Stock History / Inventory Report membaca data lama + baru dan menampilkan In Transit. | Pending Decision | Selisih tampilan saat tutup buku | Open — dibahas setelah alur live |
 

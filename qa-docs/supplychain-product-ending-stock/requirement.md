@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-product-ending-stock
 menu_name: "Product Ending Stock"
-version: 1.0
-last_updated: 2026-12-18
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -17,6 +17,7 @@ status: review
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
+| 1.1 | 2026-12-23 | QA - Yemima | In Transit External - In Transit dikecualikan di tab By Warehouse **dan By SKU** (ETM-18662) |
 
 ## 1. Ringkasan Eksekutif
 
@@ -71,7 +72,7 @@ flowchart TD
 - Bandingkan angka By SKU vs Real Time Stock untuk SKU yang sama
 - Uji export kedua tab + cek progress endpoint
 - Uji company dengan `include_virtual_wh_void = 0` → Voided Order tidak tampil
-- TO-BE Transfer External baru (RQ-00983): stok dikirim ke In Transit **milik gudang tujuan**; tetap dikecualikan (A-04) sampai diterima lewat Transfer Inbound baru
+- Transfer External baru / External - In Transit (RQ-00983, sudah rilis): stok dikirim ke In Transit **milik gudang tujuan**; tetap dikecualikan (A-04) di tab **By Warehouse dan By SKU** sampai diterima lewat New Transfer Inbound. Total By SKU wajib = jumlah tab By Warehouse ([ETM-18662](https://erpintegration.atlassian.net/browse/ETM-18662), QA Review)
 
 ## Related Documents
 

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-real-stock
 menu_name: "Real Time Stock"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -17,6 +17,7 @@ status: review
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
+| 1.1 | 2026-12-23 | QA - Yemima | Kolom Transit (By SKU) ikut menghitung kiriman External - In Transit / Transfer External baru (ETM-18583, Done) |
 
 ## 1. Ringkasan Eksekutif
 
@@ -44,6 +45,7 @@ status: review
 | Availability | `stock_availability` | On hand − outstanding SO − reserved out |
 | Stock Booked | `stock-booked` | Outstanding SO qty |
 | Stock Reserved | `stock_reserved` | Open/draft transfer + outbound |
+| Transit (By SKU) | kolom Transit | Qty kiriman yang masih di gudang In Transit milik gudang tujuan. Bertambah saat Transfer External lama **atau External - In Transit** di-approve, berkurang saat diterima (Transfer Inbound / New Transfer Inbound) — [ETM-18583](https://erpintegration.atlassian.net/browse/ETM-18583) |
 
 ## 4. Validasi & Rules
 

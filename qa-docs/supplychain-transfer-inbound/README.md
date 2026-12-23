@@ -21,5 +21,6 @@
 
 | Date | Changes |
 |------|---------|
+| 2026-12-23 | Requirement 2.2: menu **New Transfer Inbound** sudah rilis (card asal RE-OPEN); §8A.1 cari by kode TFE, tombol pengingat + Create, unit kirim, Remaining setelah approve, Save All → Approve, Lost/Broken → AO/TFS, Stock History 1× + In Transit tertutup (ETM-18661/18680/18710/18711/18727); GAP-TFINB-07/08 Closed |
 | 2026-09-01 16:55 | Feature Map v1.0 + 4 capability Lingo cards (Received/Lost/Broken, Approve ke-2, Show Virtual) |
 | 2026-09-01 16:20 | Split SOT v1.0 → KB/requirement/technical/user-guide review (approval ke-2; Lost/Broken Open; pairing TF Ext) |

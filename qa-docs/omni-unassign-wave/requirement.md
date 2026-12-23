@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: omni-unassign-wave
 menu_name: "Unassign Wave"
-version: 1.6
+version: 1.7
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -23,6 +23,7 @@ aliases: [unassign wave, unassign waves, send to default waves, default wave, se
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.7 | 2026-12-23 | QA - Yemima | **AS-IS [ETM-18244](https://erpintegration.atlassian.net/browse/ETM-18244) (Done):** Export with Details POV per produk, 23 kolom (urutan tetap), aturan Bundle / SKU Random / SKU platform terlepas / Booking Number / Error Flag header-detail / berat-dimensi; **[ETM-18372](https://erpintegration.atlassian.net/browse/ETM-18372) (Done):** komponen bundle bertipe SKU Random ikut tampil |
 | 1.6 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40** satu order satu pemegang: §6.7 (cek pemegang, klik ganda, tanggal ditangkap saat klik, kosong tetap kosong, kolom Send Wave Logs); GAP-UW-08..12 · ETM-18713, 18716, 18718, 18700, 18701, 18703 |
 | 1.5 | 2026-11-05 | QA - Yemima | Cross-ref: setelah Send to Default Waves, void SO wajib lepas reserved (hapus detail TF Wave) — [SP §5.8.1](../omni-sales-platform/requirement.md#581-reserved-transfer-wave-saat-void-to-be--etm-17109) · ETM-17110 |
 | 1.4 | 2026-09-28 | QA - Yemima | Processing Date: default kosong = `now()` (bukan UI 23:59:59); align Skip Wave v1.4; field boleh clear |
@@ -103,11 +104,29 @@ stateDiagram-v2
 | **Processing Date** | Date-time picker di **kiri** tombol Refresh Availability Stock (label UI / docs lama: Processing Order Date). Nilai **per company**, shared dengan Skip Wave Process. **Boleh dikosongkan** — placeholder *Default to current time*. Dipakai seluruh Send single/bulk **dan** evaluasi stok FIFO untuk Error Flag / Refresh (bukan tanggal order per baris). Jika setting **NULL**/kosong → proses & cek stok memakai **`now()`** (tanggal **dan** jam saat itu — bukan 23:59:59). Tolak simpan jika future atau fiscal period closed/locked. Lihat §5.1 |
 | **Refresh Availability Stock** | Cek ulang availability stock di warehouse process dengan **tanggal evaluasi = Processing Date** (NULL → now); hapus flag stock error jika sudah cukup. Lihat §5.1a / GAP-UW-04 Decided |
 | Column show/hide | Standar datatable |
-| Export | Advanced export with/without detail |
+| Export | Advanced export with/without detail — **Export with Details** lihat §4.1a ([ETM-18244](https://erpintegration.atlassian.net/browse/ETM-18244)) |
 | **Log Data (Send Wave Logs)** | Slide right — histori send to default waves |
 | Toolbar bulk | Muncul saat ada row tercentang → **Send to Default Waves** |
 
 Pill Failed Process dan On Process **saling eksklusif** di UI (mengaktifkan satu menonaktifkan yang lain).
+
+#### 4.1a Export with Details — per produk, 23 kolom (AS-IS · [ETM-18244](https://erpintegration.atlassian.net/browse/ETM-18244) · Done)
+
+File `.xlsx`, **1 baris per detail SKU** (info header order diulang di tiap baris), mengikuti filter/pencarian aktif dan hak akses user/company. Pola kolom mengikuti Export Detail [All Sales Order](../all-sales-order/requirement.md). Aturan disepakati dengan user 10/11/2026.
+
+**Kolom (tepat 23, urutan tetap):** 1 Trx. Code · 2 Platform Order · 3 BOOKING NUMBER · 4 Store Name · 5 Error Flag Header · 6 Error Flag Detail · 7 PLATFORM PRODUCT CODE · 8 SYSTEM PRODUCT CODE · 9 SYSTEM PRODUCT NAME · 10 QTY · 11 Buyer Name · 12 Shipper Service · 13 Tracking Number · 14 Pre-sale Time · 15 Trx. Date · 16 Payment Time · 17 Deadline Time · 18 Trx. Status · 19 Platform Status · 20 Total Weight · 21 Total Qty Dimensions · 22 Created By · 23 Created At
+
+| Aturan | Ketentuan |
+|--------|-----------|
+| SKU Bundle | Baris **header bundle** dan baris **semua komponennya** sama-sama muncul |
+| Komponen bundle bertipe SKU Random | **Ikut muncul** sebagai baris komponen (contoh SO-5UV4Y809: 1 bundle 3 komponen → 4 baris) — [ETM-18372](https://erpintegration.atlassian.net/browse/ETM-18372) Done |
+| SKU Random | Tampil sebagai SKU Random (di tahap Unassign Wave SKU fisik belum ditentukan) |
+| SKU platform terlepas | Jika SKU sistem diganti sehingga ikatan ke SKU platform lepas, PLATFORM PRODUCT CODE boleh kosong |
+| BOOKING NUMBER | Dari data order; tidak ada → `Null` / kosong |
+| Error Flag Header / Detail | Dua kolom terpisah: flag level order (seperti di datalist) dan flag level SKU (seperti Export Detail All Sales Order) |
+| Total Weight / Total Qty Dimensions | Dari master System Product SKU terkait |
+| Format | Tanggal, status, QTY akurat; Platform Order, BOOKING NUMBER, Tracking Number tidak berubah jadi notasi ilmiah |
+| Data besar | Tidak timeout / error 500; export lain di Unassign Wave tetap jalan |
 
 ### 4.2 Kolom datatable utama
 
@@ -407,6 +426,7 @@ A: **TO-BE:** order tetap tanpa tanggal; Generate Pick List manual = jam klik; S
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.7 | 2026-12-23 | §4.1a Export with Details 23 kolom (ETM-18244) + komponen SKU Random (ETM-18372) |
 | 1.6 | 2026-12-23 | TO-BE RQ-40 §6.7; GAP-UW-08..12; contoh uji Staging 23 Des 2026 |
 | 1.4 | 2026-09-28 | Processing Date: kosong → `now()` (bukan 23:59:59); boleh clear; align Skip Wave |
 | 1.2 | 2026-09-08 | GAP-UW-04 Decided (FIFO = POD / NULL→now); §5.1a Last Checked Expected; GAP-UW-06; contoh SO-5UDIYQLW |

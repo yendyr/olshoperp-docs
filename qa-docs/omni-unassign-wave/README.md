@@ -13,7 +13,7 @@ Menu **Unassign Wave** (SupplyChain / OmniChannel).
 
 **SoT:** `unassign-waves-source-of-truth.md` v1.0 (18 Jul 2026)  
 **User-guide:** v1.4 · `source_version` 1.6  
-**Version (3 layer):** **1.6** · **Last updated:** 2026-12-23 11:48  
+**Version (3 layer):** **1.7** · **Last updated:** 2026-12-23  
 **Feature Map / Lingo:** v1.0 (2026-09-28)  
 **Help Center overview:** [overview.id.md](../_meta/docs-hub/menus/omni-unassign-wave/overview.id.md) · [overview.en.md](../_meta/docs-hub/menus/omni-unassign-wave/overview.en.md) (`authored` dari file user)
 
@@ -21,6 +21,7 @@ Menu **Unassign Wave** (SupplyChain / OmniChannel).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.7 | 2026-12-23 | Export with Details per produk 23 kolom, termasuk aturan Bundle/SKU Random/Error Flag (ETM-18244); komponen bundle SKU Random ikut tampil (ETM-18372) |
 | 1.6 | 2026-12-23 11:48 | TO-BE RQ-40 satu order satu pemegang: cek pemegang, klik ganda, tanggal ditangkap saat klik, kosong tetap kosong, kolom Send Wave Logs (ETM-18713, 18716, 18718, 18700, 18701, 18703) [yemimadocs] |
 | ug-1.4 | 2026-12-23 11:48 | Sync user-guide ke sumber 1.6 (3 poin aturan baru di Yang Perlu Diperhatikan) |
 | 1.5 | 2026-11-05 17:30 | Cross-ref void setelah Send wajib lepas reserved (ETM-17110 / SP §5.8a); GAP-UW-07 [yemimadocs] |
