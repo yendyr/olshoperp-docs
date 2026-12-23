@@ -2,7 +2,7 @@
 doc_type: technical
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.9
+version: 1.10
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -245,6 +245,7 @@ Shared Skip Processing validations.
 | Mode | Behavior |
 |------|----------|
 | Baris invalid (Import) | Entire batch completed; no stage 2 (GAP-SW-01) |
+| SO bentrok menu lain saat Import (TO-BE C · ETM-18714) | SO tsb dilewati + alasan per SO (status Antre/Sudah di wave, kunci Skip Processing, kunci Skip Wave lain); batch tetap eligible untuk SO lain; semua bentrok → batch tidak lanjut |
 | Lock conflict | Release all; completed |
 | Import exception | completed + generic Import Failed message |
 | SO trx date > Processing Date | Import may succeed; **Wave** fails that SO (POD3) — not Import Failed |
@@ -303,6 +304,7 @@ Shared Skip Processing validations.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.10 | 2026-12-23 | Keputusan C ETM-18714: bentrokan = skip per SO, kesalahan file = all-or-nothing |
 | 1.9 | 2026-12-23 | Daftar TC: ETM-18797 dibatalkan (Remove from Wave = catatan internal dev) |
 | 1.8 | 2026-12-23 | TO-BE RQ-40: INV-SW-11; jeda tahap 1 ke 2: serah-terima kunci tanpa putus (ETM-18714) |
 | 1.7 | 2026-12-23 | TO-BE RQ-40: INV-SW-06..10; Known Issues GAP-SW-08..11 (petunjuk kode cabang `so-processing-date`, dibaca 23 Des 2026) |

@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.6
+version: 1.7
 last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.9
+source_version: 1.10
 owner: QA - Yemima
 status: review
 ---
@@ -125,7 +125,7 @@ Pastikan:
 
 ## 7. Tips & Hal yang Sering Bikin Bingung
 
-- **Semua gagal padahal cuma 1 salah** — memang begitu di Import (all-or-nothing).
+- **Semua gagal padahal cuma 1 salah** — memang begitu di Import (all-or-nothing) kalau isi file salah (Order No salah, beda company, dobel). **Aturan baru (sedang dikerjakan):** order yang hanya bentrok dengan menu lain dilewati dengan alasan, order lain tetap diproses.
 - **Import Success tapi Wave Failed (Processing Date)** — tanggal order lebih baru dari Processing Date; naikkan tanggalnya.
 - **Angka Processed masih naik** — validasi masih berjalan di background.
 - **Lama Pending / In Queue** — tunggu batch aktif lain selesai.

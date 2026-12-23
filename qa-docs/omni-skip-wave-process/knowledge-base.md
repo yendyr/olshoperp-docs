@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.9
+version: 1.10
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -59,7 +59,7 @@ flowchart TD
 - **Processing Date:** tanggal & jam yang dipakai sistem untuk **seluruh** proses batch (kirim wave → pick → check → pack → collect → ship, termasuk pergerakan stok). Ada di pojok kiri atas. **Kalau dikosongkan**, sistem memakai **waktu sekarang** (tanggal + jam saat upload — bukan jam 23:59:59). Nilai sama dengan menu Unassign Wave (satu company).
 - **Template:** hanya 1 kolom — **Order No** (boleh kode internal atau kode platform).
 - **File:** `xlsx` / `xls` / `csv`. Ukuran file mengikuti limit server (tidak ada batas khusus di menu). Maksimal **1.000 order** per file.
-- **All-or-nothing (Import):** satu baris gagal screening = seluruh file tidak diproses ke datalist. Perbaiki lalu upload ulang **seluruh** file.
+- **All-or-nothing (Import):** satu baris gagal screening = seluruh file tidak diproses ke datalist. Perbaiki lalu upload ulang **seluruh** file. *Aturan baru (sedang dikerjakan):* order yang hanya bentrok dengan menu lain — misalnya sudah dikirim rekan lewat Unassign Wave — tidak menggagalkan file; order itu dilewati dengan alasan, sisanya tetap diproses.
 - **Antrian (AS-IS sekarang · [ETM-16443](https://erpintegration.atlassian.net/browse/ETM-16443)):** maks **10 file aktif** global — **9** In Queue + **1** Pending/Processing. Saat penuh, tombol **Import disabled** + tooltip EN.
 - **Antrian (TO-BE [ETM-16582](https://erpintegration.atlassian.net/browse/ETM-16582)):** **tanpa** limit jumlah file. Tetap proses **satu batch** sekaligus. Setelah batch selesai (`Completed`/`Failed`), sistem menunggu **10 menit** baru start file **In Queue** berikutnya — supaya server ada jeda istirahat. Fungsi limit 10 **tidak dihapus** (dikomentari di kode).
 - **Progress:** Wave Progress = sudah masuk Default Wave; Skip Processing = sudah sampai Shipped.

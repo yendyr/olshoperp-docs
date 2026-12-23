@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.9
+version: 1.10
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -25,6 +25,7 @@ Related: [Unassign Wave](../omni-unassign-wave/requirement.md) · [Skip Processi
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.10 | 2026-12-23 | QA - Yemima | Keputusan C (ETM-18714): kesalahan isi file tetap all-or-nothing, SO bentrok menu lain dilewati dengan alasan; GAP-SW-01 sebagian terjawab |
 | 1.9 | 2026-12-23 | QA - Yemima | Daftar TC RQ-40 disesuaikan: TC Remove from Wave dibatalkan (catatan internal dev) |
 | 1.8 | 2026-12-23 | QA - Yemima | TO-BE RQ-40: GAP-SW-12 jeda tahap 1 ke 2: serah-terima kunci tanpa putus (ETM-18714) |
 | 1.7 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40**: §6.5 cek pemegang saat upload & job, job gagal hanya mengembalikan SO miliknya, Skip Wave Date kosong tetap kosong, notifikasi batch gagal; GAP-SW-08..11 · ETM-18714, 18717, 18719 |
@@ -250,7 +251,7 @@ Konsep hasil diskusi 18 Des 2026 (Lukas, Merdian, PIC Ilyas), request [RQ-40](ht
 | Notifikasi gagal | Pengunggah mendapat notifikasi saat batch selesai dengan SO gagal: jumlah gagal, kode SO, alasan. Contoh: *Batch Skip Wave: 3 dari 30 order gagal. SO-1001, SO-1002, SO-1003 sudah dikirim ke Default Wave lewat Unassign Wave.* Alasan sama tercatat di log batch | [ETM-18719](https://erpintegration.atlassian.net/browse/ETM-18719) |
 | Pesan tolak upload | Menampilkan status SO sebenarnya (AS-IS tampil "Current Status: -") | [ETM-18719](https://erpintegration.atlassian.net/browse/ETM-18719) |
 
-**Keputusan terbuka:** AC [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714) menyebut "SO yang ditolak dilewati, SO lain diproses" — ini menyentuh aturan all-or-nothing §7.3 (GAP-SW-01). [VERIFY: CODEBASE] setelah implementasi: apakah upload menjadi parsial atau tetap all-or-nothing dengan alasan per SO.
+**Keputusan 23 Des 2026 (Yemima, opsi C · campuran):** saat upload, (1) **kesalahan isi file** — Order No tidak ditemukan, beda company, duplikat, status transaksi salah — tetap menggagalkan **seluruh file** (all-or-nothing §7.3); (2) **SO yang bentrok dengan menu lain** — sudah Antre / sudah di wave lewat Unassign Wave, atau sedang dipegang Skip Processing / batch Skip Wave lain — **dilewati dengan alasan per SO**, SO lain di file tetap diproses. Bila semua SO bentrok, batch tidak lanjut dan semua alasan tercatat. Bila file berisi kesalahan isi file dan bentrokan sekaligus, seluruh file gagal dan kedua jenis alasan ditampilkan. Card [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714).
 
 **Contoh dari uji Staging 23 Des 2026 (AS-IS, company 13):**
 
@@ -275,6 +276,8 @@ Not found · Duplicate · Different company · Invalid tx status · Invalid wave
 ### 7.3 All-or-nothing (AO1–AO2)
 
 Baris gagal ATAU lock conflict → batch completed, tidak stage 2; lock dilepas jika conflict.
+
+**TO-BE RQ-40 (keputusan C, 23 Des 2026 · ETM-18714):** all-or-nothing hanya untuk kesalahan isi file. SO yang bentrok dengan menu lain (Antre/Sudah di wave/dipegang Skip Processing atau Skip Wave lain) dilewati dengan alasan per SO; SO lain tetap lanjut. Detail di §6.5.
 
 ### 7.4 Antrian (Q1–Q2)
 
@@ -322,7 +325,7 @@ flowchart TB
 
 | ID | Deskripsi | Status |
 |----|-----------|--------|
-| GAP-SW-01 | Bisnis harap partial continue; AS-IS all-or-nothing | Open |
+| GAP-SW-01 | Bisnis harap partial continue; AS-IS all-or-nothing | Sebagian terjawab — keputusan C 23 Des 2026: parsial hanya untuk SO bentrok menu lain ([ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714)); kesalahan isi file tetap all-or-nothing |
 | GAP-SW-02 | Antrian / gerbang global lintas company | Open — delay 10 menit (ETM-16582) mengganti pendekatan cap |
 | GAP-SW-06 | Cap 9 `in_queue` + 1 proses; Import disabled + tooltip EN | **Done** [ETM-16443](https://erpintegration.atlassian.net/browse/ETM-16443) — **dormant** (dikomentari) setelah ETM-16582 |
 | GAP-SW-07 | Tanpa limit file; delay **10 menit** complete/failed → start `in_queue` berikutnya | TO-BE — [ETM-16582](https://erpintegration.atlassian.net/browse/ETM-16582) |
@@ -339,7 +342,7 @@ flowchart TB
 
 ## 10. FAQ
 
-**Q: 1 Order No salah = seluruh gagal?** Ya — all-or-nothing; perbaiki + upload ulang.  
+**Q: 1 Order No salah = seluruh gagal?** Ya — all-or-nothing; perbaiki + upload ulang. **TO-BE (ETM-18714):** SO yang hanya bentrok dengan menu lain (sudah dikirim rekan lewat Unassign Wave, atau sedang di-Skip Processing) tidak menggagalkan file — SO itu dilewati dengan alasan, sisanya diproses.  
 **Q: Upload banyak file?** **AS-IS (ETM-16443):** maks **10 aktif** global; Import disabled jika penuh. **TO-BE (ETM-16582):** tanpa limit jumlah file; antar file ada **delay 10 menit** setelah selesai sebelum file In Queue berikutnya mulai diproses.
 **Q: Total Order Processed < total file?** Validasi background masih jalan.
 **Q: Download file?** Max 24 jam.
