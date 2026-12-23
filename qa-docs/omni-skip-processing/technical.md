@@ -2,7 +2,7 @@
 doc_type: technical
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.3
+version: 1.4
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -164,6 +164,7 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 | INV-SP-07 | **TO-BE RQ-40 (ETM-18720):** SO yang berhenti memicu notifikasi ke user pemicu dengan alasan = pesan di `scm_skip_processing_logs` |
 | INV-SP-08 | **TO-BE (ETM-18720):** SO yang dikeluarkan dari wave tidak berlabel "SO Completed" |
 | INV-SP-09 | Per SO hanya 1 rantai PL..DO walau Skip Processing bentrok dengan Generate Pick List manual / Remove from Wave; 0 SO setengah jadi (PL tanpa wave, atau keluar wave dengan PL) |
+| INV-SP-10 | **TO-BE RQ-40 (ETM-18795):** Skip Processing manual menolak SO yang memegang kunci Skip Wave (`skip_wave_batch_lock:{id}`) dengan alasan per SO; SO lain di pilihan yang sama tetap diproses |
 
 ---
 
@@ -215,6 +216,7 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 - GAP-SP-01: cek description string di mutation/DO setelah skip.
 - Tidak ada feature test dedicated terdeteksi — `[VERIFY]`.
 - **RQ-40 (23 Des 2026):** 4 TC bentrokan job & data rusak — ETM-18763, ETM-18764, ETM-18765, ETM-18766 (Not Execute; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
+- **RQ-40 tambahan (23 Des 2026):** TC ETM-18798 (jeda tahap 1 ke 2 Skip Wave).
 
 ---
 
@@ -236,6 +238,7 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.4 | 2026-12-23 | TO-BE RQ-40: INV-SP-10; Skip Processing manual menolak SO milik Skip Wave (ETM-18795) |
 | 1.3 | 2026-12-23 | TO-BE RQ-40: INV-SP-07..09; Known Issues GAP-SP-04..07 |
 | 1.2 | 2026-09-28 | Promote review; §4c Processing Date / `now()`; FE readonly picker; supersede SO+10m docs |
 | 1.1 | 2026-09-25 | Optimized skip flow (`*ListLogic` + `approveSkipTransfer`); DO idempotency/deadlock guards (ETM-16006, 15988, 15999, 16037) |

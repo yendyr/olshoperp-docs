@@ -21,6 +21,7 @@ Menu **Skip Processing** (SupplyChain / OmniChannel).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.4 | 2026-12-23 13:38 | TO-BE RQ-40: Skip Processing manual menolak SO milik Skip Wave (ETM-18795) [yemimadocs] |
 | 1.3 | 2026-12-23 11:48 | TO-BE RQ-40: bentrokan dengan Pick List manual / Remove from Wave, notifikasi saat berhenti, pesan klik = diterima; tanggal ETM-18697..18699 (ETM-18720) [yemimadocs] |
 | ug-1.2 | 2026-12-23 11:48 | Sync user-guide ke sumber 1.3 (2 poin) |
 | hc-1.0 | 2026-10-11 19:17 | Help Center overview ID + EN: bulk skip dari daftar, resume/retry, Success=Shipped, lock klik ganda, Processing Date readonly |

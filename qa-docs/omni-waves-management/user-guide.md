@@ -5,7 +5,7 @@ menu_name: "Waves Management"
 version: 1.2
 last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.2
+source_version: 2.3
 owner: QA - Yemima
 status: review
 ---

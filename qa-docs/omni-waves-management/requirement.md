@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 2.2
+version: 2.3
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -28,6 +28,7 @@ aliases: [waves management, wave management, automated distribution, default wav
 | 2.0 | 2026-07-20 | QA - Yemima | Rewrite dari SoT v1.0 + verifikasi matching/revert/transfer/gaps |
 | 2.1 | 2026-11-05 | QA - Yemima | FAQ: Void Sales Order yang masih di wave mengeluarkan order dari wave dan melepas reserved. Aturan lengkap di Sales Platform / Dev - Sales Order (ETM-17110) |
 | 2.2 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40**: §6.5 Generate Pick List & Remove from Wave cek pemegang (Skip Processing / Skip Wave), satu kunci tahap Wave & Pick, tanggal PL manual, notifikasi Remove gagal; GAP-WM-07..09 · ETM-18715, 18721, 18701 |
+| 2.3 | 2026-12-23 | QA - Yemima | TO-BE RQ-40: GAP-WM-10 jeda tahap 1 ke 2 Skip Wave untuk Generate Pick List & Remove from Wave (ETM-18715) |
 
 ---
 
@@ -342,6 +343,7 @@ flowchart TB
 | GAP-WM-07 | Generate Pick List manual dan Remove from Wave tidak membaca kunci Skip Processing / Skip Wave; kunci tahap Wave dan Pick berbeda nama | Data aman hanya karena urutan job; berisiko PL ganda / setengah jadi | TO-BE — [ETM-18715](https://erpintegration.atlassian.net/browse/ETM-18715) |
 | GAP-WM-08 | Generate Pick List manual memakai waktu klik, bukan Processing Date tersimpan di order | Tanggal PL beda dari tanggal cek stok; beda hasil jalur manual vs Skip | Open — [ETM-18701](https://erpintegration.atlassian.net/browse/ETM-18701) |
 | GAP-WM-09 | Remove from Wave gagal hanya "Failed to remove … please try again later" tanpa alasan per SO | User tidak tahu kenapa gagal | TO-BE — [ETM-18721](https://erpintegration.atlassian.net/browse/ETM-18721) |
+| GAP-WM-10 | Generate Pick List dan Remove from Wave tidak memeriksa kunci Skip Wave di jeda tahap 1 ke 2 Skip Wave | SO file Skip Wave bisa dibuatkan PL manual atau dikeluarkan dari wave sebelum Skip Wave membuat PL | TO-BE — [ETM-18715](https://erpintegration.atlassian.net/browse/ETM-18715) |
 
 ---
 

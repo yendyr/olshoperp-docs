@@ -17,6 +17,7 @@ Menu **Waves Management** (SupplyChain / OmniChannel).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.3 | 2026-12-23 13:38 | TO-BE RQ-40: jeda tahap 1 ke 2 Skip Wave untuk Generate Pick List & Remove from Wave (ETM-18715) [yemimadocs] |
 | 2.2 | 2026-12-23 11:48 | TO-BE RQ-40: Generate Pick List & Remove from Wave cek pemegang, satu kunci Wave & Pick, tanggal PL manual, notifikasi Remove gagal (ETM-18715, 18721, 18701) [yemimadocs] |
 | ug-1.2 | 2026-12-23 11:48 | Sync user-guide ke sumber 2.2 (2 poin) |
 | 2.1 | 2026-11-05 16:55 | Void Sales Order yang masih di wave mengeluarkan order dari wave dan mengembalikan stok yang ditahan (ETM-17110) |

@@ -5,7 +5,7 @@ menu_name: "Skip Wave Process"
 version: 1.6
 last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.7
+source_version: 1.8
 owner: QA - Yemima
 status: review
 ---

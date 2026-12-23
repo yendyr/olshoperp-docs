@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.7
+version: 1.8
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review

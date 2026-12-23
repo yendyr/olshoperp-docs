@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 2.2
+version: 2.3
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review

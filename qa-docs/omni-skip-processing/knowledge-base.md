@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.3
+version: 1.4
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review

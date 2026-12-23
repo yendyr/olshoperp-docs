@@ -2,7 +2,7 @@
 doc_type: technical
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.7
+version: 1.8
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -187,6 +187,7 @@ Fan-out Horizon: [horizon-jobs/pipelines/skip-wave-process.md](../horizon-jobs/p
 | INV-SW-08 | **TO-BE (ETM-18714):** `failed()` hanya mereset SO yang diklaim batch ini; SO milik Unassign Wave tidak berubah |
 | INV-SW-09 | **TO-BE (ETM-18717):** `skip_wave_date` kosong saat upload → `processing_date` batch NULL; tiap tahap memakai `now()` saat dikerjakan |
 | INV-SW-10 | **TO-BE RQ-40:** per SO maksimal 1 `WaveDetailSO` dan 1 rantai PL..DO, juga saat upload dan Send Unassign Wave terjadi di detik yang sama |
+| INV-SW-11 | **TO-BE RQ-40 (ETM-18714):** pegangan order tidak putus dari tahap 1 sampai tahap 2 — kunci Skip Processing diambil sebelum kunci Skip Wave dilepas; SO yang dilewati tahap 2 tercatat dengan alasan dan masuk notifikasi |
 
 ---
 
@@ -275,6 +276,7 @@ Shared Skip Processing validations.
 - **TO-BE ETM-16582:** no file-count reject; assert ≥10 min gap between terminal status of active batch and next `pending`; cap helpers remain in codebase commented.
 - Related docs Unassign/Skip Processing harus tetap konsisten saat ubah shared jobs / shared date component.
 - **RQ-40 (23 Des 2026):** 9 TC bentrokan job & data rusak — ETM-18754, ETM-18755, ETM-18756, ETM-18757, ETM-18758, ETM-18759, ETM-18760, ETM-18761, ETM-18762 (Not Execute; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
+- **RQ-40 tambahan (23 Des 2026):** TC ETM-18796, ETM-18797, ETM-18798 (jeda tahap 1 ke 2).
 
 ---
 
@@ -301,6 +303,7 @@ Shared Skip Processing validations.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.8 | 2026-12-23 | TO-BE RQ-40: INV-SW-11; jeda tahap 1 ke 2: serah-terima kunci tanpa putus (ETM-18714) |
 | 1.7 | 2026-12-23 | TO-BE RQ-40: INV-SW-06..10; Known Issues GAP-SW-08..11 (petunjuk kode cabang `so-processing-date`, dibaca 23 Des 2026) |
 | 1.6 | 2026-10-15 | TO-BE ETM-16582: INV-SW-01c delay 10m; ETM-16443 gate dormant; GAP-SW-07 |
 | 1.5 | 2026-10-12 | AS-IS ETM-16443: INV-SW-01b, upload reject + FE disable/tooltip EN; GAP-SW-06 |

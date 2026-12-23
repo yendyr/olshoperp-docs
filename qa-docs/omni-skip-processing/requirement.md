@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.3
+version: 1.4
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -25,6 +25,7 @@ Related: [Unassign Wave](../omni-unassign-wave/requirement.md) · [Skip Wave Pro
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.4 | 2026-12-23 | QA - Yemima | TO-BE RQ-40: GAP-SP-08 Skip Processing manual menolak SO milik Skip Wave (ETM-18795) |
 | 1.3 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40**: §6.7 bentrokan dengan Generate Pick List / Remove from Wave, notifikasi saat berhenti, pesan klik bukan penolakan; tanggal (ETM-18697..18699); GAP-SP-04..07 · ETM-18720 |
 | 1.2 | 2026-09-28 | QA - Yemima | Promote review; §6.5 trx date = Processing Date / `now()` (bukan SO+10m); Processing Date readonly di UI; cross-ref optim Sep 2026 |
 | 1.0 | 2026-07-20 | QA - Yemima | Initial 5-file dari SoT v1.0 + verifikasi ProcessingService / jobs / locks |
@@ -269,6 +270,7 @@ flowchart TB
 | GAP-SP-05 | Processing Date dibaca saat tiap order diproses, bukan saat tombol ditekan | Satu klik menghasilkan dua tanggal bila setting diganti | Open — [ETM-18699](https://erpintegration.atlassian.net/browse/ETM-18699) |
 | GAP-SP-06 | Processing Date tidak tersimpan ke order setelah Skip Processing | Kolom Processing Date order tetap kosong | Open — [ETM-18698](https://erpintegration.atlassian.net/browse/ETM-18698) |
 | GAP-SP-07 | Processing Date lebih awal dari tanggal transaksi SO diterima | Dokumen gudang terbit bertanggal sebelum order | Open — [ETM-18697](https://erpintegration.atlassian.net/browse/ETM-18697) |
+| GAP-SP-08 | Skip Processing manual tidak memeriksa kunci Skip Wave | SO file Skip Wave yang sudah di Default Waves bisa diambil Skip Processing manual sebelum tahap 2 Skip Wave | TO-BE — [ETM-18795](https://erpintegration.atlassian.net/browse/ETM-18795) |
 
 ---
 
