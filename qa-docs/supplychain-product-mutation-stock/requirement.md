@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-product-mutation-stock
 menu_name: "Stock History"
-version: 2.2
-last_updated: 2026-10-11
+version: 2.3
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 aliases: [stock history, stock history v2, stock history docs, riwayat stok, mutation stock]
@@ -23,6 +23,7 @@ aliases: [stock history, stock history v2, stock history docs, riwayat stok, mut
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.3 | 2026-12-18 | QA - Yemima | GAP-SH-06: dampak TO-BE terima bertahap Transfer Inbound baru (RQ-00983) |
 | 2.2 | 2026-10-11 | Dev | AS-IS schedule: `stock:calculate-ending-balance` `hourlyAt(5)` Asia/Jakarta, skip dump **22:30–01:30 WIB** — §6.4 |
 | 1.0 | 2026-06-19 | QA - Yemima | Draft awal analisis otomatis |
 | 2.0 | 2026-07-17 | QA - Yemima | Rewrite dari SoT v2.0 + AS-IS codebase: filter, datalist, formula, TF external, job hourly, gap SH-01..05 |
@@ -248,6 +249,7 @@ flowchart TB
 | GAP-SH-03 | Apply tanpa Product tidak menampilkan validasi | Tabel kosong tanpa feedback | Open |
 | GAP-SH-04 | SoT: kolom Building conditional; AS-IS setelah Apply selalu visible | UX beda dari requirement SoT | Open |
 | GAP-SH-05 | Tooltip / banner transparansi job (SoT §6.5) belum di UI | Latest Calculation mudah disalahartikan | Open |
+| GAP-SH-06 | TO-BE Transfer External/Inbound baru (terima bertahap, RQ-00983): stok masuk gudang tujuan tercatat pada **Received Date** tiap Transfer Inbound (bukan tanggal Transfer External); cara tampil In Transit & gabung data TF lama + baru | Selisih tanggal/angka bila belum diatur | Open — dibahas setelah alur live (GAP-TFINB-10) |
 
 ---
 

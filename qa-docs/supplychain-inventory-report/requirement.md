@@ -3,7 +3,7 @@ doc_type: requirement
 menu: supplychain-inventory-report
 menu_name: "Inventory Report"
 version: 1.0
-last_updated: 2026-12-07
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 ---
@@ -97,6 +97,7 @@ Lihat [README Related](./README.md#related-menus) dan SOT §8.
 | GAP-IR-02 | Sumber hitung Opening vs ledger ending-stock | Open — ETM-18006 |
 | GAP-IR-03 | Detail Broken/Scrap SR di kolom | Open — ikuti jalur TF scrap / FR |
 | GAP-IR-04 | Max periode 3 bulan | Deferred |
+| GAP-IR-05 | Stok In Transit Transfer External baru (terima bertahap, RQ-00983): masuk gudang tujuan pada Received Date; cara tampil In Transit & gabung data lama + baru | Open — dibahas setelah alur live (GAP-TFINB-10) |
 
 ## 8. Out of scope fase ini
 

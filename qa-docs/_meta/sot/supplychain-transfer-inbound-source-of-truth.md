@@ -2,8 +2,8 @@
 doc_type: source-of-truth
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 1.0
-last_updated: 2026-09-01
+version: 1.1
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: draft
 applies_to:
@@ -167,6 +167,32 @@ flowchart TB
 | Transfer Internal / Scrap | Broken ke WH scrap; Open |
 | Stock Monitoring / Product Mutation | Incoming selesai setelah Delivered |
 
+## 8A. TO-BE — Terima Bertahap (Partial Receipt) · RQ-00983
+
+> **Status:** requirement final 18/12/2026 (notulen meeting 07/12/2026 #5, requestor @rizkyoctavia, PIC @Ilyasabdurrohim). **Belum live** — perilaku produksi tetap seperti §1–§8 sampai fitur baru rilis. Card: [ETM-18536](https://erpintegration.atlassian.net/browse/ETM-18536) (Transfer External baru) · [ETM-18537](https://erpintegration.atlassian.net/browse/ETM-18537) (Transfer Inbound baru) · [ETM-18538](https://erpintegration.atlassian.net/browse/ETM-18538) (kunci stok In Transit). Mockup referensi: https://claude.ai/artifact/EqVsNzPgGXWVapuafkDs8t (dev ikut standar UI OlshopERP, tanpa komponen baru).
+
+**Prinsip:** fitur **baru dan terpisah** — menu Transfer External baru + Transfer Inbound baru. Struktur Transfer External sekarang **tidak diubah** (masih dipakai). Setelah fitur baru jalan, approval ke-2 / menu lama di-takedown.
+
+| # | Aturan | Keputusan |
+|---|--------|-----------|
+| 1 | Tujuan kirim | Transfer External baru mengirim ke **gudang virtual In Transit milik gudang tujuan**. Detail menampilkan 2 info tujuan: gudang tujuan akhir (input user) + In Transit (otomatis, terkunci) |
+| 2 | Dokumen terima otomatis | **Tidak ada.** Penerimaan dibuat manual lewat Transfer Inbound baru (prefix `TIB-`) yang mereferensikan Transfer External |
+| 3 | Origin / Destination Transfer Inbound | Origin = In Transit gudang tujuan; Destination = gudang tujuan (drop-off, level gedung). Keduanya terkunci. Pindah ke rak via Transfer Internal |
+| 4 | Received Date | Wajib manual; ≥ Transaction Date Transfer External; ≤ hari ini; periode fiskal aktif. Mutasi stok masuk tercatat pada Received Date |
+| 5 | Terima bertahap | 1 Transfer External → banyak Transfer Inbound. Hanya **1 Transfer Inbound belum approve** per Transfer External dalam satu waktu |
+| 6 | Qty | Received + Lost + Broken per item ≤ sisa (Remaining). Terima lebih ditolak (kelebihan pakai Stock Addition). Lost/Broken boleh di penerimaan mana pun |
+| 7 | Lost / Broken | Saat approve: Lost → Stock Deduction (Open), Broken → Transfer Internal scrap (Open), bertanggal Received Date |
+| 8 | Delivery Status | Terpisah dari status transaksi: **In Transit** → **Partially Delivered** → **Delivered** (semua qty selesai sebagai Received/Lost/Broken). Teks berwarna tanpa background; Partially Delivered warna warning |
+| 9 | Sisa menggantung | Tidak boleh; wajib diselesaikan lewat Transfer Inbound. **Tidak ada auto-close** |
+| 10 | Pengingat | Transfer External: filter cepat "Partially Delivered > 3 days" (dihitung dari penerimaan approve pertama). Transfer Inbound: "You have {count} transfers waiting to be received". Tidak ada notifikasi |
+| 11 | Stok In Transit | Stock ID harus dari kiriman Transfer External tersebut dan **terkunci** dari transaksi lain selama In Transit |
+| 12 | Akses & scope | Hanya user dengan akses gudang tujuan yang bisa menerima. Hanya dalam 1 company. Transfer tidak membuat jurnal |
+| 13 | Data lama | Transfer External lama yang masih In Transit = urusan user (tidak dimigrasi) |
+
+**Data pendukung (produksi, baca saja):** Merdian WNA 630 Transfer External (13 Nov–17 Des 2026), 189 (30,0%) diterima di tanggal berbeda dari tanggal dokumen, maks 15 hari; Tyas Tanrise 498 Transfer External, 4 (0,8%) memakai Lost/Broken; Tyas SOMURAH 17 Transfer External masih In Transit sejak 7 Agu (3.875 qty).
+
+Gap terbuka fitur ini: GAP-TFINB-06..10 di §9.
+
 ## 9. Gap Registry
 
 | ID | Deskripsi | Type | Dampak | Status |
@@ -176,6 +202,11 @@ flowchart TB
 | GAP-TFINB-03 | Dua pesan validasi jumlah received/lost/broken (set vs approve). | Unverified UX | Operator bisa lihat pesan berbeda | Open |
 | GAP-TFINB-04 | Lost reference class di live approve service vs controller lama berbeda; **kode/URL** tetap doc TF Ext utama. | Unverified | Cari deduction by class | Lihat GAP-TFEXT-05 |
 | GAP-TFINB-05 | Lost Items / Broken Items bertanda required di modal padahal default 0/kosong sah. | Contradiction UI | Requirement: [default NULL/0, optional]. Codebase UI: [asterisk required]. | Pending Decision — Yemima (behavior: 0 sah jika received = transferred) |
+| GAP-TFINB-06 | (RQ-00983) Aset bernomor seri yang tidak tiba lengkap — boleh Lost/Broken atau perlakuan khusus? Sementara Lost/Broken untuk aset **dikunci** di Transfer Inbound baru. | Pending Decision | Aset partial tertahan di In Transit | Open — tunggu end user |
+| GAP-TFINB-07 | (RQ-00983) Batal (cancel/void) Transfer Inbound yang sudah approve, mis. salah input qty. | Missing Behavior | Koreksi setelah approve belum ada jalur | Open — tunggu end user |
+| GAP-TFINB-08 | (RQ-00983) Jurnal untuk barang In Transit (saat ini transfer tidak membuat jurnal). | Pending Decision | Nilai persediaan di perjalanan tidak terjurnal | Open — tunggu end user |
+| GAP-TFINB-09 | (RQ-00983) Aturan import detail Transfer Inbound baru. | Missing Behavior | Penerimaan banyak SKU manual | Open — dibahas terpisah |
+| GAP-TFINB-10 | (RQ-00983) Stock History / Inventory Report membaca data lama + baru dan menampilkan In Transit. | Pending Decision | Selisih tampilan saat tutup buku | Open — dibahas setelah alur live |
 
 ## 10. FAQ
 
@@ -193,6 +224,7 @@ flowchart TB
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1 | 2026-12-18 | §8A TO-BE terima bertahap (RQ-00983); GAP-TFINB-06..10 |
 | 1.0 | 2026-09-01 | SOT awal approval ke-2; Lost/Broken Open; pair TF External |
 
 ## 12. Knowledge Base Hints

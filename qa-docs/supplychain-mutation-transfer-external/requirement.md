@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.2
-last_updated: 2026-12-14
+version: 2.3
+last_updated: 2026-12-18
 owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [TF Ext, transfer external, mutation-transfer-external]
@@ -33,6 +33,7 @@ aliases: [TF Ext, transfer external, mutation-transfer-external]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.3 | 2026-12-18 | QA - Yemima | §8A TO-BE Transfer External baru: kirim ke In Transit gudang tujuan, Delivery Status Partially Delivered, terima bertahap via Transfer Inbound baru (RQ-00983, ETM-18536/37/38) |
 | 2.2 | 2026-12-14 | QA - Hazel (yemimadocs) | Tambah aturan Fix Asset E2E (§8): full transfer (`qty = 1` serial) memindahkan `stock_id` yang sama sampai Delivered; partial transfer `qty > 1` membuat baris `ItemStock` baru tanpa jadwal ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) |
 | 2.1 | 2026-11-20 | QA - Yemima | Callout: Colli TF External **not ready for EU** — requirement belum diputus C-level; [ETM-15919](https://erpintegration.atlassian.net/browse/ETM-15919) |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft stub |
@@ -290,6 +291,32 @@ flowchart TB
 | Transfer Internal | Pola FIFO / Available Products mirip; **bukan** pasangan dual-approve |
 | Product Mutation Stock | Receiving Process selama In Transit |
 | [Asset List](../accounting-asset-list/requirement.md) | Full transfer (`qty = 1` serial) menjaga `stock_id` yang sama sampai Delivered agar jadwal depresiasi tidak putus; partial transfer `qty > 1` membuat `ItemStock` baru tanpa jadwal (dimitigasi via [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) |
+
+## 8A. TO-BE — Terima Bertahap (Partial Receipt) · RQ-00983
+
+> **Status:** requirement final 18/12/2026 (notulen meeting 07/12/2026 #5, requestor @rizkyoctavia, PIC @Ilyasabdurrohim). **Belum live** — perilaku produksi tetap seperti §1–§8 sampai fitur baru rilis. Card: [ETM-18536](https://erpintegration.atlassian.net/browse/ETM-18536) (Transfer External baru) · [ETM-18537](https://erpintegration.atlassian.net/browse/ETM-18537) (Transfer Inbound baru) · [ETM-18538](https://erpintegration.atlassian.net/browse/ETM-18538) (kunci stok In Transit). Mockup referensi: https://claude.ai/artifact/EqVsNzPgGXWVapuafkDs8t (dev ikut standar UI OlshopERP, tanpa komponen baru).
+
+**Prinsip:** fitur **baru dan terpisah** — menu Transfer External baru + Transfer Inbound baru. Struktur Transfer External sekarang **tidak diubah** (masih dipakai). Setelah fitur baru jalan, approval ke-2 / menu lama di-takedown.
+
+| # | Aturan | Keputusan |
+|---|--------|-----------|
+| 1 | Tujuan kirim | Transfer External baru mengirim ke **gudang virtual In Transit milik gudang tujuan**. Detail menampilkan 2 info tujuan: gudang tujuan akhir (input user) + In Transit (otomatis, terkunci) |
+| 2 | Dokumen terima otomatis | **Tidak ada.** Penerimaan dibuat manual lewat Transfer Inbound baru (prefix `TIB-`) yang mereferensikan Transfer External |
+| 3 | Origin / Destination Transfer Inbound | Origin = In Transit gudang tujuan; Destination = gudang tujuan (drop-off, level gedung). Keduanya terkunci. Pindah ke rak via Transfer Internal |
+| 4 | Received Date | Wajib manual; ≥ Transaction Date Transfer External; ≤ hari ini; periode fiskal aktif. Mutasi stok masuk tercatat pada Received Date |
+| 5 | Terima bertahap | 1 Transfer External → banyak Transfer Inbound. Hanya **1 Transfer Inbound belum approve** per Transfer External dalam satu waktu |
+| 6 | Qty | Received + Lost + Broken per item ≤ sisa (Remaining). Terima lebih ditolak (kelebihan pakai Stock Addition). Lost/Broken boleh di penerimaan mana pun |
+| 7 | Lost / Broken | Saat approve: Lost → Stock Deduction (Open), Broken → Transfer Internal scrap (Open), bertanggal Received Date |
+| 8 | Delivery Status | Terpisah dari status transaksi: **In Transit** → **Partially Delivered** → **Delivered** (semua qty selesai sebagai Received/Lost/Broken). Teks berwarna tanpa background; Partially Delivered warna warning |
+| 9 | Sisa menggantung | Tidak boleh; wajib diselesaikan lewat Transfer Inbound. **Tidak ada auto-close** |
+| 10 | Pengingat | Transfer External: filter cepat "Partially Delivered > 3 days" (dihitung dari penerimaan approve pertama). Transfer Inbound: "You have {count} transfers waiting to be received". Tidak ada notifikasi |
+| 11 | Stok In Transit | Stock ID harus dari kiriman Transfer External tersebut dan **terkunci** dari transaksi lain selama In Transit |
+| 12 | Akses & scope | Hanya user dengan akses gudang tujuan yang bisa menerima. Hanya dalam 1 company. Transfer tidak membuat jurnal |
+| 13 | Data lama | Transfer External lama yang masih In Transit = urusan user (tidak dimigrasi) |
+
+**Data pendukung (produksi, baca saja):** Merdian WNA 630 Transfer External (13 Nov–17 Des 2026), 189 (30,0%) diterima di tanggal berbeda dari tanggal dokumen, maks 15 hari; Tyas Tanrise 498 Transfer External, 4 (0,8%) memakai Lost/Broken; Tyas SOMURAH 17 Transfer External masih In Transit sejak 7 Agu (3.875 qty).
+
+Gap terbuka fitur ini: GAP-TFINB-06..10 di [Transfer Inbound §9](../supplychain-transfer-inbound/requirement.md#9-gaps).
 
 ## 9. Gaps
 

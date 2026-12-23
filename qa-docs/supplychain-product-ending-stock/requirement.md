@@ -3,7 +3,7 @@ doc_type: requirement
 menu: supplychain-product-ending-stock
 menu_name: "Product Ending Stock"
 version: 1.0
-last_updated: 2026-06-19
+last_updated: 2026-12-18
 owner: QA - Yemima
 status: review
 ---
@@ -71,6 +71,7 @@ flowchart TD
 - Bandingkan angka By SKU vs Real Time Stock untuk SKU yang sama
 - Uji export kedua tab + cek progress endpoint
 - Uji company dengan `include_virtual_wh_void = 0` → Voided Order tidak tampil
+- TO-BE Transfer External baru (RQ-00983): stok dikirim ke In Transit **milik gudang tujuan**; tetap dikecualikan (A-04) sampai diterima lewat Transfer Inbound baru
 
 ## Related Documents
 
