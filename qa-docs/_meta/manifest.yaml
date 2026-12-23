@@ -4,7 +4,7 @@
 # Field `status` must match frontmatter `status` in each doc file.
 
 version: 1
-last_updated: 2026-11-26
+last_updated: 2026-12-23
 
 menus:
   manage-platform-product:
@@ -1504,12 +1504,19 @@ menus:
         status: review
       user-guide:
         file: user-guide.md
-        status: pending
+        status: review
     legacy_sources:
       []
     code_globs:
-      backend: []
-      frontend: []
+      backend:
+        - Modules/Accounting/Http/Controllers/PurchaseReturn*.php
+        - Modules/Accounting/Entities/PurchaseReturn*.php
+        - Modules/Accounting/Services/PurchaseReturnService.php
+        - Modules/Accounting/Exports/PurchaseReturn*.php
+        - Modules/SupplyChain/Entities/InboundMutationDetailReturn.php
+      frontend:
+        - olshoperp-frontend/src/pages/Accounting/Return/PurchaseReturn/**
+        - olshoperp-frontend/src/stores/project/PurchaseReturn/**
 
   accounting-sales-order-invoicing:
     menu_name: "Sales Order Invoicing"
