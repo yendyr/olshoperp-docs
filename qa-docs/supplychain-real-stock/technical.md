@@ -2,7 +2,7 @@
 doc_type: technical
 menu: supplychain-real-stock
 menu_name: "Real Time Stock"
-version: 1.1
+version: 1.2
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -13,7 +13,7 @@ related_docs:
 
 # Real Time Stock — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.2 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.2. FE aktif: `DataListByLocationV2.vue` + `DataListBySKUV2.vue` (versi non-V2 tidak dipakai di `DataList.vue`). Kolom By SKU dibangun `RealStockController::warehouseColumn` per `menu` (wh/sales/all).
 
 **UI route:** `/supplychain/real-stock`
 
@@ -117,7 +117,15 @@ Modal detail types: `stock-on-hand`, `stock_availability`, `stock-booked`, `stoc
 
 ---
 
-## 7. Related docs
+## 7. Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.2 | 2026-12-23 | Lockstep requirement v1.2: komponen V2, `warehouseColumn` per menu, jadwal manual calculate |
+| 1.1 | 2026-12-23 | Transit ikut External - In Transit (ETM-18583) |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |
+
+## 8. Related docs
 
 - [supplychain-product-ending-stock/technical.md](../supplychain-product-ending-stock/technical.md)
 - [supplychain-inventory-detail/technical.md](../supplychain-inventory-detail/technical.md)

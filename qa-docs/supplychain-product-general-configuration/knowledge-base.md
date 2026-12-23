@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-product-general-configuration
 menu_name: "Product General Configuration"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -14,7 +14,13 @@ sections:
 
 # Product General Configuration — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Banner DRAFT dicabut.
+>
+> - Menu ini **cerminan form System Product** untuk tim Purchasing ([ETM-13892](https://erpintegration.atlassian.net/browse/ETM-13892)): data produk sama, hak akses per menu (id 281). Form `FormProductComponent` dengan `showGeneral=true`, `showInventory=false`.
+> - **Section tampil:** Basic Information (SKU, Name, Sales Category, Product COA Group, Asset Category, Alias Name, Tagging, Brand, Product Condition, Status Restock), Product Details (foto, video, deskripsi, barcode, Retail Price, bundle, variant), **Accounting Setting** (bukan bundle), Audit Log.
+> - **Section disembunyikan:** Unit Configuration, Dimension & Weight Default, Shipping Information, Processing Configuration, Inventory Management.
+> - Datalist: Create, bulk delete (`type=general`), bulk unbind platform, export; tidak ada riwayat import.
+> - Masih terbuka: [ETM-14240](https://erpintegration.atlassian.net/browse/ETM-14240) (bulk action, tombol per role, ikon duplicate — RE-OPEN), [ETM-14358](https://erpintegration.atlassian.net/browse/ETM-14358) (gagal simpan untuk user tanpa akses System Product — RE-OPEN).
 
 ## 1. Apa itu Product General Configuration?
 
@@ -22,7 +28,7 @@ Menu ini mengelola **aspek umum master produk (SKU)** di Supply Chain: identitas
 
 | Item | Nilai |
 |------|-------|
-| Menu | SCM → Master → Product General Configuration |
+| Menu | SCM → Master → Product General Configuration (tim Purchasing) |
 | Route UI | `/supplychain/product-general-configuration` |
 | API prefix | `supplychain/product-general-configuration` |
 | Tabel utama | `scm_products` |
@@ -43,15 +49,17 @@ Menu ini mengelola **aspek umum master produk (SKU)** di Supply Chain: identitas
 ### Bisa
 
 - Buat/edit produk single, variant, atau bundle
-- Konfigurasi variant, spesifikasi, gambar, dan BOM
+- Konfigurasi variant, foto/video, deskripsi, barcode, harga retail, dan bundle
 - Atur tax config dan accounting COA per produk
 - Binding/unbinding ke platform product (jika punya hak akses)
-- Import/export Excel, duplicate produk, archive (inactive)
+- Export Excel dan nonaktifkan produk (inactive); ikon duplicate masih dalam perbaikan (ETM-14240, RE-OPEN)
 - Lihat kolom stok ringkas (Availability, On Hand, ATS) di datalist
+
+> Riwayat import tidak tersedia di menu ini.
 
 ### Tidak Bisa
 
-- Mengubah primary unit jika produk sudah punya transaksi
+- Mengubah satuan (ada di Product Inventory Configuration)
 - Menghapus produk yang sudah bertransaksi (hanya inactive)
 - Inactive produk jika total stok ≠ 0
 - SKU mengandung kata `random` (khusus random SKU sistem)
@@ -62,15 +70,15 @@ Menu ini mengelola **aspek umum master produk (SKU)** di Supply Chain: identitas
 ### Buat produk baru
 
 1. Buka **Product General Configuration** → **Create**.
-2. Isi SKU, nama, kategori, Product COA Group, primary unit, conversion rate.
+2. Isi System Product SKU, System Product Name, Sales Category, Product COA Group (dan Asset Category bila diminta). Satuan diatur tim Gudang di Product Inventory Configuration.
 3. (Opsional) Aktifkan variasi, bundle, atau alias name.
-4. Simpan header → lanjut isi spesifikasi, variant, BOM, tax, accounting di panel form.
+4. Simpan header → lanjut isi Product Details (foto, deskripsi, harga, variant/bundle) dan Accounting Setting.
 5. Set status **Active** jika siap dipakai transaksi.
 
 ### Edit / inactive
 
 1. Cari SKU di datalist → klik edit.
-2. Ubah field yang diizinkan (primary unit terkunci jika ada transaksi).
+2. Ubah field yang diizinkan (satuan tidak tampil di menu ini).
 3. Untuk inactive: pastikan stok 0 di semua gudang → toggle status.
 
 ### Binding platform
@@ -83,7 +91,6 @@ Menu ini mengelola **aspek umum master produk (SKU)** di Supply Chain: identitas
 | Gejala | Penyebab | Solusi |
 |--------|----------|--------|
 | SKU already taken | Duplikat di company yang sama | Gunakan SKU lain |
-| Primary unit cannot be updated | Ada transaksi PR/PO/inbound/outbound | Buat produk baru atau hubungi admin |
 | Cannot inactive | Stok belum 0 | Kosongkan stok dulu |
 | Conversion rate must be 1 | Unit adalah base unit | Set conversion rate = 1 |
 | Binding icon tidak muncul | Mode inventory / tanpa hak update platform | Gunakan menu General Configuration |
@@ -100,6 +107,7 @@ A: Keduanya memakai `ProductController` yang sama. Perbedaan utama: route API, p
 
 | Doc | Path |
 |-----|------|
+| User Guide | [user-guide.md](./user-guide.md) |
 | Requirement | [requirement.md](./requirement.md) |
 | Technical | [technical.md](./technical.md) |
 | System Product | [../system-product/README.md](../system-product/README.md) |

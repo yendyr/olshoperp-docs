@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-product-general-configuration
 menu_name: "Product General Configuration"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Product General Configuration — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.1. FE wrapper `src/pages/SCM/master/ProductGeneralConfiguration/` → `FormProductComponent` + `DatalistProductComponent` (flag mode).
 
 **Stack:** Laravel 13 API · Vue 3 SPA  
 **Menu slug:** `supplychain-product-general-configuration`  
@@ -137,7 +137,14 @@ Full list: `Modules/SupplyChain/Routes/api.php` blok `product-general-configurat
 
 ---
 
-## 7. Related docs
+## 7. Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 | Lockstep requirement v1.1: flag mode FE, section per mode |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |
+
+## 8. Related docs
 
 - [system-product/technical.md](../system-product/technical.md) — logic produk lengkap
 - [bill-of-material/technical.md](../bill-of-material/technical.md) — BOM detail

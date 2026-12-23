@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-product-inventory-configuration
 menu_name: "Product Inventory Configuration"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -14,7 +14,13 @@ sections:
 
 # Product Inventory Configuration — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Banner DRAFT dicabut.
+>
+> - Menu ini **cerminan form System Product** untuk tim Gudang ([ETM-14054](https://erpintegration.atlassian.net/browse/ETM-14054)): data produk sama, hak akses per menu (id 282). Form `FormProductComponent` dengan `showInventory=true`, `showGeneral=false`.
+> - **Section tampil:** Basic Information (tanpa field general), Product Details → Inventory Management, **Unit Configuration** (Base/Primary/Alternative Unit), **Dimension & Weight Default**, Shipping Information, Processing Configuration, Audit Log.
+> - **Section disembunyikan:** field general Basic Information, isi Product Details general (foto, harga, bundle, variant), Accounting Setting.
+> - Datalist: Create, bulk delete (`type=inventory`), export; **tanpa** bulk unbind platform dan riwayat import.
+> - Masih terbuka: [ETM-14358](https://erpintegration.atlassian.net/browse/ETM-14358) (gagal simpan untuk user tanpa akses System Product — RE-OPEN).
 
 ## 1. Apa itu Product Inventory Configuration?
 
@@ -22,7 +28,7 @@ Menu ini mengelola **aspek inventori dan operasional gudang** pada master produk
 
 | Item | Nilai |
 |------|-------|
-| Menu | SCM → Master → Product Inventory Configuration |
+| Menu | SCM → Master → Product Inventory Configuration (tim Gudang) |
 | Route UI | `/supplychain/product-inventory-configuration` |
 | API prefix | `supplychain/product-inventory-configuration` |
 | Tabel utama | `scm_products` |
@@ -45,7 +51,7 @@ Menu ini mengelola **aspek inventori dan operasional gudang** pada master produk
 - Atur dimensi, berat, warranty (shipping information)
 - Definisikan packing/checking procedure dan supporting product
 - Aktifkan kontrol expired date, serial number, batch number
-- Kelola BOM dan bundle (sama seperti general menu)
+- Isi Dimension & Weight Default
 - Import/export Excel produk
 - Update inventory management settings per produk
 
@@ -66,11 +72,6 @@ Menu ini mengelola **aspek inventori dan operasional gudang** pada master produk
 4. Isi **Processing Configuration**: packing, checking, supporting packing.
 5. Buka **Inventory Management**: toggle ED/SN/batch, set stock alert.
 
-### BOM / Bundle
-
-1. Dari form produk, buka panel Bill of Material.
-2. Tambah komponen → aktifkan bundle jika diperlukan.
-3. Bundle hanya bisa ditransaksikan lewat Sales Order (bukan inbound langsung).
 
 ## 5. Troubleshooting
 
@@ -93,5 +94,6 @@ A: Tidak. Keduanya mengedit record yang sama di `scm_products`; hanya section fo
 
 | Doc | Path |
 |-----|------|
+| User Guide | [user-guide.md](./user-guide.md) |
 | Requirement | [requirement.md](./requirement.md) |
 | Technical | [technical.md](./technical.md) |

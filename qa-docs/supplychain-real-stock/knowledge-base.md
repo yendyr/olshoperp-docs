@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: supplychain-real-stock
 menu_name: "Real Time Stock"
-version: 1.1
+version: 1.2
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -11,76 +11,82 @@ audience: operator
 
 # Real Time Stock — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.2 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira (ETM-14423, 14613, 14664, 15461, 16533–16537, 16561, 17402, 17851, 18261, 18583, 18584). Banner DRAFT dicabut.
 
 ## 1. Apa itu Real Time Stock?
 
-Laporan **stok real-time** dengan metrik operasional: On Hand, Availability (ATS), Outstanding SO, Reserved Transfer, Reserved Outbound, In Transit. Tersedia dalam tab **By Location** dan **By SKU**, dengan drill-down modal per metrik.
+Laporan **posisi stok saat ini** per lokasi dan per SKU: berapa stok fisik, berapa yang sudah dipesan, berapa yang masih bisa dijual, dan berapa yang sedang di perjalanan. Hanya baca — tidak ada edit stok.
 
-| Item | Nilai |
-|------|-------|
-| Menu | SCM → Report → Real Time Stock |
-| Route UI | `/supplychain/real-stock` |
-| API | `real-stock/by-location`, `real-stock/by-sku` |
+**Lokasi menu:** SCM → Report → Real Time Stock (`/supplychain/real-stock`, menu id 250).
 
-## 2. Glosarium
+## 2. Dua Tab
 
-| Istilah | Arti |
-|---------|------|
-| On Hand | Stok fisik di gudang (termasuk yang akan dikirim) |
-| Availability / ATS | Stok siap dijual (On Hand − outstanding − reserved) |
-| Stock Booked | Qty terbooking pada SO |
-| Stock Reserved | Reserved transfer/outbound |
-| Manual Calculate | Recalculate ending stock jobs |
+| Tab | Isi | Filter |
+|-----|-----|--------|
+| **By Location** | Per lokasi + SKU: Warehouse code/name, SKU, Unit, Sum of Inventory Qty, Sum of Qty in Transit | Building (bisa banyak), Show data as (level lokasi). Ada tombol **Manual Calculate** dan **Calculate Log** |
+| **By SKU** | Per SKU, kolom angka per Building yang dipilih + Total | Building (maks. 5). Tombol tampilan **WH Team / Sales Team / ALL** |
 
-## 3. Yang Bisa / Tidak Bisa
+Kedua tab punya toggle **Show based on unit UP** (tampil dalam satuan besar). Default memakai **primary unit** (ETM-15461).
+
+## 3. Arti Kolom (rumus dari tooltip sistem)
+
+| Kolom | Rumus | Tampil di |
+|-------|-------|-----------|
+| **On Hand** | Inbound − TF − Used − In Transit | Semua tampilan |
+| **In Rack** | On Hand − Out Rack | WH Team |
+| **Out Rack** | Stok di lokasi out rack + gudang virtual pick/check/pack | WH Team |
+| **All Reserved** | Reserved Out + Reserved TF − In Transit | WH Team |
+| **Availability** | On Hand − All Reserved | WH Team |
+| **Booked** | All Reserved + Outstanding SO − In Transit | Sales Team, ALL |
+| **ATS** | On Hand − Outstanding SO − Reserved Out | Sales Team, ALL |
+| **Exclude ATS** | Availability − stok gudang WIP − stok gudang Broken | Sales Team, ALL |
+| **Transit** | Kiriman Transfer External / External - In Transit yang belum diterima gudang tujuan (ETM-18583) | Sales Team, ALL |
+
+Klik angka → modal rincian dokumen per gudang (On Hand, Booked, Availability, Reserved).
+
+## 4. Yang Bisa / Tidak Bisa
 
 ### Bisa
-
-- Filter warehouse space type + warehouse tree
-- Toggle **Show based on unit UP** (primary unit conversion)
-- Klik angka metrik → modal detail per warehouse
-- Export By Location / By SKU (async)
-- Manual calculate + log calculate (`CalculateLog.vue`)
+- Melihat stok per lokasi atau per SKU, termasuk stok yang disimpan langsung di level Rak (ETM-17402).
+- Membuka rincian dokumen dari angka; link dokumen External - In Transit membuka menu yang benar (ETM-18584).
+- Export By Location dan By SKU (berjalan di belakang, mengikuti filter, ETM-14664, ETM-14613).
+- Menjalankan **Manual Calculate** dan melihat log-nya.
 
 ### Tidak Bisa
+- Mengubah stok.
+- Memilih lebih dari 5 Building di By SKU.
+- Menjalankan Manual Calculate kedua saat yang pertama masih jalan ("Ending stock calculation is already running.").
+- Melihat gudang virtual sebagai baris lokasi.
 
-- Edit stok langsung
-- Lihat semua company (scoped by token)
+## 5. Manual Calculate
 
-## 4. Cara Pakai
+- Menghitung ulang stok akhir per gudang yang tidak cocok dengan stok fisik.
+- Berjalan **otomatis tiap jam di menit ke-20**, kecuali 22:30–01:30 WIB.
+- Bisa dipicu manual dari tab By Location; progres dan hasil di **Calculate Log**.
 
-### By Location
-
-1. Pilih warehouse level dan warehouse parent.
-2. Datalist tampil per lokasi dengan kolom metrik stok.
-3. Klik qty untuk modal detail (on hand, booked, reserved, dll.).
-
-### By SKU
-
-1. Pilih warehouse filter (opsional).
-2. Datalist pivot per SKU dengan kolom dinamis per warehouse group.
-3. Export jika perlu.
-
-### Manual Calculate
-
-1. Dari By Location (atau Ending Stock), trigger calculate.
-2. Pantau progress → cek log di `manual-calculate-log`.
-
-### Kolom Transit ikut kiriman External - In Transit
-
-Di tab **By SKU**, kolom **Transit** (barang di perjalanan) sekarang juga menghitung kiriman dari menu External - In Transit yang belum diterima.
-
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 | Gejala | Penyebab | Solusi |
 |--------|----------|--------|
-| Angka tidak update | Ending stock belum dihitung | Manual calculate |
-| Kolom warehouse kosong | `warehouse_id` null di filter SKU | Pilih warehouse |
-| Export SKU gagal | `RealStockSkuExportJob` error | Cek Horizon failed jobs |
+| Angka belum berubah setelah transaksi | Stok akhir belum dihitung ulang | Tunggu jadwal :20 atau klik Manual Calculate |
+| "Ending stock calculation is already running." | Hitung ulang sedang berjalan | Tunggu, cek Calculate Log |
+| "No data available to export. Please select a warehouse first." | Belum pilih Building di By SKU | Pilih Building |
+| Booked tidak turun padahal SO sudah diproses Wave | Kasus ETM-17851 (sudah diperbaiki) | Laporkan bila terulang, sertakan SKU + SO |
+| Exclude ATS tidak cocok dengan rumus | ETM-14479 (RE-OPEN) | Pakai ATS / Availability sebagai acuan |
+
+## 7. FAQ
+
+**Q: Beda Availability dan ATS?**  
+A: Availability = sudut pandang gudang (dikurangi semua reserved). ATS = sudut pandang penjualan (dikurangi SO yang belum diproses dan reserved out).
+
+**Q: Beda dengan Product Ending Stock?**  
+A: Product Ending Stock menampilkan stok akhir per tanggal; Real Time Stock posisi saat ini dengan rincian booked/reserved.
 
 ## Related Documents
 
 | Doc | Path |
 |-----|------|
+| Requirement | [requirement.md](./requirement.md) |
+| Technical | [technical.md](./technical.md) |
+| User Guide | [user-guide.md](./user-guide.md) |
 | Product Ending Stock | [../supplychain-product-ending-stock/README.md](../supplychain-product-ending-stock/README.md) |

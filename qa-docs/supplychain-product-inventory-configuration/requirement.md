@@ -2,21 +2,28 @@
 doc_type: requirement
 menu: supplychain-product-inventory-configuration
 menu_name: "Product Inventory Configuration"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # Product Inventory Configuration — Requirement Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Banner DRAFT dicabut.
+>
+> - Menu ini **cerminan form System Product** untuk tim Gudang ([ETM-14054](https://erpintegration.atlassian.net/browse/ETM-14054)): data produk sama, hak akses per menu (id 282). Form `FormProductComponent` dengan `showInventory=true`, `showGeneral=false`.
+> - **Section tampil:** Basic Information (tanpa field general), Product Details → Inventory Management, **Unit Configuration** (Base/Primary/Alternative Unit), **Dimension & Weight Default**, Shipping Information, Processing Configuration, Audit Log.
+> - **Section disembunyikan:** field general Basic Information, isi Product Details general (foto, harga, bundle, variant), Accounting Setting.
+> - Datalist: Create, bulk delete (`type=inventory`), export; **tanpa** bulk unbind platform dan riwayat import.
+> - Masih terbuka: [ETM-14358](https://erpintegration.atlassian.net/browse/ETM-14358) (gagal simpan untuk user tanpa akses System Product — RE-OPEN).
 
 ## 0. Metadata & Changelog
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS dari codebase) |
+| 1.1 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card: cerminan System Product (ETM-14054), daftar section tampil/tersembunyi, datalist; banner DRAFT dicabut; user guide v1.0 |
 
 ## 1. Ringkasan Eksekutif
 
@@ -101,5 +108,6 @@ flowchart LR
 
 | Doc | Path |
 |-----|------|
+| User Guide | [user-guide.md](./user-guide.md) |
 | Knowledge Base | [knowledge-base.md](./knowledge-base.md) |
 | Technical | [technical.md](./technical.md) |

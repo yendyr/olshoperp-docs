@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: supplychain-real-stock
 menu_name: "Real Time Stock"
-version: 1.1
+version: 1.2
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -10,7 +10,7 @@ status: review
 
 # Real Time Stock — Requirement Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.2 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Banner DRAFT dicabut. Pembaruan AS-IS di §7.
 
 ## 0. Metadata & Changelog
 
@@ -18,6 +18,7 @@ status: review
 |---------|------|--------|---------|
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
 | 1.1 | 2026-12-23 | QA - Yemima | Kolom Transit (By SKU) ikut menghitung kiriman External - In Transit / Transfer External baru (ETM-18583, Done) |
+| 1.2 | 2026-12-23 | QA - Yemima | §7 pembaruan AS-IS dari kode + card: tab By Location/By SKU (WH/Sales/ALL), rumus 9 kolom dari tooltip, maks 5 Building, Manual Calculate + jadwal :20; banner DRAFT dicabut; GAP-RTS-01; user guide v1.0 |
 
 ## 1. Ringkasan Eksekutif
 
@@ -91,9 +92,44 @@ flowchart TB
 - Uji manual calculate end-to-end + log detail
 - Uji export SKU dengan banyak warehouse columns
 
+## 7. Pembaruan AS-IS v1.2 (23 Des 2026)
+
+### 7.1 Kolom By SKU per tampilan (`warehouseColumn`, param `menu`)
+
+| Kolom | Tooltip (rumus) | wh | sales | all |
+|-------|-----------------|----|-------|-----|
+| On Hand | Inbound - TF - Used - In Transit | ✓ | ✓ | ✓ |
+| In Rack | On hand - out rack | ✓ | | |
+| Out Rack | SKU di out rack + virtual pick/check/pack | ✓ | | |
+| All Reserved | Reserved Out + Reserved TF - In Transit | ✓ | | |
+| Availability | On Hand - All Reserved | ✓ | | |
+| Booked | All Reserved + Outstanding SO - In Transit | | ✓ | ✓ |
+| ATS | On Hand - Outstanding SO - Reserved Out | | ✓ | ✓ |
+| Exclude ATS | Availability - Stock WH WIP - Stock WH Broken | | ✓ | ✓ |
+| Transit | Incoming qty from external transfers not yet received | | ✓ | ✓ |
+
+Default `menu = 'wh'`. ALL menambah grup **Total** dengan search builder.
+
+### 7.2 Rules tambahan
+
+| ID | Rule | Sumber |
+|----|------|--------|
+| V-04 | By SKU maks. 5 Building | FE placeholder "You can choose up to 5 Buildings." |
+| V-05 | Export By SKU butuh Building | "No data available to export. Please select a warehouse first." |
+| V-06 | Manual Calculate tidak boleh paralel | "Ending stock calculation is already running." (ETM-16534) |
+| V-07 | Jadwal `ending-stock:manual-calculate` tiap jam :20, skip 22:30–01:30 WIB | `app/Console/Kernel.php` |
+| V-08 | Default unit = primary; unit UP hanya bila toggle aktif | ETM-15461 |
+| V-09 | Stok di level Rak tetap tampil walau gudang punya level Cell | ETM-17402 |
+
+### 7.3 Masih terbuka
+
+- ETM-14479 (Exclude ATS tidak sesuai rumus, RE-OPEN); ETM-16281 (optimasi query mismatch, RE-OPEN); ETM-17903 / ETM-17598 (RE-OPEN, clone-nya ETM-17912 / ETM-17619 sudah Done).
+- **GAP-RTS-01:** rumus Booked di tooltip ("All Reserved + Outstanding SO − In Transit") berbeda dengan definisi v1.0 ("Outstanding SO qty"); perlu konfirmasi PM mana yang dipakai sebagai acuan bisnis.
+
 ## Related Documents
 
 | Doc | Path |
 |-----|------|
+| User Guide | [user-guide.md](./user-guide.md) |
 | Knowledge Base | [knowledge-base.md](./knowledge-base.md) |
 | Technical | [technical.md](./technical.md) |

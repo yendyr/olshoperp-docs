@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-product-inventory-configuration
 menu_name: "Product Inventory Configuration"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Product Inventory Configuration — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.1. FE wrapper `src/pages/SCM/master/ProductInventoryConfiguration/` → `FormProductComponent` + `DatalistProductComponent` (flag mode).
 
 **Menu slug:** `supplychain-product-inventory-configuration`  
 **UI route:** `/supplychain/product-inventory-configuration`  
@@ -121,7 +121,14 @@ Shared dengan produk umum (`scm_products`) plus:
 
 ---
 
-## 7. Related docs
+## 7. Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 | Lockstep requirement v1.1: flag mode FE, section per mode |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |
+
+## 8. Related docs
 
 - [supplychain-product-general-configuration/technical.md](../supplychain-product-general-configuration/technical.md)
 - [system-product/technical.md](../system-product/technical.md)
