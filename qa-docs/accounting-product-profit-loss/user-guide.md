@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: accounting-product-profit-loss
 menu_name: "Product Profit Loss"
-version: 1.0
+version: 1.1
 last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.6
+source_version: 1.7
 owner: QA - Yemima
 status: review
 ---
@@ -115,6 +115,7 @@ Supaya pesanan ikut terhitung, pastikan:
 - **Pesanan marketplace dan internal digabung?** Ya, dalam satu baris per produk.
 - **Bisa import file Excel marketplace di sini?** Tidak. Menu ini hanya laporan.
 - **Advanced Filter belum tersedia.** Pakai pencarian dan filter per kolom.
+- **Keterangan (ikon ?) di kolom Qty Sold** masih menyebut "dari semua Sales Order". Yang benar: Qty Sold dihitung dari barang yang sudah keluar gudang. Perbaikan teksnya sudah dicatat.
 
 ---
 

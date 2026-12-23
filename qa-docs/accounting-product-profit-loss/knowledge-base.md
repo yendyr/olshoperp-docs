@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-product-profit-loss
 menu_name: "Product Profit Loss"
-version: 1.6
-last_updated: 2026-10-11
+version: 1.7
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -14,7 +14,7 @@ sections:
 
 # Product Profit Loss — Knowledge Base
 
-> **DRAFT** — AS-IS + TO-BE Gross Before VAT + TO-BE Gross/Qty **setelah outbound** (ETM-15857). Belum final review QA/PM.
+> **Status v1.7 (23 Des 2026):** Gross tanpa PPN (ETM-15485) dan Qty/Gross baru terhitung setelah outbound (ETM-15857) sudah **berlaku** — dicek ke kode.
 
 ## 1. Apa itu Product Profit Loss?
 
@@ -30,9 +30,9 @@ Menu ini **hanya untuk melihat laporan** — tidak bisa menambah atau mengubah t
 
 | Istilah | Arti |
 |---------|------|
-| Qty Sold | **TO-BE:** qty outbound (primary unit). AS-IS: qty order approved. |
+| Qty Sold | Qty yang sudah keluar lewat Outbound Approved (primary unit) |
 | Primary Unit | Satuan utama SKU di Master Product (bukan unit di order) |
-| Gross Sales | **TO-BE:** Price Before VAT × **qty yang sudah outbound** (bukan full order saat baru approve). AS-IS lama: qty order (dan/atau still incl VAT sebelum G-13). |
+| Gross Sales | Price Before VAT (setelah diskon baris) × **qty yang sudah outbound** — tanpa PPN |
 | Total COGS | Nilai stok keluar (HPP) dari Outbound yang sudah Approved (**tanpa PPN**) |
 | Net Profit | Gross Sales − Total COGS |
 | Profit Margin (%) | Net Profit ÷ Gross Sales × 100% |
@@ -141,14 +141,14 @@ Menutup modal tanpa mengubah data.
 | Product SKU / Product Name | Identitas produk; SKU bisa diklik ke master |
 | Qty Sold | Total qty terjual (primary unit) dalam periode |
 | Primary Unit | Satuan utama produk |
-| Gross Sales | Penjualan kotor dari **Price Before VAT** di detail order (setelah disc item, **tanpa PPN**) — *TO-BE; AS-IS masih including VAT* |
+| Gross Sales | Penjualan kotor dari **Price Before VAT** di detail order (setelah disc item, **tanpa PPN**) × qty yang sudah outbound |
 | Total COGS | Total biaya pokok dari outbound approved |
 | Net Profit | Gross Sales − Total COGS |
 | Profit Margin (%) | Persentase margin |
 | Avg. Selling Price | Rata-rata harga jual per unit (= Gross ÷ Qty; ikut basis Gross) |
 | Avg. Buying Price | Rata-rata HPP per unit |
 
-Tooltip (ikon ?) di header kolom menjelaskan formula singkat. Setelah improvement Gross Before VAT, tooltip Gross Sales **harus** bilang excluding VAT (bukan “including VAT”).
+Tooltip (ikon ?) di header kolom menjelaskan formula singkat. Tooltip Gross Sales sudah menyebut Price Before VAT / excluding VAT. Tooltip **Qty Sold** masih menyebut "from all Sales Orders" — teks belum diperbarui (GAP-PPL-15), angka yang benar tetap dari outbound.
 
 **Kenapa Before VAT?** Total COGS juga tanpa PPN. Kalau Gross include PPN, margin terlihat lebih tinggi dari sebenarnya.
 
@@ -166,7 +166,7 @@ Product Profit Loss **membaca** data dari 3 menu utama berikut. Jika data di men
 | **Path** | `/businessdevelopment/sales-order-general` |
 | **Doc** | [Sales Order General](../sales-order-general/knowledge-base.md) |
 
-**Fungsi untuk PPL:** Sumber **harga line** (Before VAT) untuk Gross. **TO-BE:** Qty/Gross baru dihitung setelah outbound ref SOD.
+**Fungsi untuk PPL:** Sumber **harga line** (Before VAT) untuk Gross. Qty/Gross baru dihitung setelah outbound ref SOD disetujui.
 
 **Peran operator:** Buat/approve SO → pastikan masuk alur gudang (wave, WH Process) → setelah outbound approve, COGS ikut terhitung.
 
@@ -180,7 +180,7 @@ Product Profit Loss **membaca** data dari 3 menu utama berikut. Jika data di men
 | **Path** | `/omni/sales-order` |
 | **Doc** | [Sales Order General / Platform](../sales-order-general/knowledge-base.md) *(satu modul SO)* |
 
-**Fungsi untuk PPL:** Sumber **harga line** platform. **TO-BE:** Qty/Gross ikut outbound (sama aturan General).
+**Fungsi untuk PPL:** Sumber **harga line** platform. Qty/Gross ikut outbound (sama aturan General).
 
 **Peran operator:** Authorize store → sync order → approve SO platform → **Send to Default Waves** (penting untuk SKU random) → fulfillment sampai outbound approve.
 
@@ -196,7 +196,7 @@ Kolom **Platform** di modal detail PPL berasal dari order tipe ini.
 | **Path** | `/supplychain/mutation-outbound` |
 | **Doc** | [Outbound External](../supplychain-mutation-outbound/knowledge-base.md) |
 
-**Fungsi untuk PPL:** Sumber **Qty Sold**, **Gross Sales** (× harga SOD), dan **Total COGS** — outbound **Approved** + ref SOD (**TO-BE** ETM-15857; AS-IS COGS saja).
+**Fungsi untuk PPL:** Sumber **Qty Sold**, **Gross Sales** (× harga SOD), dan **Total COGS** — outbound **Approved** + ref SOD (ETM-15857).
 
 **Peran operator:** Pastikan outbound order sudah **Approved**. Outbound manual tanpa referensi SO **tidak** mempengaruhi COGS di laporan ini.
 
@@ -205,8 +205,7 @@ Kolom **Platform** di modal detail PPL berasal dari order tipe ini.
 ### 7.4 Ringkasan alur
 
 ```
-AS-IS:  SO Approved → Qty/Gross | Outbound Approved → COGS
-TO-BE (ETM-15857): Outbound Approved (ref SOD) → Qty Sold + Gross Sales + Total COGS bersama
+Outbound Approved (ref SOD) → Qty Sold + Gross Sales + Total COGS bersama (ETM-15857)
                   (tanpa outbound → ketiga metrik = 0)
          ↓
 Product Profit Loss  →  Net Profit + Margin per SKU
@@ -273,7 +272,7 @@ Data laporan otomatis terbentuk dari transaksi yang **sudah ada** di sistem.
 | Gejala | Penyebab | Solusi |
 |--------|----------|--------|
 | Loading lama pertama buka | Generate snapshot per hari | Tunggu; buka lagi nanti lebih cepat |
-| Total COGS = 0, Qty/Gross terisi | Order belum Outbound Approved | **AS-IS** normal · **TO-BE:** Qty/Gross juga 0 sampai outbound |
+| Qty, Gross, dan Total COGS = 0 | Order belum Outbound Approved | Normal — ketiganya muncul bersamaan setelah outbound disetujui |
 | SKU bundle tidak muncul | Value di komponen | Cek komponen bundle |
 | SKU random tidak muncul | Belum Send to Default Waves | Proses wave dulu |
 | Order Approved tidak muncul sama sekali | `wh_process_id` masih kosong | Assign Warehouse Process di SO atau Send to Default Waves |
@@ -289,10 +288,10 @@ Data laporan otomatis terbentuk dari transaksi yang **sudah ada** di sistem.
 **Q: Apa beda Primary Unit di sini dengan unit di order?**  
 A: Primary Unit dari Master Product. Di modal detail, Qty sudah dikonversi ke primary unit.
 
-**Q: Kenapa Gross/Qty menunggu outbound? (TO-BE ETM-15857)**  
+**Q: Kenapa Gross/Qty menunggu outbound? (ETM-15857)**  
 A: Supaya Gross, Qty Sold, dan Total COGS muncul **bersamaan** setelah fulfillment outbound — margin tidak menyesatkan.
 
-**Q: Kenapa Gross Sales tidak termasuk PPN? (TO-BE)**  
+**Q: Kenapa Gross Sales tidak termasuk PPN? (ETM-15485)**  
 A: Supaya sama dengan Total COGS yang juga tanpa PPN. Kalau Gross include PPN, margin terlihat lebih tinggi. Sumbernya = **Price Before VAT** di detail Sales Order (setelah diskon baris).
 
 **Q: Kenapa setelah Refresh Data margin saya turun?**  

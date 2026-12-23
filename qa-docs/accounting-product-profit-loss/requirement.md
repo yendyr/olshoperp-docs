@@ -2,15 +2,15 @@
 doc_type: requirement
 menu: accounting-product-profit-loss
 menu_name: "Product Profit Loss"
-version: 1.6
-last_updated: 2026-10-11
+version: 1.7
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # Product Profit Loss — Requirement Documentation
 
-> **DRAFT** — AS-IS + TO-BE Gross Before VAT (G-13 / ETM-15485) + TO-BE Gross/Qty **inline outbound** (G-14 / ETM-15857). Belum final review QA/PM.
+> **Status v1.7 (23 Des 2026):** AS-IS dicocokkan ke kode `dev`. Gross Sales Before VAT ([ETM-15485](https://erpintegration.atlassian.net/browse/ETM-15485), G-13) dan Qty/Gross inline outbound ([ETM-15857](https://erpintegration.atlassian.net/browse/ETM-15857), G-14) sudah **Done** dan menjadi perilaku AS-IS. TO-BE tersisa: G-01 (modal 14 kolom), G-02 (Advanced Filter), GAP-PPL-15 (tooltip Qty Sold).
 
 **Modul:** Accounting  
 **Menu UI:** FA → Report → Product Profit Loss (`/accounting/product-profit-loss`)  
@@ -22,6 +22,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.7 | 2026-12-23 | QA - Yemima | G-13 (ETM-15485) dan G-14 (ETM-15857) **Done** → jadi AS-IS: Gross = Price Before VAT setelah disc line × qty outbound × kurs; Qty Sold = qty outbound; tanpa Outbound Approved ketiga metrik 0 (dicek `ProductProfitLossService`). Tooltip Gross sudah teks baru di FE. Banner DRAFT dicabut. GAP baru GAP-PPL-15: tooltip Qty Sold masih menyebut "accumulated from all Sales Orders" |
 | 1.6 | 2026-10-11 | Dev | AS-IS: cleanup scheduler `clean-product-profit-loss` **daily 03:40 WIB** (bukan hourly); force-delete seluruh snapshot sementara |
 | 1.5 | 2026-09-09 | QA - Yemima | TO-BE **Qty Sold** + **Gross Sales** inline Outbound Detail (qty outbound × SOD Before VAT); G-14 / ETM-15857
 | 1.4 | 2026-08-11 | QA - Yemima | TO-BE **Gross Sales** = Price Before VAT (setelah disc line); tooltip revisi; GAP **G-13**; turunan Net/Margin/Avg ikut |
@@ -175,21 +176,20 @@ Mata uang tampilan: **IDR** (primary currency via `CurrencyProcess::getPrimaryCu
 | Kolom | Formula / Sumber |
 |-------|------------------|
 | Product SKU / Name | `product_sku`, `product_name` dari snapshot |
-| Qty Sold (**AS-IS**) | `SUM(sod.sales_order_quantity_in_base_unit) / stock_conversion_rate` per SO+product (tanpa syarat outbound) |
-| Qty Sold (**TO-BE v1.5 · ETM-15857**) | `SUM(outbound_quantity_in_base_unit)` Outbound **Approved** ref SOD → konversi primary unit — **sama basis** dengan COGS |
+| Qty Sold (**AS-IS sejak ETM-15857**) | `SUM(outbound_quantity_in_base_unit)` Outbound **Approved** ref SOD ÷ `conversion_rate` → primary unit — **sama basis** dengan COGS; tanpa outbound → 0 |
+| Qty Sold (lama, sebelum ETM-15857) | `SUM(sod.sales_order_quantity_in_base_unit) / stock_conversion_rate` per SO+product (tanpa syarat outbound) |
 | Primary Unit | `scm_units.code` dari `p.stock_unit_id` |
-| Gross Sales (**AS-IS**) | Price (historis incl. VAT rules) × **qty order** × `exchange_rate` — tanpa syarat outbound |
-| Gross Sales (**TO-BE v1.4**) | **Price Before VAT** (after disc line) × **qty order** × `exchange_rate` — G-13 / ETM-15485 |
-| Gross Sales (**TO-BE v1.5 · ETM-15857**) | **Price Before VAT** (after disc line dari SOD) × **qty outbound** × `exchange_rate` — **inline outbound**; tanpa outbound → **0** |
+| Gross Sales (**AS-IS sejak ETM-15485 + 15857**) | `each_price_before_discount_before_vat` × (1 − `sales_discount`%) × **qty outbound** (unit transaksi) × `exchange_rate` — **inline outbound**; tanpa outbound → **0** |
+| Gross Sales (lama) | Price (historis incl. VAT rules) × **qty order** × `exchange_rate` — tanpa syarat outbound |
 | Total COGS | Outbound approved: `somd.outbound_quantity_in_base_unit × sis.each_price_before_vat` (**tidak berubah**) |
 | Net Profit | Gross Sales − Total COGS *(ikut Gross baru)* |
 | Profit Margin (%) | `(Net Profit / Gross Sales) × 100`; jika Gross Sales = 0 → 0 |
 | Avg. Selling Price | Gross Sales / Qty Sold *(ikut Gross baru → rata-rata sebelum PPN)* |
 | Avg. Buying Price | Total COGS / Qty Sold |
 
-#### 5.1.1 Gross Sales — Before vs After (v1.4)
+#### 5.1.1 Gross Sales — Lama vs Sekarang (v1.4 → AS-IS v1.7)
 
-| Aspek | Before (AS-IS) | After (TO-BE) |
+| Aspek | Lama (sebelum ETM-15485) | Sekarang (AS-IS) |
 |-------|----------------|---------------|
 | Basis harga | Unit price + aturan VAT (include/exclude) | **Price Before VAT** setelah disc line |
 | PPN dalam Gross | Ya (include / ditambahkan) | **Tidak** |
@@ -197,21 +197,21 @@ Mata uang tampilan: **IDR** (primary currency via `CurrencyProcess::getPrimaryCu
 | Tooltip | *…after discounts, including VAT.* | *…Price Before VAT… excluding VAT…* (lihat §5.1.2) |
 | COGS / filter / modal | — | **Tidak diubah** |
 
-**Contoh:** jual 110 (include PPN 10%), qty 1, COGS 80 → AS-IS Gross 110 / Net 30 / ~27%; TO-BE Gross **100** / Net **20** / **20%**.
+**Contoh:** jual 110 (include PPN 10%), qty 1, COGS 80 → rumus lama Gross 110 / Net 30 / ~27%; rumus sekarang Gross **100** / Net **20** / **20%**.
 
-#### 5.1.2 Tooltip Gross Sales (TO-BE)
+#### 5.1.2 Tooltip Gross Sales (AS-IS)
 
-**AS-IS FE:** `The total shown based on the product price after discounts, including VAT.`
+**Lama:** `The total shown based on the product price after discounts, including VAT.`
 
-**TO-BE:** `The total selling amount based on Price Before VAT from Sales Order line details (after line discount, excluding VAT), converted to primary currency. Order-level additional discounts/costs are not included.`
+**AS-IS FE (dicek 23 Des 2026):** `The total selling amount based on Price Before VAT from Sales Order line details (after line discount, excluding VAT), converted to primary currency. Order-level additional discounts/costs are not included.`
 
 Lihat **G-13**.
 
-#### 5.1.3 Gross / Qty Sold — pengakuan outbound (TO-BE v1.5 · ETM-15857)
+#### 5.1.3 Gross / Qty Sold — pengakuan outbound (AS-IS · ETM-15857 Done)
 
-**Masalah AS-IS:** Gross & Qty dari full SO approved; Total COGS baru setelah outbound → Net/Margin menyesatkan (Gross penuh + COGS 0).
+**Masalah rumus lama:** Gross & Qty dari full SO approved; Total COGS baru setelah outbound → Net/Margin menyesatkan (Gross penuh + COGS 0).
 
-| Kondisi | Expected TO-BE |
+| Kondisi | Perilaku AS-IS |
 |---------|----------------|
 | SO Approved, belum Outbound Approved (ref SOD) | Qty Sold = 0, Gross = 0, Total COGS = 0 |
 | Outbound Approved partial (mis. 4 dari 10) | Qty/Gross/COGS hanya untuk **4** |
@@ -273,7 +273,7 @@ Query `generateDailyData()` hanya mengambil order yang **sudah terikat ke gudang
 | `transaction_status` Approved atau Processed | ✅ |
 | `wh_process_id` NOT NULL | ✅ — lihat [§5.2](#52-aturan-wh_process_id-warehouse-process) |
 | `deleted_at` null (SO & detail) | ✅ |
-| Belum Outbound Approved | **AS-IS:** ✅ masuk Gross/Qty; COGS = 0 · **TO-BE v1.5:** tidak menyumbang Qty/Gross/COGS (0) |
+| Belum Outbound Approved | SKU tetap tercatat, tetapi Qty/Gross/COGS = **0** (ETM-15857) |
 | SKU bundle parent | ❌ (exclude) |
 | SKU variant random (master) | ❌ (exclude saat generate) |
 | Outbound manual tanpa referensi SO detail | ❌ (tidak masuk HPP query) |
@@ -332,8 +332,8 @@ flowchart LR
 
 | Kontribusi | Field / logika di PPL |
 |------------|----------------------|
-| **Qty Sold** | `sales_order_quantity_in_base_unit` per detail → konversi primary unit |
-| **Gross Sales** | **AS-IS:** `each_price`, `sales_discount`, `vat`, qty, `exchange_rate` · **TO-BE (G-13):** Price Before VAT (after line disc) × qty × `exchange_rate` |
+| **Qty Sold** | Hanya baris SO yang sudah punya Outbound Approved; qty diambil dari outbound (lihat §6.3) |
+| **Gross Sales** | Harga SOD Before VAT setelah disc line × qty **outbound** × `exchange_rate` (G-13 + G-14 Done) |
 | **Filter eligible** | Status Approved/Processed, `wh_process_id` terisi, tanggal SO dalam periode |
 | **Modal detail** | `sales_order_code`, `store_name`, `transaction_date`; link edit ke All Sales Order |
 
@@ -391,7 +391,7 @@ flowchart LR
 | **Total COGS** | `SUM(outbound_quantity_in_base_unit × each_price_before_vat)` per SO + product |
 | **Syarat masuk HPP** | Outbound **Approved** + `transaction_reference_class = SalesOrderDetail` |
 | **Outbound manual** | Tanpa referensi SO detail → **tidak** masuk kalkulasi COGS PPL |
-| **Jika belum Outbound Approved** | **AS-IS:** Qty/Gross terhitung; COGS = 0 · **TO-BE v1.5 (ETM-15857):** Qty/Gross/COGS = **0** (inline outbound) |
+| **Jika belum Outbound Approved** | Qty/Gross/COGS = **0** (inline outbound, ETM-15857) |
 
 **Yang operator lakukan di menu / alur terkait (dampak ke PPL):**
 
@@ -415,8 +415,8 @@ flowchart LR
 
 | Metrik PPL | Menu sumber | Kondisi |
 |------------|-------------|---------|
-| Qty Sold | **TO-BE:** Outbound External *(ref SOD)* (+ harga dari SO) | Outbound Approved; AS-IS masih dari qty SO |
-| Gross Sales | **TO-BE:** SOD Before VAT × qty outbound | Inline outbound; AS-IS = qty order |
+| Qty Sold | Outbound External *(ref SOD)* | Outbound Approved |
+| Gross Sales | Harga SOD Before VAT × qty Outbound External | Outbound Approved (inline) |
 | Total COGS | Outbound External *(ref SO)* | Outbound Approved, referensi `SalesOrderDetail` |
 | Net Profit / Margin | Kalkulasi PPL | Gross − COGS |
 | Store / Platform label | Sales Platform (+ General) | Denormalized ke snapshot |
@@ -460,8 +460,9 @@ Requirement end user **tidak membahas** topik berikut. Perilaku codebase **diper
 
 | # | Item | Requirement | AS-IS | Action |
 |---|------|-------------|-------|--------|
-| **G-13** | Gross Sales Before VAT + tooltip | §5.1 / §5.1.2 | Gross include/after VAT; tooltip “including VAT” | **Improvement** — samakan basis dengan COGS (tanpa PPN) |
-| **G-14** | Gross/Qty Sold inline outbound (selaras COGS) | §5.1 / §5.1.3 | Gross/Qty dari full SO qty tanpa outbound | **Improvement** — [ETM-15857](https://erpintegration.atlassian.net/browse/ETM-15857) |
+| **G-13** | Gross Sales Before VAT + tooltip | §5.1 / §5.1.2 | ✅ AS-IS (dicek kode + FE 23 Des 2026) | **Done** — [ETM-15485](https://erpintegration.atlassian.net/browse/ETM-15485) |
+| **G-14** | Gross/Qty Sold inline outbound (selaras COGS) | §5.1 / §5.1.3 | ✅ AS-IS (dicek kode 23 Des 2026) | **Done** — [ETM-15857](https://erpintegration.atlassian.net/browse/ETM-15857) |
+| **GAP-PPL-15** | Tooltip Qty Sold | §5.1 | Masih "accumulated from all Sales Orders", padahal Qty Sold dari outbound | Perlu card perbaikan teks |
 | **G-01** | Modal detail 14 kolom audit | §6.2 | 6 kolom | **Tim dev akan implementasi** sesuai requirement |
 | **G-02** | Advanced Filter SearchBuilder | §4.2 | `advanced_filter=false` | **Tim dev akan implementasi** (`advanced_filter=true` + operator per kolom) |
 
@@ -508,7 +509,7 @@ Jika requirement masa depan menambah import, buat section terpisah di menu sumbe
 |----------|---------|----------------|
 | T-01 | Buka menu pertama kali (periode 3 bln) | Overlay calculating; progress bar; data muncul setelah batch selesai |
 | T-02 | Period > 3 bulan | Error toast FE |
-| T-03 | Order Approved tanpa Outbound | **AS-IS:** SKU muncul; Gross/Qty terisi; COGS = 0 · **TO-BE v1.5:** Qty/Gross/COGS = 0 |
+| T-03 | Order Approved tanpa Outbound | Qty/Gross/COGS = 0 |
 | T-04 | Order bundle | Parent tidak muncul; komponen muncul |
 | T-05 | SKU random belum wave | Tidak muncul di datalist |
 | T-06 | Refresh Data | Snapshot periode dihapus & dihitung ulang |
@@ -525,11 +526,11 @@ Jika requirement masa depan menambah import, buat section terpisah di menu sumbe
 
 ## 11. FAQ (Requirement + AS-IS)
 
-**Q: Kenapa Gross Sales menunggu outbound? (TO-BE ETM-15857)**  
+**Q: Kenapa Gross Sales menunggu outbound? (ETM-15857)**  
 A: Supaya Gross, Qty Sold, dan Total COGS **inline** — tidak ada Gross penuh + COGS 0 yang menyesatkan margin.
 
-**Q: Kenapa Total COGS = 0 padahal Qty Sold terisi?**  
-A: Order belum punya Outbound Approved — perilaku normal (§5.2).
+**Q: Kenapa Qty Sold, Gross, dan Total COGS semuanya 0?**  
+A: Order belum punya Outbound Approved — perilaku normal sejak ETM-15857 (§5.2).
 
 **Q: Kenapa loading lama pertama kali?**  
 A: Sistem generate snapshot per hari dalam periode via queue batch.

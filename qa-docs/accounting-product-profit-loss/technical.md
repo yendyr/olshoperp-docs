@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-product-profit-loss
 menu_name: "Product Profit Loss"
-version: 1.6
-last_updated: 2026-10-11
+version: 1.7
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,13 +13,14 @@ related_docs:
 
 # Product Profit Loss — Technical Documentation
 
-> **DRAFT** — AS-IS + TO-BE G-13 Before VAT + TO-BE **G-14** Gross/Qty inline outbound (ETM-15857). Belum final review QA/PM.
+> **Status v1.7 (23 Des 2026):** G-13 (ETM-15485) dan G-14 (ETM-15857) Done — dibaca dari `Modules/Accounting/Services/ProductProfitLossService.php` (`dev`).
 
 ## 0. Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.6 | 2026-10-11 | §7: `clean-product-profit-loss` = dailyAt 03:40 Asia/Jakarta; command force-delete all snapshot rows |
+| 1.7 | 2026-12-23 | Lockstep requirement v1.7: G-13/G-14 jadi AS-IS. `ProductProfitLossService` — sales query hanya kunci SO+product; HPP query menghitung `total_outbound_qty_base` + `total_gross_sales_from_outbound`; tanpa outbound approved → qty/gross/hpp 0. FE tooltip Gross sudah teks baru; tooltip Qty Sold belum (GAP-PPL-15) |
 | 1.5 | 2026-09-09 | TO-BE Gross/Qty from outbound×SOD price (G-14 / ETM-15857); `generateDailyData` merge path |
 | 1.4 | 2026-08-11 | TO-BE Gross Sales = Price Before VAT; FE tooltip; §6.1 / §9 |
 | 1.3 | 2026-06-29 | Related menus & AS-IS docs |
@@ -228,9 +229,9 @@ Migration: `2026_05_08_102507_create_product_profit_losses_table.php`
 - Join: `omni_sales_orders`, `omni_sales_order_details`, `scm_products`, `scm_units`, store, platform
 - Filter: Approved/Processed, `wh_process_id` NOT NULL, `whereDate(transaction_date, $date)`, company scope
 - `applySalesDetailRowFilter()` — exclude bundle parent, variant random master, random child parent rows
-- Qty: `SUM(sod.sales_order_quantity_in_base_unit)`
-- Gross **AS-IS:** price × discount × VAT rule × qty × exchange_rate (`selectRaw` di controller — tax included ×1 / excluded ×(1+vat%))
-- Gross **TO-BE (G-13):** Price Before VAT after line discount × qty × exchange_rate — **tanpa** VAT CASE; mirror `SalesOrderDetail` Price Before VAT / `eachPriceBeforeVat` (jangan double-apply disc). Hint SQL:
+- Qty order (`SUM(sod.sales_order_quantity_in_base_unit)`) hanya dipakai sebagai kunci baris; **Qty Sold** final diambil dari HPP query (outbound)
+- Gross **lama (sebelum G-13):** price × discount × VAT rule × qty × exchange_rate
+- Gross **AS-IS (G-13 + G-14):** Price Before VAT after line discount × qty × exchange_rate — **tanpa** VAT CASE; mirror `SalesOrderDetail` Price Before VAT / `eachPriceBeforeVat` (jangan double-apply disc). Hint SQL:
 
 ```sql
 SUM(
@@ -238,12 +239,12 @@ SUM(
     COALESCE(sod.each_price_before_discount_before_vat, 0)
     * (1 - COALESCE(sod.sales_discount, 0) / 100)
   )
-  * COALESCE(sod.sales_order_quantity, 0)
+  * (somd.outbound_quantity_in_base_unit / COALESCE(NULLIF(p.conversion_rate, 0), 1))
   * COALESCE(so.exchange_rate, 1)
-) as total_gross_sales
+) as total_gross_sales_from_outbound   -- di HPP query (ProductProfitLossService)
 ```
 
-**FE tooltip** (`DataList.vue` `tooltip-custom-gross_sales`): ganti dari *including VAT* → *Price Before VAT… excluding VAT…* (teks di requirement §5.1.2).
+**FE tooltip** (`DataList.vue` `tooltip-custom-gross_sales`): sudah *Price Before VAT… excluding VAT…*. `tooltip-custom-qty_sold` masih "accumulated from all Sales Orders" (GAP-PPL-15).
 
 Net / margin / avg selling = turunan Gross — ikut berubah; **tidak** ubah rumus HPP query.
 
@@ -347,9 +348,9 @@ Detail peran bisnis: [requirement.md §6](./requirement.md).
 
 | Menu terkait | Sidebar | Route | Data ke PPL |
 |--------------|---------|-------|-------------|
-| Sales Order General | Dev - Sales Order | `businessdevelopment/sales-order-general` | Harga line SOD; **AS-IS** juga Qty/Gross dari SO |
+| Sales Order General | Dev - Sales Order | `businessdevelopment/sales-order-general` | Harga line SOD (Before VAT) |
 | Sales Platform | Dev - Sales Platform | `omni/sales-order` | Harga line SOD platform |
-| Outbound External | Outbound External | `supplychain/mutation-outbound` | **TO-BE:** Qty Sold + Gross + Total COGS (approved, ref SOD) |
+| Outbound External | Outbound External | `supplychain/mutation-outbound` | Qty Sold + Gross + Total COGS (approved, ref SOD) |
 
 ### 12.1 Tabel & join (AS-IS)
 

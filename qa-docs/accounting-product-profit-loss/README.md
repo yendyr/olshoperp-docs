@@ -15,6 +15,7 @@ Menu **Product Profit Loss** (Accounting) — laporan profit & loss per SKU.
 
 | Date | Version | Changes |
 |------|---------|---------|
+| 2026-12-23 17:09 | 1.7 · UG 1.1 | Gross tanpa PPN (ETM-15485) dan Qty/Gross setelah outbound (ETM-15857) sudah Done → ditulis sebagai AS-IS di 3 layer; banner DRAFT dicabut; GAP-PPL-15 tooltip Qty Sold |
 | 2026-12-23 17:01 | UG 1.0 | User Guide v1.0 dibuat (8 bagian, diagram + versi teks) |
 | 2026-10-11 | 1.6 | AS-IS cleanup schedule: `clean-product-profit-loss` daily **03:40 WIB** (koreksi dari klaim hourly) |
 | 2026-09-09 | 1.5 | TO-BE Gross/Qty Sold **inline outbound** (selaras Total COGS) — ETM-15857 / G-14 |
