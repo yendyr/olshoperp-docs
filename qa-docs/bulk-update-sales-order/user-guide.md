@@ -2,12 +2,12 @@
 doc_type: user-guide
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.0
-last_updated: 2026-11-27
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: pending
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "1.0"
+source_version: "1.1"
 ---
 
 # Bulk Update Sales Order — User Guide
@@ -42,7 +42,7 @@ Fallback: buat dokumen → isi daftar order (filter atau Excel) → hentikan app
 ## 4. Setelah Selesai (Flow Sesudah)
 
 - Order yang sukses sudah berubah isinya.
-- Approve order (tombol di Process Log atau dari All Sales Order).
+- Setujui order lewat **Approve All Orders** di halaman dokumen, atau dari All Sales Order. Kalau tombol itu belum muncul, buka **View Process Log** lalu klik **Approve Updated Orders**.
 - Cek daftar di **All Sales Order** apakah SKU/qty/harga sudah benar.
 - Simpan nomor dokumen BS- jika perlu dilacak di Audit Log.
 
@@ -52,7 +52,8 @@ Fallback: buat dokumen → isi daftar order (filter atau Excel) → hentikan app
 - Unapprove langsung mengubah status order — tidak bisa undo.
 - Tidak bisa menghapus baris order lewat menu ini.
 - Process Bulk yang sukses tidak otomatis “kembalikan” perubahan.
-- Maksimal sekitar 500 baris per dokumen; approve massal maksimal 100 order per klik.
+- **Process Bulk** dan **Approve All Orders** adalah dua langkah berbeda: yang pertama mengubah isi order, yang kedua menyetujui order.
+- Maksimal sekitar 500 baris per dokumen.
 
 ## 6. Langkah-Langkah (Step by Step)
 
@@ -63,7 +64,7 @@ Fallback: buat dokumen → isi daftar order (filter atau Excel) → hentikan app
 5. Unapprove order Approved yang masih boleh diubah.
 6. Ganti SKU / qty / harga (Apply) atau **Add SKU**; Save All.
 7. **Process Bulk** → baca Process Log.
-8. **Approve Updated Orders** untuk yang sukses.
+8. **Approve All Orders** untuk menyetujui semua order yang sukses.
 9. Verifikasi di All Sales Order.
 
 ## 7. Tips & Hal yang Sering Bikin Bingung
@@ -76,5 +77,5 @@ Fallback: buat dokumen → isi daftar order (filter atau Excel) → hentikan app
 ## 8. Referensi
 
 - [requirement.md](./requirement.md) · [knowledge-base.md](./knowledge-base.md)
-- Jira: ETM-17847 · ETM-17854 · ETM-17855
+- Jira: ETM-17847 · ETM-17854 · ETM-17855 · ETM-18840
 - All Sales Order — tempat cek hasil akhir

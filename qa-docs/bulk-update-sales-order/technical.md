@@ -2,8 +2,8 @@
 doc_type: technical
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.0
-last_updated: 2026-11-27
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: draft
 ---
@@ -18,6 +18,7 @@ status: draft
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-23 | QA - Yemima | Trigger approve-orders pindah ke halaman utama (Approve All Orders), berjalan bertahap per 100 (TO-BE, ETM-18840) |
 | 1.0 | 2026-11-27 | QA - Yemima | Skeleton teknis TO-BE; globs usulan; invariants & failure modes dari card |
 
 ---
@@ -46,7 +47,7 @@ Route FE (TO-BE): `/businessdevelopment/bulk-update-sales-order` (+ `/create`, `
 | POST | `…/bulk-update-sales-order/{id}/stop-auto-approve` | Stop AA daftar order |
 | POST | `…/bulk-update-sales-order/{id}/unapprove-orders` | Unapprove langsung |
 | POST | `…/bulk-update-sales-order/{id}/process-bulk` | Approve dokumen + apply per order |
-| POST | `…/bulk-update-sales-order/{id}/approve-orders` | Approve Updated Orders (≤100) |
+| POST | `…/bulk-update-sales-order/{id}/approve-orders` | Approve order sukses, ≤100 per request; Approve All Orders memanggil bertahap |
 | POST | `…/import` (SKU modal / Detail Lines) | Import + history/log standar |
 
 Semua `[VERIFY: CODEBASE]` saat wiring.
@@ -83,9 +84,12 @@ sequenceDiagram
     API-->>FE: Process Log row
   end
   API->>ATS: recalc SKU old/new once each
-  U->>FE: Approve Updated Orders
-  FE->>API: approve-orders ≤100
-  API->>SO: same approve path as SO menus
+  U->>FE: Approve All Orders (dokumen Approved)
+  loop per batch ≤100
+    FE->>API: approve-orders
+    API->>SO: same approve path as SO menus
+  end
+  FE->>API: reload dokumen + Detail Lines
 ```
 
 ---
@@ -100,7 +104,7 @@ sequenceDiagram
 6. Stop AA yang sudah Stopped **tidak** di-reset oleh import/filter replace.
 7. Audit SO untuk replace dari BS = **satu** event `updated` (bukan deleted+created), berisi `Reference: BS-…`.
 8. ATS recalc: **sekali per SKU** (old & new), bukan per line.
-9. Max 500 lines / dokumen; max 100 details / SO pada Add; max 100 SO per Approve Updated Orders batch.
+9. Max 500 lines / dokumen; max 100 details / SO pada Add; max 100 SO per batch approve-orders (satu klik Approve All Orders boleh beberapa batch).
 10. Tidak ada hard-delete detail SO lewat BUSO API.
 
 ---
@@ -122,6 +126,7 @@ sequenceDiagram
 - Detail Lines: strikethrough old DPP/VAT/Total when changed; Added rows recognizable without relying on hidden Line column.
 - Import toolbar pola standar (Upload / Template / History) di modal SKU dan di Detail Lines (ETM-17855).
 - Konfirmasi modal saat replace seluruh Detail Lines.
+- Approve All Orders (TO-BE, ETM-18840 / GAP-BUSO-05): di halaman utama saat dokumen Approved, menggantikan Process Bulk; Detail Lines di-reload setelah approve. Aturan: [requirement §6.9](./requirement.md).
 - Prototype visual **bukan** acuan styling.
 
 ---
@@ -148,7 +153,7 @@ Idempotency: Process Bulk ulang untuk order yang sudah sukses di dokumen Approve
 | Unapprove | Status Open/Draft | Approval log + BS ref |
 | Process Bulk success | Detail sku/qty/price/VAT updated | SO updated/created + BS approved |
 | Process Bulk fail | No SO change | Process Log only |
-| Approve Updated Orders | SO Approved | Approval log + BS |
+| Approve All Orders | SO Approved | Approval log + BS |
 
 Testing lintas menu: setelah Process Bulk, assert di **All Sales Order** (dan form SO) — lihat [all-sales-order](../all-sales-order/technical.md).
 

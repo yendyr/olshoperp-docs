@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.0
-last_updated: 2026-11-27
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: draft
 aliases: [BUSO, bulk update, ganti SKU massal, stop auto approve, process bulk]
@@ -39,7 +39,7 @@ flowchart TD
   G --> H[Ganti SKU / qty / harga atau Add SKU]
   H --> I[Save All lalu Process Bulk]
   I --> J[Lihat Process Log]
-  J --> K[Approve Updated Orders]
+  J --> K[Approve All Orders]
   K --> L[Cek hasil di All Sales Order]
 ```
 
@@ -48,7 +48,11 @@ flowchart TD
 - **Stop Auto Approve** wajib sebelum edit. Sekali di-stop, sistem tidak approve otomatis lagi — kamu yang approve manual.
 - Order **Approved** yang belum ke wave & belum invoice: Unapprove dulu (langsung jalan, tidak bisa dibatalkan).
 - **Process Bulk** baru benar-benar menulis perubahan ke order. Yang gagal ada alasannya di Process Log; yang sukses tidak otomatis “undo”.
-- Maksimal sekitar **500 baris** per dokumen; approve massal maksimal **100 order** per klik.
+- **Approve All Orders** (setujui semua order di dokumen ini) muncul di halaman utama setelah Process Bulk selesai, menggantikan tombol Process Bulk. Ini langkah terpisah: Process Bulk mengubah isi order, Approve All Orders menyetujui order-nya.
+- Setelah di-approve, status order di daftar langsung berubah. Approve dari All Sales Order juga ikut terlihat di sini.
+- Maksimal sekitar **500 baris** per dokumen.
+
+> **Saat ini** tombol di halaman utama belum tersedia. Buka **View Process Log**, lalu klik **Approve Updated Orders** (maksimal 100 order per klik), atau approve dari All Sales Order.
 
 ---
 
@@ -88,7 +92,7 @@ Order yang auto-approve-nya sudah di-stop tetap berhenti. Order baru yang masuk 
 | Process Log Failed | Order sudah diubah orang lain / sudah approve / stok aturan / produk nonaktif | Baca pesan di log; perbaiki order atau proses ulang setelah kondisi aman |
 | SKU tidak muncul di Select SKU | SKU tidak ada di order hasil filter | Perlonggar filter atau pastikan SKU memang ada di order itu |
 | Import banyak baris gagal | Detail ID kosong padahal SKU sama di 2 baris; tanggal order setelah dokumen; qty 0 | Export Detail Lines dulu (Detail ID terisi), atau perbaiki Excel sesuai pesan Import Log |
-| Setelah sukses, order belum Approved | Process Bulk hanya mengubah isi; approve order terpisah | Pakai **Approve Updated Orders** atau approve dari All Sales Order |
+| Setelah sukses, order belum Approved | Process Bulk hanya mengubah isi; approve order terpisah | Klik **Approve All Orders**, atau approve dari All Sales Order. Kalau tombolnya belum ada, pakai **Approve Updated Orders** di View Process Log |
 
 ---
 

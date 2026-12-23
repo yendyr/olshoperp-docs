@@ -11,8 +11,8 @@ Sidebar: **Business Development** → di bawah **All Sales Order**
 | Technical | [technical.md](./technical.md) | Developer | draft |
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal | pending |
 
-**Version (3 layer):** 1.0 · **Last updated:** 2026-11-27 16:28  
-**Jira:** [ETM-17847](https://erpintegration.atlassian.net/browse/ETM-17847) (menu) · [ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854) (audit log) · [ETM-17855](https://erpintegration.atlassian.net/browse/ETM-17855) (Import Detail Lines)  
+**Version (3 layer):** 1.1 · **Last updated:** 2026-12-23 18:06  
+**Jira:** [ETM-17847](https://erpintegration.atlassian.net/browse/ETM-17847) (menu) · [ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854) (audit log) · [ETM-17855](https://erpintegration.atlassian.net/browse/ETM-17855) (Import Detail Lines) · [ETM-18840](https://erpintegration.atlassian.net/browse/ETM-18840) (Approve All Orders)  
 **Prototype (info only):** [Claude artifact](https://claude.ai/artifact/KeyhPfGdij3vRYa7Xzxcxx) — visual UI bukan acuan; ikut standar komponen OlshopERP.
 
 ## Related menus
@@ -29,6 +29,7 @@ Sidebar: **Business Development** → di bawah **All Sales Order**
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1 | 2026-12-23 18:06 | Approve order pindah dari Process Log ke tombol **Approve All Orders** di halaman utama setelah BUSO Approved; status Detail Lines langsung ter-update. Ketentuan lama (Approve Updated Orders dari Process Log) jadi AS-IS sampai card selesai (TO-BE, ETM-18840) |
 | 1.0 | 2026-11-27 16:28 | Initial TO-BE: menu BUSO (Opsi 1), Stop Auto Approve satu arah, Process Bulk, Audit Log BS+SO, Import Detail Lines lengkap (ETM-17847 / 17854 / 17855). Tanpa Warehouse Process di Import SO General |
 
 **Maintenance owner:** QA — Yemima

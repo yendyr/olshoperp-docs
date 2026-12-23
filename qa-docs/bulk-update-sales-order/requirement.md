@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.0
-last_updated: 2026-11-27
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [BUSO, Bulk Update Sales Order, BS-, Process Bulk, Stop Auto Approve, Detail Lines, Add SKU, Replace SKU, Import Detail Lines]
@@ -25,6 +25,7 @@ aliases: [BUSO, Bulk Update Sales Order, BS-, Process Bulk, Stop Auto Approve, D
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-23 | QA - Yemima | Approve order pindah dari Process Log ke tombol **Approve All Orders** di halaman utama setelah BUSO Approved; status Detail Lines langsung ter-update (TO-BE, ETM-18840) |
 | 1.0 | 2026-11-27 | QA - Yemima | Initial TO-BE dari ETM-17847/17854/17855 + keputusan Opsi 1; Import Detail Lines ditulis lengkap di menu yang sama; Warehouse Process Import SO General **tidak** masuk scope |
 
 ---
@@ -41,7 +42,7 @@ flowchart LR
   D --> E[Edit / Add SKU]
   E --> F[Process Bulk]
   F --> G[Process Log]
-  G --> H[Approve Updated Orders]
+  G --> H[Approve All Orders]
   H --> I[All Sales Order]
 ```
 
@@ -154,7 +155,7 @@ Kolom: Trx. Code / Trx. Date, Description, Order Type (General / Platform / All 
 5. Ubah: centang baris → Change Selected SKU to / Qty (`Input new qty`) / Unit Price (`Input new price`) → **Apply**; atau edit per baris. **Add SKU to Selected Orders** untuk baris baru. Batal Added SKU lewat ikon Action (bukan hapus baris order).
 6. Cek **Summary** → **Save All**.
 7. **Process Bulk** (= approve dokumen). Terkunci jika masih ada order yang diubah tapi belum Stop Auto Approve. Per order: semua baris sukses **atau** order itu tidak berubah sama sekali. Lihat Process Log (Success / Failed + alasan). Proses ulang yang gagal bila perlu.
-8. **Approve Updated Orders** dari Process Log: hanya order sukses update, maks. **100** per klik, fungsi approval sama Sales Order.
+8. **Approve All Orders** di halaman utama BUSO (§6.9): approve semua order yang sukses di-update. Aksi ini terpisah dari Process Bulk.
 
 ### 6.2 Replace System SKU
 
@@ -184,7 +185,7 @@ Process Bulk terkunci selama ada perubahan pada order yang belum di-stop.
 |-------|-------|
 | Baris per dokumen | Maks. 500 |
 | Detail per order (Add SKU) | Maks. 100 |
-| Approve Updated Orders | Maks. 100 order / klik |
+| Approve All Orders | Semua order eligible dalam satu klik; sistem boleh menjalankannya bertahap per 100 order |
 
 ATS: setelah Process Bulk, hitung ulang ATS SKU lama & baru di belakang (terkait ETM-17692). **Tidak** ada section ATS impact di layar.
 
@@ -218,7 +219,7 @@ Kolom sama Audit Log Sales Order: Date, Source, Old Value, New Value, Action, Us
 | Ganti isi Detail Lines (filter ↔ import) | replaced (sumber + jumlah baris) | — |
 | Process Bulk sukses | approved + Process Result | Replace/edit: **satu** baris `updated` (bukan deleted+created); Add SKU: `created`; + Reference BS-… |
 | Process Bulk gagal (order) | Process Log dokumen | Tidak ada perubahan di SO |
-| Approve Updated Orders | approve orders (daftar + hasil) | Approval log + Reference BS-… |
+| Approve All Orders | approve orders (daftar + hasil) | Approval log + Reference BS-… |
 
 **AC audit:** pemetaan 1-1; Reference BS-… di SO; ganti SKU dari BS = satu `updated`; order gagal Process Bulk tanpa jejak perubahan di SO.
 
@@ -244,6 +245,27 @@ Template: [Template Bulk Update Sales Order.xlsx](https://drive.google.com/file/
 Contoh reject Import Log: SKU duplikat tanpa Detail ID; Trx. Date order setelah dokumen; sudah Waves / invoice; SKU not found / inactive; qty 0; harga negatif / >4 desimal; >100 detail.
 
 **Import SKU di modal Select SKU** (tahap 1 / ETM-17847): template [System Product SKU](https://drive.google.com/file/d/1WdBnTM5xBfVjG4QwB_ERfTR3Kmi3Ai0B/view?usp=drivesdk); SKU di luar filter ditolak.
+
+### 6.9 Approve All Orders (TO-BE · [ETM-18840](https://erpintegration.atlassian.net/browse/ETM-18840))
+
+**Process Bulk** meng-approve dokumen BUSO dan menjalankan perubahan ke order. **Approve All Orders** meng-approve Sales Order di dalamnya. Keduanya aksi berbeda.
+
+| Aturan | Detail |
+|--------|--------|
+| Kapan tampil | Dokumen BUSO sudah Approved **dan** masih ada order eligible |
+| Posisi | Halaman utama BUSO, menggantikan tombol Process Bulk; label memuat jumlah order |
+| Order eligible | Sukses di Process Bulk dokumen ini dan belum Approved; Void dan Closed tidak ikut |
+| Lebih dari 100 order | Satu klik tetap mencakup semuanya; sistem menjalankannya bertahap |
+| Konfirmasi & hak akses | Ada konfirmasi; aturan, hak akses approve, dan pesan gagal sama dengan approve di Sales Order |
+| Order gagal approve | Tampil dengan alasan, bisa dicoba lagi; order lain tetap ter-approve |
+| Semua sudah Approved | Tombol hilang |
+| Status di Detail Lines | Ter-update tanpa refresh setelah approve dari BUSO; approve dari All Sales Order juga terlihat di BUSO |
+| Note | `"Approved, not yet sent to Default Waves. Unapprove first."` tidak tampil bila dokumen BUSO sudah Approved |
+| Process Log | Hanya untuk melihat hasil; tombol Approve Updated Orders dihapus |
+
+**AS-IS (sebelum ETM-18840):** tombol **Approve Updated Orders** ada di panel **View Process Log**, maks. 100 order per klik.
+
+**Contoh:** BS-6B2B9A02 berisi 85 order yang sukses diproses dan masih Open. Setelah dokumen Approved, halaman utama menampilkan **Approve All Orders (85)**.
 
 ---
 
@@ -291,6 +313,7 @@ flowchart TD
 | GAP-BUSO-02 | Audit log dual BS + SO ETM-17854 | Jejak lintas menu | Open (TO-BE) |
 | GAP-BUSO-03 | Import Detail Lines ETM-17855 | Jalur Excel massal | Open (TO-BE) |
 | GAP-BUSO-04 | Draft → Process Bulk langsung tanpa Open? | Edge status | Open — ikuti perilaku approval dokumen sejenis saat implementasi |
+| GAP-BUSO-05 | Approve order masih di panel Process Log, belum di halaman utama (§6.9) | User sulit menemukan tombol; order tetap Open | Open (TO-BE, [ETM-18840](https://erpintegration.atlassian.net/browse/ETM-18840)) |
 
 ---
 
@@ -303,7 +326,10 @@ A: Import Processed/Non-Processed **membuat** SO baru. BUSO **mengubah** SO yang
 A: Tidak. Hapus tetap di form edit order satu per satu.
 
 **Q: Setelah Stop Auto Approve, bisa dinyalakan lagi dari BUSO?**  
-A: Tidak. Approve manual (Approve Updated Orders atau menu Sales Order / ASO).
+A: Tidak. Approve manual (Approve All Orders di BUSO atau menu Sales Order / ASO).
+
+**Q: Setelah Process Bulk sukses, apakah order langsung Approved?**  
+A: Tidak. Process Bulk hanya meng-approve dokumen BUSO. Order di-approve lewat Approve All Orders (§6.9) atau All Sales Order.
 
 **Q: Di mana cek hasil akhir untuk testing?**  
 A: [All Sales Order](../all-sales-order/requirement.md) (dan form order terkait) setelah Process Bulk sukses.
