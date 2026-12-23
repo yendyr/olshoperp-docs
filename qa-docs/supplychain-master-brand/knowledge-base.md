@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-master-brand
 menu_name: "Master Brand"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -14,7 +14,11 @@ sections:
 
 # Master Brand — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Name wajib tanpa cek unik (nama brand boleh dobel); Description maks 150; status Active; hapus = soft delete + catat penghapus; bulk delete ada. Menu SCM → Master → Brand.
+>
+> Card acuan: [ETM-4041](https://erpintegration.atlassian.net/browse/ETM-4041)/[ETM-4042](https://erpintegration.atlassian.net/browse/ETM-4042) (CRUD), [ETM-4711](https://erpintegration.atlassian.net/browse/ETM-4711) (bulk delete), [ETM-9309](https://erpintegration.atlassian.net/browse/ETM-9309) (pindah ke SCM), [ETM-10658](https://erpintegration.atlassian.net/browse/ETM-10658) (toggle Active tercatat di audit), [ETM-13838](https://erpintegration.atlassian.net/browse/ETM-13838) (standar UX master).
+>
+> GAP-BRAND-01: placeholder field Name di form masih "e.g: Shipping Cost" (salin dari menu lain).
 
 ## 1. Apa itu Master Brand?
 

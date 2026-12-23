@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-warranty
 menu_name: "Master Warranty"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,7 +11,9 @@ audience: operator
 
 # Master Warranty — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Code dan Name wajib, maks 50, keduanya unik per company; Description maks 150; hapus = soft delete tanpa cek pemakaian produk. Label menu di UI: SCM → Master → Warranty.
+>
+> Card acuan: [ETM-4044](https://erpintegration.atlassian.net/browse/ETM-4044)/[ETM-4045](https://erpintegration.atlassian.net/browse/ETM-4045) (CRUD), [ETM-4712](https://erpintegration.atlassian.net/browse/ETM-4712) (bulk delete), [ETM-9270](https://erpintegration.atlassian.net/browse/ETM-9270) (initial data tinggal 1), [ETM-9309](https://erpintegration.atlassian.net/browse/ETM-9309) (pindah ke SCM), [ETM-14857](https://erpintegration.atlassian.net/browse/ETM-14857) (gagal simpan karena kolom description — Done). ETM-4727 (brand/warranty opsional di spesifikasi produk) masih RE-OPEN.
 
 ## 1. Apa itu Master Warranty?
 

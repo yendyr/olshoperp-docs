@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-qc-procedure
 menu_name: "QC Procedure"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,7 +11,11 @@ audience: operator
 
 # QC Procedure — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Label UI datalist: CODE, Instruction Name, Total Activity, Applied Product (selalu 0). Detail di menu SCM hanya Activity Name + Sequence (label jawaban Yes/No/- tersimpan otomatis, tidak tampil di form). Code maks 15 saat create / 50 saat edit; Activity maks 30 saat create / 125 saat edit; Sequence angka 1–30 unik per template.
+>
+> Card acuan: [ETM-6091](https://erpintegration.atlassian.net/browse/ETM-6091) (revamp UIX), [ETM-6321](https://erpintegration.atlassian.net/browse/ETM-6321) (hapus detail tanpa modal konfirmasi), [ETM-6327](https://erpintegration.atlassian.net/browse/ETM-6327) (QC inactive tidak bisa dipakai di produk), [ETM-7284](https://erpintegration.atlassian.net/browse/ETM-7284) (Sequence wajib angka), [ETM-11906](https://erpintegration.atlassian.net/browse/ETM-11906) (cegah simpan ganda saat klik berulang).
+>
+> GAP-QC-01: kolom Applied Product selalu 0. GAP-QC-02: batas Code 15 vs 50 dan Activity 30 vs 125 beda antara create dan edit.
 
 ## 1. Apa itu QC Procedure?
 

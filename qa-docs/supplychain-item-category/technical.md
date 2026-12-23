@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-item-category
 menu_name: "Item Category"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Item Category — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.1.
 
 **Stack:** Laravel 13 API · Vue 3 SPA  
 **Menu slug:** `supplychain-item-category`  
@@ -123,3 +123,10 @@ Tidak ada job khusus menu ini. Tree logic di `App\Traits\TreeHandlerTrait`.
 ## 7. Permissions
 
 Policy `ItemCategoryPolicy` — actions standar `viewAny`, `view`, `create`, `update`, `delete` via `MainPolicy` + menu permission.
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 | Lockstep requirement v1.1 (verifikasi kode, tanpa perubahan teknis) |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |

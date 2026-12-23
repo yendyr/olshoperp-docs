@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-warehouse-type
 menu_name: "Warehouse Level"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -14,7 +14,9 @@ sections:
 
 # Warehouse Level — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Name wajib maks 50; Level angka unik saat create (saat edit hanya dicek untuk data milik company, bukan data sistem); Description maks 150; toggle Active, All Company, Show in Report. Tombol hapus disembunyikan bila level sudah dipakai Warehouse Structure. Kolom datalist: CODE, WAREHOUSE LEVEL NAME, LEVEL, DESCRIPTION.
+>
+> Card acuan: [ETM-5890](https://erpintegration.atlassian.net/browse/ETM-5890) (rename jadi Warehouse Level), [ETM-7581](https://erpintegration.atlassian.net/browse/ETM-7581) (pesan Level huruf), [ETM-8622](https://erpintegration.atlassian.net/browse/ETM-8622) (update Show in Report), [ETM-12694](https://erpintegration.atlassian.net/browse/ETM-12694)/[ETM-13830](https://erpintegration.atlassian.net/browse/ETM-13830) (standar UX). Pemakaian level 19/20 di Store/Omni Setting: ETM-8964/8965 masih RE-OPEN (di luar menu ini).
 
 ## 1. Apa itu Warehouse Level?
 

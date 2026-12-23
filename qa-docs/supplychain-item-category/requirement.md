@@ -2,20 +2,23 @@
 doc_type: requirement
 menu: supplychain-item-category
 menu_name: "Item Category"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # Item Category — Requirement Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Code wajib maks 50 unik; Name wajib maks 50 (tetap bisa diubah meski sudah dipakai, ETM-6822); kategori default tidak bisa dihapus; minimal satu default harus tetap aktif; kategori yang masih punya anak tidak bisa dihapus; data sistem global tidak bisa diubah/dihapus. Kolom datalist: CODE, NAME, PARENT NAME, Default.
+>
+> Card acuan: [ETM-4664](https://erpintegration.atlassian.net/browse/ETM-4664) (bulk delete), [ETM-6822](https://erpintegration.atlassian.net/browse/ETM-6822) (Name editable), [ETM-8659](https://erpintegration.atlassian.net/browse/ETM-8659) (toggle Active), [ETM-12693](https://erpintegration.atlassian.net/browse/ETM-12693)/[ETM-13829](https://erpintegration.atlassian.net/browse/ETM-13829) (standar UX), [ETM-16641](https://erpintegration.atlassian.net/browse/ETM-16641) (error 500 edit kategori hasil copy company — Done; ETM-16606 RE-OPEN asal).
 
 ## 0. Metadata & Changelog
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card; banner DRAFT dicabut; user guide v1.0 |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS dari kode) |
 
 ## 1. Ringkasan Eksekutif
