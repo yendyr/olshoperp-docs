@@ -2,25 +2,28 @@
 doc_type: requirement
 menu: supplychain-product-mutation
 menu_name: "Product Mutation History"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # Product Mutation History — Requirement Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Laporan read-only (SCM → Report → Product Mutation History) per produk, semua gudang. Wajib Choose Product. Baris yang tampil: dokumen berawalan IN, OT, AI, TF, PT, AO, **SR** (Sales Return; v1.0 belum menyebut SR). Kolom: Date, stock mutation, Description (tersembunyi default), Product, Product In, Product Out, Ending Balance, Unit. Tombol hitung ulang ending balance memberi pesan: sedang berjalan / sudah up to date / sedang dihitung.
+>
+> Card acuan: [ETM-3242](https://erpintegration.atlassian.net/browse/ETM-3242), [ETM-3482](https://erpintegration.atlassian.net/browse/ETM-3482), [ETM-4478](https://erpintegration.atlassian.net/browse/ETM-4478), [ETM-5547](https://erpintegration.atlassian.net/browse/ETM-5547), [ETM-8408](https://erpintegration.atlassian.net/browse/ETM-8408), [ETM-9042](https://erpintegration.atlassian.net/browse/ETM-9042), [ETM-10261](https://erpintegration.atlassian.net/browse/ETM-10261), [ETM-10274](https://erpintegration.atlassian.net/browse/ETM-10274), [ETM-10630](https://erpintegration.atlassian.net/browse/ETM-10630), [ETM-13179](https://erpintegration.atlassian.net/browse/ETM-13179). Masih terbuka: ETM-8081 dan ETM-3976 (angka ending balance belum selaras dengan menu stok lain, RE-OPEN).
 
 ## 0. Metadata & Changelog
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card; banner DRAFT dicabut; user guide v1.0 |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
 
 ## 1. Ringkasan Eksekutif
 
-`ProductMutationController@index` membaca `ItemStockProductMutationHistory` (alias `MutationSummary`) dengan join `scmag_ending_balances`. Filter mutasi: kode stock mutation mengandung `IN`, `OT`, `AI`, `TF`, `PT`, atau `AO`.
+`ProductMutationController@index` membaca `ItemStockProductMutationHistory` (alias `MutationSummary`) dengan join `scmag_ending_balances`. Filter mutasi: kode stock mutation berawalan `IN`, `OT`, `AI`, `TF`, `PT`, `AO`, atau `SR`.
 
 ## 2. Acceptance Criteria (AS-IS)
 

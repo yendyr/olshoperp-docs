@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-inventory-detail
 menu_name: "Inventory Detail"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,7 +11,9 @@ audience: operator
 
 # Inventory Detail — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Laporan read-only (SCM → Report → Inventory Detail) per Warehouse Level yang dipilih. Kolom: Warehouse, Reserved TF, Reserved Out, Transit, In Rack (= On hand − Out Rack), Out Rack, Availability (= On hand − Reserved Out − Reserved TF), Primary Unit, Min Stock, latest calculation. Kolom Reserved lama dinonaktifkan di tampilan. Kartu ringkas: All Stock, Out of Stock, Number of Warning SKUs, Transit. Klik angka membuka rincian item stock / reserved. Export All async.
+>
+> Card acuan: [ETM-8880](https://erpintegration.atlassian.net/browse/ETM-8880), [ETM-8596](https://erpintegration.atlassian.net/browse/ETM-8596), [ETM-9012](https://erpintegration.atlassian.net/browse/ETM-9012), [ETM-10329](https://erpintegration.atlassian.net/browse/ETM-10329), [ETM-10449](https://erpintegration.atlassian.net/browse/ETM-10449), [ETM-11408](https://erpintegration.atlassian.net/browse/ETM-11408), [ETM-12689](https://erpintegration.atlassian.net/browse/ETM-12689). Masih terbuka: ETM-8651 / ETM-8972 / ETM-11217 (advance filter dan search kolom Qty/Reserved, RE-OPEN), ETM-10794 (export lama, RE-OPEN).
 
 ## 1. Apa itu Inventory Detail?
 

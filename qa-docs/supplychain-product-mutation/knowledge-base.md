@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-product-mutation
 menu_name: "Product Mutation History"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,7 +11,9 @@ audience: operator
 
 # Product Mutation History — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Laporan read-only (SCM → Report → Product Mutation History) per produk, semua gudang. Wajib Choose Product. Baris yang tampil: dokumen berawalan IN, OT, AI, TF, PT, AO, **SR** (Sales Return; v1.0 belum menyebut SR). Kolom: Date, stock mutation, Description (tersembunyi default), Product, Product In, Product Out, Ending Balance, Unit. Tombol hitung ulang ending balance memberi pesan: sedang berjalan / sudah up to date / sedang dihitung.
+>
+> Card acuan: [ETM-3242](https://erpintegration.atlassian.net/browse/ETM-3242), [ETM-3482](https://erpintegration.atlassian.net/browse/ETM-3482), [ETM-4478](https://erpintegration.atlassian.net/browse/ETM-4478), [ETM-5547](https://erpintegration.atlassian.net/browse/ETM-5547), [ETM-8408](https://erpintegration.atlassian.net/browse/ETM-8408), [ETM-9042](https://erpintegration.atlassian.net/browse/ETM-9042), [ETM-10261](https://erpintegration.atlassian.net/browse/ETM-10261), [ETM-10274](https://erpintegration.atlassian.net/browse/ETM-10274), [ETM-10630](https://erpintegration.atlassian.net/browse/ETM-10630), [ETM-13179](https://erpintegration.atlassian.net/browse/ETM-13179). Masih terbuka: ETM-8081 dan ETM-3976 (angka ending balance belum selaras dengan menu stok lain, RE-OPEN).
 
 ## 1. Apa itu Product Mutation History?
 
@@ -29,7 +31,7 @@ Laporan **riwayat mutasi stok global** per produk (tanpa filter gudang). Menampi
 |---------|------|
 | Mutation Summary | Ringkasan per baris mutasi stok (`scmag_mutation_summaries`) |
 | Ending Balance | Saldo setelah mutasi (`scmag_ending_balances`) |
-| Stock Mutation Code | Kode dokumen (IN, OT, TF, AI, PT, AO, dll.) |
+| Stock Mutation Code | Kode dokumen (IN, OT, TF, AI, PT, AO, SR) |
 
 ## 3. Yang Bisa / Tidak Bisa
 
@@ -48,7 +50,7 @@ Laporan **riwayat mutasi stok global** per produk (tanpa filter gudang). Menampi
 ## 4. Cara Pakai
 
 1. Pilih **Product** dari select2.
-2. Datalist memuat mutasi dengan kode IN/OT/AI/TF/PT/AO.
+2. Datalist memuat mutasi dengan kode IN/OT/AI/TF/PT/AO/SR.
 3. Kolom ending balance menunjukkan saldo setelah transaksi.
 4. Jika diminta recalculate, klik calculate → pantau `calculation-progress`.
 

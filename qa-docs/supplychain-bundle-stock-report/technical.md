@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-bundle-stock-report
 menu_name: "Bundle Stock Report"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Bundle Stock Report — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.1.
 
 **UI route:** `/supplychain/bundle-stock-report`  
 **API prefix:** `supplychain/bundle-stock-report`
@@ -159,3 +159,10 @@ Tidak ada job khusus menu ini. Perhitungan **realtime** per request datalist.
 - [manage-platform-product/technical.md](../manage-platform-product/technical.md) — ATS / BOM di Omni
 - [supplychain-stock-monitoring/technical.md](../supplychain-stock-monitoring/technical.md) — item stock granular
 - `docs/api/supply_chain/routes.md` — route listing (partial stale for bundle)
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 | Lockstep requirement v1.1 (verifikasi kode, tanpa perubahan teknis) |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |

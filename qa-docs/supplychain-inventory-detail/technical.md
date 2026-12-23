@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-inventory-detail
 menu_name: "Inventory Detail"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Inventory Detail — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.1.
 
 **UI route:** `/supplychain/inventory-detail`
 
@@ -103,3 +103,10 @@ flowchart TB
 
 - [supplychain-real-stock/technical.md](../supplychain-real-stock/technical.md)
 - [supplychain-warehouse-structure](../supplychain-warehouse-structure/) (pending)
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 | Lockstep requirement v1.1 (verifikasi kode, tanpa perubahan teknis) |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |

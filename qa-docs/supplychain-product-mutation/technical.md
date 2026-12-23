@@ -3,7 +3,7 @@ doc_type: technical
 menu: supplychain-product-mutation
 menu_name: "Product Mutation History"
 version: 1.1
-last_updated: 2026-09-25
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Product Mutation History — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.1.
 
 **UI route:** `/supplychain/product-mutation`
 

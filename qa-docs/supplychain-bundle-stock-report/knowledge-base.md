@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-bundle-stock-report
 menu_name: "Bundle Stock Report"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -14,7 +14,9 @@ sections:
 
 # Bundle Stock Report — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Laporan read-only (SCM → Report → Bundle Stock Report): daftar produk induk bundle dengan Avl. Qty dan ATS. Qty (ATS tersembunyi default) dihitung dari komponen BOM. Filter Choose Product = tampilkan bundle yang memuat komponen itu. SKU tertaut ke halaman System Product. Tidak ada create/edit/delete.
+>
+> Card acuan: [ETM-5229](https://erpintegration.atlassian.net/browse/ETM-5229), [ETM-5230](https://erpintegration.atlassian.net/browse/ETM-5230), [ETM-5573](https://erpintegration.atlassian.net/browse/ETM-5573), [ETM-9046](https://erpintegration.atlassian.net/browse/ETM-9046), [ETM-10510](https://erpintegration.atlassian.net/browse/ETM-10510), [ETM-10644](https://erpintegration.atlassian.net/browse/ETM-10644), [ETM-11021](https://erpintegration.atlassian.net/browse/ETM-11021), [ETM-12701](https://erpintegration.atlassian.net/browse/ETM-12701). Masih terbuka: ETM-10455 (jumlah bundle tampil beda dengan System Product, RE-OPEN), ETM-9637 (tombol Check Detail Bundle, RE-OPEN).
 
 ## 1. Apa itu Bundle Stock Report?
 
