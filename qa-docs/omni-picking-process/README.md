@@ -25,3 +25,9 @@ Menu **Picking Process** (Omni Channel) — approve transfer internal ke virtual
 | [Waves Management](../omni-waves-management/README.md) | Konfigurasi wave |
 
 **Relasi Failed Ship:** tahap #1 (PL) — [requirement](./requirement.md)
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.3 | 2026-12-23 12:52 | TO-BE RQ-40 satu order satu pemegang (ETM-18777) [yemimadocs] |

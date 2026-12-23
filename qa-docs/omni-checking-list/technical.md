@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-checking-list
 menu_name: "Checking List"
-version: 1.1
-last_updated: 2026-11-05
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: developer
@@ -111,6 +111,12 @@ Wireframe: https://claude.ai/artifact/WokXLb4E1JMVEvNAKgKjKk
 - FE mock/tests if completion-summary / header flags change shape  
 
 ---
+
+## RQ-40 — satu order satu pemegang (TO-BE)
+
+- Card ETM-18775; TC ETM-18785, ETM-18786.
+- Petunjuk kode (cabang `so-processing-date`, dibaca 23 Des 2026): `TransferCheckingController::approve` (mode skip) → `SkipProcessingIndividualMenuJob`; approve detail `CheckingListController::approve` 447 tanpa kunci; FE `src/pages/Omni/Processing/CheckingList/DataList.vue`.
+- Invariant TO-BE: per SO hanya 1 jalur pemroses; tiap dokumen di-approve 1 kali; stok bergerak 1 kali per dokumen.
 
 ## 8. code_globs
 

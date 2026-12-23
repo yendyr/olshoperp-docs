@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-checking-process
 menu_name: "Checking Process"
-version: 1.1
-last_updated: 2026-10-09
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -40,3 +40,6 @@ flowchart LR
 | Scanned previously | Sudah APPROVED — jangan scan ulang |
 
 Detail: [requirement.md](./requirement.md) · [Checking List TO-BE](../omni-checking-list/requirement.md)
+
+**Q: Dua operator men-scan dokumen yang sama di Checking Process bersamaan, atau order sedang di-Skip Processing?**  
+A: Aturan baru (sedang dikerjakan tim IT): yang lebih dulu memproses order yang menang; yang lain ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

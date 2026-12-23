@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: omni-picking-process
 menu_name: "Picking Process"
-version: 1.0
-last_updated: 2026-10-09
+version: 1.1
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "1.2"
+source_version: 1.3
 owner: QA - Yemima
 status: review
 ---
@@ -33,3 +33,4 @@ Approve transfer internal ke **virtual warehouse wave** (tahap picking). Biasany
 - Skip Processing = jalur khusus unassign wave — bukan operasi harian biasa.
 
 Detail: [knowledge-base.md](./knowledge-base.md)
+- **Aturan baru (sedang dikerjakan):** kalau order sedang di-Skip Processing atau rekan men-scan dokumen yang sama bersamaan, hanya satu approve yang diterima; yang lain mendapat pesan alasannya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: generalsetting-application
 menu_name: "Application"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -16,6 +16,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-23 | QA - Yemima | TO-BE RQ-40 satu order satu pemegang (ETM-18773) |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
 
 ## 1. Ringkasan Eksekutif
@@ -80,6 +81,21 @@ Per-company application toggles via three controllers; primary entity for menu c
 
 - Process to Wave UI commented — is feature still active via API only?
 - Generate SO + Reverb sections need separate doc slice or stay in Application technical.
+
+## Satu order satu pemegang — bentrokan antar menu (TO-BE · RQ-40)
+
+Request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40) (diskusi 18 Des 2026): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**; menu/user lain yang mencoba memproses order yang sama ditolak dengan pesan jelas, dan proses yang gagal wajib memberi tahu alasannya. Status **TO-BE**, cabang `so-processing-date`. Temuan baca kode 23 Des 2026, belum diuji di Staging.
+
+| Aturan | Detail | Card |
+|--------|--------|------|
+| Instant Processing cek pemegang order | Scheduler Instant Processing (tiap menit) memakai pemeriksaan pemegang yang sama dengan menu lain (Skip Processing, Skip Wave, Generate Pick List manual, Remove from Wave); SO yang dipegang dilewati dengan alasan di Skip Processing Log | [ETM-18773](https://erpintegration.atlassian.net/browse/ETM-18773) |
+| Tanggal | Processing Date order bila terisi; kosong → jam proses, lalu disimpan ke order | [ETM-18773](https://erpintegration.atlassian.net/browse/ETM-18773) |
+| Pembatalan batch lama | Hanya untuk company yang sama; kunci SO di batch yang dibatalkan dilepas | [ETM-18773](https://erpintegration.atlassian.net/browse/ETM-18773) |
+| Alasan gagal | Tercatat dan dikirim sebagai notifikasi ke penerima yang disepakati (keputusan terbuka: tidak ada user pemicu) | [ETM-18773](https://erpintegration.atlassian.net/browse/ETM-18773) |
+
+AS-IS: scheduler mengambil kunci Skip Processing per SO (SO terkunci hanya diberi peringatan di log server), tidak memeriksa Generate Pick List manual / Remove from Wave, membatalkan batch lama lintas company tiap menit, dan kegagalan tanpa pemberitahuan.
+
+TC: ETM-18780, ETM-18781, ETM-18782 (Not Execute; dijalankan setelah card dirilis ke Staging). Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 ## Related Documents
 

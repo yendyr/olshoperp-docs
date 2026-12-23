@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [picking list, PL, incomplete so picklist, scm picking list]
@@ -25,6 +25,7 @@ Related: [Manual Picking List](../supplychain-manual-picking-list/requirement.md
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-23 | QA - Yemima | TO-BE RQ-40 satu order satu pemegang (ETM-18774) |
 | 1.1 | 2026-12-18 | QA - Yemima | **TO-BE** [ETM-18548](https://erpintegration.atlassian.net/browse/ETM-18548) (RQ-00984): lost items di Review Unpicked otomatis dipecah menjadi Stock Deduction per `store_id` Sales Order asal (COA Inventory Adjustment); Completion Summary tampilkan seluruh kode Deduction |
 | 1.0 | 2026-09-29 | QA - Yemima | Initial dari AS-IS Yemima + codebase; TO-BE ETM-16131 + gap building/multi-store |
 
@@ -170,6 +171,19 @@ Bug in card: pill Incomplete SO count kosong.
 | Omni Picking Process | Entry scan → process PL yang sama (TO-BE) |
 
 ---
+
+## Satu order satu pemegang — bentrokan antar menu (TO-BE · RQ-40)
+
+Request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40) (diskusi 18 Des 2026): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**; menu/user lain yang mencoba memproses order yang sama ditolak dengan pesan jelas, dan proses yang gagal wajib memberi tahu alasannya. Status **TO-BE**, cabang `so-processing-date`. Temuan baca kode 23 Des 2026, belum diuji di Staging.
+
+| Aturan | Detail | Card |
+|--------|--------|------|
+| Tombol Skip Processing tersembunyi | Keputusan: tetap dipakai atau endpoint dimatikan. Bila dipakai: cek pemegang order + pasang kunci Skip Processing yang sama; SO yang dipegang ditolak dengan pesan pemegang; kegagalan diberitahukan | [ETM-18774](https://erpintegration.atlassian.net/browse/ETM-18774) |
+| Approve dari detail Picking List | Ditolak bila SO sedang dipegang Skip Processing / Instant Processing, dengan pesan pemegang; tidak ada approve ganda | [ETM-18774](https://erpintegration.atlassian.net/browse/ETM-18774) |
+
+AS-IS: form scan + tombol Skip Processing disembunyikan di layar tetapi endpoint `mode=skip_processing` aktif; hanya memeriksa antrean Generate Pick List, tanpa kunci Skip Processing; pesan sukses tampil sebelum job jalan.
+
+TC: ETM-18783, ETM-18784 (Not Execute; dijalankan setelah card dirilis ke Staging). Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 ## 9. Non-goals
 

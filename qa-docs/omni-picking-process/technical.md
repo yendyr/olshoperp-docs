@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-picking-process
 menu_name: "Picking Process"
-version: 1.1
-last_updated: 2026-10-09
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -180,6 +180,12 @@ Picking Process **only** lists/approves transfers where:
 | Manual Picking List | SCM manual | `supplychain-manual-picking-list` |
 
 ---
+
+## RQ-40 — satu order satu pemegang (TO-BE)
+
+- Card ETM-18777; TC ETM-18789, ETM-18790.
+- Petunjuk kode (cabang `so-processing-date`, dibaca 23 Des 2026): `TransferPickingController::approve` (tanpa mode) tanpa cek `skip_processing_locked_so_{id}`; FE `src/pages/Omni/PickingProcess/DataList.vue`.
+- Invariant TO-BE: per SO hanya 1 jalur pemroses; tiap dokumen di-approve 1 kali; stok bergerak 1 kali per dokumen.
 
 ## 10. Relasi Failed Ship
 

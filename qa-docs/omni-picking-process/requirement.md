@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-picking-process
 menu_name: "Picking Process"
-version: 1.2
-last_updated: 2026-10-09
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -18,6 +18,7 @@ status: review
 | 1.0 | 2026-06-19 | QA - Yemima | Initial AS-IS draft |
 | 1.1 | 2026-06-23 | QA - Yemima | Cross-reference Relasi Instant Settlement (Fase 2) |
 | 1.2 | 2026-06-26 | QA - Yemima | Relasi Failed Ship — pergerakan stok tahap picking |
+| 1.3 | 2026-12-23 | QA - Yemima | TO-BE RQ-40 satu order satu pemegang (ETM-18777) |
 
 **UI route:** `/omni/picking-process`  
 **API:** `omnichannel/transfer-picking/*`  
@@ -204,6 +205,19 @@ Diagram integrasi: [Instant Settlement §10](../accounting-settlement-upload/req
 **Independensi FS:** Approve picking tidak terkait invoice/outbound. Jika order gagal kirim **setelah** Shipped, gunakan [Failed Ship](../supplychain-failed-ship/requirement.md) — bukan revert PL.
 
 ---
+
+## Satu order satu pemegang — bentrokan antar menu (TO-BE · RQ-40)
+
+Request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40) (diskusi 18 Des 2026): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**; menu/user lain yang mencoba memproses order yang sama ditolak dengan pesan jelas, dan proses yang gagal wajib memberi tahu alasannya. Status **TO-BE**, cabang `so-processing-date`. Temuan baca kode 23 Des 2026, belum diuji di Staging.
+
+| Aturan | Detail | Card |
+|--------|--------|------|
+| Approve lewat scan cek pemegang | SO yang sedang dipegang Skip Processing / Instant Processing / Skip Wave ditolak dengan pesan menyebut menu dan user pemegang | [ETM-18777](https://erpintegration.atlassian.net/browse/ETM-18777) |
+| Cegah approve ganda | Approve dikunci per dokumen dan status diperiksa ulang di dalam kunci; dua scan bersamaan → 1 sukses, 1 ditolak; stok bergerak 1 kali | [ETM-18777](https://erpintegration.atlassian.net/browse/ETM-18777) |
+
+AS-IS: approve lewat scan tidak memeriksa kunci Skip Processing per SO; approve ganda bersamaan belum diuji.
+
+TC: ETM-18789, ETM-18790 (Not Execute; dijalankan setelah card dirilis ke Staging). Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 ## Related Documents
 

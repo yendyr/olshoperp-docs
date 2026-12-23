@@ -2,13 +2,13 @@
 doc_type: user-guide
 menu: omni-checking-list
 menu_name: "Checking List"
-version: 1.1
-last_updated: 2026-11-05
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: end-user
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.1
+source_version: 1.2
 ---
 
 # Checking List — User Guide
@@ -59,3 +59,4 @@ Cara memakai **Checking List** untuk QC setelah picking.
 - Replace beda lokasi biasanya muncul sebagai baris terpisah.  
 - Skip Wave / Skip Processing: tidak ada pertanyaan cancel di Complete.  
 - Settlement marketplace butuh order sampai Shipped — selesaikan checking dulu.
+- **Aturan baru (sedang dikerjakan):** kalau order sedang di-Skip Processing rekan, approve dari halaman detail ditolak dengan pesan siapa pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

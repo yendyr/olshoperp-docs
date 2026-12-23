@@ -20,3 +20,9 @@ Menu **Application** — toggle pengaturan per company: batas tampilan transaksi
 - Group: **General Setting**
 - `menu_link`: `generalsetting/application`
 - Entity menu class: `RenderTransactionLimit`
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 12:52 | TO-BE RQ-40 satu order satu pemegang (ETM-18773) [yemimadocs] |

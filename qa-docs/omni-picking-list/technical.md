@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: developer
@@ -110,6 +110,12 @@ Implementasi fix building = alignment query join ke warehouse process order, buk
 - Building/store setelah GAP-PL-01/02  
 
 ---
+
+## RQ-40 — satu order satu pemegang (TO-BE)
+
+- Card ETM-18774; TC ETM-18783, ETM-18784.
+- Petunjuk kode (cabang `so-processing-date`, dibaca 23 Des 2026): `TransferPickingController::approve` (mode `skip_processing` / `skip_processing_validation`, cek `isPicklistQueued` saja) → `SkipProcessingIndividualMenuJob` tanpa kunci; FE `src/pages/Omni/Processing/PickingList/DataList.vue` (div `hidden`); approve detail `PickingListController::approve` 2139 (sudah `lockForUpdate` dokumen, belum cek kunci Skip Processing).
+- Invariant TO-BE: per SO hanya 1 jalur pemroses; tiap dokumen di-approve 1 kali; stok bergerak 1 kali per dokumen.
 
 ## 9. Related code_globs (manifest)
 

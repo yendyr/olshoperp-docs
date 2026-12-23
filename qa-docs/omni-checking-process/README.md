@@ -13,3 +13,9 @@ Menu **Checking Process** (Omni Channel) — approve TF checking (`sequence = 2`
 
 **Pasangan List (TO-BE QC):** [Checking List](../omni-checking-list/README.md)  
 **Upstream/Downstream:** [Picking Process](../omni-picking-process/README.md) · [Packing Process](../omni-packing-process/README.md) · [Failed Ship](../supplychain-failed-ship/README.md)
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.2 | 2026-12-23 12:52 | TO-BE RQ-40 satu order satu pemegang (ETM-18778) [yemimadocs] |

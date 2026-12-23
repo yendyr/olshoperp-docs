@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-checking-process
 menu_name: "Checking Process"
-version: 1.1
-last_updated: 2026-10-09
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -24,6 +24,7 @@ status: review
 |---------|------|--------|---------|
 | 1.0 | 2026-06-23 | QA - Yemima | Cross-reference Relasi Instant Settlement (Fase 3) |
 | 1.1 | 2026-06-26 | QA - Yemima | Relasi Failed Ship — pergerakan stok tahap checking |
+| 1.2 | 2026-12-23 | QA - Yemima | TO-BE RQ-40 satu order satu pemegang (ETM-18778) |
 
 ---
 
@@ -65,6 +66,19 @@ Failed Ship hanya relevan setelah DO mengirim stok ke **3PL** — checking adala
 **Doc FS:** [supplychain-failed-ship §3.2](../supplychain-failed-ship/requirement.md#32-tahap-transfer-internal-as-is-codebase)
 
 ---
+
+## Satu order satu pemegang — bentrokan antar menu (TO-BE · RQ-40)
+
+Request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40) (diskusi 18 Des 2026): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**; menu/user lain yang mencoba memproses order yang sama ditolak dengan pesan jelas, dan proses yang gagal wajib memberi tahu alasannya. Status **TO-BE**, cabang `so-processing-date`. Temuan baca kode 23 Des 2026, belum diuji di Staging.
+
+| Aturan | Detail | Card |
+|--------|--------|------|
+| Approve lewat scan cek pemegang | SO yang sedang dipegang Skip Processing / Instant Processing / Skip Wave ditolak dengan pesan menyebut menu dan user pemegang | [ETM-18778](https://erpintegration.atlassian.net/browse/ETM-18778) |
+| Cegah approve ganda | Approve dikunci per dokumen dan status diperiksa ulang di dalam kunci; dua scan bersamaan → 1 sukses, 1 ditolak; stok bergerak 1 kali | [ETM-18778](https://erpintegration.atlassian.net/browse/ETM-18778) |
+
+AS-IS: approve lewat scan tidak memeriksa kunci Skip Processing per SO; approve ganda bersamaan belum diuji.
+
+TC: ETM-18791, ETM-18792 (Not Execute; dijalankan setelah card dirilis ke Staging). Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 ## Related Documents
 

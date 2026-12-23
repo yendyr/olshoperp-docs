@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -98,3 +98,6 @@ Detail Manual: [supplychain-manual-picking-list](../supplychain-manual-picking-l
 | Tidak bisa pick lokasi | Baris sudah picked? Location harus same warehouse structure |
 | Complete tertahan | Masih ada unpicked — lewat Review Unpicked |
 | Bingung Incomplete SO | Itu filter **order**, bukan status PL Complete |
+
+**Q: Saya approve Picking List dari halaman detail, tapi order itu sedang di-Skip Processing rekan?**  
+A: Aturan baru (sedang dikerjakan tim IT): yang lebih dulu memproses order yang menang; yang lain ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-packing-process
 menu_name: "Packing Process"
-version: 1.1
-last_updated: 2026-10-09
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -41,3 +41,6 @@ flowchart LR
 | Settlement gagal | Cek sampai DO Shipped 3PL |
 
 Detail: [requirement.md](./requirement.md) · [Packing List TO-BE](../omni-packing-list/requirement.md) · [Delivery Order](../supplychain-delivery-order/README.md)
+
+**Q: Dua operator men-scan dokumen yang sama di Packing Process bersamaan, atau order sedang di-Skip Processing?**  
+A: Aturan baru (sedang dikerjakan tim IT): yang lebih dulu memproses order yang menang; yang lain ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

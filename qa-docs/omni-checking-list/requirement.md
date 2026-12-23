@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-checking-list
 menu_name: "Checking List"
-version: 1.1
-last_updated: 2026-11-05
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [checking list, CL, replace defective, tf scrap]
@@ -25,6 +25,7 @@ Related: [Picking List](../omni-picking-list/requirement.md) · [Packing List](.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-23 | QA - Yemima | TO-BE RQ-40 satu order satu pemegang (ETM-18775) |
 | 1.1 | 2026-11-05 | QA - Yemima | §6: Void only / Void & Recreate saat order masih punya detail Wave melepas reserved sama seperti void Sales Order (ETM-17110). Aturan lengkap di Sales Platform |
 | 1.0 | 2026-09-29 | QA - Yemima | Initial AS-IS + TO-BE ETM-16138; keputusan open Q (check per-row, partial replace, Continue vs Void) |
 
@@ -146,6 +147,19 @@ Jika `location_id` null dan belum approved → Set Location → process.
 - [ ] Set Location tetap jalan  
 
 ---
+
+## Satu order satu pemegang — bentrokan antar menu (TO-BE · RQ-40)
+
+Request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40) (diskusi 18 Des 2026): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**; menu/user lain yang mencoba memproses order yang sama ditolak dengan pesan jelas, dan proses yang gagal wajib memberi tahu alasannya. Status **TO-BE**, cabang `so-processing-date`. Temuan baca kode 23 Des 2026, belum diuji di Staging.
+
+| Aturan | Detail | Card |
+|--------|--------|------|
+| Tombol Skip Processing tersembunyi | Keputusan: tetap dipakai atau endpoint dimatikan. Bila dipakai: cek pemegang order + kunci Skip Processing; SO yang dipegang ditolak dengan pesan pemegang | [ETM-18775](https://erpintegration.atlassian.net/browse/ETM-18775) |
+| Approve dari detail Checking List | Ditolak bila SO sedang dipegang Skip Processing / Instant Processing; tidak ada approve ganda / stok bergerak dua kali | [ETM-18775](https://erpintegration.atlassian.net/browse/ETM-18775) |
+
+AS-IS: endpoint `mode=skip_processing` aktif walau tombol tersembunyi, tanpa kunci Skip Processing; approve detail tidak membaca kunci Skip Processing.
+
+TC: ETM-18785, ETM-18786 (Not Execute; dijalankan setelah card dirilis ke Staging). Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 ## 10. Non-goals
 

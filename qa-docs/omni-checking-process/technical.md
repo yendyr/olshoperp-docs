@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-checking-process
 menu_name: "Checking Process"
-version: 1.0
-last_updated: 2026-10-09
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -39,6 +39,12 @@ flowchart LR
 | Upstream | Picking TF (`PROCESS_TYPE_PICKING`) approved |
 | Downstream | Packing Process / Packing List |
 | vs Checking List | List = dokumen QC operasional (scan/replace); Process = approve TF stage |
+
+## RQ-40 — satu order satu pemegang (TO-BE)
+
+- Card ETM-18778; TC ETM-18791, ETM-18792.
+- Petunjuk kode (cabang `so-processing-date`, dibaca 23 Des 2026): `TransferCheckingController::approve` (tanpa mode) tanpa cek `skip_processing_locked_so_{id}`; FE `src/pages/Omni/CheckingProcess/DataList.vue`.
+- Invariant TO-BE: per SO hanya 1 jalur pemroses; tiap dokumen di-approve 1 kali; stok bergerak 1 kali per dokumen.
 
 ## Related
 

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-packing-list
 menu_name: "Packing List"
-version: 1.1
-last_updated: 2026-09-29
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [packing list, pack list, shipping handoff, void packing outrack]
@@ -25,6 +25,7 @@ Related: [Checking List](../omni-checking-list/requirement.md) · [Process Summa
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-23 | QA - Yemima | TO-BE RQ-40 satu order satu pemegang (ETM-18776) |
 | 1.1 | 2026-09-29 | QA - Yemima | Full process AS-IS + TO-BE handoff (table, bundle, shipping-handoff, void→outrack open A/B) |
 | 1.0 | 2026-06-23 | QA - Yemima | Cross-ref Instant Settlement |
 
@@ -151,6 +152,19 @@ Packing belum approved / collecting-DO belum sampai Shipped → settlement V-04 
 - [ ] Set Location tetap jalan; FE mock/test jika response shape berubah  
 
 ---
+
+## Satu order satu pemegang — bentrokan antar menu (TO-BE · RQ-40)
+
+Request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40) (diskusi 18 Des 2026): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**; menu/user lain yang mencoba memproses order yang sama ditolak dengan pesan jelas, dan proses yang gagal wajib memberi tahu alasannya. Status **TO-BE**, cabang `so-processing-date`. Temuan baca kode 23 Des 2026, belum diuji di Staging.
+
+| Aturan | Detail | Card |
+|--------|--------|------|
+| Tombol Skip Processing tersembunyi | Keputusan: tetap dipakai atau endpoint dimatikan. Bila dipakai: cek pemegang order + kunci Skip Processing; SO yang dipegang ditolak dengan pesan pemegang | [ETM-18776](https://erpintegration.atlassian.net/browse/ETM-18776) |
+| Approve dari detail Packing List | Ditolak bila SO sedang dipegang Skip Processing / Instant Processing; tidak ada approve ganda / stok bergerak dua kali | [ETM-18776](https://erpintegration.atlassian.net/browse/ETM-18776) |
+
+AS-IS: endpoint `mode=skip_processing` aktif walau tombol tersembunyi, tanpa kunci Skip Processing; approve detail tidak membaca kunci Skip Processing.
+
+TC: ETM-18787, ETM-18788 (Not Execute; dijalankan setelah card dirilis ke Staging). Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 ## 11. Non-goals
 

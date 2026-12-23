@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-packing-list
 menu_name: "Packing List"
-version: 1.0
-last_updated: 2026-09-29
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -70,3 +70,6 @@ Order macet di packing → belum Collecting/DO/Shipped → settlement bisa gagal
 | Table tanpa header | Known UI broken — handoff/wireframe fix |
 | Tidak ada AWB di complete | Cek Process Summary Get Resi |
 | Settlement gagal | Packing/collecting/DO belum sampai Shipped |
+
+**Q: Saya approve Packing List dari halaman detail, tapi order itu sedang di-Skip Processing rekan?**  
+A: Aturan baru (sedang dikerjakan tim IT): yang lebih dulu memproses order yang menang; yang lain ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

@@ -2,8 +2,8 @@
 doc_type: README
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -24,6 +24,7 @@ Menu operasional **picking list** gudang: datalist PL + halaman process (start â
 
 | Date | Version | Changes |
 |------|---------|---------|
+| 2026-12-23 12:52 | 1.2 | TO-BE RQ-40 satu order satu pemegang (ETM-18774) [yemimadocs] |
 | 2026-12-18 11:15 | 1.1 | TO-BE ETM-18548 (RQ-00984): lost items Picking List berbasis SO otomatis dipecah menjadi Stock Deduction per Store asal SO (COA Inventory Adjustment) + Completion Summary tampilkan seluruh AO |
 | 2026-09-29 | 1.0 | Dokumentasi awal dari SoT v1.0 & ETM-16131 |
 

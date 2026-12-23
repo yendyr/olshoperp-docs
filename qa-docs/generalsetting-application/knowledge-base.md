@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: generalsetting-application
 menu_name: "Application"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -74,3 +74,6 @@ A: API `getTransactionTimeLimit` returns ~1 year back if no record.
 
 **Q: Kenapa ada Reverb stats di halaman ini?**
 A: AS-IS developer monitoring embedded in Application Form.vue.
+
+**Q: Instant Processing aktif — apa yang terjadi kalau rekan membuat Pick List atau Skip Processing order yang sama?**  
+A: Aturan baru (sedang dikerjakan tim IT): yang lebih dulu memproses order yang menang; yang lain ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

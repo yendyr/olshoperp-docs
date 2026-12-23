@@ -13,3 +13,9 @@ Menu **Packing Process** (Omni Channel) — approve TF packing (`sequence = 3`) 
 
 **Pasangan List (TO-BE pack/handoff):** [Packing List](../omni-packing-list/README.md)  
 **Downstream:** [Delivery Order](../supplychain-delivery-order/README.md) · [Failed Ship](../supplychain-failed-ship/README.md)
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.2 | 2026-12-23 12:52 | TO-BE RQ-40 satu order satu pemegang (ETM-18779) [yemimadocs] |

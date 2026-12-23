@@ -2,8 +2,8 @@
 doc_type: user-guide
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.0
-last_updated: 2026-09-29
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: end-user
@@ -66,3 +66,4 @@ Cara memakai menu **Picking List** di Supply Chain › Processing.
 | PL tidak ketemu | Longgarkan filter; cek Show deleted; pastikan sudah digenerate dari Wave |
 | Lokasi tidak bisa diubah | Baris sudah picked — unpick dulu (jika diizinkan) |
 | Complete tidak jalan | Selesaikan unpicked lewat Review Unpicked |
+- **Aturan baru (sedang dikerjakan):** kalau order sedang di-Skip Processing rekan, approve dari halaman detail ditolak dengan pesan siapa pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

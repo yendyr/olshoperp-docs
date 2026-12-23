@@ -2,8 +2,8 @@
 doc_type: README
 menu: omni-packing-list
 menu_name: "Packing List"
-version: 1.0
-last_updated: 2026-09-29
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -36,3 +36,9 @@ Menu **packing / kemas** setelah checking: set location → pack items → Compl
 - [Checking List](../omni-checking-list/README.md) · [Picking List](../omni-picking-list/README.md)
 - [Process Summary](../omni-process-summary/README.md) (Get Resi / AWB)
 - [Skip Wave](../omni-skip-wave-process/README.md) · Instant Settlement
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.2 | 2026-12-23 12:52 | TO-BE RQ-40 satu order satu pemegang (ETM-18776) [yemimadocs] |

@@ -2,8 +2,8 @@
 doc_type: technical
 menu: generalsetting-application
 menu_name: "Application"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -85,6 +85,12 @@ flowchart TB
 |-----|---------|
 | `GenerateSODetailRandomJob` | process_to_wave changed |
 | Cache forget | render limit + menu_build on save |
+
+## RQ-40 — satu order satu pemegang (TO-BE)
+
+- Card ETM-18773; TC ETM-18780, ETM-18781, ETM-18782.
+- Petunjuk kode (cabang `so-processing-date`, dibaca 23 Des 2026): `app/Console/Commands/InstantProcessingSalesOrder.php` 38-124 (kunci `skip_processing_locked_so_{id}` 54, pembatalan batch `so_instant_processing` 72-82, `SkipProcessingJob` tanpa user/tanggal 96); flag `is_instant_processing` diisi `SalesOrderApprovalController` 377 dari `OrderProcessSetting.instant_processing`; jadwal `app/Console/Kernel.php` 406 `everyMinute()`.
+- Invariant TO-BE: per SO hanya 1 jalur pemroses; tiap dokumen di-approve 1 kali; stok bergerak 1 kali per dokumen.
 
 ## 7. Related db-schema docs
 

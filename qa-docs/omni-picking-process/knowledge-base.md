@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-picking-process
 menu_name: "Picking Process"
-version: 1.0
-last_updated: 2026-10-09
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -102,3 +102,6 @@ A: **Picking Process** = approve mutasi transfer wave. **Picking List** = dokume
 Picking adalah langkah pertama operasional setelah wave. Settlement butuh order yang sudah melewati **pick → check → pack → collect → DO → Shipped**.
 
 Detail rantai: [Instant Settlement](../accounting-settlement-upload/requirement.md) · [Waves Management](../omni-waves-management/requirement.md)
+
+**Q: Dua operator men-scan dokumen yang sama di Picking Process bersamaan, atau order sedang di-Skip Processing?**  
+A: Aturan baru (sedang dikerjakan tim IT): yang lebih dulu memproses order yang menang; yang lain ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

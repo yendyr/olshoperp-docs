@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-checking-list
 menu_name: "Checking List"
-version: 1.1
-last_updated: 2026-11-05
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -70,3 +70,6 @@ CL belum selesai → order belum lanjut packing/DO/Shipped → upload settlement
 | Tidak bisa Replace | CL harus paused (AS-IS); status Open |
 | Table tanpa header | Known broken UI — ETM-16138 |
 | Settlement gagal | Order belum Shipped karena checking belum complete |
+
+**Q: Saya approve Checking List dari halaman detail, tapi order itu sedang di-Skip Processing rekan?**  
+A: Aturan baru (sedang dikerjakan tim IT): yang lebih dulu memproses order yang menang; yang lain ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

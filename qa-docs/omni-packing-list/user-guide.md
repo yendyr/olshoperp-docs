@@ -2,8 +2,8 @@
 doc_type: user-guide
 menu: omni-packing-list
 menu_name: "Packing List"
-version: 1.0
-last_updated: 2026-09-29
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: end-user
@@ -48,3 +48,4 @@ Cara memakai **Packing List** untuk mengemas order setelah checking.
 - Resi biasanya sudah ada di tahap ini; kalau belum, Get Resi di **Process Summary**.  
 - Skip Wave / Skip Processing: tidak ada pertanyaan cancel di Complete.  
 - Settlement marketplace butuh order sampai Shipped — selesaikan packing + collecting/DO.
+- **Aturan baru (sedang dikerjakan):** kalau order sedang di-Skip Processing rekan, approve dari halaman detail ditolak dengan pesan siapa pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan

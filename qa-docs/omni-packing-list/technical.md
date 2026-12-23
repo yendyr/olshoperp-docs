@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-packing-list
 menu_name: "Packing List"
-version: 1.0
-last_updated: 2026-09-29
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: developer
@@ -98,6 +98,12 @@ Jangan ship `generateShippingList` on void path.
 - Completion payload fields null-safe (AWB missing → fallback copy)  
 
 ---
+
+## RQ-40 — satu order satu pemegang (TO-BE)
+
+- Card ETM-18776; TC ETM-18787, ETM-18788.
+- Petunjuk kode (cabang `so-processing-date`, dibaca 23 Des 2026): `TransferPackingController::approve` (mode skip) → `SkipProcessingIndividualMenuJob`; approve detail `PackingListController::approve` 410 tanpa kunci; FE `src/pages/Omni/Processing/PackingList/DataList.vue`.
+- Invariant TO-BE: per SO hanya 1 jalur pemroses; tiap dokumen di-approve 1 kali; stok bergerak 1 kali per dokumen.
 
 ## 7. code_globs
 
