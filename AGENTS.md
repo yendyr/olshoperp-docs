@@ -89,6 +89,7 @@ Skill **repo ini** (`.cursor/skills/`):
 | `olshoperp-qa-menu-ask` | Q&A menu/aturan dari qa-docs (hemat token): alias → README → **satu** layer → jawaban ringkas. Jangan load rule `04`/`06`/`08`/`09` penuh. Bukan testing/TC/DB |
 | `olshoperp-db-verify` | Cek/query DB via webhook (staging/tyas/merdian): read-only, `owned_by`, anti-dump, supporting ≠ TC Passed. Jangan load rule `19` + DATA-VERIFICATION penuh kecuali perlu |
 | `olshoperp-jira-card` | Buat/regenerate card ETM **non-TC** (Error/Improvement/CR): format, label UI, Expected dari docs, Relates, Request ID screening. TC → authoring; uji → card-testing |
+| `olshoperp-moira-test-data` | Moira = penyiap test data Staging untuk TC yang butuh data. **Hanya atas permintaan user di sesi, bukan otomatis** (label `need-data` ≠ perintah). Kode `TD-xxxx` / `TDB:`, aturan keras (Staging only, DB read-only, no delete). Bukan test card / buat TC / query DB bebas |
 | `olshoperp-card-testing` | Uji card ETM + Playwright card (`run playwright`, `spec @ETM-…`, BUILD POM untuk ETM). §7 = aturan PW; **jangan** skill Playwright terpisah. Otomasi murni tanpa card → `tests/AGENT-RUNBOOK.md` |
 | `olshoperp-testcase-authoring` | Membuat card Jira Test Case (cek gap vs AC, **minimal set per `test_type`** + relasi cross-menu, Expected hanya dari requirement atau `feature-map.md`, data uji `QA ETM-…` / skenario tanpa Jira, **jangan hapus** data, terbitkan + Relates). Jira saja — bukan `TC-*.md`. Alat: `tools/` di folder skill |
 

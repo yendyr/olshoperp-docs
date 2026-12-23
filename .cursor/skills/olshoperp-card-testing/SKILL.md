@@ -144,7 +144,7 @@ Setelah run di **staging**, data yang dibuat untuk uji **tidak dihapus** (kecual
 3. Draft otomatis saat buka create PO/SO juga dibiarkan, beri jejak yang sama bila bisa diedit.
 4. **Actual Result** (card TC) **atau komentar** (non-TC) + Telegram menyebut **kode data** yang dipakai/dibuat (+ skenario bila tanpa card).
 5. Tyas/Merdian tetap **no create** (§6) — aturan simpan ini terutama untuk staging.
-6. Label `need-data` / menunggu Moira: pakai **kode yang tertulis di komentar** card (`TD-…` / `TDB-…`). Jangan mengarang kode. Jangan panggil webhook Moira sendiri. Belum ada data siap dan tidak diminta membuat → Not Execute / lapor “menunggu data”.
+6. Label `need-data` / menunggu Moira: pakai **kode yang tertulis di komentar** card (`TD-…` / `TDB-…`). Jangan mengarang kode. Jangan panggil webhook Moira sendiri. Belum ada data siap dan tidak diminta membuat → Not Execute / lapor “menunggu data”. Arti kode `TD-` / `TDB:`, katalog, dan status routine Moira: skill `olshoperp-moira-test-data`.
 
 ### Setting bersama (konfigurasi / flag / harga acuan yang dipakai orang lain)
 

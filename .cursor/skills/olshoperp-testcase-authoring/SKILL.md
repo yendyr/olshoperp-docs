@@ -190,7 +190,8 @@ Beri label Jira **`need-data`** pada TC yang **Precondition-nya bergantung pada 
 
 - **Cara:** isi `need_data=True` pada dict TC di file data → `tc_lib.py create` menambah label (hasil: `ETM-…`, `need-data`, `test-case`, `test-type-…`). Card yang sudah terbit: PUT `{"update":{"labels":[{"add":"need-data"}]}}` — jangan menimpa seluruh array label.
 - **Tujuan:** penanda untuk penyiap data. Pola yang terlihat di Jira (ETM-17014): TC berlabel ini ditindaklanjuti agen penyiap data (tercatat "Moira" di komentar) yang menyiapkan/me-reserve data lalu berkomentar "Test data siap" dengan kode TD-xxxx; penguji memakai data dari komentar itu.
-- **Cukup label:** tidak perlu memanggil webhook atau menghubungi Moira. Penyiapan data ditangani Moira sendiri setelah label terpasang.
+- **Cukup label:** tidak perlu memanggil webhook. Authoring tidak menyiapkan data dan tidak meminta Moira sendiri.
+- **Status Moira:** per 23-12-2026 routine intake `need-data` (n8n) **paused**; label tidak memicu penyiapan data otomatis. Data disiapkan **atas permintaan Yemima di sesi** lewat skill `olshoperp-moira-test-data`. Laporan ke Yemima menyebut TC `need-data` agar bisa diminta.
 - **Tetap wajib:** Precondition lengkap dengan identitas data (§3). Label tidak menggantikannya, dan authoring tidak menyiapkan data sendiri (§7).
 - **Laporan ke Yemima:** sebut TC mana yang diberi `need-data`.
 - **Asal aturan:** arahan Yemima 3 Nov 2026: TC yang butuh data diberi label `need-data` di Jira. Contoh: ETM-17014/17016/17017/17018 (origin ETM-16991), ETM-17026–17029 dan ETM-17031 (origin ETM-16882). Batas kriteria bisa disesuaikan Yemima.
