@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-dimension-and-weight-label
 menu_name: "Dimension and Weight Label"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,7 +11,11 @@ audience: operator
 
 # Dimension and Weight Label — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Nama menu di UI: **Dimension & Weight Label**. Code wajib maks 50 unik; Name wajib maks 50 (tidak dicek unik); Description maks 150. Hanya satu label Primary: set Primary baru otomatis melepas yang lama; Primary tidak bisa dimatikan langsung ("You cannot directly disable the primary option…"); label Primary tidak bisa dihapus. **Koreksi v1.0:** label yang sudah dipakai produk tidak ditolak server; tombol hapusnya disembunyikan di datalist (cek relasi di-cache maks 2 jam). Kolom datalist: CODE, NAME, Primary.
+>
+> Card acuan: [ETM-13922](https://erpintegration.atlassian.net/browse/ETM-13922), [ETM-13831](https://erpintegration.atlassian.net/browse/ETM-13831), [ETM-12696](https://erpintegration.atlassian.net/browse/ETM-12696), [ETM-10816](https://erpintegration.atlassian.net/browse/ETM-10816), [ETM-18527](https://erpintegration.atlassian.net/browse/ETM-18527) (initial label baru, standar UX, posisi toggle, tampilan tulisan, simpan ulang label yang pernah dihapus — Done). ETM-13923 (DnW per unit) masih PENDING DISCUSSION.
+>
+> GAP-DNW-01: aturan "terpakai tidak bisa dihapus" hanya di tampilan (tombol disembunyikan), belum ada penolakan di server.
 
 ## 1. Apa itu Dimension and Weight Label?
 
@@ -49,7 +53,7 @@ audience: operator
 
 ### Tidak Bisa
 
-- Menghapus label yang masih dipakai produk (`ProductDnW`)
+- Menghapus label yang masih dipakai produk (`ProductDnW`) — tombol hapus disembunyikan di datalist (bukan ditolak server, lihat GAP-DNW-01)
 - Menghapus label **Primary** tanpa menetapkan primary baru
 - Menonaktifkan primary sebagai satu-satunya label primary tanpa pengganti
 - Duplikasi `code` per company
@@ -80,7 +84,7 @@ audience: operator
 
 | Gejala | Penyebab | Solusi |
 |--------|----------|--------|
-| Gagal delete label | Masih dipakai produk atau label primary | Lepas dari produk / assign primary baru |
+| Tombol hapus tidak muncul / gagal hapus | Masih dipakai produk (tombol disembunyikan) atau label Primary (ditolak) | Lepas dari produk / jadikan label lain Primary |
 | Dua label primary | Race/manual DB | Edit salah satu → unset primary |
 | Label tidak muncul di select2 | Status inactive | Aktifkan label |
 | UI path vs API beda | UI `dimension-and-weight-label`, API `dimension-and-weight` | Normal — gunakan API path di integrasi |

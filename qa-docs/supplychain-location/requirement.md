@@ -2,15 +2,17 @@
 doc_type: requirement
 menu: supplychain-location
 menu_name: "Location"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # Location — Requirement Detail
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Nama menu di UI: **Processing Location** (SCM → Master), rename dari "Location" lewat ETM-6827. Code wajib maks 50 unik per company; Name wajib maks 50; Description maks 150. Hapus = soft delete + catat penghapus, tanpa cek pemakaian. Kolom datalist: Code, Name, Description.
+>
+> Card acuan: [ETM-6514](https://erpintegration.atlassian.net/browse/ETM-6514), [ETM-6827](https://erpintegration.atlassian.net/browse/ETM-6827), [ETM-4555](https://erpintegration.atlassian.net/browse/ETM-4555), [ETM-11907](https://erpintegration.atlassian.net/browse/ETM-11907), [ETM-13835](https://erpintegration.atlassian.net/browse/ETM-13835), [ETM-13986](https://erpintegration.atlassian.net/browse/ETM-13986) (epic, rename, section Processing Location di System Product, muncul di Failed Ship, standar UX, detail Unauthenticated — Done).
 
 **Modul:** SupplyChain · **Status:** AS-IS
 
@@ -133,3 +135,10 @@ A: Dua method di controller; route aktif utama `/location/select2`.
 |-----|------|
 | Knowledge Base | [knowledge-base.md](./knowledge-base.md) |
 | Technical | [technical.md](./technical.md) |
+
+## Changelog
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.1 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card; banner DRAFT dicabut; user guide v1.0 |
+| 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |

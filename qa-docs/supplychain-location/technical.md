@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-location
 menu_name: "Location"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Location — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.1.
 
 **Menu slug:** `supplychain-location`  
 **UI route:** `/supplychain/location`  
@@ -130,3 +130,10 @@ Referenced by `scm_stock_mutations.location_id` (Failed Ship, picking flows).
 |-----|------|
 | Knowledge Base | [knowledge-base.md](./knowledge-base.md) |
 | Requirement | [requirement.md](./requirement.md) |
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 | Lockstep requirement v1.1 (verifikasi kode, tanpa perubahan teknis) |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |

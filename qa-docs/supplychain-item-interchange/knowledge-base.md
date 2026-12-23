@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-item-interchange
 menu_name: "Product Interchange"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,7 +11,9 @@ audience: operator
 
 # Product Interchange — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Nama menu di UI: **Product Interchange**. First dan Second Product wajib, harus produk aktif, tidak boleh sama, pasangan tidak boleh dobel. Vice Versa membuat pasangan balik otomatis. Saat edit hanya Second Product + Description yang bisa diubah. Kolom datalist: First/Second System Product SKU & Name, Description. Informasi interchange tampil di Stock Monitoring Detail.
+>
+> Card acuan: [ETM-3485](https://erpintegration.atlassian.net/browse/ETM-3485), [ETM-3559](https://erpintegration.atlassian.net/browse/ETM-3559), [ETM-10247](https://erpintegration.atlassian.net/browse/ETM-10247), [ETM-11314](https://erpintegration.atlassian.net/browse/ETM-11314), [ETM-13834](https://erpintegration.atlassian.net/browse/ETM-13834) (stok interchange di Stock Monitoring, multi interchange, tooltip teks terpotong, error 500 tab Product Interchange, standar UX).
 
 ## 1. Apa itu Product Interchange?
 

@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-warehouse-layout
 menu_name: "Warehouse Layout"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Warehouse Layout — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.1.
 
 **UI route:** `/supplychain/warehouse-layout`  
 **API base:** `{VITE_API_URL}supplychain/warehouse-layout`
@@ -105,3 +105,10 @@ sequenceDiagram
     API->>EX: WhLayoutImport
     API-->>UI: IMPORTING_MSG + layout id
 ```
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 | Lockstep requirement v1.1 (verifikasi kode, tanpa perubahan teknis) |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |

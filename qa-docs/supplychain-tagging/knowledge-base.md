@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-tagging
 menu_name: "Tagging"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,7 +11,11 @@ audience: operator
 
 # Tagging — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Code dan Name wajib, maks 50, keduanya unik per company; Description maks 150. Code bisa diubah (ETM-10655), Name selalu bisa diubah (ETM-6823). **Koreksi v1.0:** controller hapus tidak memblokir; yang terjadi tombol hapus di datalist disembunyikan bila tagging sudah dipakai produk (cek relasi di-cache maks 2 jam). Kolom datalist: CODE, TAGGING NAME.
+>
+> Card acuan: [ETM-897](https://erpintegration.atlassian.net/browse/ETM-897), [ETM-1615](https://erpintegration.atlassian.net/browse/ETM-1615), [ETM-4667](https://erpintegration.atlassian.net/browse/ETM-4667), [ETM-5083](https://erpintegration.atlassian.net/browse/ETM-5083), [ETM-6823](https://erpintegration.atlassian.net/browse/ETM-6823), [ETM-10655](https://erpintegration.atlassian.net/browse/ETM-10655), [ETM-13833](https://erpintegration.atlassian.net/browse/ETM-13833), [ETM-17984](https://erpintegration.atlassian.net/browse/ETM-17984), [ETM-17901](https://erpintegration.atlassian.net/browse/ETM-17901) (epic, Name unik, bulk delete, data terpakai tak bisa dihapus, Name editable, Code editable, standar UX, varian mewarisi tagging parent, perbaikan simpan tagging). ETM-5024 masih RE-OPEN.
+>
+> GAP-TAG-01: aturan "terpakai tidak bisa dihapus" hanya di tampilan (tombol disembunyikan), belum ada penolakan di server.
 
 ## 1. Apa itu Tagging?
 
@@ -47,7 +51,7 @@ audience: operator
 
 ### Tidak Bisa
 
-- Menghapus tagging yang masih direferensi produk (`ProductTagging`) — sistem blokir via `relations()`
+- Menghapus tagging yang masih direferensi produk (`ProductTagging`) — tombol hapus disembunyikan di datalist (bukan ditolak server, lihat GAP-TAG-01)
 - Menggunakan tagging inactive di select2 (hanya `status = 1`)
 - Duplikasi `code` atau `name` dalam company yang sama
 
@@ -78,7 +82,7 @@ audience: operator
 |--------|----------|--------|
 | Tagging tidak muncul di select2 produk | Status inactive | Aktifkan tagging |
 | Gagal simpan — code/name already taken | Duplikat per company | Gunakan code/name lain |
-| Gagal delete | Masih dipakai produk | Lepas dari produk dulu, lalu hapus |
+| Tombol hapus tidak muncul | Masih dipakai produk | Lepas dari produk dulu; tombol muncul lagi setelah cek relasi diperbarui (maks 2 jam) |
 | Select2 kosong | Tidak ada tagging active | Buat tagging baru dengan status Active |
 
 ## 6. FAQ

@@ -2,15 +2,19 @@
 doc_type: requirement
 menu: supplychain-tagging
 menu_name: "Tagging"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # Tagging — Requirement Detail
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Code dan Name wajib, maks 50, keduanya unik per company; Description maks 150. Code bisa diubah (ETM-10655), Name selalu bisa diubah (ETM-6823). **Koreksi v1.0:** controller hapus tidak memblokir; yang terjadi tombol hapus di datalist disembunyikan bila tagging sudah dipakai produk (cek relasi di-cache maks 2 jam). Kolom datalist: CODE, TAGGING NAME.
+>
+> Card acuan: [ETM-897](https://erpintegration.atlassian.net/browse/ETM-897), [ETM-1615](https://erpintegration.atlassian.net/browse/ETM-1615), [ETM-4667](https://erpintegration.atlassian.net/browse/ETM-4667), [ETM-5083](https://erpintegration.atlassian.net/browse/ETM-5083), [ETM-6823](https://erpintegration.atlassian.net/browse/ETM-6823), [ETM-10655](https://erpintegration.atlassian.net/browse/ETM-10655), [ETM-13833](https://erpintegration.atlassian.net/browse/ETM-13833), [ETM-17984](https://erpintegration.atlassian.net/browse/ETM-17984), [ETM-17901](https://erpintegration.atlassian.net/browse/ETM-17901) (epic, Name unik, bulk delete, data terpakai tak bisa dihapus, Name editable, Code editable, standar UX, varian mewarisi tagging parent, perbaikan simpan tagging). ETM-5024 masih RE-OPEN.
+>
+> GAP-TAG-01: aturan "terpakai tidak bisa dihapus" hanya di tampilan (tombol disembunyikan), belum ada penolakan di server.
 
 **Modul:** SupplyChain  
 **Audience:** PM, Operations, QA, Support, Developer  
@@ -101,7 +105,7 @@ flowchart LR
 
 | Rule | Pesan/perilaku |
 |------|----------------|
-| Referenced by `ProductTagging` | Blokir via `Tagging::relations()` |
+| Referenced by `ProductTagging` | Tombol hapus disembunyikan via `renderAction` + `haveRelations()`; destroy tidak menolak (GAP-TAG-01) |
 | Authorized | Policy `delete` |
 
 ### 3.3 Select2
@@ -164,3 +168,10 @@ A: Tidak. CRUD master data langsung.
 |-----|------|
 | Knowledge Base | [knowledge-base.md](./knowledge-base.md) |
 | Technical | [technical.md](./technical.md) |
+
+## Changelog
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.1 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card; banner DRAFT dicabut; user guide v1.0; GAP-TAG-01 |
+| 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |

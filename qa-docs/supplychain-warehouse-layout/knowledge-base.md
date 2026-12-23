@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-warehouse-layout
 menu_name: "Warehouse Layout"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -14,7 +14,9 @@ sections:
 
 # Warehouse Layout — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Layout hanya dibuat lewat import file .xlsx (Name wajib maks 50, Description maks 150, file wajib .xlsx dengan batas ukuran upload). Edit hanya Name/Description (file bisa diganti lewat Change File). Hapus = detail + file ikut dihapus. Form punya tab Basic Information, Tree Details, Warehouse Structure, Audit Log. Spasi di Excel dirapikan otomatis (ETM-9264).
+>
+> Card acuan: [ETM-3370](https://erpintegration.atlassian.net/browse/ETM-3370), [ETM-3371](https://erpintegration.atlassian.net/browse/ETM-3371), [ETM-3372](https://erpintegration.atlassian.net/browse/ETM-3372), [ETM-3373](https://erpintegration.atlassian.net/browse/ETM-3373), [ETM-5263](https://erpintegration.atlassian.net/browse/ETM-5263), [ETM-5265](https://erpintegration.atlassian.net/browse/ETM-5265), [ETM-5323](https://erpintegration.atlassian.net/browse/ETM-5323), [ETM-9264](https://erpintegration.atlassian.net/browse/ETM-9264), [ETM-10818](https://erpintegration.atlassian.net/browse/ETM-10818). Bulk delete (ETM-4662) masih PENDING DISCUSSION.
 
 ## 1. Apa itu Warehouse Layout?
 
