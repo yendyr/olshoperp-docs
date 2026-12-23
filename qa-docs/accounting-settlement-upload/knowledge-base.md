@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: accounting-settlement-upload
 menu_name: "Instant Settlement"
-version: 2.6
+version: 2.7
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -106,75 +106,7 @@ flowchart LR
 ---
 
 ## 5. Format File per Platform
-
-> ⚠️ **Upload hanya `.csv`** — bukan Excel. Order ID TikTok/Shopee berupa angka panjang; Excel mengubahnya jadi `1.23E+17` sehingga order tidak ketemu dan **seluruh batch gagal**.
-
-### Shopee
-- **File:** export Seller Centre tab/sheet **Penghasilan** → **simpan sebagai CSV** (bukan Excel).  
-  Sample struktur: [Template Settlement Shopee](https://docs.google.com/spreadsheets/d/1kgz3P6ucScl4Uxr6iiZOa8bbV2d0OdooZU4JTD5qmaw/edit?usp=sharing)
-- **Header kolom:** di **baris ke-3** file (bukan baris 1)
-- **Hanya baris order:** kolom **`Lihat berdasarkan`** = **`Order`**. Baris Produk / detail lain **diabaikan**
-- **Kolom wajib (di baris Order):** `No. Pesanan`, `Tanggal Dana Dilepaskan`, `Total Penghasilan`
-- **Format tanggal:** `Y-m-d` (contoh: `2026-06-19`)
-- **Biaya lain:** Settlement Mapping — nama kolom harus sama dengan judul di baris 3; nilai diambil dari baris Order
-- **Format lama** (sheet Income / tanpa filter Order) **tidak dipakai lagi** — upload ulang dengan export Penghasilan baru
-
-### TikTok Shop
-- **File:** export native TikTok Seller (sheet **Order details**) → **simpan sebagai CSV**
-- **Kolom wajib:** `Order/Adjustment ID`, `Order Settled Time`, `Total Settlement Amount`
-- **Format tanggal:** `Y/m/d` (contoh: `2026/06/19`)
-- **Download Template** di menu: file contoh statis **belum tersedia** — gunakan export resmi TikTok
-
-### Lazada
-- **File:** export native (sheet **Transaction Overview**)
-- **Kolom wajib:** `Order No.`, `Transaction Date`, `Amount`
-- **Format tanggal:** `d-M-Y` (contoh: `19-Jun-2026`)
-- **Khusus:** banyak baris per order (per `Fee Name`) — sistem menjumlahkan otomatis
-
-### Others (Sales Order General)
-
-Template settlement untuk order **General** (bukan marketplace). **Tidak** pakai Settlement Mapping — biaya/diskon lewat kolom master Other Cost / Other Discount.
-
-- **File:** menu Import → Download Template (pilih **Store Others** dulu)
-- **Kolom wajib:** `Order Number` (= **kode SO internal**), `Date Settled` (`d-m-Y`), `Total`
-- **Kolom dinamis:** `OC: {kode}` (Other Cost) dan `OD: {kode}` (Other Discount)
-
-**Siapa yang muncul di template?**
-
-| Master | Masuk template jika… |
-|--------|----------------------|
-| Other Cost (`OC:`) | Status **Active** dan Applied Store = **All** atau mencakup toko yang dipilih |
-| Other Discount (`OD:`) | **Aturan sama** — Active + Applied Store applicable |
-
-| Tidak muncul | Alasan |
-|--------------|--------|
-| Master **Inactive** | Hanya active yang masuk template |
-| Applied Store **kosong** | Tidak applicable ke settlement manapun |
-| Applied Store **toko lain** | Hanya toko yang dipilih saat download |
-
-**Contoh:** Other Cost hanya untuk Toko A → download template dengan Toko A terpilih → kolom `OC:` ada. Download dengan Toko B → kolom itu **tidak** ada.
-
-Detail teknis & skenario QA: [requirement.md §4.6](./requirement.md).
-
-**Nilai di file:** isi angka per kolom OC/OD. Nilai positif pada `OC:` = biaya tambahan; positif pada `OD:` = diskon (mengurangi total invoice).
-
-### Membaca nilai Total Penghasilan di UI
-
-Setelah upload sukses, klik angka **SI Success** → panel kanan menampilkan per invoice:
-
-| Label | Arti |
-|-------|------|
-| **Net Sales SO** | Total order asli **sebelum PPN** |
-| **Net Sales SI** | Total invoice yang di-generate. Setelah perbaikan yang sedang berjalan, tampil **sebelum PPN** (saat ini masih sesudah PPN) |
-| **Difference SO-SI** | Selisih total order dan total invoice, keduanya sebelum PPN. **0 berarti invoice cocok dengan order.** Saat ini angkanya masih bisa selisih sebesar PPN untuk invoice yang sebenarnya sama dengan order — perbaikan sudah terdaftar |
-| **Settlement Total** | Angka **Total Penghasilan dari file CSV** |
-| **Difference Settlement-SI** | Selisih file vs total invoice **sesudah PPN** — gunakan untuk rekonsiliasi. Angkanya bukan selisih dari kolom Net Sales SI |
-
-**Contoh:** order bernilai 9.000 sebelum PPN (9.900 sesudah PPN), invoice-nya 9.000 → Net Sales SO 9.000, Net Sales SI 9.000, Difference SO-SI 0.
-
-Sistem **tidak** memblokir upload jika ada selisih kecil; operator yang mengecek kolom Difference.
-
----
+→ [knowledge-base-format-file.md](./knowledge-base-format-file.md#5-format-file-per-platform)
 
 ## 6. Cara Pakai (How-To)
 
@@ -229,96 +161,16 @@ Langkah:
 ---
 
 ## 7. Membaca Tampilan Tabel
-
-| Kolom / Area | Arti |
-|--------------|------|
-| **Trx. Code & Date** | Kode `ST-xxx` + badge status import |
-| **Store Name & File Name** | Toko + nama file; klik nama file untuk unduh ulang |
-| **Sales Order** | SO File / Success / Failed |
-| **Sales Invoice** | Generated, Failed, Approved, Journal (+ varian Failed) |
-| **Outbound** | Sama struktur dengan SI |
-| **Account Receive** | AR + jurnal AR (setelah approve) |
-| **Progress Status** | 5 tahap upload |
-| **Progress** | 4 tahap approve |
-| **Imported By** | User yang upload |
-| **Action** | Approve ✓ / Delete 🗑 |
-
-**Tooltip:** arahkan ke setiap label (SO Success, SI Journal, dll.) untuk penjelasan singkat.
-
----
+→ [knowledge-base-tampilan-tombol.md](./knowledge-base-tampilan-tombol.md#7-membaca-tampilan-tabel)
 
 ## 8. Tombol Header & Fungsinya
-
-| Tombol | Fungsi |
-|--------|--------|
-| **Import → Import** | Upload file CSV untuk store terpilih |
-| **Import → Download Template → CSV / Excel** | Unduh template contoh per platform |
-| **Export** | Export daftar settlement (semua / halaman aktif) ke Excel |
-| **Log Data** | Riwayat audit perubahan data settlement |
-| **Refresh** | Muat ulang tabel |
-| **Show Deleted** | Tampilkan settlement yang sudah dihapus |
-
----
+→ [knowledge-base-tampilan-tombol.md](./knowledge-base-tampilan-tombol.md#8-tombol-header--fungsinya)
 
 ## 9. Tombol Baris & Panel
-
-| Aksi | Kapan dipakai |
-|------|---------------|
-| **Angka biru (klik)** | Buka panel detail: daftar order, invoice, outbound, AR, atau jurnal |
-| **Angka merah (klik)** | Buka log error; jika ada ikon retry, klik untuk jalankan ulang job |
-| **⚠️ di progress bar** | Proses macet >10 menit — klik untuk retry |
-| **Approve (✓)** | Muncul jika upload selesai & user punya hak approval; disabled jika semua SI sudah punya AR |
-| **Delete (🗑)** | Hapus/revert settlement; **boleh** meski sudah Approve (AR dari Instant Settlement); **tidak boleh** jika ada SI dengan AR luar |
-| **Bulk Delete** | Multi-select di atas tabel — hanya muncul jika **semua** baris terpilih eligible Delete |
-| **ApprovalDialog Reject** | Tolak pelunasan AR batch — header settlement rejected, tanpa AR |
-| **⚠️ di progress bar** | Proses macet — **klik ikon** untuk retry batch |
-| **Log error (angka merah)** | Buka slideover kanan → lihat pesan; tombol **Retry** / **Continue** per baris |
-
-### Retry — di mana tombolnya?
-
-| Situasi | Lokasi tombol |
-|---------|---------------|
-| Proses macet >10 menit | Ikon **⚠️ kuning** di bar progress (kolom Progress Status / Progress) |
-| Error generate/approve batch | Slideover **LogTable** — tombol retry di header |
-| Error 1 order saja | Slideover LogTable — tombol **Continue** per baris (kolom Action) |
-
-**Retry** batch dan **Continue** per baris tetap bisa setelah file asli terhapus (sekitar 24 jam sesudah selesai), karena sistem memakai data yang sudah tersimpan, bukan file itu. Kalau ada file lain yang sedang diproses, Retry ditolak dan pesannya meminta menunggu sampai selesai.
-
----
+→ [knowledge-base-tampilan-tombol.md](./knowledge-base-tampilan-tombol.md#9-tombol-baris--panel)
 
 ## 10. Relasi Menu (Ringkas)
-
-Settlement tidak berdiri sendiri — butuh setup master dan fulfillment sebelum upload.
-
-```mermaid
-flowchart LR
-    SM[Settlement Mapping] --> IS[Instant Settlement]
-    ST[Store COA / Cash Bank] --> IS
-    WH[SO Shipped WH 3PL] --> IS
-    FS[Failed Ship] -.->|kurangi qty| IS
-    IS --> SI[Sales Invoice]
-    IS --> OB[Outbound]
-    IS -->|Approve| AR[Account Receive]
-```
-
-| Sebelum upload | Cek di menu |
-|----------------|-------------|
-| Mapping kolom biaya platform | Settlement Mapping |
-| COA pendapatan & cash/bank receiving store | Store Setting |
-| Order sudah Shipped (WH 3PL) | Sales Order + rantai gudang |
-| Qty failed ship sudah benar | Failed Ship |
-| Rantai gudang selesai (Wave → DO → Shipped) | Waves, Picking, Delivery Order |
-| COA produk & periode fiskal | Product COA Group, Fiscal Period |
-| Shipper & SKU valid | General Company (Shipper), System Product |
-
-Detail integrasi lengkap: [requirement.md §10](./requirement.md#10-relasi-menu--integrasi).
-
-### Pesan saat proses bentrok dan baris bukan Order
-
-- Kalau dua proses settlement bertabrakan, sistem mencoba ulang otomatis 3 kali. Kalau tetap gagal, muncul pesan "Race condition occured, the system has tried 3 times but still failed. Please try again later." Tunggu sebentar lalu ulangi.
-- Baris di file yang tipenya bukan Order tidak lagi dilewati diam-diam. Sistem memberi peringatan per baris, contoh "Row 12: Row type is not order."
-
----
+→ [knowledge-base-tampilan-tombol.md](./knowledge-base-tampilan-tombol.md#10-relasi-menu-ringkas)
 
 ## 11. Troubleshooting
 
@@ -359,50 +211,10 @@ A: **TO-BE** ETM-16910 — Stop Queue hanya untuk **In Queue**. File yang sudah 
 **Q: Other Cost/Discount dari SO ikut lagi saat Instant Settlement? (TO-BE ETM-16763)**  
 A: **Tidak** di SI settlement ke-2+. OC/OD dari order hanya sekali di **SI pertama**. Fee dari file (Settlement Mapping / kolom `OC:`/`OD:`) **tidak menumpuk** baris order yang sudah ada. Detail: [Sales Invoice KB](../accounting-customer-invoice/knowledge-base.md).
 
-**Q: File Shopee saya format lama (Income) — masih bisa upload?**  
-A: **Tidak.** Hanya format **Penghasilan** (header di baris 3, kolom `Lihat berdasarkan`, baris Order saja). Export ulang dari Seller Centre → simpan CSV. Sample: [Template Settlement Shopee](https://docs.google.com/spreadsheets/d/1kgz3P6ucScl4Uxr6iiZOa8bbV2d0OdooZU4JTD5qmaw/edit?usp=sharing).
-
-**Q: Baris “Produk” di file Penghasilan ikut di-settle?**  
-A: **Tidak.** Hanya baris dengan `Lihat berdasarkan` = **Order**.
-
-**Q: Booking Shopee (Order ID masih `-`) bisa di-settle?**
-A: **Belum.** Settlement toko marketplace mencocokkan **Platform Order ID**. Tunggu booking status **MATCHED** → ID terisi di baris Sales Platform → baru upload. Approve booking amount 0 juga **tidak** langsung buat invoice. Pola: booking masuk dulu by Booking Number; Order ID sering nempel belakangan (lihat Sales Platform KB § Booking).
-
 **Q: Kenapa AR cuma 1 padahal invoice ratusan?**  
 A: Satu settlement = satu store = satu dokumen AR berisi banyak referensi invoice.
 
-**Q: Bisa upload Excel?**  
-A: Di layar ini upload **CSV**. Template Excel bisa diunduh sebagai referensi kolom, lalu simpan sebagai CSV.
-
-**Q: Apakah delete mengembalikan status Wave/Pick/Pack?**  
-A: **Tidak.** Hanya stok yang di-revert. Order tetap Shipped — bisa settle ulang langsung.
-
-**Q: Sudah Approve Instant Settlement — masih bisa Delete?**  
-A: **Ya**, kalau AR-nya dari Approve Instant Settlement itu sendiri (rantai murni). Sistem menghapus Outbound, SI, dan AR settlement bersama-sama.
-
-**Q: Kapan Delete terkunci?**  
-A: Kalau ada Sales Invoice di batch yang sudah dilunasi lewat **Customer Payment di luar** Instant Settlement. Reverse AR luar dulu.
-
-**Q: Saya sudah buat AR manual sebagian invoice, apa yang terjadi saat Approve?**  
-A: Sistem hanya generate AR untuk invoice yang **belum** punya AR (Smart AR). Catatan: SI yang sudah punya AR manual juga membuat batch **tidak eligible Delete** sampai AR luar di-reverse.
-
-**Q: Kenapa Approve ditolak padahal semua order sudah valid?**  
-A: Cek **tanggal transaksi Sales Invoice** di batch. Semua harus **hari yang sama**. Jam boleh beda (contoh 09:00 dan 18:30 di tanggal yang sama). Kalau ada SI tanggal lain, pecah batch / file per tanggal.
-
-**Q: Tanggal AR setelah Approve diambil dari mana?**  
-A: **Tanggal** = tanggal SI (semua sudah sama). **Jam** = jam SI paling akhir di batch itu.
-
-**Q: Apa beda Reject vs Delete?**  
-A: **Reject** = tidak jadi generate AR (dokumen upload tetap). **Delete** = hapus rantai dokumen hasil settlement (jika eligible — termasuk AR dari Approve IS).
-
-**Q: Kenapa kolom OC/OD di template beda-beda per toko?**  
-A: Kolom di-generate dari master Other Cost/Discount yang **Applied Store**-nya mencakup toko yang Anda pilih. Lihat §5 Others.
-
-**Q: Other Cost inactive masih ada di template?**  
-A: **Tidak.** Hanya master **Active** yang masuk template General.
-
-**Q: Kenapa harus CSV bukan Excel?**  
-A: Order ID marketplace (terutama TikTok) angkanya panjang; Excel mengubah format jadi scientific notation sehingga sistem tidak menemukan order.
+FAQ format file (7 pertanyaan) ada di [knowledge-base-format-file.md](./knowledge-base-format-file.md#faq-format-file); FAQ Delete/Approve/Reject (7 pertanyaan) di [knowledge-base-tampilan-tombol.md](./knowledge-base-tampilan-tombol.md#faq-delete-approve-reject).
 
 ---
 

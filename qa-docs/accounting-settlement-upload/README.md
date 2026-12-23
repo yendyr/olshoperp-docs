@@ -4,9 +4,11 @@ Menu **Instant Settlement** (Accounting) — juga dikenal sebagai Upload Settlem
 
 | Dokumen | File | Audience | Status |
 |---------|------|----------|--------|
-| Knowledge Base | [knowledge-base.md](./knowledge-base.md) (v2.5) | Operator | review |
-| Requirement | [requirement.md](./requirement.md) (v2.6) | PM, QA | review |
-| Technical | [technical.md](./technical.md) (v2.5) | Developer | review |
+| Knowledge Base | [knowledge-base.md](./knowledge-base.md) (v2.7) | Operator | review |
+| ↳ KB pendamping | [knowledge-base-format-file.md](./knowledge-base-format-file.md) · [knowledge-base-tampilan-tombol.md](./knowledge-base-tampilan-tombol.md) | Operator | review |
+| Requirement | [requirement.md](./requirement.md) (v2.7) | PM, QA | review |
+| ↳ Requirement pendamping | [requirement-import-template.md](./requirement-import-template.md) (§4) · [requirement-codebase-notes.md](./requirement-codebase-notes.md) (§11) | PM, QA | review |
+| Technical | [technical.md](./technical.md) (v2.7) | Developer | review |
 | User Guide | [user-guide.md](./user-guide.md) (v2.5) | Publish eksternal | review |
 | Feature Map | [feature-map.md](./feature-map.md) (v1.1) | Operator (Lingo index) | review |
 | Capability Lingo | [capabilities/](./capabilities/) | Operator (modal cards) | review |
@@ -29,6 +31,7 @@ Menu **Instant Settlement** (Accounting) — juga dikenal sebagai Upload Settlem
 
 | Date | Changes |
 |------|---------|
+| 2026-12-23 16:46 | v2.7 struktur: requirement (879→606 baris) dan KB (417→229) dipecah ke 4 file pendamping; isi dipindah utuh, 0 baris hilang |
 | 2026-12-23 15:00 | v2.6 requirement — AS-IS ETM-17945: deadlock dicoba ulang 3× + pesan jelas (V-25); baris bukan tipe Order jadi peringatan per baris (V-26) · 15:58 layer disamakan: KB + technical v2.6, user-guide v2.5 (source 2.6) |
 | 2026-11-19 16:20 | v2.5 AS-IS ETM-17477 — kunci SI batch `deleting` di Account Receive (V-19) |
 | 2026-11-04 16:45 | v2.4 TO-BE batch macet ETM-16911 direvisi: tombol Stop Generating setelah 1 jam tanpa kemajuan, Delete untuk bersihkan data setengah jadi |
