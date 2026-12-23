@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-mutation-transfer-void
 menu_name: "Void Transfer"
-version: 1.1
-last_updated: 2026-11-05
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,122 +13,64 @@ related_docs:
 
 # Void Transfer — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
-
+> **v1.2 (23 Des 2026):** diverifikasi ke kode `dev`; lockstep requirement v1.2. Banner DRAFT dicabut.
 
 ## 1. Architecture Overview
 
-Semua menu stock mutation berbagi tabel header **`scm_stock_mutations`** (model `StockMutation`) dengan global scope `ignore_opname` (`is_opname != 1`). Menu ini memakai subclass **`StockMutationTransferVoid`** dengan filter query spesifik di controller index.
+`StockMutationTransferVoid` adalah subclass kosong dari `StockMutation`. `StockMutationTransferVoidController` adalah wrapper ke `StockMutationTransferController` (`type = TF_INTERNAL_ID`), dengan satu tambahan: `approve()` menolak bila `warehouse_destination` kosong.
 
 ```mermaid
 flowchart TB
-    subgraph Frontend
-        FE["Vue pages"]
+    subgraph Gen["Generator (auto)"]
+        SOC["SalesOrderController::createVoidToTransferVoid"]
+        SOA["SalesOrderApprovalController::createTransferVoid"]
+        PL["Picking/Packing/Checking/ShippingListController::generateTransferVoid"]
     end
-    subgraph API
-        CTL["StockMutationTransferVoidController"]
-        API["supplychain/mutation-transfer-void"]
-    end
-    subgraph Domain
-        ENT["StockMutationTransferVoid"]
-        ISM["ItemStockMutation"]
-    end
-    subgraph Data
-        DB[("scm_stock_mutations")]
-        STK[("scm_item_stocks")]
-    end
-    FE --> API --> CTL --> ENT
-    CTL --> ISM --> STK
-    ENT --> DB
+    Gen -->|"store(auto_generate, skip_destination_validation)"| TC["StockMutationTransferController"]
+    UI["TransferVoid/DataList.vue + Form.vue"] --> W["StockMutationTransferVoidController"] --> TC
+    TC --> DB[("scm_stock_mutations / scm_transfer_mutation_details")]
 ```
-
-**Approve flow:** POST `mutation-transfer-void/{id}/approve` — wajib `warehouse_destination` terisi di header sebelum approve.
 
 ## 2. Frontend File Map
 
-**Root:** `olshoperp-frontend/src/pages/SCM/StockMutation/TransferVoid/`
+| File | Catatan |
+|------|---------|
+| `src/pages/SCM/StockMutation/TransferVoid/DataList.vue` | `DataTablesV3` tanpa create; `bulk_delete`, `bulk_approve`, `advanced_filter`, `is_show_deleted` |
+| `src/pages/SCM/StockMutation/TransferVoid/Form.vue` | Transaction Code, Transaction Date, Building Origin = disabled; Location Destination editable bila `can_update && !check_transfer_so` |
+| `ApprovalDialog.vue`, `ApprovalEligibility.vue`, `DatalistDetail.vue`, `DatalistDetailGroup.vue`, `DatalistLogApproval.vue` | Komponen khusus Void |
 
-| File | Role | Key API |
-|------|------|---------|
-| `DataList.vue` | Index datalist | `GET supplychain/mutation-transfer-void` |
-| `Form.vue` | Create/edit header + tabs detail | `POST/PUT supplychain/mutation-transfer-void` |
-| `DatalistDetail.vue` | Grid detail PrimeVue | nested detail resource |
-| `DatalistLogApproval.vue` | Approval history | `GET .../log/approve` |
-| `ApprovalEligibility.vue` | Pre-approve checks | `GET .../approval-eligibility` |
-
-**Router:** `olshoperp-frontend/src/router/index.ts` — path `mutation-transfer-void` under `/supplychain`.
+Router: `mutation-transfer-void` (index), `/create` (`create_void_form`), `/edit/:id` (`edit_void_form`).
 
 ## 3. Backend File Map
 
 | File | Role |
 |------|------|
-| `Modules/SupplyChain/Http/Controllers/StockMutationTransferVoidController.php` | Header CRUD, approve, export |
-| `Modules/SupplyChain/Entities/StockMutationTransferVoid.php` | Eloquent subclass `StockMutation` |
-| `Modules/SupplyChain/Entities/StockMutation.php` | Base model, type constants |
-| `Modules/SupplyChain/Entities/StockMutationApproval.php` | Approval log rows |
-| `app/Helpers/SupplyChain/ItemStockMutation.php` | Core approve inbound/outbound/transfer |
-| `Modules/SupplyChain/Policies/StockMutationTransferVoidPolicy.php` | Gate authorization |
-| `Modules/SupplyChain/Routes/api.php` | Route group `mutation-transfer-void` |
+| `Modules/SupplyChain/Http/Controllers/StockMutationTransferVoidController.php` | Wrapper; index `code_identifier: 'TFV'`, `warehouse_origin: PROCESS_GROUP_VOIDED_ORDER`, `process_type_id: FROM_VOID_ID` |
+| `Modules/SupplyChain/Http/Controllers/StockMutationTransferController.php` | `store`, `show` (alter name origin/destination untuk TO_VOID/FROM_VOID), `select2WarehouseDestination`, `approve`, `destroy`, `unApprove` |
+| `Modules/OmniChannel/Http/Controllers/SalesOrderController.php` | `createVoidToTransferVoidValidating`, `createVoidToTransferVoid` (TFV, destination null) |
+| `Modules/OmniChannel/Http/Controllers/SalesOrderApprovalController.php` | `createTransferVoid` |
+| `Modules/Gate/Database/Seeders/ModuleMenu/SupplyChainMenuSeeder.php` | Menu id 249 "Void" |
 
-Controllers terkait: StockMutationTransferVoidController, StockMutationTransferVoidDetailController.
+## 4. Destination Select2
 
-## 4. API Routes (utama)
+`select2WarehouseDestination`: gudang aktif level ≥ 20 dalam pohon parent teratas gudang asal; `check_transfer_so` false → hanya `is_virtual = 0`. Voided Order virtual hanya ikut bila `RenderTransactionLimit.include_virtual_wh_void = 1` pada cabang `is_scrap = 'false'` / `type = internal`.
 
-| Method | Path | Controller@method |
-|--------|------|-------------------|
-| GET | `supplychain/mutation-transfer-void` | index |
-| POST | `supplychain/mutation-transfer-void` | store |
-| GET | `supplychain/mutation-transfer-void/{id}` | show |
-| PUT | `supplychain/mutation-transfer-void/{id}` | update |
-| DELETE | `supplychain/mutation-transfer-void/{id}` | destroy |
-| POST | `supplychain/mutation-transfer-void/{id}/approve` | approve |
-| GET | `supplychain/mutation-transfer-void/{id}/audit` | audit |
-| GET | `supplychain/mutation-transfer-void/{id}/log/approve` | approval log |
-| GET | `supplychain/mutation-transfer-void/approval-eligibility/{id}` | eligibility |
-| GET | `supplychain/mutation-transfer-void/export-excel` | export all |
+## 5. Index Filter
 
-Detail nested: `supplychain/mutation-transfer-void/{id}/...-detail` — lihat `Modules/SupplyChain/Routes/api.php` untuk route lengkap.
+`type_id = TF_INTERNAL` · `code LIKE 'TFV-%'` · origin ∈ gudang `process_group = voided_order` (`TransferDatalistCount::applyWarehouseOriginFilter`) dengan `process_type_id = FROM_VOID_ID`.
 
-## 5. Database Schema
+## 6. Known Gaps (teknis)
 
-### Header: `scm_stock_mutations`
+- GAP-TFV-01: `store` tanpa `code`/`process_type_id` → prefix `TFI`, tak tampil di datalist Void; route FE `/create` masih ada.
+- GAP-TFV-02: key `transaction_statu_ids` (typo) di `createVoidToTransferVoid`.
 
-| Column | Relevansi menu ini |
-|--------|-------------------|
-| `code` | Prefix `TFV` via `generateCode()` |
-| `transaction_date` | Tanggal transaksi |
-| `warehouse_origin` / `warehouse_destination` | Sesuai tipe in/out/transfer |
-| `type` | `in` / `out` / `tf internal` / `tf external` |
-| `type_so` | Outbound: sales order type |
-| `transit_status` | External: `in transit` / `delivered` |
-| `transaction_status` | `open`, `approved`, `rejected`, ... |
-| `is_inventory_adjustment` | 0 mutation / 1 adjustment |
-| `process_type` | scrap, from void, picking, dll. |
-| `supplier_id` | Inbound PO only |
-| `transaction_reference_*` | Polymorphic link |
+## 7. Changelog
 
-### Detail
-
-`scm_transfer_mutation_details` + middle details
-
-### Approval
-
-`scm_stock_mutation_approvals` — `scm_stock_mutations_id`, `approval_status`, `description`, `created_by`.
-
-## 6. Jobs / Observers / Events
-
-| Job / Service | Dipakai untuk |
-|---------------|---------------|
-| Export jobs (`StockMutation*ExportJob`) | Async export list/detail |
-| Import jobs (`InboundDetailImportJob`, dll.) | Excel import detail |
-| `ItemStockMutation` | Sync stock update on approve |
-| `TransferExternalApproveMutationJob` | External transfer approve (jika transit) |
-
-## 7. Index query filter (AS-IS)
-
-```
-`type = tf internal` · `process_type = from void` · origin voided order virtual WH
-```
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.2 | 2026-12-23 | Ditulis ulang: wrapper, generator, destination select2, aturan form, index filter |
+| 1.1 | 2026-11-05 | Klarifikasi TFV ≠ void saat masih di Wave |
+| 1.0 | 2026-06-19 | Initial draft (template generik) |
 
 ## Related Documents
 

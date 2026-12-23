@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-mutation-transfer-scrap
 menu_name: "Broken (Transfer Scrap)"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,122 +13,73 @@ related_docs:
 
 # Broken (Transfer Scrap) — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
-
+> **v1.1 (23 Des 2026):** diverifikasi ke kode `dev`; lockstep requirement v1.1. Banner DRAFT dicabut.
 
 ## 1. Architecture Overview
 
-Semua menu stock mutation berbagi tabel header **`scm_stock_mutations`** (model `StockMutation`) dengan global scope `ignore_opname` (`is_opname != 1`). Menu ini memakai subclass **`StockMutationTransferScrap`** dengan filter query spesifik di controller index.
+`StockMutationTransferScrap` adalah subclass kosong dari `StockMutation` (tabel `scm_stock_mutations`). `StockMutationTransferScrapController` hanya wrapper yang mendelegasikan semua aksi ke `StockMutationTransferController` dengan `type = TF_INTERNAL_ID`.
 
 ```mermaid
 flowchart TB
-    subgraph Frontend
-        FE["Vue pages"]
+    subgraph Sources["Generator (auto)"]
+        FS["FailedShipController::handleBroken / FailedShipApprovalJob"]
+        SR["SalesReturnDetail::generateBrokenTransfer"]
+        TFE["TransferExternalApproveService::handleBroken / StockMutationTransferController::checkQuantityReceived"]
+        TI["StockMutationTransferInboundController::createLostAndBrokenDocuments"]
+        CL["CheckingListDetailController::changeProduct"]
     end
-    subgraph API
-        CTL["StockMutationTransferScrapController"]
-        API["supplychain/mutation-transfer-scrap"]
-    end
-    subgraph Domain
-        ENT["StockMutationTransferScrap"]
-        ISM["ItemStockMutation"]
-    end
-    subgraph Data
-        DB[("scm_stock_mutations")]
-        STK[("scm_item_stocks")]
-    end
-    FE --> API --> CTL --> ENT
-    CTL --> ISM --> STK
-    ENT --> DB
+    Sources -->|"store(auto_generate: true)"| TC["StockMutationTransferController"]
+    UI["TransferScrap/DataList.vue + Form.vue"] --> W["StockMutationTransferScrapController"] --> TC
+    TC --> DB[("scm_stock_mutations / scm_transfer_mutation_details")]
+    TC -->|approve is_scrap| ISM["ItemStockMutation::approveTransfer"]
 ```
-
-**Approve flow:** POST `mutation-transfer-scrap/{id}/approve` → `StockMutationTransferController@approve` dengan `is_scrap = true`.
 
 ## 2. Frontend File Map
 
-**Root:** `olshoperp-frontend/src/pages/SCM/StockMutation/TransferScrap/`
+| File | Catatan |
+|------|---------|
+| `src/pages/SCM/StockMutation/TransferScrap/DataList.vue` | `DataTablesV3` tanpa create; `bulk_delete`, `bulk_approve`, `advanced_filter`, `is_show_deleted` = true |
+| `src/pages/SCM/StockMutation/TransferScrap/Form.vue` | Basic Information (Transaction Code, Transaction Date, Building Origin, Location Destination, Description); detail & approval memakai komponen `../Transfer/*` |
 
-| File | Role | Key API |
-|------|------|---------|
-| `DataList.vue` | Index datalist | `GET supplychain/mutation-transfer-scrap` |
-| `Form.vue` | Create/edit header + tabs detail | `POST/PUT supplychain/mutation-transfer-scrap` |
-| `DatalistDetail.vue` | Grid detail PrimeVue | nested detail resource |
-| `DatalistLogApproval.vue` | Approval history | `GET .../log/approve` |
-| `ApprovalEligibility.vue` | Pre-approve checks | `GET .../approval-eligibility` |
+Aturan form: `can_update = false` bila origin `process_group` ∈ {`in transit`, `pick`} dan destination `scrap`; `can_update = false` + `onlyApprove = true` bila `transaction_reference_class = StockMutationTransfer`.
 
-**Router:** `olshoperp-frontend/src/router/index.ts` — path `mutation-transfer-scrap` under `/supplychain`.
+Router: `mutation-transfer-scrap` (index), `mutation-transfer-scrap/create` (`create_broken_form`), `mutation-transfer-scrap/edit/:id` (`edit_broken_form`).
 
 ## 3. Backend File Map
 
 | File | Role |
 |------|------|
-| `Modules/SupplyChain/Http/Controllers/StockMutationTransferScrapController.php` | Header CRUD, approve, export |
-| `Modules/SupplyChain/Entities/StockMutationTransferScrap.php` | Eloquent subclass `StockMutation` |
-| `Modules/SupplyChain/Entities/StockMutation.php` | Base model, type constants |
-| `Modules/SupplyChain/Entities/StockMutationApproval.php` | Approval log rows |
-| `app/Helpers/SupplyChain/ItemStockMutation.php` | Core approve inbound/outbound/transfer |
-| `Modules/SupplyChain/Policies/StockMutationTransferScrapPolicy.php` | Gate authorization |
-| `Modules/SupplyChain/Routes/api.php` | Route group `mutation-transfer-scrap` |
+| `Modules/SupplyChain/Http/Controllers/StockMutationTransferScrapController.php` | Wrapper; index memakai `code_identifier: 'TFS'`, `process_type_id: SCRAP_ID`; approve memanggil `approve(..., is_scrap: true)` |
+| `Modules/SupplyChain/Http/Controllers/StockMutationTransferScrapDetailController.php` | Detail (primevue, select2 available products, bulk FIFO, inline qty) |
+| `Modules/SupplyChain/Http/Controllers/StockMutationTransferController.php` | `index`, `store`, `show` (flag `is_scrap`), `destroy`, `approve`, `unApprove` |
+| `app/Helpers/SupplyChain/WarehouseHelper.php` | `getScrapWHParent()` — gudang Scrap dari `SettingWarehouseScrapVoid` Building (cache 5 menit) |
+| `app/Helpers/SupplyChain/ItemStockMutation.php` | Approve Sales Return lalu auto-approve TFS broken |
+| `Modules/Gate/Database/Seeders/ModuleMenu/SupplyChainMenuSeeder.php` | Menu id 246 "Broken" |
 
-Controllers terkait: StockMutationTransferScrapController, StockMutationTransferScrapDetailController.
+## 4. Generator Detail
 
-## 4. API Routes (utama)
+| Generator | Kode | `transaction_reference_class` | Auto-approve |
+|-----------|------|-------------------------------|--------------|
+| `FailedShipController::handleBroken` / `FailedShipApprovalJob` | `TFS` | `StockMutationTransfer` (Failed Ship) | Ya — loop `scrapsToApprove` di `StockMutationTransferController::approve` (`is_from_failed_ship`) |
+| `SalesReturnDetail::generateBrokenTransfer` | `TFS` | Sales Return | Ya — `ItemStockMutation` setelah `$return->approve()` |
+| `TransferExternalApproveService::handleBroken` | `TFS` | `StockMutationTransfer` (TFE) | Tidak |
+| `StockMutationTransferInboundController::createLostAndBrokenDocuments` | `TFS` | Transfer Inbound | Tidak (Lost → AO deduction) |
+| `CheckingListDetailController::changeProduct` | `TFS` | `CheckingList` | Ya — `CheckingListController::approve` meng-approve semua TFS terkait |
 
-| Method | Path | Controller@method |
-|--------|------|-------------------|
-| GET | `supplychain/mutation-transfer-scrap` | index |
-| POST | `supplychain/mutation-transfer-scrap` | store |
-| GET | `supplychain/mutation-transfer-scrap/{id}` | show |
-| PUT | `supplychain/mutation-transfer-scrap/{id}` | update |
-| DELETE | `supplychain/mutation-transfer-scrap/{id}` | destroy |
-| POST | `supplychain/mutation-transfer-scrap/{id}/approve` | approve |
-| GET | `supplychain/mutation-transfer-scrap/{id}/audit` | audit |
-| GET | `supplychain/mutation-transfer-scrap/{id}/log/approve` | approval log |
-| GET | `supplychain/mutation-transfer-scrap/approval-eligibility/{id}` | eligibility |
-| GET | `supplychain/mutation-transfer-scrap/export-excel` | export all |
+## 5. Index Filter
 
-Detail nested: `supplychain/mutation-transfer-scrap/{id}/...-detail` — lihat `Modules/SupplyChain/Routes/api.php` untuk route lengkap.
+`type_id = TF_INTERNAL` · `code LIKE 'TFS-%'` · filter `process_type_id = SCRAP_ID` lewat `TransferDatalistCount`.
 
-## 5. Database Schema
+## 6. Known Gaps (teknis)
 
-### Header: `scm_stock_mutations`
+- GAP-TFS-01: `store` tanpa `code`/`process_type_id` menghasilkan prefix `TFI` → dokumen tak tampil di datalist Broken; FE masih punya route `/create`.
 
-| Column | Relevansi menu ini |
-|--------|-------------------|
-| `code` | Prefix `TFS` via `generateCode()` |
-| `transaction_date` | Tanggal transaksi |
-| `warehouse_origin` / `warehouse_destination` | Sesuai tipe in/out/transfer |
-| `type` | `in` / `out` / `tf internal` / `tf external` |
-| `type_so` | Outbound: sales order type |
-| `transit_status` | External: `in transit` / `delivered` |
-| `transaction_status` | `open`, `approved`, `rejected`, ... |
-| `is_inventory_adjustment` | 0 mutation / 1 adjustment |
-| `process_type` | scrap, from void, picking, dll. |
-| `supplier_id` | Inbound PO only |
-| `transaction_reference_*` | Polymorphic link |
+## 7. Changelog
 
-### Detail
-
-`scm_transfer_mutation_details` + optional middle details
-
-### Approval
-
-`scm_stock_mutation_approvals` — `scm_stock_mutations_id`, `approval_status`, `description`, `created_by`.
-
-## 6. Jobs / Observers / Events
-
-| Job / Service | Dipakai untuk |
-|---------------|---------------|
-| Export jobs (`StockMutation*ExportJob`) | Async export list/detail |
-| Import jobs (`InboundDetailImportJob`, dll.) | Excel import detail |
-| `ItemStockMutation` | Sync stock update on approve |
-| `TransferExternalApproveMutationJob` | External transfer approve (jika transit) |
-
-## 7. Index query filter (AS-IS)
-
-```
-`type = tf internal` · `process_type = scrap` · destination `process_group = scrap`
-```
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 | Ditulis ulang: wrapper, generator, auto-approve, aturan form, index filter |
+| 1.0 | 2026-06-19 | Initial draft (template generik) |
 
 ## Related Documents
 

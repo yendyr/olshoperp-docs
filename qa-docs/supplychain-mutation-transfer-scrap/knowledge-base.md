@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-transfer-scrap
 menu_name: "Broken (Transfer Scrap)"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,85 +11,115 @@ audience: operator
 
 # Broken (Transfer Scrap) — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
-
+> **v1.1 (23 Des 2026):** ditulis ulang dari kode `dev` + card Jira. Banner DRAFT otomatis dicabut. Isi v1.0 yang generik (template semua mutasi stok) diganti perilaku spesifik menu ini.
 
 ## 1. Apa itu Broken (Transfer Scrap)?
 
-Transfer stok rusak/broken ke virtual warehouse scrap. Wrapper `StockMutationTransferScrapController` delegasi ke `StockMutationTransferController` dengan `process_type = scrap`, kode `TFS`.
+Menu **Broken** (sidebar SCM → Transfer → Broken; breadcrumb *SCM › Transfer › Transfer Broken*) berisi dokumen **transfer internal barang rusak ke gudang Scrap**. Kode dokumen berawalan **TFS-**.
+
+Dokumen **tidak dibuat manual dari menu ini** — datalist tidak punya tombol Create. Semua TFS di-*generate* sistem dari proses lain saat ada qty **Broken**. Tugas user di menu ini: memeriksa dan **meng-approve** TFS yang masih Open.
 
 | Item | Nilai |
 |------|-------|
-| Menu | Supply Chain → Broken (Transfer Scrap) |
 | Route UI | `/supplychain/mutation-transfer-scrap` |
-| Kode dokumen | `TFS` |
-| Tabel header | `scm_stock_mutations` |
-| Tabel detail | `scm_transfer_mutation_details` + optional middle details |
-
-**Tujuan:** Memindahkan barang rusak/hilang dari proses fulfillment (checking, transfer external) ke lokasi scrap.
+| API prefix | `supplychain/mutation-transfer-scrap` |
+| Kode dokumen | `TFS-…` |
+| Tipe | Transfer Internal (`process_type_id = SCRAP`) |
+| Gudang tujuan | Gudang virtual **Scrap** milik Building gudang asal (diatur di Warehouse Setting → Building Configuration Broken & Void) |
 
 ## 2. Glosarium
 
 | Istilah | Arti |
 |---------|------|
-| Stock Mutation | Transaksi pergerakan stok di `scm_stock_mutations` |
-| Item Stock | Batch/lot stok fisik per produk di gudang (`scm_item_stocks`) |
-| Transaction status | `open`, `draft`, `approved`, `rejected`, `void`, dll. |
-| Approval log | Riwayat approve di `scm_stock_mutation_approvals` |
-| Fiscal period | Periode akuntansi — transaksi harus dalam periode terbuka |
+| Broken | Qty barang rusak yang dicatat di proses asal (Failed Ship, terima transfer, retur, dll.) |
+| Gudang Scrap | Lokasi virtual penampung barang rusak per Building |
+| Building Origin | Gudang asal barang rusak (ditampilkan sampai level Building) |
+| Location Destination | Lokasi tujuan = gudang Scrap |
+| Trx. Ref | Dokumen asal yang men-*generate* TFS |
 
-## 3. Yang Bisa / Tidak Bisa Dilakukan
+## 3. Dari mana TFS muncul?
+
+| Sumber | Kapan TFS dibuat | Status setelah dibuat |
+|--------|------------------|-----------------------|
+| **Failed Ship** | Detail Failed Ship punya qty Broken | Ikut **di-approve otomatis** saat Failed Ship di-approve |
+| **Sales Return** | Detail retur punya qty Broken | Ikut **di-approve otomatis** saat Sales Return di-approve |
+| **Transfer External (terima barang)** | Qty diterima < qty kirim dan ada Broken | **Open** — user approve di menu ini (form hanya bisa approve, tidak bisa edit) |
+| **Transfer Inbound** | Detail inbound punya qty Broken | **Open** — user approve di menu ini |
+| **Checking List — ganti produk** | Produk diganti saat checking (alasan replace) | **Open**, lalu ikut **di-approve otomatis** saat Checking List di-approve |
+
+Satu dokumen asal → satu TFS; baris broken berikutnya dari dokumen yang sama ditambahkan ke TFS yang sama.
+
+## 4. Yang Bisa / Tidak Bisa Dilakukan
 
 ### Bisa
-- Buat header transaksi (status `open` / `draft`)
-- Tambah/edit/hapus detail selama belum approved (`can_update`)
-- Import Excel detail (jika menu mendukung)
-- Approve dengan permission `approval` (lihat catatan approve per menu)
-- Export list dan detail, print label (jika tersedia)
-- Lihat audit log dan approval eligibility
+- Melihat daftar TFS (kolom TRX. CODE / TRX. DATE, Building Origin, Location Destination, PRODUCT, Trx. Ref, Trx. Status, CREATED AT / CREATED BY)
+- Advanced filter, Show Deleted Data
+- Approve / reject satu dokumen atau **bulk approve**
+- Bulk delete dokumen yang boleh dihapus
+- Print, audit log, approval log
 
 ### Tidak Bisa
-- Ubah header/detail setelah approved (`can_update = false`)
-- Tanggal transaksi lebih besar dari hari ini
-- Approve tanpa detail
-- Approve saat import detail sedang berjalan (cache lock)
-- Transaksi di luar fiscal period terbuka
-- Hapus dokumen auto-generated (opname, in-transit) — baca error message spesifik
+- Membuat TFS baru dari menu ini (tidak ada tombol Create)
+- Mengedit TFS yang asalnya gudang In Transit atau Pick, atau yang di-*generate* dari Transfer (Failed Ship / Transfer External) — hanya bisa approve
+- Menghapus TFS hasil Transfer External ("You cannot delete this data because it auto generated from transfer external")
+- Menghapus TFS yang sudah approved
+- Unapprove (hanya aktif di environment development/local)
 
-## 4. Cara Pakai (How-To)
+## 5. Cara Pakai (How-To)
 
-### Skenario umum
-1. Buka menu **Broken (Transfer Scrap)** → **Create**.
-2. Isi header: tanggal transaksi, gudang (origin/destination sesuai tipe), deskripsi, lampiran opsional.
-3. Simpan → tambah detail produk (manual, bulk, atau import).
-4. Review **Approval Eligibility** di panel form.
-5. **Approve** — ikuti alur di bagian approve (SCM langsung atau via Accounting).
-6. Verifikasi stok di **Real Time Stock** / **Stock History**.
+1. Buka **SCM → Transfer → Broken**.
+2. Filter Trx. Status = Open untuk melihat TFS yang menunggu.
+3. Buka dokumen, cek Trx. Ref (dokumen asal), produk, dan qty.
+4. Klik **Approve** (atau bulk approve dari datalist).
+5. Setelah approved, stok pindah dari gudang asal ke gudang Scrap — cek di Real Time Stock / Stock History.
 
 ```mermaid
 flowchart LR
-    A["Origin WH"] --> B["Transfer Scrap TFS"]
-    B --> C["Scrap virtual WH"]
+    FS["Failed Ship"] --> TFS["TFS - Broken"]
+    SR["Sales Return"] --> TFS
+    TFE["Terima Transfer External"] --> TFS
+    TI["Transfer Inbound"] --> TFS
+    CL["Checking - ganti produk"] --> TFS
+    TFS -->|Approve| SC["Gudang Scrap"]
 ```
 
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 | Gejala | Penyebab | Solusi |
 |--------|----------|--------|
-| Approve gagal "doesn't have any detail" | Belum ada baris detail | Tambah minimal 1 detail |
-| "Updating process is in progress" | Import Excel masih jalan | Tunggu selesai, cek import log |
-| "Transaction date cannot be greater than today" | Tanggal lebih besar dari hari ini | Koreksi tanggal transaksi |
-| Fiscal period error | Periode tutup | Buka periode di Accounting atau ubah tanggal |
-| Tidak bisa ubah gudang | Sudah ada detail terikat gudang | Hapus detail dulu atau buat dokumen baru |
-| Tombol Approve tidak muncul | Permission / menu SCM adjustment | Cek role; untuk Addition/Deduction approve di Accounting |
+| "A Scrap warehouse must be configured for the destination warehouse." (saat approve Transfer Inbound dengan Broken) | Building belum punya gudang Scrap | Atur di Warehouse Setting → Building Configuration Broken & Void |
+| "This stock mutation transfer doesn't have any detail data" | TFS tanpa baris | Cek dokumen asal |
+| "The system is calculating the ending stock…" | Kalkulasi ending stock sedang berjalan | Tunggu, lalu approve lagi |
+| "Approval is being processed…" | Approve ganda / sedang diproses | Refresh halaman |
+| Tombol Save tidak ada | TFS dari Transfer / In Transit / Pick — mode approve saja | Normal |
+| "Quantity for origin or destination cannot exceed the transfer quantity." pada TFS dari Transfer External | Bug lama ETM-13924 (Done) | Bila muncul lagi, laporkan card Error baru |
 
-## 6. FAQ
+## 7. FAQ
 
-**Q: Apa beda menu ini dengan Stock Adjustment?**  
-A: Menu mutation (`mutation-inbound/outbound/transfer`) untuk alur operasional normal. Menu `adjustment-addition/deduction` khusus `is_inventory_adjustment = 1` dengan approval finance terpisah.
+**Q: Kenapa tidak ada tombol Create?**
+A: TFS hanya dibuat sistem dari proses yang mencatat qty Broken. Pemindahan barang rusak manual memakai Transfer Internal biasa.
 
-**Q: Dokumen terkait menu lain?**  
-A: Lihat: supplychain-mutation-transfer-external, supplychain-setting.
+**Q: Apakah approve TFS membuat jurnal?**
+A: Tidak ada jurnal dari menu ini; TFS hanya memindahkan stok antar lokasi. (Jurnal barang rusak retur dibentuk oleh Sales Return — lihat ETM-14564.)
 
-**Q: Bagaimana cara approve?**  
-A: POST `mutation-transfer-scrap/{id}/approve` → `StockMutationTransferController@approve` dengan `is_scrap = true`.
+**Q: Ke mana barang rusak dipindahkan?**
+A: Ke gudang Scrap yang diatur untuk Building gudang asal.
+
+## 8. Relasi Menu
+
+| Menu | Hubungan |
+|------|----------|
+| Failed Ship | Sumber TFS + auto-approve |
+| Sales Return | Sumber TFS + auto-approve |
+| Transfer External / Transfer Inbound | Sumber TFS (Open) |
+| Checking List | Sumber TFS saat ganti produk + auto-approve saat checking di-approve |
+| [Warehouse Setting](../supplychain-setting/) | Penentuan gudang Scrap per Building |
+| [Void](../supplychain-mutation-transfer-void/) | Menu saudara untuk stok order void |
+
+## Related Documents
+
+| Doc | Path |
+|-----|------|
+| Requirement | [requirement.md](./requirement.md) |
+| Technical | [technical.md](./technical.md) |
+| User Guide | [user-guide.md](./user-guide.md) |
