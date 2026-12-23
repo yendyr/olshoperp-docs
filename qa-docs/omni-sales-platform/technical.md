@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.19
-last_updated: 2026-11-27
+version: 1.20
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -15,6 +15,7 @@ related_docs:
 
 **UI:** `/omni/sales-order` · **API base:** `omnichannel/sales-order` · **type=platform`**
 
+> Changelog **1.20 (2026-12-23):** Lazada tidak aktif — catatan GAP-SP-LZ-01: alur shipping Lazada masih membaca `platform_logistic_type` yang sudah tidak diisi / di-drop (ETM-18252). Keputusan Yemima: cukup dicatat di docs, tanpa card perbaikan (ETM-18803 Cancelled).  
 > Changelog **1.18 (2026-11-20):** Restore deleted SO platform — **GAP-SP-RST-01** pending / high risk / EU not ready ([ETM-13987](https://erpintegration.atlassian.net/browse/ETM-13987)). No production AC for formal restore rules.  
 > Changelog **1.17 (2026-11-05):** Void while still in Wave — [requirement §5.8.1](./requirement.md#581-reserved-transfer-wave-saat-void-to-be--etm-17109); ETM-17110 (`8ef9876`). `handleVoid` calls `deleteDetailTransferWave` after approve, before `createTransferVoid`. Non-void SO details stay. Post-picking void transfer still runs.  
 > Changelog **1.16 (2026-11-05):** TO-BE void releases TF Wave reserved — [requirement §5.8.1](./requirement.md#581-reserved-transfer-wave-saat-void-to-be--etm-17109) / V-VR-07–08; ETM-17109 (process ETM-17110). Delete only active TF Wave details of a void SO via the TF Wave detail-delete path so reserved returns to available. Do not delete details of an SO that is not void. GAP-SPD-02 Open.
@@ -309,3 +310,4 @@ sequenceDiagram
 | GAP-SP-RP-01 | Convert booking delete-reinsert children — ETM-16212 / requirement §6.10 |
 | GAP-SP-BD-01 | Random proportion uses benchmark AS-IS — ETM-16216 / requirement §6.11 · System Product §11.6 |
 | GAP-SP-EX-01 | Same export title is not unique per export (ETM-16768). Open. Do not treat a colliding name as accepted behaviour |
+| GAP-SP-LZ-01 | **Lazada tidak aktif (dicatat saja, keputusan Yemima 23 Des 2026).** `OmniLazadaService.php:1748`, `:1789`, `:2031` masih membandingkan `omni_sales_orders.platform_logistic_type` dengan `shipping_provider_type` Lazada. Sejak ETM-18252 kolom ini tidak diisi lagi (keluar dari fillable, `:2229` diabaikan) dan sudah di-drop di Tyas, jadi perbandingan selalu gagal → Confirm Shipping, cek status, dan Get Resi Lazada akan gagal mencocokkan paket kalau Lazada diaktifkan lagi. `DeleteDuplicateSOSeeder.php:32,42` juga masih memakai kolom ini (Unknown column di Tyas). Data 23 Des: Merdian 0 order Lazada, Staging terakhir 6 Mei 2026. Wajib dibereskan sebelum Lazada dipakai lagi |
