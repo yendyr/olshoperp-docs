@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: journal
 menu_name: "Journal"
-version: 1.1
-last_updated: 2026-09-02
+version: 1.2
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.3
+source_version: 1.5
 owner: QA - Yemima
 status: review
 ---
@@ -112,6 +112,7 @@ Kalau kamu baru import: status biasanya masih **Open** — cek balance, lalu App
 - Kalau **import** punya satu baris salah saja, **seluruh file** ditolak (All-or-Nothing) — perbaiki semua error yang muncul, lalu upload ulang.
 - Kalau currency asing, pastikan **kurs** diisi angka yang benar; di layar kamu lihat nilai asing + setara IDR.
 - **Supplier di layar:** jika ada kolom Supplier terpisah, yang tampil **kode** saja (bukan nama). Teks **Description** journal otomatis **tidak** diganti — boleh masih memuat nama di narasi; itu sengaja Fase 1.
+- **Store di jurnal Account Receive:** hanya terisi bila semua tagihan dari satu store; kalau campuran, bagian store di atas jurnal kosong.
 
 ---
 

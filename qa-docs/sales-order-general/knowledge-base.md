@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: sales-order-general
 menu_name: "Dev - Sales Order"
-version: 3.14
-last_updated: 2026-11-27
+version: 3.15
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [SO General, Dev Sales Order, sales order internal, import SO, Fulfillment Mode, Import Processed, Import Non-Processed, Other Cost Disc, Below Benchmark COGS, Manual COGS, Benchmark COGS snapshot, auto-save, Save All]
@@ -129,6 +129,10 @@ Kolom template tetap sama. Cara baca **harga** berubah: titik atau koma bisa jad
 3. Non-Processed stok kurang → seluruh order gagal; lihat SKU mana yang kosong.  
 4. Banyak order dengan SKU yang sama di **Import Non-Processed**: kalau total stok gudang proses cukup, semuanya harus berhasil. Sistem memakai batch masuk berikutnya bila batch pertama sudah diambil proses lain. Pesan **No Stock Available** berarti stok di semua batch memang kurang.  
 5. File sangat besar bisa stuck — pecah file (batasan sistem).
+
+### Satu baris gagal, satu SO gagal (Import Non-Processed)
+
+Saat import Sales Order **Non-Processed**, kalau satu baris saja gagal (misalnya SKU tidak ada di System Product), seluruh SO itu tidak dibuat. Jadi tidak ada SO yang terbuat setengah. SO lain di file yang sama tetap diproses. Contoh pesan: "Order [X] failed because SKU [Y] was not found." Perbaiki baris itu lalu import ulang SO tersebut. Fitur ini masih dalam pengujian QA.
 
 ---
 

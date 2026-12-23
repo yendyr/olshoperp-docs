@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 1.1
-last_updated: 2026-12-14
+version: 1.2
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "2.2"
+source_version: "2.4"
 owner: QA - Hazel (yemimadocs)
 status: review
 ---
@@ -109,6 +109,7 @@ Setelah Delivered: stok yang diterima bisa dipakai di gudang tujuan.
 - Import harus mengikuti template: Product ID, System Product SKU, Qty, Unit.
 - Setelah approve pengirim, dokumen **tidak bisa dihapus**.
 - Saat approve sedang diproses (jam pasir), tunggu lalu refresh — jangan spam approve.
+- **External - In Transit:** barang yang masih di In Transit dikunci sampai diterima lewat **New Transfer Inbound**; cek kolom **Remaining** untuk sisa kiriman.
 
 ---
 

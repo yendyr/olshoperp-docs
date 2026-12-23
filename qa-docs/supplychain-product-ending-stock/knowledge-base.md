@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-product-ending-stock
 menu_name: "Product Ending Stock"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -52,6 +52,10 @@ Laporan **saldo akhir stok** per produk dan gudang, berdasarkan data `scmag_endi
 2. Gunakan filter datalist untuk cari SKU/gudang.
 3. Klik **Export** → pantau progress di panel export file.
 4. Jika data terasa stale, jalankan **Manual Calculate** (By Warehouse) lalu tunggu job selesai.
+
+### Barang yang masih di perjalanan tidak dihitung
+
+Barang yang masih di In Transit (dikirim lewat External - In Transit dan belum diterima) tidak dihitung sebagai stok akhir, baik di tab **By Warehouse** maupun **By SKU**.
 
 ## 5. Troubleshooting
 

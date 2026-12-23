@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 2.0
-last_updated: 2026-09-01
+version: 2.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -68,6 +68,17 @@ TF Ext kirim SKUPENSIL 1.000:
 | 1.001 | — | — | Ditolak — received tidak boleh lebih dari transferred |
 
 Lost/Broken **0 atau kosong sah** jika received = transferred (meski UI ada tanda required).
+
+### New Transfer Inbound (terima bertahap)
+
+Menu **New Transfer Inbound** dipakai untuk menerima kiriman dari External - In Transit sedikit demi sedikit. Nomor dokumennya diawali `TIB-`.
+
+- Cari pakai nomor Transfer External untuk melihat semua penerimaan yang terkait.
+- Tombol pengingat menunjukkan kiriman yang masih menunggu diterima, dan tombol **Create** untuk membuat penerimaan baru.
+- Qty memakai satuan kirim (misalnya Kilo Gram), bukan satuan terkecil.
+- Setelah penerimaan disetujui, kolom **Remaining** langsung berkurang.
+- Barang **Lost** otomatis dibuatkan pengurangan stok, barang **Broken** dipindah ke gudang scrap, keduanya dengan tanggal penerimaan.
+- Penerimaan tidak bisa dibatalkan. Sisa kiriman diselesaikan lewat penerimaan berikutnya.
 
 ## 5. Troubleshooting
 

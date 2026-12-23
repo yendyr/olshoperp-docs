@@ -28,6 +28,6 @@ Menu **Internal Company** — perusahaan internal (`company_type = internal`) da
 
 | Version | Date | Perubahan |
 |---------|------|-----------|
-| 1.2 | 2026-12-23 | Copy from company ikut menyalin mapping gudang 3PL per kurir (ETM-18696) |
+| 1.2 | 2026-12-23 15:00 | Copy from company ikut menyalin mapping gudang 3PL per kurir (ETM-18696) · 15:58 layer disamakan: KB + technical v1.2 |
 | 1.1 | 2026-08-04 | TO-BE Cash/Bank COA exclusion (GAP-IC-CB-01); cross-ref shared API GAP-GC-CB-01 |
 | 1.0 | 2026-06-19 | Initial draft AS-IS |

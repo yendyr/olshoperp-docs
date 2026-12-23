@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-real-stock
 menu_name: "Real Time Stock"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -64,6 +64,8 @@ Modal detail types: `stock-on-hand`, `stock_availability`, `stock-booked`, `stoc
 | `EndingStockManualCalcLog.php` | Calculate audit log |
 | `RealStockSkuExportJob` / `RealStockSkuExportJob2` | SKU export |
 | `RealStockLocationExportJob` | Location export |
+
+- **v1.1 — ETM-18583 (Done):** kolom Transit By SKU memasukkan mutasi External In Transit. Kode (`4816f48f1`): `Modules/SupplyChain/Http/Controllers/RealStockBySKUController.php`, `Modules/SupplyChain/Http/Controllers/TransactionHistoryController.php`.
 
 ---
 

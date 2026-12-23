@@ -2,8 +2,8 @@
 doc_type: technical
 menu: all-sales-order
 menu_name: "All Sales Order"
-version: 1.18
-last_updated: 2026-11-27
+version: 1.19
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -41,6 +41,7 @@ related_docs:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.19 | 2026-12-23 | **TO-BE ETM-18688 (Testing Progress):** import Non-Processed per SO (all-or-nothing per SO), memakai jalur import yang sama dengan SOG (`d8c034db5`, `Modules/OmniChannel/Import/SalesOrderValidateDetailSheet.php`). Detail di [SOG technical](../sales-order-general/technical.md). |
 | 1.17 | 2026-11-23 | Cross-ref auto-save Basic Information SO General (ETM-17544); shared `SalesOrderGeneral/Form.vue`. GAP-ASO-11 / SOG GAP-SOG-19 |
 | 1.16 | 2026-11-05 | Cross-ref only: void in Wave releases reserved via `handleVoid` → `deleteDetailTransferWave` (ETM-17110). See Sales Platform technical invariant 19 |
 | 1.15 | 2026-11-05 | TO-BE void TF Wave reserved release (ETM-17109); kanonik SP §5.8.1. GAP-ASO-10 Open |

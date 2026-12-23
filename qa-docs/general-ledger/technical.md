@@ -2,8 +2,8 @@
 doc_type: technical
 menu: general-ledger
 menu_name: "General Ledger Report"
-version: 1.3
-last_updated: 2026-12-18
+version: 1.4
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -125,6 +125,8 @@ If company has COA "Current Profit/Loss", union rows from `CurrentProfitLossHist
 | `accounting-sales-return` | `stockSalesReturnAutoJournal` | ✅ `platform_return.store_id` |
 
 Detail gap & aturan bisnis: [requirement.md §9](./requirement.md#9-kolom-store--aturan-bisnis--gap-implementasi).
+
+- **v1.4 — TO-BE ETM-18678 (QA Review):** baris GL dari jurnal AR membawa store header hanya bila semua SI 1 store; selain itu kosong. Sumber: `app/Helpers/Accounting/JournalProcess.php` (`486b90fee`). Lihat [journal technical](../journal/technical.md).
 
 ## 7. TO-BE gaps (see requirement §5–7)
 

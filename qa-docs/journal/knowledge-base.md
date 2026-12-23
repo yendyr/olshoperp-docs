@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: journal
 menu_name: "Journal"
-version: 1.4
-last_updated: 2026-12-18
+version: 1.5
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [journal, accounting journal, jurnal, GL journal, jurnal akuntansi, manual journal]
@@ -131,6 +131,10 @@ Saat transaksi sumber di-approve, sistem bisa menerbitkan journal sendiri (tipe 
 **Sesudah:** sistem tetap menerbitkan **header + detail** sesuai akun masing-masing tipe transaksi, dengan Debit/Credit 0 ditampilkan apa adanya. Berlaku untuk semua tipe auto-generate, bukan hanya Inbound.
 
 Journal lama (sebelum update) yang detailnya kosong biasanya **bukan bug** — cek tanggal journal-nya.
+
+### Store di jurnal Account Receive
+
+Jurnal dari Account Receive hanya mencatat store di bagian atas bila semua tagihannya dari satu store. Kalau tagihannya dari beberapa store, sistem minta konfirmasi saat Approve dan bagian store di atas jurnal dibiarkan kosong. Ini pengecualian: jurnal dari menu lain tetap boleh berisi beberapa store. Perilaku ini masih dalam pengujian QA.
 
 ---
 

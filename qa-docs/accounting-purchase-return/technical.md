@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-purchase-return
 menu_name: "Purchase Return"
-version: 1.1
-last_updated: 2026-09-09
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -21,6 +21,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-23 | QA - Yemima | **TO-BE ETM-18424 (RE-OPEN):** export tabel detail, blok Totals, kolom Total Price Return (after discount + VAT) di datalist + Export All. Kode: `Modules/Accounting/Exports/PurchaseReturnDetailExport.php` (`0cbd55375`). **ETM-18513 (Done):** export detail kosong → "There is no data to export." [VERIFY: CODEBASE lokasi pesan, kemungkinan frontend]. |
 | 1.1 | 2026-09-09 | QA - Yemima | TO-BE Unit Price Before VAT + Total Price Return surfaces (ETM-15858)
 | 1.0 | 2026-09-02 | QA - Yemima | Stub + `SUPPLIER_DISPLAY_MODE` wiring note |
 

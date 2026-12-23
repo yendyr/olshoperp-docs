@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 2.0
-last_updated: 2026-09-01
+version: 2.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -146,6 +146,7 @@ sequenceDiagram
 - Lost: cari deduction by **kode TF utama**.
 - Broken: scrap WH = destination building settings.
 - Default approve (received=all, lost/broken 0) harus lolos.
+- **v2.1–2.2 — New Transfer Inbound sudah rilis:** pencarian by kode TFE + konversi unit kirim (ETM-18661, merge `3ff3e94b2`: `Modules/SupplyChain/Services/TransferInboundQuantityConverter.php`, `app/Exports/StockMutationTransferInboundDetailExport.php`); resolver stok item (ETM-18680, merge `0261bde8f`: `Modules/SupplyChain/Services/TransferInboundItemStockResolver.php`); Stock History 1× per penerimaan (ETM-18710, `8fe3e45e6`: `app/Helpers/SupplyChain/StockAfterApproveHandler.php`); export detail (ETM-18711, `1c04585b9`); skenario In Transit (ETM-18727, `1b0809ac9`). GAP-TFINB-07/08 Closed 23/12. Invariant: saldo In Transit per kiriman = qty kirim dikurangi semua penerimaan Approved, berakhir 0.
 
 ## 13. Known Issues
 

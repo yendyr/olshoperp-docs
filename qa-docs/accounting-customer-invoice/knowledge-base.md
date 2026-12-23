@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-customer-invoice
 menu_name: "Sales Invoice"
-version: 2.4
-last_updated: 2026-11-09
+version: 2.5
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [SI, sales invoice, customer invoice, faktur jual, tagihan customer, piutang]
@@ -123,6 +123,10 @@ Template **3 kolom:** Transaction Date · Order Number · Platform Order ID.
 6. **Export Active Page Only** tidak membuka dialog — file langsung diproses.
 
 Karakter yang tidak boleh di nama file diganti tanda minus. Spasi berlebih dirapikan. Contoh: `Laporan SI 09/11` tersimpan `Laporan SI 09-11`.
+
+### Bulk Approve / Bulk Reject
+
+**Bulk Approve** dan **Bulk Reject** (setujui atau tolak banyak Sales Invoice sekaligus) bisa dipakai untuk maksimal 100 dokumen sekali jalan. Kalau jumlahnya kecil, hasilnya langsung tampil. Kalau banyak, prosesnya berjalan di belakang dan hasilnya dikabarkan lewat notifikasi. Satu dokumen yang gagal tidak membatalkan dokumen lain, dan popup hasil menyebutkan mana yang berhasil dan mana yang gagal. Fitur ini masih dalam pengujian QA.
 
 ---
 

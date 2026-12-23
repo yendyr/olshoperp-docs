@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-customer-payment
 menu_name: "Account Receive"
-version: 2.16
-last_updated: 2026-12-16
+version: 2.17
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -209,6 +209,7 @@ Detail line default desc: `Auto-Journal from Payment from Customer: {AR code}. C
 - Summary (ETM-16644 Done): after Adjustment; header CCY; CN split; Total orange when ≠ 0 (rounded 2dp); signs opposite of AP.
 - Adjustment form select2: `customer-payment-adjustment/select2-coa` → `ChartOfAccountController::select2Child` (leaf/active, all classes; exclude CBR-locked COA by payment date). Store: debit XOR credit; `description` **required** max 150; unique `coa_id` per payment. Import Sheet 3 tetap filter class Expense/Revenue/Other Revenue & Expenses (+ `CREDIT NOTE`).
 - Single Use modal FE labels (Receive wording): `SingleUseModal.vue` + `OutstandingCustomerInvoice.vue`.
+- **v2.17 — ETM-18245 (Done):** Acc Holder Name diformat + bisa difilter (`0b81cc34b`: `Modules/Accounting/Http/Controllers/PaymentController.php`, `PaymentDetailFundController.php`). **TO-BE ETM-18678 (QA Review):** store header jurnal AR hanya bila semua SI 1 store; multi-store/campuran → konfirmasi, header kosong (`486b90fee`: `Modules/Accounting/Http/Controllers/CustomerPaymentController.php`, `Modules/Accounting/Support/CustomerPaymentStoreSupport.php`, `app/Helpers/Accounting/JournalProcess.php`). Instant Settlement belum ikut aturan ini (GAP-AR-10).
 
 ## 13. Known Issues
 

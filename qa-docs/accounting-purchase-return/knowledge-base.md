@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-purchase-return
 menu_name: "Purchase Return"
-version: 1.2
-last_updated: 2026-09-09
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -31,6 +31,13 @@ Di **edit** dan **show**, section detail menampilkan:
 Saat **add SKU** (modal Available Product) dan **edit detail SKU**, Unit Price (Before VAT) juga terlihat (read-only). Total Price Return khusus di tabel detail.
 
 Detail: [requirement §2](./requirement.md).
+
+## Export detail dan Totals
+
+- Tabel detail punya tombol **Export** sendiri. Kalau detailnya kosong, muncul pesan "There is no data to export."
+- Di bawah tabel detail ada blok **Totals** (jumlah nilai retur).
+- **Total Price Return** per baris dihitung setelah diskon dan sudah termasuk VAT. Kolom ini juga tampil di daftar dokumen dan ikut di Export All.
+- Sebagian fitur ini masih diperbaiki Dev (card dibuka ulang).
 
 ## Relasi Account Payment
 

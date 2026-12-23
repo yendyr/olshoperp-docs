@@ -2,15 +2,15 @@
 doc_type: user-guide
 menu: accounting-settlement-upload
 menu_name: "Instant Settlement"
-version: 2.4
-last_updated: 2026-11-19
+version: 2.5
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 source_docs:
   - ./requirement.md
   - ./knowledge-base.md
   - ./technical.md
-source_version: 2.5
+source_version: 2.6
 ---
 
 # Panduan Pengguna — Instant Settlement
@@ -149,6 +149,7 @@ Ditulis dari yang kamu alami di layar:
 - **Kalau kamu centang beberapa baris** dan satu saja tidak boleh dihapus, tombol Delete massal di atas tabel **tidak muncul**.  
 - **Kalau kamu Reject** di dialog Approve: pelunasan tidak dibuat; invoice dan outbound **tetap ada**. Reject ≠ Delete.  
 - **Kalau jurnal outbound tampil warning** (nilai persediaan 0), cek tab **Warnings** di panel jurnal — ini peringatan, bukan gagal seluruh batch.
+- Kalau muncul pesan "Race condition occured … Please try again later.", tunggu sebentar lalu ulangi. Baris file yang bukan tipe Order akan muncul sebagai peringatan per baris.
 
 ---
 

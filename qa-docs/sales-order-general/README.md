@@ -11,14 +11,14 @@ Route: `/businessdevelopment/sales-order-general`
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal | review |
 
 **SoT:** busdev SO General v1.0 + Fulfillment Mode TO-BE  
-**User-guide:** v1.9 · `source_version` 3.11  
+**User-guide:** v1.10 · `source_version` 3.15  
 **Version (3 layer):** 3.15 · **Last updated:** 2026-12-23
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 3.15 | 2026-12-23 | TO-BE ETM-18688 (Testing Progress): Import Non-Processed — 1 baris gagal (SKU tidak ada / alasan lain) → seluruh SO gagal, SO lain tetap jalan; log menyebut SO + SKU (§6.3.2a, §7.4 #40–41) |
+| 3.15 | 2026-12-23 15:00 | TO-BE ETM-18688 (Testing Progress): Import Non-Processed — 1 baris gagal (SKU tidak ada / alasan lain) → seluruh SO gagal, SO lain tetap jalan; log menyebut SO + SKU (§6.3.2a, §7.4 #40–41) · 15:58 layer disamakan: KB + technical v3.15, user-guide v1.10 (source 3.15) |
 | 3.14 | 2026-11-27 16:28 | Relates TO-BE [Bulk Update Sales Order](../bulk-update-sales-order/) (ETM-17847): mass update detail; Unapprove dari BUSO mengembalikan SO General ke Draft |
 | 3.13 | 2026-11-24 13:50 | Keterangan Approve diperjelas: produk random baru dipilih SKU fisiknya saat order dikirim ke Wave (Send to Default Waves / Skip Wave Process) atau saat Import Non-Processed, bukan saat Approve. Jika setting Process to Wave mati, SO General tidak masuk Wave dan barangnya dikeluarkan lewat Outbound manual. User guide tidak terdampak |
 | 3.12 | 2026-11-23 10:00 | Di halaman edit, perubahan Basic Information (termasuk Other Information, alamat, lampiran) tersimpan otomatis tanpa Save All — sama di All Sales Order untuk SO General. Create tidak auto-save. Customer/Currency tetap terkunci jika sudah ada detail (ETM-17544) |

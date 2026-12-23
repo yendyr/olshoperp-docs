@@ -2,8 +2,8 @@
 doc_type: technical
 menu: sales-order-general
 menu_name: "Dev - Sales Order"
-version: 3.14
-last_updated: 2026-11-27
+version: 3.15
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [SO General technical, sales order import, SalesOrderImportSheet2, Fulfillment Mode, Import Non-Processed, Other Cost/Disc Code, cogs-error, Manual COGS, auto-save]
@@ -33,6 +33,7 @@ aliases: [SO General technical, sales order import, SalesOrderImportSheet2, Fulf
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 3.15 | 2026-12-23 | **TO-BE ETM-18688 (Testing Progress):** import Non-Processed menolak seluruh SO bila ada SKU tidak ditemukan; SO lain tetap. Kode (`d8c034db5`): `Modules/OmniChannel/Import/SalesOrderValidateDetailSheet.php`, `SalesOrderValidateOtherSheet.php`, `SalesOrderImportValidationLogic.php` [VERIFY: CODEBASE path logic]. Perluasan ke alasan gagal lain (tambahan 23/12) belum ada di kode. |
 | 3.13 | 2026-11-24 | Docs-only: random SKU allocation point corrected to Send to Default Waves / Skip Wave Process / Import Non-Processed; `process_to_wave = 0` = SO General excluded from wave (no code change) |
 | 3.12 | 2026-11-23 | Auto-save Basic Information on edit (blur/Enter/select/date/editor/attachment) via shared `update`; audit bump without full detail refresh when `isAutoSave` (ETM-17544). GAP-SOG-19 Open |
 | 3.11 | 2026-11-09 | Export All file stored at `exports/sales_order_general/excels/{export_file_id}/{file_name}.xlsx`; GAP-SOG-16 Closed (ETM-16769) |

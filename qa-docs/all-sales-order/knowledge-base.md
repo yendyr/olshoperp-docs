@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: all-sales-order
 menu_name: "All Sales Order"
-version: 1.18
-last_updated: 2026-11-27
+version: 1.19
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [all sales order, lihat semua order, gabungan sales order, Import Processed, Import Non-Processed, Below Benchmark COGS, Auto Add VAT, Manual COGS, Extract bundle, Pending Orders, Unmatched Bookings, Unavailable Stock, Last Checked, Void, Void & Recreate, Recreate, auto-save, Save All, Bulk Update Sales Order]
@@ -109,6 +109,10 @@ Detail: [requirement §5.7](./requirement.md) · [SP booking §3b](../omni-sales
 Jangan harap schedule sync “menghidupkan” order void. Detail: [requirement §5.8](./requirement.md) · ETM-15859.
 
 **(TO-BE · ETM-17109 / ETM-17110)** Kalau order (marketplace atau internal) masih di antrian gudang dan belum diambil, **Void** atau **Void & Recreate** mengeluarkan order itu dari antrian dan mengembalikan stok yang ditahan. Yang dibersihkan hanya baris milik order yang di-void. Contoh: SKU ditahan 3 Pcs pada order void kembali tersedia. Aturan lengkap di Sales Platform dan Dev - Sales Order.
+
+### Import Non-Processed: satu baris gagal, satu SO gagal
+
+Sama seperti di Sales Order General: kalau satu baris gagal (misalnya SKU tidak ada di System Product), seluruh SO itu tidak dibuat, sedangkan SO lain di file tetap diproses. Perbaiki baris itu lalu import ulang. Fitur ini masih dalam pengujian QA.
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.2
-last_updated: 2026-12-14
+version: 2.4
+last_updated: 2026-12-23
 owner: QA - Hazel (yemimadocs)
 status: review
 audience: operator
@@ -86,6 +86,16 @@ Kirim SKUPENSIL 1.000 dari `GD.SBY → Rack-001` ke `GD-SDA → Drop OFF`:
 1. **TF001** (terlihat): origin SBY Rack-001 → Drop OFF SDA.
 2. Setelah approve pengirim: stok origin masuk kolom **Transfer**; destination masih incoming.
 3. Setelah approve penerima di Inbound: **Delivered**; availability di SDA = yang diterima.
+
+### External - In Transit (terima bertahap)
+
+Menu **External - In Transit** adalah Transfer External versi baru: barang dikirim ke area In Transit gudang tujuan, lalu diterima sedikit demi sedikit lewat menu **New Transfer Inbound**. Menu Transfer External lama tetap ada.
+
+- Status pengiriman bisa **Partially Delivered** (baru sebagian diterima).
+- Kolom **Remaining** menunjukkan sisa yang belum diterima. Qty Received, Lost, dan Broken adalah jumlah dari semua penerimaan yang sudah disetujui.
+- Stok yang masih di In Transit tidak bisa dipakai transaksi lain sampai diterima.
+- Export punya 3 pilihan: tanpa detail, dengan detail, atau halaman aktif saja.
+- Sisa kiriman harus diselesaikan lewat penerimaan. Tidak ada tombol batal untuk penerimaan.
 
 ## 5. Troubleshooting
 

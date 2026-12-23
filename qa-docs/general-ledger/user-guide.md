@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: general-ledger
 menu_name: "General Ledger Report"
-version: 1.1
-last_updated: 2026-09-02
+version: 1.2
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.2
+source_version: 1.4
 owner: QA - Yemima
 status: review
 ---
@@ -76,6 +76,8 @@ flowchart LR
 | Settlement — baris AR Store `-` | Journal AR dari settlement saat ini sering belum menulis store ke header (gap sistem — lihat FAQ) |
 | Reject settlement | Tidak ada journal AR; baris SI/OB yang sudah jurnal **tetap ada** di GL |
 | Masih melihat nama supplier di **Description** | Normal Fase 1 — code-only hanya untuk kolom Supplier terstruktur di UI; narasi journal tidak diubah |
+
+- **Store dari Account Receive:** kolom Store kosong untuk jurnal Account Receive yang tagihannya berasal dari beberapa store.
 
 ---
 

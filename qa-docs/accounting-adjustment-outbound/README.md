@@ -18,6 +18,6 @@ Menu **Stock Deduction Approval** (Accounting) — review & approve penyesuaian 
 
 | Date | Version | Changes |
 |------|---------|---------|
-| 2026-12-23 | 1.2 | TO-BE ETM-18657 (RQ-00986, QA Review): Unit Price di Detail View, kolom Qty dan Total Price di datalist, Export All, harga tidak tampil di SCM |
+| 2026-12-23 15:00 | 1.2 | TO-BE ETM-18657 (RQ-00986, QA Review): Unit Price di Detail View, kolom Qty dan Total Price di datalist, Export All, harga tidak tampil di SCM · 15:58 layer disamakan: KB + technical v1.2 |
 | 2026-12-18 11:15 | 1.1 | TO-BE ETM-18546 (RQ-00984): input single-select Store opsional di menu Approval, simpan saat klik Approve tanpa Save All, auto-fill & lock untuk turunan Opname/Failed Ship/Sales Return/Picking List SO, tulis pivot Store ke auto-journal |
 | 2026-06-19 | 1.0 | Placeholder dokumentasi awal menu |

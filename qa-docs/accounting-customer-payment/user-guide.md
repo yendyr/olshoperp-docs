@@ -2,15 +2,15 @@
 doc_type: user-guide
 menu: accounting-customer-payment
 menu_name: "Account Receive"
-version: 1.10
-last_updated: 2026-12-16
+version: 1.11
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 source_docs:
   - requirement.md
   - knowledge-base.md
   - technical.md
-source_version: 2.16
+source_version: 2.17
 ---
 
 # Account Receive — User Guide
@@ -70,6 +70,7 @@ Pastikan hal-hal ini sudah siap:
 - **Hasil import belum masuk pembukuan.** Selalu ada tahap Approve setelahnya.
 - **Jangan hapus Credit Note hasil kelebihan bayar** sebelum Account Receive terkait di-Approve. Kalau dihapus, Approve akan ditolak, dan Anda tidak bisa membuat Credit Note itu lagi dari form edit Account Receive — kembalikan Credit Note-nya atau ulang import.
 - **Hanya boleh ada satu proses import berjalan.** Kalau ditolak karena ada proses lain, tunggu sampai selesai.
+- **Store di jurnal:** kalau tagihan yang dibayar berasal dari lebih dari satu store, sistem akan minta konfirmasi saat Approve, dan jurnal disimpan tanpa store di bagian atasnya.
 
 ## 6. Langkah-Langkah (Step by Step)
 

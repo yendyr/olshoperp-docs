@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-customer-invoice
 menu_name: "Sales Invoice"
-version: 2.4
-last_updated: 2026-11-09
+version: 2.5
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [SI technical, customer invoice API, sales invoice code]
@@ -182,6 +182,8 @@ sequenceDiagram
 6. Import platform → rejected  
 7. GAP-SI-01: document TO-BE Open on create vs AS-IS draft  
 8. Export All: empty `export_filename` → `File name is required.` Same title twice → two export ids, two folders, two downloads. Action label follows `export_type`, not the typed name (ETM-16771, INV-SI-12)  
+
+- **v2.5 — TO-BE ETM-18520 (QA Review):** bulk approve/reject maks 100 dokumen; sync bila ≤30 dokumen dan ≤200 baris detail, selain itu job antrean; reject selalu sync; kegagalan per dokumen terisolasi. Kode (merge `68c3e6ff6`): `Modules/Accounting/Services/CustomerInvoiceBulkApprovalService.php`, `Modules/Accounting/Jobs/ApproveCustomerInvoiceJob.php`, `Modules/Accounting/Broadcasting/CustomerInvoiceChannel.php`.
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: generalsetting-internal-company
 menu_name: "Internal Company"
-version: 1.1
-last_updated: 2026-08-04
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -61,6 +61,10 @@ Company dengan `owned_by = null` ditampilkan sebagai **Super Company** di datali
 
 1. Edit company → tab Address → country wajib, province & city wajib on create.
 2. Cascade region select2.
+
+### Copy from company ikut menyalin gudang 3PL per kurir
+
+Saat membuat company baru dengan **Copy from company** (salin pengaturan dari company lain), pengaturan gudang 3PL untuk tiap kurir sekarang ikut tersalin. Tidak perlu lagi mengisi ulang satu per satu. Tetap cek hasilnya setelah company tersimpan.
 
 ## 5. Troubleshooting
 

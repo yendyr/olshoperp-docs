@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-adjustment-outbound
 menu_name: "Stock Deduction Approval"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -39,6 +39,16 @@ flowchart TD
 - Kamu dapat langsung klik **Approve** setelah mengubah Store tanpa perlu klik **Save All** terlebih dahulu — pilihan Store tetap ikut tersimpan.
 - Jika dokumen merupakan turunan otomatis dari **Stock Opname**, **Failed Ship**, **Sales Return**, atau **Picking List (dari Sales Order)**, Store sudah terisi otomatis mengikuti dokumen induk/order asalnya dan **terkunci**.
 - Setelah berstatus **Approved**, pilihan Store terkunci. Jika salah pilih Store setelah Approve, koreksi dilakukan melalui jurnal pembalik manual di menu **Journal**.
+
+### Harga di Stock Deduction Approval
+
+Supaya tim Accounting bisa langsung melihat nilai barang yang dikurangi.
+
+- Di layar detail, tiap baris menampilkan **Unit Price** (harga per satuan sesuai satuan transaksi) dan Basic Info menampilkan **Total Price**.
+- Di daftar dokumen ada kolom **Qty** dan **Total Price** yang bisa diurutkan dan difilter angka.
+- **Export All** ikut menampilkan kolom tersebut.
+- Harga hanya tampil di menu Approval (Accounting), tidak di menu Stock Deduction milik Supply Chain.
+- Fitur ini masih dalam pengujian QA.
 
 ---
 

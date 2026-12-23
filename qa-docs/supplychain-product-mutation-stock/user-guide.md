@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-product-mutation-stock
 menu_name: "Stock History"
-version: 1.0
-last_updated: 2026-08-12
+version: 1.1
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.2
+source_version: 2.3
 owner: QA - Yemima
 status: review
 ---
@@ -124,6 +124,7 @@ Ditulis dari sudut pandang yang kamu alami di layar:
 - **Kalau kamu coba mengubah angka di report**, tidak bisa — perbaiki di dokumen asal.
 - **Kalau produk bertipe jasa**, tidak akan muncul di laporan ini.
 - **Kalau tidak bisa buka menu**, minta privilege Stock History ke admin.
+- **Terima bertahap:** setiap penerimaan dari New Transfer Inbound muncul sebagai satu baris barang masuk.
 
 ---
 

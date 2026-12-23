@@ -2,8 +2,8 @@
 doc_type: technical
 menu: journal
 menu_name: "Journal"
-version: 1.4
-last_updated: 2026-12-18
+version: 1.5
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [journal API, journal code, JournalProcess, GL journal]
@@ -273,6 +273,8 @@ Full registry: [requirement §9](./requirement.md#9-gap-registry).
 | GL consumer | `GeneralLedgerController` — `journal.stores` → `store_formatted` / export kolom D |
 
 Business rule & matrix: [requirement §8.1](./requirement.md#81-store-di-header-journal--general-ledger) · [general-ledger/requirement §9](../general-ledger/requirement.md#9-kolom-store--aturan-bisnis--gap-implementasi).
+
+- **v1.5 — TO-BE ETM-18678 (QA Review):** header store jurnal AR diisi hanya bila semua SI 1 store; multi-store/campuran → konfirmasi, header kosong. Kode (`486b90fee`): `app/Helpers/Accounting/JournalProcess.php`, `Modules/Accounting/Support/CustomerPaymentStoreSupport.php`. Pengecualian dari invariant umum "journal boleh multi-store".
 
 ---
 

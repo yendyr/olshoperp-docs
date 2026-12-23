@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-settlement-upload
 menu_name: "Instant Settlement"
-version: 2.5
-last_updated: 2026-11-19
+version: 2.6
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -18,6 +18,7 @@ related_docs:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.6 | 2026-12-23 | **AS-IS ETM-17945 (Done):** deadlock dicoba ulang 3× lalu pesan ramah (V-25); baris non-Order jadi warning per baris (V-26). Kode (`dd0254c65`): `Modules/Accounting/Logics/Settlement/SettlementUploadReceiveLogic.php`, `SettlementUploadImportLogic.php`. |
 | 2.5 | 2026-11-19 | AS-IS ETM-17477 / V-19: lock SI from `deleting`/trashed upload on AR list + store/import (§ Delete) |
 | 2.4 | 2026-11-04 | TO-BE ETM-16911 direvisi (§1.1): counter idempotent + Stop Generating manual >1 jam + Delete revert; `failed()` per job dan pemantau otomatis dicabut |
 | 2.3 | 2026-11-04 | TO-BE ETM-17057 (§1.1): tolak store company lain di `store()`; re-read gagal → `failed` dan antrean lanjut; Delete/Retry batch macet |

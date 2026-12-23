@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.2
-last_updated: 2026-12-14
+version: 2.4
+last_updated: 2026-12-23
 owner: QA - Hazel (yemimadocs)
 status: review
 related_docs:
@@ -168,6 +168,7 @@ Approve-time origin level: *Warehouse Origin level must be greater than or equal
 - Verifikasi delete unapproved = reserved restore (bukan Transfer column).
 - Import template exact 4 columns.
 - BETA Colli: jangan lock expected produksi. **Not ready for EU** — konsep belum diputus C-level ([ETM-15919](https://erpintegration.atlassian.net/browse/ETM-15919)).
+- **v2.3–2.4 — RQ-00983 sudah rilis (ETM-18536 merge `ab6d0c9c8`, juga di branch produksi):** entity `Modules/SupplyChain/Entities/StockMutationTransferExternalInTransit.php`, `Modules/SupplyChain/Constants/StockMutationTransitStatus.php`, menu seeder `Modules/Gate/Database/Seeders/ModuleMenu/SupplyChainMenuSeeder.php`. Perbaikan hasil QA: filter/export/qty akumulasi (merge `0943848c9`: `Modules/SupplyChain/Http/Controllers/StockMutationTransferExternalController.php`, `Modules/SupplyChain/Jobs/StockMutationTransferExternalExportJob.php`, `Modules/SupplyChain/Services/TransferInboundReceiptQuantityQuery.php`, `app/SearchBuilderV2.php`); kunci stok In Transit `Modules/SupplyChain/Services/InTransitStockLockService.php` (ETM-18538). Invariant: Remaining = qty kirim dikurangi Received + Lost + Broken dari penerimaan Approved, dan tidak pernah negatif.
 
 ## 13. Known Issues
 

@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-adjustment-outbound
 menu_name: "Stock Deduction Approval"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -23,6 +23,8 @@ status: review
 | Entity | `Modules/Accounting/Entities/StockMutationDeductionFA.php` (extends `StockMutation`, table `scm_stock_mutations`) |
 | Stock & Approve Helper | `app/Helpers/SupplyChain/ItemStockMutation.php` (`approveOutbound`) |
 | Journal Generator | `app/Helpers/Accounting/JournalProcess.php` (`stockOutboundAutoJournal`) |
+
+- **v1.2 — TO-BE ETM-18657 (QA Review):** Unit Price per satuan transaksi di Detail View, Total Price di Basic Info, kolom Qty + Total Price datalist, Export All, harga disembunyikan di SCM. Kode (`480b6a999`): `Modules/Accounting/Http/Controllers/StockMutationDeductionController.php`, `Modules/Accounting/Exports/StockMutationDeductionDetailExport.php`, `Modules/SupplyChain/Exports/StockMutationDeductionExportAll.php`. Assertion: Total Price header = jumlah Total Price baris.
 
 ---
 

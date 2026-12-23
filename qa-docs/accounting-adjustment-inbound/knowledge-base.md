@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-adjustment-inbound
 menu_name: "Stock Addition Approval"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -40,6 +40,15 @@ flowchart TD
 - Jika dokumen berasal dari **Stock Opname**, pilihan Store otomatis mengikuti dokumen Stock Opname induknya dan **terkunci** (tidak bisa diubah di menu ini).
 - Kamu boleh memilih atau mengubah Store sebelum **Approve**, dan pilihan Store langsung tersimpan walaupun kamu langsung klik **Approve** tanpa klik **Save All** dulu.
 - Setelah berstatus **Approved**, pilihan Store terkunci. Jika salah pilih Store setelah Approve, koreksi dilakukan melalui jurnal pembalik manual di menu **Journal**.
+
+### Harga di Stock Addition Approval
+
+Supaya tim Accounting bisa langsung melihat nilai barang yang ditambahkan tanpa membuka tiap baris.
+
+- Di layar detail ada total harga di bagian bawah, dan tiap baris menampilkan **Unit Price** (harga per satuan sesuai satuan transaksi, mis. per Kilo Gram).
+- Di daftar dokumen ada kolom **Total Price** yang bisa diurutkan dan difilter.
+- **Export All** hanya mengeluarkan kolom yang sedang tampil di layar.
+- Harga hanya tampil di menu Approval (Accounting), tidak di menu Stock Addition milik Supply Chain.
 
 ---
 

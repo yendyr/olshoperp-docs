@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: omni-unassign-wave
 menu_name: "Unassign Wave"
-version: 1.6
+version: 1.7
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -133,6 +133,10 @@ Buka **Log Data** untuk melihat histori kirim ke Default Wave: sukses/gagal, pes
 
 - Satu baris = satu order (meski kamu kirim lewat bulk).
 - Log dari menu **Skip Wave Process** juga muncul di sini.
+
+### Export with Details per produk
+
+**Export with Details** mengeluarkan satu baris per produk dalam order, dengan 23 kolom yang urutannya tetap. Produk Bundle ditampilkan beserta isinya, termasuk isi bundle yang bertipe SKU Random.
 
 ---
 

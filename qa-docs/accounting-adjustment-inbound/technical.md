@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-adjustment-inbound
 menu_name: "Stock Addition Approval"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -23,6 +23,8 @@ status: review
 | Entity | `Modules/Accounting/Entities/InboundValueAdjustment.php` (extends `StockMutation`, table `scm_stock_mutations`) |
 | Stock & Approve Helper | `app/Helpers/SupplyChain/ItemStockMutation.php` (`approveInbound`) |
 | Journal Generator | `app/Helpers/Accounting/JournalProcess.php` (`stockInboundAutoJournal`, `additionCoaAutoJournal`) |
+
+- **v1.2 — ETM-18633 (Done):** footer Total Price detail, kolom Total Price datalist (sort/filter), Unit Price per satuan transaksi, Export All ikut visibilitas kolom, harga disembunyikan di SCM. Kode (merge `3ea47818a`): `Modules/Accounting/Http/Controllers/InboundValueAdjustmentController.php`, `InboundValueAdjustmentDetailController.php`, `Modules/SupplyChain/Exports/StockMutationAddtionExportAll.php`. Assertion: footer Total Price = jumlah Total Price baris; respons endpoint SCM tidak memuat kolom harga.
 
 ---
 

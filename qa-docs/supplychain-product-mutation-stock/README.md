@@ -10,13 +10,14 @@ Menu **Stock History** (Supply Chain / Report).
 | User Guide | [user-guide.md](./user-guide.md) | End-user onboarding | review |
 
 **SoT:** `supplychain-stock-history-source-of-truth.md` v2.0 (17 Jul 2026)  
-**Version:** **2.2** · **Last updated:** 2026-10-11  
+**Version:** **2.3** · **Last updated:** 2026-12-23  
 **UI route:** `/supplychain/product-mutation-stock` (alias `/supplychain/stock-history`)
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.3 | 2026-12-23 15:58 | GAP-SH-06: penerimaan bertahap New Transfer Inbound tercatat 1× masuk per penerimaan Approved (RQ-00983, ETM-18710). Layer disamakan: KB + technical v2.3, user-guide v1.1 (source 2.3) |
 | 2.2 | 2026-10-11 | Schedule: `stock:calculate-ending-balance` hourlyAt(5) + skip dump 22:30–01:30 WIB |
 | 2.1 | 2026-09-25 12:59 | Technical: CalculateEndingBalance* optim — timeout 480, flush+deadlock retry, indexes (ETM-15967, ETM-15984) |
 | 1.0 | 2026-06-19 | Draft awal analisis otomatis |

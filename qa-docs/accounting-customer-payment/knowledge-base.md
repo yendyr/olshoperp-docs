@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-customer-payment
 menu_name: "Account Receive"
-version: 2.16
-last_updated: 2026-12-16
+version: 2.17
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -112,6 +112,11 @@ Daftar menampilkan Total Amount dari nilai Piutang Summary; kolom Journal hanya 
 5. Jangan hapus Credit Note hasil overpayment import sebelum Approve.
 
 Kalau lolos: status **Approved**, muncul di **Approval Log**, dan sistem membuat **Journal** yang tertaut ke nomor AR ini (bisa dibuka dari kolom Journal di daftar).
+
+## Acc Holder Name dan store di jurnal
+
+- **Acc Holder Name** (nama pemilik rekening tujuan penerimaan) sekarang tampil sebagai kolom dan bisa dipakai di Advanced Filter.
+- Saat **Approve**: kalau semua Sales Invoice di dokumen berasal dari satu store, jurnalnya otomatis mencatat store itu. Kalau tagihannya dari lebih dari satu store (atau ada yang tanpa store), sistem minta konfirmasi dulu dan jurnal disimpan tanpa store di bagian atasnya. Perilaku ini masih dalam pengujian QA.
 
 ## Troubleshooting
 

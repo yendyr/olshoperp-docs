@@ -2,8 +2,8 @@
 doc_type: technical
 menu: generalsetting-internal-company
 menu_name: "Internal Company"
-version: 1.1
-last_updated: 2026-08-04
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -115,6 +115,8 @@ Shared with General Company **[GAP-GC-CB-01](../generalsetting-general-company/r
 | Lookup | By COA id / relation, not code |
 | Edit | Show current value; exclude from pickers |
 | Free | Soft-deleted bank frees COA |
+
+- **v1.2 — ETM-18696 (Done):** duplikasi company ikut menyalin pivot gudang 3PL per kurir. Kode (`cb53173aa`): `Modules/Gate/Http/Controllers/InternalCompanyController.php` [VERIFY: CODEBASE path modul]. Assertion: jumlah baris mapping 3PL company baru = jumlah di company sumber.
 
 ## 9. Known Issues
 

@@ -3,7 +3,7 @@ doc_type: requirement
 menu: supplychain-product-mutation-stock
 menu_name: "Stock History"
 version: 2.3
-last_updated: 2026-12-18
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [stock history, stock history v2, stock history docs, riwayat stok, mutation stock]

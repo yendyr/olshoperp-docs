@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-real-stock
 menu_name: "Real Time Stock"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -66,6 +66,10 @@ Laporan **stok real-time** dengan metrik operasional: On Hand, Availability (ATS
 
 1. Dari By Location (atau Ending Stock), trigger calculate.
 2. Pantau progress → cek log di `manual-calculate-log`.
+
+### Kolom Transit ikut kiriman External - In Transit
+
+Di tab **By SKU**, kolom **Transit** (barang di perjalanan) sekarang juga menghitung kiriman dari menu External - In Transit yang belum diterima.
 
 ## 5. Troubleshooting
 

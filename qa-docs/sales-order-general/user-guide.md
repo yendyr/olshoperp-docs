@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: sales-order-general
 menu_name: "Dev - Sales Order"
-version: 1.9
-last_updated: 2026-11-09
+version: 1.10
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 3.11
+source_version: 3.15
 owner: QA - Yemima
 status: review
 ---
@@ -114,6 +114,7 @@ stateDiagram-v2
 - POS memakai jalur Non-Processed otomatis: **belum** di fase ini.
 - Kalau kamu **Export All** (**With Details** atau **Without Details**) tanpa mengisi **File name**, sistem menolak dengan **File name is required.** **Export Active Page Only** tidak menanyakan nama.
 - Kalau kamu **Void** (atau **Void & Recreate**) order yang masih mengantri di gudang dan belum diambil, order keluar dari antrian itu dan stok yang ditahan kembali bisa dijual. Contoh: ditahan 2, tersedia 8 → setelah void ditahan 0, tersedia 10. Kalau barang sudah diambil, pembatalan setelah pengambilan tetap berjalan.
+- **Import Non-Processed:** satu baris gagal membuat seluruh SO itu tidak dibuat; SO lain di file tetap jalan. Perbaiki barisnya lalu import ulang SO tersebut.
 
 ---
 

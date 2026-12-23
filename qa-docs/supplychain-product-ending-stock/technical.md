@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-product-ending-stock
 menu_name: "Product Ending Stock"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -68,6 +68,8 @@ flowchart TB
 | `ProductEndingStockJob.php` | Export job |
 | `ProductEndingStockExportFile.php` | Export tracking |
 | `StoreSOBasedStockJob.php` | SO-based stock refresh |
+
+- **v1.1 — ETM-18662:** stok In Transit External dikecualikan di By Warehouse dan By SKU. Kode (`816a612a1`): `Modules/SupplyChain/Http/Controllers/ProductEndingStockController.php`, `Modules/SupplyChain/Entities/Product.php`.
 
 ---
 

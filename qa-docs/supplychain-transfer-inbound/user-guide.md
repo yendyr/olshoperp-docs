@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 1.0
-last_updated: 2026-09-01
+version: 1.1
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "2.0"
+source_version: "2.2"
 owner: QA - Yemima
 status: review
 ---
@@ -94,6 +94,7 @@ Tidak perlu (dan tidak bisa) membuat dokumen baru di menu ini.
 - Lost/Broken boleh 0 — sah jika semua diterima baik (meski form menandai required).
 - Saat proses approve masih jalan, tunggu dan refresh.
 - Cari dokumen potongan Lost dengan **kode TF utama**, bukan kode dokumen tersembunyi sistem.
+- **Menu terpisah New Transfer Inbound** (untuk kiriman dari External - In Transit) bisa menerima bertahap dan punya tombol **Create**; penerimaan di sana tidak bisa dibatalkan, Lost otomatis jadi pengurangan stok, dan Broken pindah ke gudang scrap.
 
 ---
 

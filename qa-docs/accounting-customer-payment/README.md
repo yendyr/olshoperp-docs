@@ -27,14 +27,14 @@ Menu **Account Receive** (Accounting).
 
 **Open CR:** [ETM-17298](https://erpintegration.atlassian.net/browse/ETM-17298) — jam import AR 23:59:00  
 **Open Improvement:** [ETM-17325](https://erpintegration.atlassian.net/browse/ETM-17325) — autosave create default Open · [ETM-17326](https://erpintegration.atlassian.net/browse/ETM-17326) — audit log readable (Qudum, High) · [ETM-18426](https://erpintegration.atlassian.net/browse/ETM-18426) — Auto Clearing selisih &lt; Rp1  
-**Layer version:** requirement **2.16** · user-guide **1.10** · **Last updated:** 2026-12-16 15:30
+**Layer version:** requirement **2.17** · user-guide **1.11** · **Last updated:** 2026-12-23
 **Related Jira:** [ETM-18426](https://erpintegration.atlassian.net/browse/ETM-18426) · [ETM-17477](https://erpintegration.atlassian.net/browse/ETM-17477) · [ETM-16644](https://erpintegration.atlassian.net/browse/ETM-16644) · [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) · [ETM-16991](https://erpintegration.atlassian.net/browse/ETM-16991) · [ETM-17102](https://erpintegration.atlassian.net/browse/ETM-17102) · [ETM-17198](https://erpintegration.atlassian.net/browse/ETM-17198) · [ETM-17298](https://erpintegration.atlassian.net/browse/ETM-17298) · [ETM-17325](https://erpintegration.atlassian.net/browse/ETM-17325) · [ETM-17326](https://erpintegration.atlassian.net/browse/ETM-17326)
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 2.17 | 2026-12-23 | ETM-18245 — kolom Acc Holder Name di Receiving Destination + Advanced Filter (Done) · TO-BE ETM-18678 — store header jurnal saat Approve AR (1 store diisi; >1 store/campuran → konfirmasi, kosong); GAP-AR-10 |
+| 2.17 | 2026-12-23 15:00 | ETM-18245 — kolom Acc Holder Name di Receiving Destination + Advanced Filter (Done) · TO-BE ETM-18678 — store header jurnal saat Approve AR (1 store diisi; >1 store/campuran → konfirmasi, kosong); GAP-AR-10 · 15:58 layer disamakan: KB + technical v2.17, user-guide v1.11 (source 2.17) |
 | 2.16 | 2026-12-16 15:30 | ETM-18426 — Auto Clearing selisih pelunasan &lt; Rp1 (import & manual, primary currency, Cash Diff); Feature Map + Lingo SF-AR-AC-01 |
 | 2.15 | 2026-11-19 16:20 | AS-IS ETM-17477 — SI Instant Settlement `deleting` dikunci dari Select Invoice / Available / Import |
 | 2.14 | 2026-11-12 08:40 | Alur manual lengkap (datalist/create/detail/RD) dari narasi QA; GAP-AR-09 Closed |

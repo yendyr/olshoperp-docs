@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: all-sales-order
 menu_name: "All Sales Order"
-version: 1.10
-last_updated: 2026-11-05
+version: 1.11
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.16
+source_version: 1.19
 owner: QA - Yemima
 status: review
 ---
@@ -87,6 +87,7 @@ Mengikuti sumber: Draft → Open → Approved / Rejected / Void. ASO tidak menam
 - Di detail, tombol **Extract** pada SKU **bundle** hanya berhasil jika **Price** baris bundle **lebih dari 0**. Kalau masih 0 (sering di order booking), Extract ditolak sampai harga terisi.
 - **(TO-BE)** Order ID Shopee yang menunggu match ke booking → cek **Log Data → Pending Orders**. Booking tanpa Order ID → pill **Unmatched Bookings**.
 - Kalau kamu **Export All** (**With Details** atau **Without Details**) tanpa mengisi **File name**, sistem menolak dengan **File name is required.** **Export Active Page Only** tidak menanyakan nama.
+- **Import Non-Processed:** satu baris gagal membuat seluruh SO itu tidak dibuat; SO lain di file tetap jalan.
 
 ---
 

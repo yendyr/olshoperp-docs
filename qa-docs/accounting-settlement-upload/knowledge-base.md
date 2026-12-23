@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-settlement-upload
 menu_name: "Instant Settlement"
-version: 2.5
-last_updated: 2026-11-19
+version: 2.6
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -312,6 +312,11 @@ flowchart LR
 | Shipper & SKU valid | General Company (Shipper), System Product |
 
 Detail integrasi lengkap: [requirement.md §10](./requirement.md#10-relasi-menu--integrasi).
+
+### Pesan saat proses bentrok dan baris bukan Order
+
+- Kalau dua proses settlement bertabrakan, sistem mencoba ulang otomatis 3 kali. Kalau tetap gagal, muncul pesan "Race condition occured, the system has tried 3 times but still failed. Please try again later." Tunggu sebentar lalu ulangi.
+- Baris di file yang tipenya bukan Order tidak lagi dilewati diam-diam. Sistem memberi peringatan per baris, contoh "Row 12: Row type is not order."
 
 ---
 

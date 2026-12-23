@@ -2,7 +2,7 @@
 doc_type: technical
 menu: omni-unassign-wave
 menu_name: "Unassign Wave"
-version: 1.6
+version: 1.7
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -300,6 +300,7 @@ sequenceDiagram
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.7 | 2026-12-23 | **ETM-18244 (Done):** Export with Details POV per produk, 23 kolom tetap (merge `b622c957d`: `Modules/OmniChannel/Exports/UnassignWaveDetailExportAll.php`, `Modules/OmniChannel/Jobs/UnassignWaveExportExcelJob.php`, `UnassignWaveExportExcelPartJob.php`). **ETM-18372 (Done):** komponen bundle bertipe SKU Random ikut diekspor (`19b840734`). |
 | 1.6 | 2026-12-23 | TO-BE RQ-40: INV-UW-11..15; Known Issues GAP-UW-08..12 (petunjuk kode cabang `so-processing-date`, dibaca 23 Des 2026) |
 | 1.4 | 2026-09-28 | Processing Date AS-IS: `supplychain/settings` + NULL→`now()` (bukan 23:59:59); FE shared tooltip |
 | 1.3 | 2026-09-25 | Document `error_retriable` on wave logs + link Skip Wave redispatch (ETM-16032) |

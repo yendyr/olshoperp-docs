@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: general-ledger
 menu_name: "General Ledger Report"
-version: 1.3
-last_updated: 2026-12-18
+version: 1.4
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -54,6 +54,10 @@ Laporan **buku besar** — menampilkan semua transaksi jurnal per **Chart of Acc
 | Reject settlement | Tidak ada journal AR; baris SI/OB yang sudah jurnal tetap ada |
 
 **Aturan bisnis:** store di GL mengikuti **header journal**. Jika transaksi sumber punya store tapi belum masuk header journal, kolom GL tidak akan menampilkan store meskipun dokumen sumber (invoice/payment) punya store.
+
+### Store dari jurnal Account Receive
+
+Untuk jurnal yang berasal dari Account Receive, kolom Store hanya terisi bila semua tagihannya dari satu store. Kalau tagihannya dari beberapa store, kolom Store untuk jurnal itu kosong. Perilaku ini masih dalam pengujian QA.
 
 ## 5. Export Excel
 

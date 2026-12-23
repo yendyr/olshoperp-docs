@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: accounting-customer-invoice
 menu_name: "Sales Invoice"
-version: 1.3
-last_updated: 2026-11-09
+version: 1.4
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.4
+source_version: 2.5
 owner: QA - Yemima
 status: review
 ---
@@ -109,6 +109,7 @@ Setelah SI **di-approve**:
 - **Kalau satu baris import rusak**, seluruh file gagal.
 - **Kalau kamu hapus baris barang, atau hapus seluruh Sales Invoice** yang masih Draft/Open (bukan dari platform), Sales Order yang terpakai kembali **Approved** dan bisa dipilih lagi di Select Product / Outstanding SO, atau di-import lagi. Invoice yang sudah tidak punya baris barang tidak menghalangi import.
 - **Kalau kamu Export** (**Without Details** atau **With Details**) tanpa mengisi **File name**, sistem menolak dengan **File name is required.** **Export Active Page Only** tidak menanyakan nama.
+- **Bulk Approve / Bulk Reject:** maksimal 100 dokumen sekali jalan; kalau banyak, hasilnya dikirim lewat notifikasi.
 
 ---
 

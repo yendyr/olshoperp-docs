@@ -18,6 +18,6 @@ Menu **Stock Addition Approval** (Accounting) — review & approve penyesuaian p
 
 | Date | Version | Changes |
 |------|---------|---------|
-| 2026-12-23 | 1.2 | TO-BE ETM-18633 (RQ-00985, Done): footer Total Price detail, kolom Total Price datalist, Unit Price per satuan transaksi, Export All ikut visibilitas kolom, harga tidak tampil di SCM |
+| 2026-12-23 15:00 | 1.2 | TO-BE ETM-18633 (RQ-00985, Done): footer Total Price detail, kolom Total Price datalist, Unit Price per satuan transaksi, Export All ikut visibilitas kolom, harga tidak tampil di SCM · 15:58 layer disamakan: KB + technical v1.2 |
 | 2026-12-18 11:15 | 1.1 | TO-BE ETM-18545 (RQ-00984): input single-select Store opsional di menu Approval, simpan saat klik Approve tanpa Save All, auto-inherit terkunci dari Stock Opname, tulis pivot Store ke auto-journal |
 | 2026-06-19 | 1.0 | Placeholder dokumentasi awal menu |
