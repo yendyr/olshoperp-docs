@@ -26,7 +26,7 @@ Di daftar, detail, modal, dan export, supplier tampil sebagai **kode** saja (sem
 Di **edit** dan **show**, section detail menampilkan:
 
 - **Unit Price (Before VAT)** — harga satuan after discount, before VAT (ikut unit transaksi return).
-- **Total Price Return** — Qty Return × Unit Price.
+- **Total Price Return** — nilai retur per baris setelah diskon dan sudah termasuk VAT (lihat bagian Export detail dan Totals di bawah).
 
 Saat **add SKU** (modal Available Product) dan **edit detail SKU**, Unit Price (Before VAT) juga terlihat (read-only). Total Price Return khusus di tabel detail.
 
