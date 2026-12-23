@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-settlement-upload
 menu_name: "Instant Settlement"
-version: 2.5
-last_updated: 2026-11-19
+version: 2.6
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 legacy_sources: []
@@ -15,6 +15,7 @@ legacy_sources: []
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.6 | 2026-12-23 | QA - Yemima | **AS-IS [ETM-17945](https://erpintegration.atlassian.net/browse/ETM-17945) (Done):** bentrok proses (deadlock) dicoba ulang otomatis 3× lalu pesan yang bisa dipahami (V-25); baris file bukan tipe Order tidak lagi dilewati diam-diam → peringatan per baris (V-26) |
 | 2.5 | 2026-11-19 | QA - Yemima | **AS-IS** [ETM-17477](https://erpintegration.atlassian.net/browse/ETM-17477): SI dari batch `deleting` / soft-deleted **tidak** boleh dipakai di Account Receive (daftar + simpan/import) — V-19 / §9 Delete lock |
 | 2.4 | 2026-11-04 | QA - Yemima | **TO-BE [ETM-16911](https://erpintegration.atlassian.net/browse/ETM-16911) direvisi (§6.5, §7, §8, A-13):** hitungan progres aman diulang; tombol **Stop Generating** manual bila batch first-stage tanpa kemajuan >1 jam (termasuk batch nyangkut di Validating, kasus ETM-17057); batch Failed → antrean lanjut; data setengah jadi dibersihkan lewat Delete (revert). **Dicabut:** `failed()` per job, pemantau otomatis (auto-retry/Failed/notifikasi), dan cadangan `temp:fix-settlement-counter` |
 | 2.3 | 2026-11-04 | QA - Yemima | **TO-BE** [ETM-17057](https://erpintegration.atlassian.net/browse/ETM-17057): tolak upload store milik company lain (V-24, tanpa batch); job baca file gagal → batch Failed dan antrean lanjut; batch macet bisa Delete atau Retry. AS-IS: diterima lalu macet di Validating dan menahan antrean semua company. **TO-BE** [ETM-16910](https://erpintegration.atlassian.net/browse/ETM-16910): Retry batch dan per baris tetap jalan setelah file asli terhapus (pakai baris Settlement, bukan file); Retry ditolak jika ada batch first-stage lain, dengan pesan jelas |
@@ -340,6 +341,8 @@ Upload operasional **hanya CSV** (bukan Excel) karena risiko korupsi **Platform 
 | V-20 | Failed COD: settle date > failed ship date | Per baris | *"...marked as failed COD on..."* |
 | V-20b | **Qty net setelah Failed Ship** | extractOrderDetails | Qty invoice/outbound = `invoicable_quantity` (order qty − failed ship). Failed ship + qty settled harus konsisten dengan qty order — tidak boleh over/under settle vs sisa fisik |
 | V-21 | Format tanggal sesuai platform | Per baris | Expected format + contoh di pesan error |
+| V-25 | **Bentrok proses (deadlock)** saat generate/approve Outbound, Sales Invoice, atau Receive — AS-IS [ETM-17945](https://erpintegration.atlassian.net/browse/ETM-17945) Done | Beberapa upload diproses berdekatan | Sistem mencoba ulang otomatis sampai **3 kali**. Jika tetap gagal, pesan ke user: *"Race condition occured, the system has tried 3 times but still failed. Please try again later."* — tidak lagi menampilkan pesan SQL mentah (`SQLSTATE[40001]… Deadlock`). Data merdian 16–17 Nov 2026: 39 pesan deadlock mentah di 6 upload |
+| V-26 | **Baris bukan tipe Order** (mis. format Shopee Penghasilan dengan `Lihat berdasarkan` ≠ `Order`) — AS-IS [ETM-17945](https://erpintegration.atlassian.net/browse/ETM-17945) Done | Tahap validasi order | Baris tetap dilewati (lihat SH-02), tapi **dilaporkan** sebagai peringatan per baris: *"Row {n}: Row type is not order."* Jumlahnya tampil sebagai penanda peringatan di kolom tahap Order pada tabel upload |
 | V-22 | Total file vs total kalkulasi SI | — | **Tidak di-enforce** (validasi di-comment). Nilai tetap disimpan & ditampilkan untuk rekonsiliasi manual — lihat §5.1 |
 
 ### 5.1 Perhitungan Total Penghasilan / Settlement Total

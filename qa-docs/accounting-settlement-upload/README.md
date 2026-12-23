@@ -5,7 +5,7 @@ Menu **Instant Settlement** (Accounting) — juga dikenal sebagai Upload Settlem
 | Dokumen | File | Audience | Status |
 |---------|------|----------|--------|
 | Knowledge Base | [knowledge-base.md](./knowledge-base.md) (v2.5) | Operator | review |
-| Requirement | [requirement.md](./requirement.md) (v2.5) | PM, QA | review |
+| Requirement | [requirement.md](./requirement.md) (v2.6) | PM, QA | review |
 | Technical | [technical.md](./technical.md) (v2.5) | Developer | review |
 | User Guide | [user-guide.md](./user-guide.md) (v2.4) | Publish eksternal | review |
 | Feature Map | [feature-map.md](./feature-map.md) (v1.1) | Operator (Lingo index) | review |
@@ -29,6 +29,7 @@ Menu **Instant Settlement** (Accounting) — juga dikenal sebagai Upload Settlem
 
 | Date | Changes |
 |------|---------|
+| 2026-12-23 | v2.6 requirement — AS-IS ETM-17945: deadlock dicoba ulang 3× + pesan jelas (V-25); baris bukan tipe Order jadi peringatan per baris (V-26) |
 | 2026-11-19 16:20 | v2.5 AS-IS ETM-17477 — kunci SI batch `deleting` di Account Receive (V-19) |
 | 2026-11-04 16:45 | v2.4 TO-BE batch macet ETM-16911 direvisi: tombol Stop Generating setelah 1 jam tanpa kemajuan, Delete untuk bersihkan data setengah jadi |
 | 2026-11-04 11:20 | v2.3 upload toko milik company lain ditolak sejak awal; kalau pembacaan file gagal, batch jadi gagal dan antrean lanjut; batch yang macet bisa dihapus atau diulang (ETM-17057). Ulang proses (Retry) tetap bisa setelah file asli terhapus, dan ditolak dengan pesan jelas kalau ada file lain yang sedang diproses (ETM-16910) |

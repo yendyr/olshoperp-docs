@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: generalsetting-internal-company
 menu_name: "Internal Company"
-version: 1.1
-last_updated: 2026-08-04
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -18,6 +18,7 @@ status: review
 |---------|------|--------|---------|
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
 | 1.1 | 2026-08-04 | QA - Yemima | Validasi TO-BE Cash/Bank COA exclusion (GAP-IC-CB-01); cross-ref GAP-GC-CB-01 |
+| 1.2 | 2026-12-23 | QA - Yemima | §4.1 Copy from company: mapping gudang 3PL per kurir ikut tersalin ([ETM-18696](https://erpintegration.atlassian.net/browse/ETM-18696), Done) |
 
 ## 1. Ringkasan Eksekutif
 
@@ -95,6 +96,19 @@ Internal Company memakai endpoint yang sama dengan General Company: `GET/POST /c
 | F-03 | public data companies | publicDataCompanyList | Cross-company sharing |
 | F-04 | getRequired | GET required | FE required field hints |
 | F-05 | Create may dispatch ImportCoaDevJob, InitWarehouse | store | Side effects |
+| F-06 | Create dengan opsi **Copy from &lt;company&gt;** | store | Data company asal disalin ke company baru — lihat §4.1 |
+
+### 4.1 Copy from company — mapping gudang 3PL ([ETM-18696](https://erpintegration.atlassian.net/browse/ETM-18696) · Done)
+
+| Aturan | Ketentuan |
+|--------|-----------|
+| Yang disalin | Kurir/shipper (General Company, termasuk `OLSHOPERP Shipper`), gudang, dan **mapping gudang 3PL per kurir** |
+| Mapping 3PL | Tiap mapping di company asal dibuat ulang di company baru: kurir hasil copy → gudang hasil copy. Hasilnya sama dengan create company baru tanpa copy (opsi generate awal) |
+| Tujuan | Company hasil copy bisa langsung menjalankan Skip Processing / Skip Wave sampai tahap kirim tanpa error `Approval failed because the shipper does not have a 3PL warehouse.` |
+| Gagal salin mapping | Dicatat sebagai error copy `Error copying Company 3PL Warehouse Pivots`; data lain tetap tersalin |
+| Data lama | Company yang sudah di-copy sebelum perbaikan tidak otomatis diperbaiki. Contoh: Tyas SOMURAH (id 105) baru jalan setelah mapping ditambah manual 22 Des 2026 |
+
+**Acceptance criteria:** company baru hasil copy dari company yang punya mapping 3PL → kurir hasil copy punya mapping ke gudang hasil copy, dan Skip Processing / Skip Wave lolos tahap Shipped.
 
 ## 5. Permission & Dependencies
 
@@ -105,6 +119,7 @@ Internal Company memakai endpoint yang sama dengan General Company: `GET/POST /c
 ## 6. QA Test Notes
 
 - [ ] Create internal company → verify warehouse/COA exists (staging)
+- [ ] Copy from company → kurir hasil copy punya mapping gudang 3PL (ETM-18696)
 - [ ] Super company label on owned_by null
 - [ ] Address cascade from country ID
 - [ ] Soft delete company → show_deleted toggle

@@ -11,7 +11,7 @@ Route: `/businessdevelopment/all-sales-order`
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal | review |
 
 **User-guide:** v1.10 · `source_version` 1.16  
-**Version (3 layer):** 1.18 · **Last updated:** 2026-11-27 16:28
+**Version (3 layer):** 1.19 · **Last updated:** 2026-12-23
 
 ## Peran vs dua menu sumber
 
@@ -29,6 +29,7 @@ Route: `/businessdevelopment/all-sales-order`
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.19 | 2026-12-23 | TO-BE ETM-18688 (Testing Progress): Import Non-Processed — 1 baris gagal → seluruh SO gagal, SO lain tetap jalan (detail SOG §6.3.2a) |
 | 1.18 | 2026-11-27 16:28 | Relates TO-BE [Bulk Update Sales Order](../bulk-update-sales-order/): setelah Process Bulk, verifikasi hasil di ASO (ETM-17847 / 17854 / 17855) |
 | 1.17 | 2026-11-23 10:00 | Edit SO General di All Sales Order: perubahan Basic Information tersimpan otomatis tanpa Save All (sama Dev - Sales Order). SO Platform tetap ambil data dari marketplace (ETM-17544) |
 | 1.16 | 2026-11-05 17:05 | Catatan paritas: Void atau Void & Recreate pada order yang masih di Wave mengembalikan stok yang ditahan dan mengeluarkan order itu dari Wave, sama seperti Sales Platform dan Dev - Sales Order. Order lain yang masih aktif tidak ikut hilang (ETM-17110) |

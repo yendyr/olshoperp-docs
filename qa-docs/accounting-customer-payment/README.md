@@ -34,6 +34,7 @@ Menu **Account Receive** (Accounting).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.17 | 2026-12-23 | ETM-18245 — kolom Acc Holder Name di Receiving Destination + Advanced Filter (Done) · TO-BE ETM-18678 — store header jurnal saat Approve AR (1 store diisi; >1 store/campuran → konfirmasi, kosong); GAP-AR-10 |
 | 2.16 | 2026-12-16 15:30 | ETM-18426 — Auto Clearing selisih pelunasan &lt; Rp1 (import & manual, primary currency, Cash Diff); Feature Map + Lingo SF-AR-AC-01 |
 | 2.15 | 2026-11-19 16:20 | AS-IS ETM-17477 — SI Instant Settlement `deleting` dikunci dari Select Invoice / Available / Import |
 | 2.14 | 2026-11-12 08:40 | Alur manual lengkap (datalist/create/detail/RD) dari narasi QA; GAP-AR-09 Closed |

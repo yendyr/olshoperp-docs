@@ -9,12 +9,13 @@ Menu **Purchase Return** (Accounting).
 | Technical | [technical.md](./technical.md) | Developer | draft |
 
 **UI route:** `/accounting/purchase-return`  
-**Last updated:** 2026-09-09 10:45
+**Last updated:** 2026-12-23
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3 | 2026-12-23 | TO-BE ETM-18424 (RE-OPEN): Export di tabel detail, blok Totals, kolom Total Price Return di datalist + Export All; Total Price Return per baris setelah diskon + VAT · ETM-18513 (Done): export detail kosong → There is no data to export. |
 | 1.1 | 2026-09-09 10:45 | TO-BE Unit Price (Before VAT) + Total Price Return di detail & modal (ETM-15858) |
 | 1.0–1.1 | 2026-09-02 ~16:30 | Supplier tampil **kode saja** di daftar/form/export (cari by nama+kode; nama boleh di Print). Parent ETM-15721 / ETM-15726 |
 

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-customer-payment
 menu_name: "Account Receive"
-version: 2.16
-last_updated: 2026-12-16
+version: 2.17
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
@@ -20,6 +20,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.17 | 2026-12-23 | QA - Yemima | **[ETM-18245](https://erpintegration.atlassian.net/browse/ETM-18245) (Done):** kolom **Acc Holder Name** di Receiving Destination + Advanced Filter (§4.4, §5.9.1) · **TO-BE [ETM-18678](https://erpintegration.atlassian.net/browse/ETM-18678) (QA Review, RQ-39):** store di header jurnal bila semua SI 1 store; >1 store atau campuran → konfirmasi, header kosong (§5.11.1); GAP-AR-10 Instant Settlement |
 | 2.16 | 2026-12-16 | QA - Yemima | **[ETM-18426](https://erpintegration.atlassian.net/browse/ETM-18426):** Auto Clearing selisih pelunasan &lt; Rp1 per SI (import & manual); currency primary only; Cash Diff; penanda UI — §5.6.1 |
 | 2.15 | 2026-11-19 | QA - Yemima | **AS-IS** [ETM-17477](https://erpintegration.atlassian.net/browse/ETM-17477): SI dari Instant Settlement `deleting`/soft-deleted tidak di Select Invoice / Available / Import / simpan detail (§5.8) |
 | 2.14 | 2026-11-12 | QA - Yemima | **AS-IS** alur manual lengkap dari narasi QA: Datalist (§4.4), Create/autosave + Basic Info (§5.0), Detail / Available SI / Single Use (§5.9), Receiving Destination (§5.9.1); **GAP-AR-09 Closed** |
@@ -153,6 +154,8 @@ Satu baris = satu selisih antara dana masuk dan nilai invoice.
 | Journal | Ya | Journal hasil Approve — **hanya terisi setelah AR Approved** |
 | Description | Ya | Description header AR (cari & urut; ikut export termasuk **Receive per tanggal**) — [ETM-16991](https://erpintegration.atlassian.net/browse/ETM-16991) |
 | Data Owner | Tidak | Nama internal company owner = company user saat create |
+
+**Advanced Filter — Acc Holder Name** ([ETM-18245](https://erpintegration.atlassian.net/browse/ETM-18245) · Done): pilihan field **Acc Holder Name** menyaring AR berdasarkan nama pemilik rekening pada baris Receiving Destination dokumen itu.
 | Created By \| Created At | Ya | User & waktu create |
 
 | Action | Muncul bila |
@@ -408,6 +411,16 @@ Section Detail dipakai pada AR yang masih bisa diubah (**Draft** / **Open**).
 
 Section ini mencatat **ke mana uang diterima**: Cash/Bank dan/atau pelunasan memakai **Credit Note** (deposit customer).
 
+**Kolom Acc Holder Name** ([ETM-18245](https://erpintegration.atlassian.net/browse/ETM-18245) · Done, request RQ-00950 mba Merdian):
+
+| Aturan | Ketentuan |
+|---|---|
+| Posisi | Tepat setelah **Bank Account & Bank Name**, sebelum **GL Account** |
+| Tampil | Default tampil, sebelum maupun sesudah Approve |
+| Isi | Nama pemilik rekening dari master Cash/Bank perusahaan yang dipilih di baris itu |
+| Kosong | Baris tanpa data bank (mis. Credit Note) atau nama kosong → `-` |
+| Banyak baris | Tiap baris menampilkan nama pemilik rekening masing-masing |
+
 #### Select Cash/Bank
 
 Modal list master Cash/Bank **aktif**:
@@ -479,6 +492,36 @@ Setelah Approve lolos validasi (§6.4.1), sistem membentuk **satu Journal** lewa
 | Exchange Diff / Cash Diff | Setting company **Exchange Diff. COA** / **Cash Diff. COA** bila ada selisih kurs/kas pada detail |
 
 Deskripsi baris detail default: `Auto-Journal from Payment from Customer: {kode AR}. Customer Name: {nama}`.
+
+### 5.11.1 Store di header jurnal (TO-BE · [ETM-18678](https://erpintegration.atlassian.net/browse/ETM-18678) · QA Review)
+
+Request RQ-39 (mba April, Finance; disetujui 22/12/2026). Store yang dicek = store pada **Sales Invoice** di detail AR. Satu AR = satu customer, jadi SI di dalamnya bisa dari store berbeda.
+
+| Kondisi SI di AR | Saat Approve | Header jurnal |
+|---|---|---|
+| Semua SI store yang sama | Approve jalan seperti biasa, tanpa konfirmasi tambahan | **Diisi** store itu → tampil di Journal & General Ledger, terbaca di P&L store itu |
+| SI dari >1 store | Konfirmasi muncul **setelah** dialog Approve biasa, sebelum status Approved | Kosong (walau user pilih Ya) |
+| Sebagian SI punya store, sebagian tidak (contoh 2 SI Toko A + 1 SI tanpa store) | Konfirmasi yang sama muncul | Kosong |
+| Semua SI tanpa store | Tanpa konfirmasi | Kosong |
+
+| Aturan | Ketentuan |
+|---|---|
+| Tombol **Batal** | AR tidak jadi Approved, status tetap, jurnal tidak terbit |
+| Tombol **Ya, Approve** | AR Approved, jurnal terbit, header store kosong → kolom Store GL kosong |
+| Tempat konfirmasi | Semua tombol Approve AR: halaman detail, datalist, sidebar Approval |
+| Approve banyak dokumen | Jika minimal 1 AR terpilih multi-store/campuran → konfirmasi dulu, berisi daftar kode AR terkait. Batal membatalkan seluruh proses Approve itu |
+| Nilai jurnal | Tidak dipecah per store |
+
+**Teks konfirmasi (approved copy):**
+
+> **Ada lebih dari satu store**  
+> Account Receive ini berisi Sales Invoice dari store yang berbeda. Kalau dilanjutkan, dokumen akan di-Approve dan jurnal tetap terbit.  
+> Store yang tercatat: {nama store 1}, {nama store 2}  
+> Karena store-nya lebih dari satu, store di header jurnal tidak diisi. Di General Ledger, kolom Store akan tampil kosong.  
+> Lanjutkan Approve?  
+> Tombol: **Batal** · **Ya, Approve**
+
+**Di luar scope:** mengubah jurnal SI yang sudah terbit · memecah biaya AR per store · Credit Note / Debit Note · popup di Instant Settlement (lihat GAP-AR-10; aturan isi store header tetap berlaku di jalur itu).
 
 ### 5.12 Audit Log transaksi AR
 
@@ -667,6 +710,7 @@ flowchart TB
 | GAP-AR-SUMMARY-01 | Section Summary setelah Adjustment | Ada di UI (Show/Edit); aturan §6.5 | — | **Closed — AS-IS** [ETM-16644](https://erpintegration.atlassian.net/browse/ETM-16644) Done |
 | GAP-AR-CN-COA | CN Payment Source COA = setting by asal CN | SR → Deposit of Sales Return; regular → Customer's Deposit / store | — | **Closed — AS-IS** [ETM-16764](https://erpintegration.atlassian.net/browse/ETM-16764) Done |
 | GAP-AR-MEM-01 | Datalist pagination & memori | Maks 50; load/tooltip hemat | — | **Closed — AS-IS** [ETM-17198](https://erpintegration.atlassian.net/browse/ETM-17198) Done |
+| GAP-AR-10 | Approve Instant Settlement ikut meng-Approve AR dan menerbitkan jurnal AR. Aturan isi store header (§5.11.1) tetap berlaku, tapi **munculnya popup konfirmasi multi-store di menu Instant Settlement belum diputuskan** ([ETM-18678](https://erpintegration.atlassian.net/browse/ETM-18678) out of scope) | Pending Decision | User Instant Settlement tidak diberi tahu header store kosong | **Open** |
 
 ## 9. FAQ
 

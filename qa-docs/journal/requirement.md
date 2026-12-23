@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: journal
 menu_name: "Journal"
-version: 1.4
-last_updated: 2026-12-18
+version: 1.5
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [journal, accounting journal, jurnal, GL journal, jurnal akuntansi]
@@ -29,6 +29,7 @@ Hanya journal **Approved** yang masuk laporan keuangan (GL, Trial Balance, Balan
 | 1.2 | 2026-09-01 | QA - Yemima | Store di header journal ↔ GL kolom Store; aturan pivot + gap AR/CN/DN (cross-ref [general-ledger §9](../general-ledger/requirement.md#9-kolom-store--aturan-bisnis--gap-implementasi)); GAP-JRN-02 |
 | 1.3 | 2026-09-02 | QA - Yemima | Supplier display **code-only** — UI mask vs auto-journal description AS-IS (ETM-15730 / foundation ETM-15721); §11 |
 | 1.4 | 2026-12-18 | QA - Yemima | **TO-BE (RQ-00984 / ETM-18545..18549):** Sumber otomatis `JournalStorePivot` diperluas ke Stock Addition Approval, Stock Deduction Approval, Stock Opname Approval (inherit ke child), Picking List lost items split per `store_id` Sales Order, dan fallback Sales Return non-platform (berlaku prospektif tanpa backfill) |
+| 1.5 | 2026-12-23 | QA - Yemima | **TO-BE ETM-18678 (RQ-39):** jurnal Account Receive mengisi store header hanya bila semua SI 1 store; >1 store / campuran → konfirmasi saat Approve, header kosong. Pengecualian dari aturan umum "satu journal boleh multi-store" |
 
 ---
 
@@ -286,7 +287,8 @@ flowchart TB
 | Stock Addition Approval (`ETM-18545`), Stock Deduction Approval (`ETM-18546`), Stock Opname Approval (`ETM-18547`) — TO-BE | ✅ Single-select opsional di Accounting Approval (prospektif tanpa backfill) |
 | Picking List SO lost items (`ETM-18548`) — TO-BE | ✅ Pecah deduction per `store_id` SO; COA tetap *Inventory Adjustment* |
 | Manual Journal, Import (kolom Store) | ✅ |
-| Account Receive (AR), Credit Note, Debit Note (actor Store) | ⚠️ **Gap** — lihat GAP-JRN-02 & [GL §9](../general-ledger/requirement.md#9-kolom-store--aturan-bisnis--gap-implementasi) |
+| Account Receive (AR) — TO-BE [ETM-18678](https://erpintegration.atlassian.net/browse/ETM-18678) | 🔄 Diisi **hanya** jika semua Sales Invoice di AR memakai 1 store yang sama. >1 store atau campuran ada/tanpa store → header kosong (user dikonfirmasi saat Approve) — [AR §5.11.1](../accounting-customer-payment/requirement.md#5111-store-di-header-jurnal-to-be--etm-18678--qa-review) |
+| Credit Note, Debit Note (actor Store) | ⚠️ **Gap** — lihat GAP-JRN-02 & [GL §9](../general-ledger/requirement.md#9-kolom-store--aturan-bisnis--gap-implementasi) |
 
 **Multi-store:** manual journal multiselect; auto-journal SI/OB dapat mengumpulkan beberapa `store_id` unik dari sales order → satu header, banyak baris pivot.
 

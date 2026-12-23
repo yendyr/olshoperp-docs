@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: sales-order-general
 menu_name: "Dev - Sales Order"
-version: 3.14
-last_updated: 2026-11-27
+version: 3.15
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [SO General, Dev Sales Order, sales order general, SO internal, import SO general, Fulfillment Mode, Import Processed, Import Non-Processed, Other Cost/Disc Code, Below Benchmark COGS, Manual COGS, Benchmark COGS snapshot, Bulk Update Sales Order, BUSO]
@@ -27,6 +27,7 @@ Master flag: [Store — Fulfillment Mode](../omni-store-binding/requirement.md).
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 3.15 | 2026-12-23 | QA - Yemima | **TO-BE [ETM-18688](https://erpintegration.atlassian.net/browse/ETM-18688) (Testing Progress, RQ-21):** Import Non-Processed — 1 baris gagal → seluruh SO itu gagal (tidak terbuat sebagian), SO lain di file tetap jalan; berlaku juga di All Sales Order (§6.3.2a, §7.4 #40–41) |
 | 3.14 | 2026-11-27 | QA - Yemima | Relates §8: [Bulk Update Sales Order](../bulk-update-sales-order/requirement.md) (ETM-17847) — mass update; Unapprove dari BUSO → Draft |
 | 3.13 | 2026-11-24 | QA - Yemima | Koreksi §6.2: produk random dipilih SKU fisiknya saat Send to Default Waves / Skip Wave Process / Import Non-Processed, bukan saat Approve. `process_to_wave = OFF` = SO General tidak masuk Wave (keluar lewat Outbound manual), bukan alokasi random saat Approve |
 | 3.12 | 2026-11-23 | QA - Yemima | AS-IS §5.1a: auto-save Basic Information (termasuk Other Information, alamat, attachment) di halaman edit SO General tanpa Save All — paritas All Sales Order; create tidak auto-save; kunci Customer/Currency saat ada detail tetap berlaku (ETM-17544). GAP-SOG-19 Open: perluasan kunci Store / Warehouse Process / Transaction Date |
@@ -255,6 +256,23 @@ Alur: upload → history processing → validasi sinkron (+ gate Processed) → 
 8. UI progress: completion, %, log informatif (pola Skip Wave) — redesign UX.  
 9. SO sukses: **Approved** + tidak eligible Unassign/Skip Wave / processing (DEV TODO terkait).
 
+#### 6.3.2a Satu baris gagal = seluruh SO gagal (TO-BE · [ETM-18688](https://erpintegration.atlassian.net/browse/ETM-18688) · Testing Progress)
+
+Request user RQ-21 (mba April, 14/12/2026; tambahan disetujui 23/12/2026). Berlaku untuk **Import Non-Processed** di Dev - Sales Order dan [All Sales Order](../all-sales-order/requirement.md) (proses import yang sama).
+
+| Aturan | Ketentuan |
+|--------|-----------|
+| SKU tidak ditemukan | Minimal 1 baris SO memakai SKU yang tidak ada di System Product → **seluruh SO itu gagal**. Tidak ada SO, Outbound, maupun Sales Invoice terbuat, termasuk dari baris yang SKU-nya valid |
+| Alasan gagal lain (tambahan 23/12) | Aturan sama untuk semua alasan gagal per baris: harga kosong, harga minus atau bukan angka, qty atau unit tidak valid, dll. 1 baris gagal → seluruh SO gagal |
+| SO lain | SO lain di file yang sama yang semua barisnya valid tetap diproses (SO + Outbound + Sales Invoice). Bukan gagal per file / batch |
+| 1 SO = | Pengelompokan import yang sudah ada: Customer + Store + Transaction Date + Platform Order ID + Shipper Service Code + Tracking Number (termasuk bila baris SO terbagi di beberapa potongan proses) |
+| Log | Menyebut SO yang gagal dan SKU penyebabnya: `Order [{Platform Order ID}] failed because SKU [{SKU}] was not found.` Tanpa Platform Order ID, order disebut `{Customer Code} / {Store} / {Transaction Date} / {Shipper Service Code} / {Tracking Number}`. Baris valid di SO yang sama ikut tercatat gagal |
+| File semua valid | Hasil sama seperti sebelum perubahan |
+
+> **Status kode (dicek 23/12/2026):** commit 22/12 (`d8c034db5`) baru menangani kasus **SKU tidak ditemukan**. Tambahan 23/12 (alasan gagal lain) belum terlihat di kode — card masih Testing Progress.
+
+**Contoh:** file berisi SO A (3 baris: 2 SKU ada, 1 SKU tidak ada) dan SO B (semua SKU ada). Hasil: SO A gagal seluruhnya, tanpa SO/Outbound/SI; SO B jadi lengkap dengan Outbound dan Sales Invoice.
+
 **Alokasi stok saat banyak order SKU sama (AS-IS, [ETM-17081](https://erpintegration.atlassian.net/browse/ETM-17081)).** Berlaku ketika satu unggahan punya beberapa order dengan SKU yang sama dan proses antrian berjalan bersamaan:
 
 1. Order yang stok fisiknya cukup di gudang proses harus tetap berhasil dibuat dan disetujui. Order tidak gagal dengan pesan **No Stock Available** selama masih ada stok di batch masuk lain.
@@ -416,6 +434,8 @@ Paritas: [All Sales Order](../all-sales-order/requirement.md) · [Dev - Sales Pl
 | 36 | Price lebih dari 4 angka desimal | Baris ditolak di fase validasi: `Price for SKU [X] exceeds maximum allowed decimal places (maximum 4 decimal places).` |
 | 37 | Akumulasi total baris (2 desimal) beda dari total header (2 desimal), termasuk selisih 1 rupiah | Order gagal di fase validasi; SO tidak dibuat. Log: `Rounding mismatch detected for Order [{platform_order_id}]: Accumulated row totals differ from header total by {diff}.` |
 | 38 | Price `10000.6789` (satu titik, bukan pola ribuan) | Dibaca Rp 10.000,6789. Qty 1000 → Grand Total Rp 10.000.678,90 |
+| 40 | Non-Processed: minimal 1 baris SO memakai SKU yang tidak ada di System Product | **Seluruh SO gagal** (tidak terbuat sebagian); SO lain lanjut. Log `Order [X] failed because SKU [Y] was not found.` (TO-BE ETM-18688 — §6.3.2a) |
+| 41 | Non-Processed: 1 baris SO gagal karena alasan lain (harga, qty, unit, dll.) | **Seluruh SO gagal**; SO lain lanjut (TO-BE ETM-18688 tambahan 23/12 — belum di kode per 23/12) |
 | 39 | Non-Processed: beberapa order SKU sama diproses bersamaan; batch FIFO pertama sudah diambil order lain, masih ada stok di batch berikutnya | Order tetap dibuat dan disetujui; sistem mengambil batch FIFO berikutnya. **No Stock Available** hanya jika stok di semua batch benar-benar kurang (ETM-17081) |
 
 ### 7.5 Void / Close / Delete

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-customer-invoice
 menu_name: "Sales Invoice"
-version: 2.4
-last_updated: 2026-11-09
+version: 2.5
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 aliases: [SI, sales invoice, customer invoice, faktur jual, tagihan customer, AR invoice]
@@ -27,6 +27,7 @@ Downstream: [Account Receive](../accounting-customer-payment/requirement.md) · 
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.5 | 2026-12-23 | QA - Yemima | **TO-BE [ETM-18520](https://erpintegration.atlassian.net/browse/ETM-18520) (QA Review):** Bulk Approve / Bulk Reject SI — maks 100 dokumen; ≤30 dokumen & ≤200 baris detail langsung, di atas itu antrean background; 1 SI gagal tidak membatalkan yang lain; popup hasil + notifikasi (§6.8) |
 | 2.4 | 2026-11-09 | QA - Hazel (yemimadocs) | **AS-IS** [ETM-16771](https://erpintegration.atlassian.net/browse/ETM-16771): Export With/Without Details wajib judul file (dialog **Export File Name**); nama kosong ditolak; nama bersih jadi file unduhan dan baris riwayat; tiap export disimpan terpisah. Export Active Page Only tanpa dialog |
 | 2.3 | 2026-11-04 | QA - Hazel (yemimadocs) | **TO-BE** [ETM-17019](https://erpintegration.atlassian.net/browse/ETM-17019): hapus baris detail / hapus SI melepas SO (qty prepared kembali, SO kembali Approved, Trx Ref. dikosongkan); SI tanpa detail tidak memblok import |
 | 2.2 | 2026-10-26 | QA - Yemima | **TO-BE** [ETM-16807](https://erpintegration.atlassian.net/browse/ETM-16807): blok Use/create SI jika SO masih contain random SKU; warning icon + tooltip EN di modal outstanding |
@@ -132,7 +133,7 @@ stateDiagram-v2
 
 ### 4.2 Toolbar
 
-Global Search · Advanced Filter (SearchBuilder) · **Create** (auto-save dari last saved) · Show deleted · Column show/hide · **Export Without Details** / **Export With Details** (async, judul file wajib — §6.7) · **Export Active Page Only** (tanpa dialog) · **Import** template 3 kolom (§6.5).
+Global Search · Advanced Filter (SearchBuilder) · **Create** (auto-save dari last saved) · Show deleted · Column show/hide · **Export Without Details** / **Export With Details** (async, judul file wajib — §6.7) · **Export Active Page Only** (tanpa dialog) · **Import** template 3 kolom (§6.5) · **Bulk Approve / Bulk Reject** dokumen terpilih (§6.8).
 
 ### 4.3 Action per baris
 
@@ -336,6 +337,29 @@ SI dibuat sistem; sering auto-approved. Create manual **tidak** untuk order plat
 **Contoh:** field dikosongkan lalu **Export** → **File name is required.** Isi `Laporan SI 09/11` → tersimpan `Laporan SI 09-11`.
 
 Paritas: [Dev - Sales Order](../sales-order-general/requirement.md) · [All Sales Order](../all-sales-order/requirement.md) · [Dev - Sales Platform](../omni-sales-platform/requirement.md).
+
+### 6.8 Bulk Approve / Bulk Reject (TO-BE · [ETM-18520](https://erpintegration.atlassian.net/browse/ETM-18520) · QA Review)
+
+**Latar:** 17/12/2026 Bulk Approve di Tyas (SOMURAH) berhenti di tengah karena batas waktu 30 detik; sebagian SI sudah Approved, sisanya tidak, tanpa ringkasan. Di Staging 140 SI butuh 41,61 detik.
+
+| Aturan | Ketentuan |
+|--------|-----------|
+| Batas | Maks **100** SI per sekali Bulk Approve / Reject. Lebih dari itu ditolak: `Maximum 100 documents per bulk request.` Tidak ada yang dipilih: `Please select at least one sales invoice.` |
+| Cek awal | Tiap SI dicek dulu (status Open, periode fiskal aktif, ada detail, dll.). SI yang gagal cek awal dicatat, SI lain tetap jalan |
+| Kunci per dokumen | SI yang sedang diproses user/proses lain dilewati: `Sales invoice approval is already in progress. Please try again in a moment.` Mencegah approve dobel |
+| Proses langsung | Jika **≤ 30 SI dan ≤ 200 baris detail** → diproses langsung, hasil tampil saat itu juga: `{N} sales invoice(s) approved` (+ `and {M} failed.` bila ada yang gagal) |
+| Proses antrean | Jika **> 30 SI atau > 200 baris detail** (Approve saja) → masuk antrean background, user tidak perlu menunggu di halaman: `{N} sales invoice(s) queued for background approval.` (+ `and {M} failed initial validation.`) |
+| Bulk Reject | Selalu diproses langsung (tidak lewat antrean) |
+| 1 gagal, lainnya jalan | Kegagalan 1 SI (validasi atau saat bentuk jurnal) tidak membatalkan SI lain |
+| Hasil | Ada yang gagal → popup **Sales Invoice Bulk Approval Results** berisi kode SI dan alasannya. Selesai antrean → notifikasi `{N} Sales Invoice(s) approved.` atau `{N} Sales Invoice(s) approved, {M} failed.` + maks 3 contoh error, lalu datalist diperbarui |
+| Konsistensi | Setelah selesai, status SI dan jurnal otomatis sama seperti Approve satu per satu (§6.3) |
+
+**Acceptance criteria:**
+- [ ] Pilih 101 SI → ditolak dengan pesan batas 100.
+- [ ] 30 SI kecil → hasil langsung; 31+ SI atau >200 baris detail → pesan antrean, lalu notifikasi hasil.
+- [ ] SI yang gagal tidak menghentikan SI lain; alasannya tampil di popup hasil / notifikasi.
+- [ ] SI yang sama tidak bisa ter-approve dua kali saat dua proses jalan bersamaan.
+- [ ] Tidak ada lagi error batas waktu 30 detik untuk 100 SI.
 
 ---
 
