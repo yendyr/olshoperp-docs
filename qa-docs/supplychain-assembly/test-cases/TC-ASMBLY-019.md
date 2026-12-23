@@ -1,8 +1,7 @@
 ---
 doc_type: e2e-test-case
 tc_code: TC-ASMBLY-019
-menu: supplychain-assemblyAgent
-olshoperp-docs
+menu: supplychain-assembly
 menu_name: "Assembly"
 test_type: negative
 title: "Verifikasi Fallback Tooltip saat Tanggal Transaksi Dikosongkan (Clear / Null State)"

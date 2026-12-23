@@ -1,0 +1,116 @@
+{
+  "title": "Cara Menggunakan Inventory Report",
+  "module": "Supply Chain Management",
+  "summary": "Panduan lengkap dari kondisi awal kosong, pilih Date Range (maks. 31 hari) & Warehouse wajib, membaca fungsi tiap kolom (Opening s/d Ending), Advanced Filter, hingga Export Excel.",
+  "updated_at": "2026-12-11",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "steps": [
+    {
+      "step": 1,
+      "image": "https://lh3.googleusercontent.com/d/1MnGItp2PKNcLTRZAqZiy1TROggP6VE6s",
+      "actionType": "Kondisi Awal",
+      "title": "1. Buka Menu Inventory Report (Awalnya Masih Kosong)",
+      "description": "Buka Supply Chain Management → Report SCM → Inventory Report. Saat baru dibuka, area tabel dan tombol Export masih kosong — sistem menampilkan pesan bahwa periode dan minimal 1 gudang wajib dipilih dulu.",
+      "tip": "Tabel data baru muncul otomatis setelah Date Range yang valid dan minimal 1 Warehouse terpilih.",
+      "durationMs": 5500,
+      "targetPct": { "x": 56.0, "y": 9.8, "w": 41.2, "h": 7.6 },
+      "cursorPct": { "x": 68.0, "y": 15.8 },
+      "zoom": { "scale": 1.24, "focusX": 68, "focusY": 18 },
+      "calloutPos": "bottom-left"
+    },
+    {
+      "step": 2,
+      "image": "https://lh3.googleusercontent.com/d/1Ag3IAK6m3ZTargeaMay5nCcRPEzp3vsa",
+      "actionType": "Filter Periode",
+      "title": "2. Pilih Rentang Tanggal (Maksimal 31 Hari)",
+      "description": "Klik Date Range untuk menentukan tanggal mulai dan selesai. Maksimal periode di fase awal adalah 31 hari (cut-off 00:00:00 s/d 23:59:59 WIB) dan hanya menghitung transaksi berstatus Approved.",
+      "tip": "Jika memilih lebih dari 31 hari, sistem menolak permintaan dan tabel tidak akan dimuat.",
+      "durationMs": 6000,
+      "targetPct": { "x": 56.3, "y": 9.9, "w": 42.1, "h": 37.4 },
+      "cursorPct": { "x": 69.5, "y": 30.2 },
+      "zoom": { "scale": 1.25, "focusX": 75, "focusY": 28 },
+      "calloutPos": "bottom-left"
+    },
+    {
+      "step": 3,
+      "image": "https://lh3.googleusercontent.com/d/1RunE278OQUemGpwrHGJu1bcbdGiazZI0",
+      "actionType": "Filter Gudang (Wajib)",
+      "title": "3. Pilih Minimal 1 Gudang (Bisa Multi & 3PL/Shipper)",
+      "description": "Klik Select warehouses lalu centang gudang yang ingin dicek (boleh lebih dari satu, termasuk gudang 3PL/shipper). Begitu Date Range dan Warehouse terpilih, tabel otomatis memuat datanya.",
+      "tip": "Pilihan gudang mengikuti Warehouse Area & company aktif yang sedang digunakan.",
+      "durationMs": 6000,
+      "targetPct": { "x": 72.6, "y": 9.9, "w": 24.3, "h": 34.1 },
+      "cursorPct": { "x": 74.1, "y": 21.4 },
+      "zoom": { "scale": 1.28, "focusX": 80, "focusY": 26 },
+      "calloutPos": "bottom-left"
+    },
+    {
+      "step": 4,
+      "image": "https://lh3.googleusercontent.com/d/1uFfzBwY79_EO0jCdYv2rRpjZdMD8JQGO",
+      "actionType": "Tabel Termuat",
+      "title": "4. Tabel Data Muncul Setelah Semua Filter Wajib Terisi",
+      "description": "Setelah periode dan gudang dipilih, datatable tampil lengkap beserta pagination dan tombol Export. Setiap baris mewakili 1 SKU + 1 Gudang dalam satuan utama (Primary Unit).",
+      "tip": "Gunakan kotak find something ... di kiri atas untuk mencari kode SKU atau nama produk tertentu.",
+      "durationMs": 5500,
+      "targetPct": { "x": 19.0, "y": 9.8, "w": 78.0, "h": 10.0 },
+      "cursorPct": { "x": 78.5, "y": 12.0 },
+      "zoom": { "scale": 1.15, "focusX": 56, "focusY": 22 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 5,
+      "image": "https://lh3.googleusercontent.com/d/1B6QMJIW_pnR7CPGlAWtmZrN-Dgi2JJnb",
+      "actionType": "Kolom Awal",
+      "title": "5. Pahami Kolom Opening, Sales Outbound & Return Order Inbound",
+      "description": "Opening = stok akhir sebelum tanggal mulai. Sales Outbound = barang keluar jual dari Outbound yang sudah Approved (bukan sekadar DO; boleh minus). Return Order Inbound = retur / failed ship yang restock ke gudang.",
+      "tip": "SKU nonaktif tetap tampil bila memiliki saldo atau mutasi pada periode tersebut.",
+      "durationMs": 6500,
+      "targetPct": { "x": 19.0, "y": 19.2, "w": 66.0, "h": 25.0 },
+      "cursorPct": { "x": 66.5, "y": 22.0 },
+      "zoom": { "scale": 1.18, "focusX": 50, "focusY": 28 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 6,
+      "image": "https://lh3.googleusercontent.com/d/17nEfOmX1MLNnCiLfdjxGbapcYIDoAOOl",
+      "actionType": "Mutasi & Ending",
+      "title": "6. Cek Inbound, Outbound, Correction, Ending & Show Zero Stock",
+      "description": "Inbound = pembelian, transfer masuk, & hasil assembly. Outbound = keluar non-jual (transfer keluar, komponen assembly, retur PO, & Lost). Correction = opname & adjustment mandiri. Ending = stok akhir periode.",
+      "tip": "Baris yang semua angkanya 0 disembunyikan default; centang Show zero stock di kanan atas untuk memunculkannya.",
+      "durationMs": 6500,
+      "targetPct": { "x": 69.0, "y": 14.4, "w": 28.0, "h": 40.0 },
+      "cursorPct": { "x": 73.8, "y": 17.2 },
+      "zoom": { "scale": 1.24, "focusX": 82, "focusY": 26 },
+      "calloutPos": "bottom-left"
+    },
+    {
+      "step": 7,
+      "image": "https://lh3.googleusercontent.com/d/1qzIIt6VprVxjk3_Ba4q_dbyD4aCBiRnO",
+      "actionType": "Filter Spesifik",
+      "title": "7. Saring Data Lebih Detail Pakai Advanced Filter (Opsional)",
+      "description": "Klik Advanced Filter untuk menyaring kolom spesifik seperti System Product SKU, Warehouse, Opening, Correction, atau Ending dengan kondisi AND/OR. Filter diterapkan otomatis ~700ms setelah diisi.",
+      "tip": "Klik + Add Criteria untuk menambahkan beberapa kondisi filter sekaligus.",
+      "durationMs": 5500,
+      "targetPct": { "x": 31.1, "y": 9.9, "w": 53.8, "h": 14.0 },
+      "cursorPct": { "x": 40.0, "y": 16.8 },
+      "zoom": { "scale": 1.24, "focusX": 52, "focusY": 18 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 8,
+      "image": "https://lh3.googleusercontent.com/d/1-5nFmpc_g9zN_BRaeEPsimGIkrJuSPUp",
+      "actionType": "Export Excel",
+      "title": "8. Atur Kolom & Export Laporan ke Excel",
+      "description": "Gunakan Columns Show/Hide untuk atur kolom, lalu klik Export untuk mengunduh Excel. Isi Excel persis sama dengan tabel di layar (search, filter, Show zero stock) lengkap dengan header periode dan gudang.",
+      "tip": "Export diblok jika gudang kosong, periode > 31 hari, atau export sebelumnya masih berjalan.",
+      "durationMs": 5500,
+      "targetPct": { "x": 92.1, "y": 15.6, "w": 4.9, "h": 3.1 },
+      "cursorPct": { "x": 94.5, "y": 17.1 },
+      "zoom": { "scale": 1.38, "focusX": 86, "focusY": 20 },
+      "calloutPos": "bottom-left"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ automated_spec: null
 origin_jira: ETM-15945
 execution_company:
   id: 112
-  code: WNA
+  code: FAT
 related_menus:
   - manage-platform-product
 first_execution:

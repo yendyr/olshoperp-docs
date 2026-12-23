@@ -1,0 +1,77 @@
+{
+  "title": "Cara Mengatur Warehouse Area Configuration (User)",
+  "module": "General Setting",
+  "summary": "Panduan mengatur akses gudang per user via section Warehouse Area Configuration: syarat Role Assignment, beda mode Whitelist vs Blacklist, tambah warehouse Region/Building/Rack, hingga Save All.",
+  "updated_at": "2026-12-11",
+  "viewport": {
+    "width": 1920,
+    "height": 907
+  },
+  "steps": [
+    {
+      "step": 1,
+      "image": "https://lh3.googleusercontent.com/d/1KMlIAzhFqtVVY77Z7VD4JqjbAjuSNbQ0",
+      "actionType": "Buka Edit User",
+      "title": "1. Buka Menu Setting → User & Klik Edit",
+      "description": "Masuk ke menu Setting → User, lalu klik ikon Edit di kolom Action pada user yang ingin diatur pembatasan akses gudangnya.",
+      "tip": "Untuk user baru, pastikan minimal 1 Role Assignment (Company + Role) sudah disimpan lebih dulu agar section Warehouse Area Configuration terbuka.",
+      "durationMs": 5500,
+      "targetPct": { "x": 94.0, "y": 24.0, "w": 2.8, "h": 3.6 },
+      "cursorPct": { "x": 95.4, "y": 25.8 },
+      "zoom": { "scale": 1.32, "focusX": 88, "focusY": 26 },
+      "calloutPos": "bottom-left"
+    },
+    {
+      "step": 2,
+      "image": "https://lh3.googleusercontent.com/d/1NPo_m2fsd-1oaln4uiCWEz2ROPbRPqjr",
+      "actionType": "Lihat Section Baru",
+      "title": "2. Gulir ke Bagian Bawah (Warehouse Area Configuration)",
+      "description": "Di bagian paling bawah form Edit User (setelah Role Assignment / API Tokens), buka panel Warehouse Area Configuration untuk menentukan warehouse mana saja yang boleh diakses user tersebut.",
+      "tip": "Anda juga bisa langsung melompat ke section ini lewat menu pintasan Warehouse Area Configuration di panel kanan.",
+      "durationMs": 5500,
+      "targetPct": { "x": 13.8, "y": 44.5, "w": 71.1, "h": 42.8 },
+      "cursorPct": { "x": 22.0, "y": 47.0 },
+      "zoom": { "scale": 1.12, "focusX": 48, "focusY": 62 },
+      "calloutPos": "top-right"
+    },
+    {
+      "step": 3,
+      "image": "https://lh3.googleusercontent.com/d/184k90e5L_cUNG-oW3yh_zPP13LeP6Xjp",
+      "actionType": "Pilih Whitelist / Blacklist",
+      "title": "3. Pilih Mode Access Method (Whitelist vs Blacklist)",
+      "description": "Pilih Whitelist (semua gudang diblokir kecuali yang masuk daftar — default user baru agar belum bisa transaksi sebelum dikonfigurasi) atau Blacklist (semua gudang diizinkan kecuali yang masuk daftar).",
+      "tip": "Mengubah mode Whitelist ↔ Blacklist saat daftar di bawah sudah terisi akan memunculkan konfirmasi untuk mengosongkan daftar sebelumnya.",
+      "durationMs": 6500,
+      "targetPct": { "x": 14.6, "y": 52.8, "w": 12.5, "h": 5.5 },
+      "cursorPct": { "x": 16.5, "y": 57.0 },
+      "zoom": { "scale": 1.28, "focusX": 25, "focusY": 58 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 4,
+      "image": "https://lh3.googleusercontent.com/d/1ePtkTURu2RZ7cBXX4Dk4Zg212eyX264X",
+      "actionType": "Tambah Warehouse",
+      "title": "4. Pilih Warehouse / Area & Klik Add Warehouse",
+      "description": "Klik dropdown Search and select warehouse untuk memilih gudang (mendukung level Region, Building, hingga Rack sesuai company di Role Assignment user), lalu klik tombol Add Warehouse.",
+      "tip": "Jika memilih level Region atau Building pada mode Whitelist, seluruh sub-lokasi di bawahnya ikut diizinkan (dan bisa dipadukan dengan rak tertentu sesuai aturan).",
+      "durationMs": 6000,
+      "targetPct": { "x": 18.8, "y": 60.5, "w": 31.0, "h": 34.5 },
+      "cursorPct": { "x": 38.7, "y": 62.7 },
+      "zoom": { "scale": 1.18, "focusX": 35, "focusY": 72 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 5,
+      "image": "https://lh3.googleusercontent.com/d/1UMr-VZ8cY3KtToR15zo0PUFoDB462QJC",
+      "actionType": "Review & Simpan",
+      "title": "5. Cek Tabel Daftar Warehouse Lalu Klik Save All",
+      "description": "Pastikan daftar warehouse pada tabel sudah sesuai (atau klik ikon hapus bila ada yang keliru), lalu klik Save All di pojok kanan bawah agar pembatasan langsung berlaku lintas modul.",
+      "tip": "Jika company dicabut dari Role Assignment user, warehouse milik company tersebut otomatis dibersihkan dari daftar akses.",
+      "durationMs": 6000,
+      "targetPct": { "x": 87.5, "y": 82.8, "w": 9.0, "h": 4.2 },
+      "cursorPct": { "x": 92.0, "y": 84.9 },
+      "zoom": { "scale": 1.24, "focusX": 82, "focusY": 80 },
+      "calloutPos": "top-left"
+    }
+  ]
+}

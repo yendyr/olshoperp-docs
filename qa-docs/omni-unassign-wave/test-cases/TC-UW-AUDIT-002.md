@@ -11,8 +11,8 @@ last_updated: 2026-10-15
 origin_jira: ETM-16543
 environment: production
 execution_company:
-  id: 4
-  code: WNA
+  id: null
+  code: null
 preconditions:
   - "Login akun QA production Merdian (kredensial disimpan di env OLSHOPERP_PROD_EMAIL/PASSWORD, jangan ditulis)"
   - "Company WNA (4) = company dengan riwayat Unassign Wave terbanyak (~851 ribu baris / 60 hari)"

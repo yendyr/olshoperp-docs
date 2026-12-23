@@ -1,0 +1,77 @@
+{
+  "title": "Cara Menggunakan Modal Sales Order History (Pricelist Product)",
+  "module": "Business Development",
+  "summary": "Panduan klik kode SKU di Pricelist Product untuk melihat Total Sales, Qty terjual, Price Per Unit, filter periode 7/30/60/90 hari, filter toko, dan grafik tren harian.",
+  "updated_at": "2026-12-11",
+  "viewport": {
+    "width": 1920,
+    "height": 907
+  },
+  "steps": [
+    {
+      "step": 1,
+      "image": "https://lh3.googleusercontent.com/d/1D7PV0IIzIa1YLJgI17sslSYMy6v19Kxa",
+      "actionType": "Klik Kode SKU",
+      "title": "1. Buka Pricelist Product & Klik Kode SKU",
+      "description": "Buka menu Business Development → Price → Pricelist Product. Pada kolom System Product SKU / Name, klik kode SKU berwarna biru untuk membuka ringkasan riwayat penjualan produk tersebut.",
+      "tip": "Pada Fase 1, modal Sales Order History baru tersedia di menu Pricelist Product (belum tersedia di Show Price maupun History Price).",
+      "durationMs": 5500,
+      "targetPct": { "x": 19.6, "y": 42.6, "w": 4.8, "h": 2.4 },
+      "cursorPct": { "x": 21.5, "y": 43.8 },
+      "zoom": { "scale": 1.38, "focusX": 25, "focusY": 42 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 2,
+      "image": "https://lh3.googleusercontent.com/d/1oFbnfEStw06bY9SD7d1HZx9XV8hV-Gv8",
+      "actionType": "Default Modal (7d)",
+      "title": "2. Modal Terbuka Default 7 Hari & All Stores",
+      "description": "Saat dibuka, modal otomatis menampilkan data 7 hari terakhir (7d) untuk seluruh toko (All stores). Angka dihitung dari Sales Order Platform & General berstatus penjualan valid (tidak termasuk Draft, Cancelled, Void, dan POS).",
+      "tip": "Jika dalam 7 hari terakhir tidak ada transaksi untuk SKU terkait, area grafik akan kosong dan menyarankan untuk memilih rentang tanggal yang lebih panjang.",
+      "durationMs": 6000,
+      "targetPct": { "x": 19.6, "y": 27.8, "w": 19.0, "h": 32.0 },
+      "cursorPct": { "x": 22.0, "y": 33.8 },
+      "zoom": { "scale": 1.12, "focusX": 48, "focusY": 42 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 3,
+      "image": "https://lh3.googleusercontent.com/d/1mg1cBYaNSD54-QraHJaK0c4KzeuQM6j7",
+      "actionType": "Pilih Periode",
+      "title": "3. Ubah Periode (7d / 30d / 60d / 90d atau Custom)",
+      "description": "Pilih tombol cepat 7d, 30d, 60d, atau 90d — atau tentukan tanggal manual lewat kalender — untuk melihat total penjualan, qty, harga rata-rata per unit, dan grafik tren hariannya.",
+      "tip": "Persentase naik/turun pada setiap kartu otomatis membandingkan periode aktif dengan jumlah hari yang sama sebelum tanggal mulai.",
+      "durationMs": 6000,
+      "targetPct": { "x": 19.8, "y": 28.5, "w": 18.7, "h": 12.8 },
+      "cursorPct": { "x": 35.8, "y": 33.8 },
+      "zoom": { "scale": 1.15, "focusX": 45, "focusY": 42 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 4,
+      "image": "https://lh3.googleusercontent.com/d/1wW6VWebtVXebzjQuYdM5vRirxZq-Ure1",
+      "actionType": "Filter Toko",
+      "title": "4. Filter Berdasarkan Toko Tertentu (Multi-Select)",
+      "description": "Gunakan dropdown Store untuk memilih satu atau beberapa toko sekaligus (Platform maupun General). Klik Reset (All stores) kapan saja untuk kembali melihat gabungan seluruh toko.",
+      "tip": "Kolom pencarian pada dropdown Store mendukung pencarian nama toko maupun label platform.",
+      "durationMs": 5500,
+      "targetPct": { "x": 19.8, "y": 41.8, "w": 18.7, "h": 8.5 },
+      "cursorPct": { "x": 26.0, "y": 47.5 },
+      "zoom": { "scale": 1.18, "focusX": 40, "focusY": 46 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 5,
+      "image": "https://lh3.googleusercontent.com/d/1RVOxGaN2FCvVl1zYpro3hsHfyiz2ZqiA",
+      "actionType": "Kartu Metrik & Tren",
+      "title": "5. Klik Kartu Metrik untuk Ubah Grafik Tren Harian",
+      "description": "Klik kartu Total Sales, Total Qty Sold, atau Price Per Unit di bagian atas untuk mengganti tampilan grafik tren harian di bawahnya. Klik ikon tutup (X) atau area luar modal untuk kembali ke tabel.",
+      "tip": "Perhatikan perbandingan vs previous days agar mudah memantau lonjakan atau penurunan penjualan per SKU.",
+      "durationMs": 6000,
+      "targetPct": { "x": 39.5, "y": 14.5, "w": 40.2, "h": 15.5 },
+      "cursorPct": { "x": 59.5, "y": 21.5 },
+      "zoom": { "scale": 1.14, "focusX": 58, "focusY": 42 },
+      "calloutPos": "bottom-left"
+    }
+  ]
+}

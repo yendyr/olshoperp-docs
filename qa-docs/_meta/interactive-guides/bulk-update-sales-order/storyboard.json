@@ -1,0 +1,77 @@
+{
+  "title": "Cara Menggunakan Bulk Update Sales Order",
+  "module": "Business Development",
+  "summary": "Panduan langkah demi langkah mengubah SKU, Qty, Harga, atau menambah SKU secara massal pada Sales Order sekaligus memantau riwayat perubahannya.",
+  "updated_at": "2026-12-10",
+  "viewport": {
+    "width": 1920,
+    "height": 992
+  },
+  "steps": [
+    {
+      "step": 1,
+      "image": "https://lh3.googleusercontent.com/d/1hV7rnBbgS5jh6g-E0Hfa3jvHsfSp6HFO",
+      "actionType": "Inspect & Fill",
+      "title": "1. Cek Basic Information & Isi Description",
+      "description": "Pastikan Order Type sudah sesuai (Platform / General) dan tulis Description yang jelas agar tim tahu tujuan perubahan massal ini.",
+      "tip": "Transaction Code terisi otomatis oleh sistem saat dokumen dibuat.",
+      "durationMs": 5500,
+      "targetPct": { "x": 14.8, "y": 24.8, "w": 69.8, "h": 9.8 },
+      "cursorPct": { "x": 28.0, "y": 28.5 },
+      "zoom": { "scale": 1.18, "focusX": 40, "focusY": 20 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 2,
+      "image": "https://lh3.googleusercontent.com/d/11r4_ZV5ZxzJW-25uezFR6ZPXyNWXCgyd",
+      "actionType": "Click Button",
+      "title": "2. Filter Order & SKU, lalu Klik Show Detail Lines",
+      "description": "Pilih status transaksi, Store, rentang tanggal, atau kode SO & SKU target. Setelah filter terpasang, klik tombol Show Detail Lines untuk memuat baris order.",
+      "tip": "Order yang sudah dikirim ke Default Waves tidak akan ikut tertarik di sini.",
+      "durationMs": 6000,
+      "targetPct": { "x": 15.0, "y": 54.4, "w": 8.9, "h": 3.9 },
+      "cursorPct": { "x": 19.4, "y": 56.3 },
+      "zoom": { "scale": 1.24, "focusX": 38, "focusY": 36 },
+      "calloutPos": "top-right"
+    },
+    {
+      "step": 3,
+      "image": "https://lh3.googleusercontent.com/d/1bGCAN-8LviCywV8muhWtXp4LAVMvnr_U",
+      "actionType": "Bulk Edit / Import",
+      "title": "3. Ubah SKU, Qty, Harga, atau Tambah SKU Massal",
+      "description": "Gunakan toolbar atas untuk mengganti SKU terpilih, mengubah Qty/Unit Price sekaligus, atau klik + Add SKU to Selected Orders. Untuk jumlah besar, bisa pakai tombol Import.",
+      "tip": "Kolom Note langsung menandai status tiap baris (Ready to edit, Edit Qty/Price, Added SKU).",
+      "durationMs": 6500,
+      "targetPct": { "x": 49.0, "y": 15.6, "w": 12.2, "h": 4.1 },
+      "cursorPct": { "x": 55.1, "y": 17.6 },
+      "zoom": { "scale": 1.28, "focusX": 52, "focusY": 28 },
+      "calloutPos": "bottom-left"
+    },
+    {
+      "step": 4,
+      "image": "https://lh3.googleusercontent.com/d/1bGCAN-8LviCywV8muhWtXp4LAVMvnr_U",
+      "actionType": "Review & Process",
+      "title": "4. Cek Summary Lalu Simpan atau Process Bulk",
+      "description": "Periksa ringkasan dampak di kartu Summary (jumlah order, edit Qty/Price, dan tambah SKU). Klik Save All untuk menyimpan draft/open, atau Process Bulk saat siap dijalankan.",
+      "tip": "Satu screenshot yang sama bisa di-zoom fokus ke bagian berbeda agar panduan tetap ringkas.",
+      "durationMs": 6000,
+      "targetPct": { "x": 88.2, "y": 87.3, "w": 7.8, "h": 3.6 },
+      "cursorPct": { "x": 92.1, "y": 89.1 },
+      "zoom": { "scale": 1.38, "focusX": 78, "focusY": 78 },
+      "calloutPos": "top-left"
+    },
+    {
+      "step": 5,
+      "image": "https://lh3.googleusercontent.com/d/1Ohfm_mUkzB86f81Jhin1lPmR7-mQiZRv",
+      "actionType": "Audit Trail",
+      "title": "5. Pantau Riwayat Perubahan di Audit Log",
+      "description": "Klik menu Audit Log di panel kanan kapan saja untuk melihat siapa dan kapan nilai Old Value berubah menjadi New Value, lengkap dengan fitur Export.",
+      "tip": "Audit Log mencatat perubahan Filter maupun Detail Lines secara kronologis.",
+      "durationMs": 6000,
+      "targetPct": { "x": 54.4, "y": 17.4, "w": 42.8, "h": 12.2 },
+      "cursorPct": { "x": 84.5, "y": 23.5 },
+      "zoom": { "scale": 1.22, "focusX": 76, "focusY": 26 },
+      "calloutPos": "bottom-left"
+    }
+  ]
+}

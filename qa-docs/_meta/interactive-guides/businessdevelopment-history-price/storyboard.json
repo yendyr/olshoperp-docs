@@ -1,0 +1,64 @@
+{
+  "title": "Cara Menggunakan Report History Price",
+  "module": "Business Development",
+  "summary": "Panduan melacak riwayat perubahan Default Price maupun Category Price Active non-POS (ubah manual di Pricelist & Sync platform): tab All / Increase / Decrease, selisih +/-, filter tanggal default 30 hari, hingga Export.",
+  "updated_at": "2026-12-11",
+  "viewport": {
+    "width": 1920,
+    "height": 907
+  },
+  "steps": [
+    {
+      "step": 1,
+      "image": "https://lh3.googleusercontent.com/d/1EEL1NfBxHLDeizIoN4MTUz170v8WBrFp",
+      "actionType": "Baca Kolom History",
+      "title": "1. Buka Report Busdev → History Price",
+      "description": "Halaman History Price mencatat setiap perubahan harga baik dari edit manual di Pricelist Product maupun Sync dari platform. Kolom menampilkan SKU/Produk, Price Category, Old Price, New Price, Difference, Changed By, lalu Date / Time.",
+      "tip": "Setiap perubahan pada Default Price dan setiap Category Price Active dicatat per baris (perubahan kategori POS tidak masuk ke report ini).",
+      "durationMs": 6500,
+      "targetPct": { "x": 13.5, "y": 22.8, "w": 84.5, "h": 18.0 },
+      "cursorPct": { "x": 64.5, "y": 25.5 },
+      "zoom": { "scale": 1.12, "focusX": 56, "focusY": 28 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 2,
+      "image": "https://lh3.googleusercontent.com/d/1Lp21TPPKS_XwIpb2BEvzXpvBVaOyFFvJ",
+      "actionType": "Tab Kenaikan / Penurunan",
+      "title": "2. Filter Tab All / Increase / Decrease & Selisih",
+      "description": "Gunakan tab All, Increase (kenaikan harga), atau Decrease (penurunan harga) di kiri atas untuk menyaring arah perubahan. Kolom Difference menampilkan tanda + hijau saat naik dan tanda − merah saat turun.",
+      "tip": "Jika dalam rentang 30 hari terakhir belum ada perubahan harga pada kategori non-POS, tabel akan menampilkan pesan kosong.",
+      "durationMs": 5500,
+      "targetPct": { "x": 13.8, "y": 8.5, "w": 19.2, "h": 4.0 },
+      "cursorPct": { "x": 29.6, "y": 10.5 },
+      "zoom": { "scale": 1.32, "focusX": 25, "focusY": 16 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 3,
+      "image": "https://lh3.googleusercontent.com/d/1QdCHJ4BbhGJn9wv3n15wlL0SA16Zayba",
+      "actionType": "Filter Tanggal & Kategori",
+      "title": "3. Atur Rentang Tanggal (Default 30 Hari) & Kategori",
+      "description": "Saat dibuka, filter tanggal otomatis terpasang pada 30 hari terakhir. Klik kotak tanggal di kanan atas untuk mengubah rentang waktu, atau pilih kategori tertentu melalui dropdown Select Price Category.",
+      "tip": "Gunakan juga find something ... atau Advanced Filter di kiri atas untuk melacak histori harga satu SKU spesifik.",
+      "durationMs": 6000,
+      "targetPct": { "x": 52.5, "y": 8.4, "w": 32.0, "h": 41.8 },
+      "cursorPct": { "x": 77.5, "y": 10.5 },
+      "zoom": { "scale": 1.16, "focusX": 70, "focusY": 28 },
+      "calloutPos": "bottom-left"
+    },
+    {
+      "step": 4,
+      "image": "https://lh3.googleusercontent.com/d/1FhbK36rFwVtZ0CZGDi4rByacnRJDtXk5",
+      "actionType": "Audit & Export",
+      "title": "4. Pantau Changed By, Date / Time, & Export",
+      "description": "Kolom Changed By dan Date / Time di sisi kanan memudahkan audit siapa dan kapan harga berubah (dari Pricelist atau Sync). Klik Export di kanan atas tabel bila ingin mengunduh laporan.",
+      "tip": "Gunakan Columns Show/Hide untuk menyesuaikan kolom sebelum Export, atau navigasi halaman di bagian bawah kanan tabel.",
+      "durationMs": 5500,
+      "targetPct": { "x": 73.5, "y": 19.3, "w": 24.5, "h": 24.5 },
+      "cursorPct": { "x": 96.2, "y": 20.8 },
+      "zoom": { "scale": 1.24, "focusX": 82, "focusY": 28 },
+      "calloutPos": "bottom-left"
+    }
+  ]
+}

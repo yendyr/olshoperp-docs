@@ -1,0 +1,64 @@
+{
+  "title": "Cara Menggunakan Report Show Price",
+  "module": "Business Development",
+  "summary": "Panduan membaca menu report Show Price (read-only): melihat harga per Category Price Active non-POS, stok ATS (merah jika ≤ 0), tab Restock / Not Restock, Advanced Filter, hingga Export.",
+  "updated_at": "2026-12-11",
+  "viewport": {
+    "width": 1920,
+    "height": 907
+  },
+  "steps": [
+    {
+      "step": 1,
+      "image": "https://lh3.googleusercontent.com/d/1XD1BMADglk265eNXBeLqRK8rwVzK3Tc0",
+      "actionType": "Baca Kolom Report",
+      "title": "1. Buka Report Busdev → Show Price (Read-Only)",
+      "description": "Halaman Show Price bersifat khusus lihat (read-only, tanpa edit harga). Kolom Stock menampilkan stok siap jual (ATS) sama dengan System Product (nilai ≤ 0 berwarna merah), kolom Status menunjukkan Restock / Not Restock, dan kolom harga dinamis hanya menampilkan Category Price Active non-POS.",
+      "tip": "Kolom Default Price dan Price Tier sengaja tidak ditampilkan di Show Price, serta tidak ada filter gudang pada halaman ini.",
+      "durationMs": 6500,
+      "targetPct": { "x": 13.5, "y": 22.8, "w": 84.5, "h": 42.0 },
+      "cursorPct": { "x": 85.2, "y": 33.0 },
+      "zoom": { "scale": 1.08, "focusX": 65, "focusY": 35 },
+      "calloutPos": "bottom-left"
+    },
+    {
+      "step": 2,
+      "image": "https://lh3.googleusercontent.com/d/15puwLY1_Bch6lUu_oBuPO4tSdQlLSLCt",
+      "actionType": "Tab Filter Restock",
+      "title": "2. Saring Produk Lewat Tab All / Restock / Not Restock",
+      "description": "Gunakan tab di bagian atas kiri untuk menyaring seluruh produk (All), produk yang perlu restock (Restock), atau yang tidak restock (Not Restock) secara cepat.",
+      "tip": "Angka pada setiap tab otomatis mengikuti jumlah produk yang sesuai status Restock di master produk.",
+      "durationMs": 5500,
+      "targetPct": { "x": 13.8, "y": 8.5, "w": 23.8, "h": 4.0 },
+      "cursorPct": { "x": 24.5, "y": 10.5 },
+      "zoom": { "scale": 1.32, "focusX": 26, "focusY": 16 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 3,
+      "image": "https://lh3.googleusercontent.com/d/1TwUJrL5_dQYNq6_PaIn0w-XrbyTQEE-j",
+      "actionType": "Cari & Filter",
+      "title": "3. Cari SKU atau Pakai Advanced Filter",
+      "description": "Gunakan kotak find something ... untuk mencari kode SKU/nama produk, dropdown Select Pricelist Category di kanan atas, atau Advanced Filter untuk menyaring kondisi tertentu.",
+      "tip": "Seluruh fitur cari, sort, dan filter tetap menjaga tampilan tetap read-only tanpa mengubah harga di Pricelist.",
+      "durationMs": 5500,
+      "targetPct": { "x": 13.8, "y": 13.8, "w": 39.2, "h": 13.5 },
+      "cursorPct": { "x": 25.0, "y": 15.8 },
+      "zoom": { "scale": 1.24, "focusX": 33, "focusY": 20 },
+      "calloutPos": "bottom-right"
+    },
+    {
+      "step": 4,
+      "image": "https://lh3.googleusercontent.com/d/1KEvDw7Z7G7tlmVQ6QFC9sFEH04TNDfaS",
+      "actionType": "Atur Kolom & Export",
+      "title": "4. Atur Kolom Tampil & Export Excel",
+      "description": "Klik Columns Show/Hide untuk memilih kolom harga kategori mana saja yang ingin ditampilkan, lalu klik Export di kanan atas tabel untuk mengunduh laporan Show Price sesuai tampilan/filter aktif.",
+      "tip": "File hasil export tetap memuat kolom Stock, Status Restock, dan Category Price Active non-POS tanpa aksi ubah harga.",
+      "durationMs": 5500,
+      "targetPct": { "x": 86.7, "y": 19.3, "w": 11.4, "h": 3.1 },
+      "cursorPct": { "x": 96.2, "y": 20.8 },
+      "zoom": { "scale": 1.32, "focusX": 88, "focusY": 22 },
+      "calloutPos": "bottom-left"
+    }
+  ]
+}

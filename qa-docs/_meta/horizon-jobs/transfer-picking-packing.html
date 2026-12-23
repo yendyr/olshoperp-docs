@@ -1,0 +1,322 @@
+<title>Transfer Picking &amp; Packing — Alur Job</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#f4f5fa; --surface:#ffffff; --surface-2:#f8f9fd; --line:#e4e6f0;
+    --ink:#1a1d2b; --ink-soft:#565b73; --ink-faint:#8a8fa8;
+    --accent:#5a4be0; --accent-soft:#ece9fd; --accent-ink:#3a2eb0;
+    --auto:#2563a8; --auto-soft:#e2eefb;
+    --manual:#b4611a; --manual-soft:#fbeacf;
+    --observer:#a63a6b; --observer-soft:#fbe3ee;
+    --ok:#1c9d6b; --ok-soft:#dff4ec;
+    --danger:#c0392b; --danger-soft:#fbe4e1;
+    --sync:#0e8f8f; --sync-soft:#d9f2f2;
+    --card-shadow:0 1px 3px rgba(26,29,43,.07),0 6px 20px rgba(26,29,43,.04);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0f1119; --surface:#181b27; --surface-2:#1f2330; --line:#2c3140;
+      --ink:#eef0f7; --ink-soft:#a9afc4; --ink-faint:#727a94;
+      --accent:#8f83ff; --accent-soft:#26234a; --accent-ink:#c3bcff;
+      --auto:#8dc0f5; --auto-soft:#16304d;
+      --manual:#f0b46a; --manual-soft:#3a2a12;
+      --observer:#e888b3; --observer-soft:#3c1b2c;
+      --ok:#4ecb96; --ok-soft:#12362a;
+      --danger:#f0857a; --danger-soft:#3a1d1a;
+      --sync:#63d3d3; --sync-soft:#123536;
+      --card-shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0f1119; --surface:#181b27; --surface-2:#1f2330; --line:#2c3140;
+    --ink:#eef0f7; --ink-soft:#a9afc4; --ink-faint:#727a94;
+    --accent:#8f83ff; --accent-soft:#26234a; --accent-ink:#c3bcff;
+    --auto:#8dc0f5; --auto-soft:#16304d;
+    --manual:#f0b46a; --manual-soft:#3a2a12;
+    --observer:#e888b3; --observer-soft:#3c1b2c;
+    --ok:#4ecb96; --ok-soft:#12362a;
+    --danger:#f0857a; --danger-soft:#3a1d1a;
+    --sync:#63d3d3; --sync-soft:#123536;
+    --card-shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;text-wrap:balance;margin:0}
+  .mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+  .wrap{max-width:940px;margin:0 auto;padding-inline:18px}
+
+  header.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 40%,var(--bg)),var(--bg))}
+  .head-in{padding-block:22px 18px;position:relative}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:700}
+  h1{font-size:clamp(22px,4.6vw,31px);font-weight:700;margin-top:5px;letter-spacing:-.015em}
+  .sub{color:var(--ink-soft);font-size:14px;margin-top:8px;max-width:72ch}
+  .crumb{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-faint);margin-top:12px;font-family:"JetBrains Mono",monospace;flex-wrap:wrap}
+  .crumb a{color:var(--accent-ink);text-decoration:none}
+  .crumb a:hover{text-decoration:underline}
+  .theme-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);border-radius:9px;padding:6px 10px;cursor:pointer;font-size:12px;position:absolute;top:16px;right:0}
+
+  .doclinks{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 2px}
+  .doclinks a,.doclinks span.dl{display:inline-flex;align-items:center;gap:7px;font-size:12px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 12px;color:var(--ink-soft);text-decoration:none;font-family:"JetBrains Mono",monospace}
+  .doclinks a{color:var(--accent-ink);font-weight:600}
+  .doclinks a:hover{border-color:var(--accent);text-decoration:underline}
+
+  .keybox{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:13px;padding:15px 17px;margin-top:18px}
+  .keybox h3{font-size:14px;color:var(--accent-ink);display:flex;align-items:center;gap:8px}
+  .keybox p{font-size:13px;color:var(--ink);margin:8px 0 0;line-height:1.6}
+  .keybox .mono{color:var(--accent-ink);font-weight:600;font-size:12.5px}
+  .keybox b{color:var(--accent-ink)}
+
+  .example{background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px;padding:16px 18px;margin-top:18px}
+  .example h3{font-size:15px;color:var(--ok);display:flex;align-items:center;gap:8px}
+  .example p{font-size:13.5px;margin:8px 0 0;line-height:1.65}
+  .example ol{margin:10px 0 0;padding-left:20px}
+  .example li{font-size:13px;margin-bottom:7px;line-height:1.55}
+  .example b{color:var(--ink)}
+
+  h2.sec{font-size:18px;margin:34px 0 4px;letter-spacing:-.01em}
+  .secsub{color:var(--ink-soft);font-size:13px;margin:0 0 14px;max-width:74ch}
+
+  .chartwrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--card-shadow);padding:14px 12px;overflow-x:auto;margin-top:6px}
+  #flow{display:block;width:100%;max-width:430px;height:auto;margin:0 auto}
+  .fl-cap{font-size:12px;color:var(--ink-faint);margin-top:10px;text-align:center;line-height:1.6}
+  #flow .n{fill:var(--surface-2);stroke-width:1.6}
+  #flow .n-auto{stroke:var(--auto)}
+  #flow .n-ship{stroke:var(--accent);fill:var(--accent-soft)}
+  #flow .n-start{stroke:var(--ink-faint)}
+  #flow .n-end{stroke:var(--ok);fill:var(--ok-soft)}
+  #flow .t1{fill:var(--ink);font-family:"Sora",sans-serif;font-weight:600;font-size:11px}
+  #flow .t2{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:8.5px}
+  #flow .t2a{fill:var(--auto)} #flow .t2s{fill:var(--accent-ink)} #flow .t2e{fill:var(--ok)} #flow .t2p{fill:var(--accent-ink)}
+  #flow .edge{stroke:var(--ink-faint);stroke-width:1.5;fill:none;marker-end:url(#ah)}
+  #flow .ah{fill:var(--ink-faint)}
+  #flow .lbl{fill:var(--observer);font-family:"JetBrains Mono",monospace;font-weight:700;font-size:8.3px}
+  #flow .lblbg{fill:var(--bg)}
+  #flow .skipbox{fill:var(--manual-soft);stroke:var(--manual);stroke-width:1.4;stroke-dasharray:5 3}
+  #flow .skiptxt{fill:var(--manual);font-family:"JetBrains Mono",monospace;font-weight:700;font-size:8.5px}
+  #flow .skiparr{stroke:var(--manual);stroke-width:1.5;fill:none;stroke-dasharray:4 3;marker-end:url(#ahm)}
+  #flow .ahm{fill:var(--manual)}
+
+  .fcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--card-shadow);padding:15px 16px;margin-bottom:12px}
+  .fcard-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .fcard-h h3{font-size:15px;font-weight:600}
+  .qpill{font-family:"JetBrains Mono",monospace;font-size:10.5px;padding:3px 8px;border-radius:7px;background:var(--sync-soft);color:var(--sync);font-weight:700;margin-left:auto;white-space:nowrap}
+  .trig{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px}
+  .trig b{color:var(--ink)}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+  .cbox{font-family:"JetBrains Mono",monospace;font-size:11.5px;padding:6px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);line-height:1.3}
+  .cbox.orch{border-color:color-mix(in srgb,var(--auto) 40%,var(--line));color:var(--auto);background:var(--auto-soft)}
+  .cbox.batch{border-color:color-mix(in srgb,var(--manual) 40%,var(--line));color:var(--manual);background:var(--manual-soft)}
+  .cbox.work{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));color:var(--accent-ink);background:var(--accent-soft)}
+  .cbox.note{color:var(--ink-soft);font-family:system-ui,sans-serif;font-size:11.5px}
+  .carr{color:var(--ink-faint);font-weight:700;flex:none}
+  .cplus{color:var(--ink-faint);font-weight:700;flex:none;font-size:13px}
+  .fnote{font-size:12px;color:var(--ink-faint);margin-top:9px;line-height:1.55}
+  .fnote code{font-family:"JetBrains Mono",monospace;background:var(--surface-2);border:1px solid var(--line);padding:1px 5px;border-radius:5px;color:var(--accent-ink)}
+
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:6px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:540px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--surface-2);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);font-weight:700}
+  tr:last-child td{border-bottom:0}
+  td.mono{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-soft)}
+  .qname{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:var(--sync);white-space:nowrap}
+
+  .routing{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--card-shadow);padding:15px 17px;margin-top:8px}
+  .routing ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .routing li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px}
+  .routing .ic{flex:none}
+  .routing a{color:var(--accent-ink);text-decoration:none;font-weight:600}
+  .routing a:hover{text-decoration:underline}
+  .routing code{font-family:"JetBrains Mono",monospace;font-size:11px;background:var(--surface-2);border:1px solid var(--line);padding:1px 5px;border-radius:5px;color:var(--ink-soft)}
+  .routing .desc{color:var(--ink-soft);display:block;margin-top:2px;font-weight:400}
+
+  footer{margin:30px 0 24px;color:var(--ink-faint);font-size:12px;line-height:1.7}
+  footer code{font-family:"JetBrains Mono",monospace;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+</style>
+
+<header class="top">
+  <div class="wrap head-in">
+    <button class="theme-btn" id="themeBtn">◐ Tema</button>
+    <div class="eyebrow">OlshopERP · OmniChannel · Horizon Job Flow</div>
+    <h1>Transfer Picking &amp; Packing — Alur Job</h1>
+    <p class="sub">Tahap eksekusi gudang setelah Sales Order masuk Wave: Picking → Checking → Packing → Collecting → Shipping → Delivery Order. Bisa dikerjakan manual per tahap, atau dilompat cepat lewat <b>Skip Processing</b>.</p>
+    <div class="crumb">📍 <a href="https://claude.ai/artifact/CuKxHnM5uxLeixvHZXw4to">Peta Job Horizon</a> › OmniChannel › Transfer Picking / Checking / Packing</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="doclinks">
+    <a href="https://claude.ai/artifact/Tau3aYZfWnv2h1vHt3aM2s" target="_blank" rel="noopener">🔗 Versi live (artifact)</a>
+    <a href="https://claude.ai/artifact/CuKxHnM5uxLeixvHZXw4to" target="_blank" rel="noopener">🗺️ Peta semua job Horizon</a>
+    <span class="dl">📄 SoT: docs/qa-docs/_meta/horizon-jobs/transfer-picking-packing.md</span>
+  </div>
+
+  <div class="keybox">
+    <h3>🔑 Konsep inti: tahap fisik gudang, dengan tombol "loncat"</h3>
+    <p>Setelah SO di-approve dan masuk <b>Wave</b>, barang harus diproses fisik: <span class="mono">Picking → Checking → Packing → Collecting → Shipping</span> → terbit <b>Delivery Order</b>. Setiap menu Transfer (Picking/Checking/Packing) bisa <b>approve manual</b> per tahap. Tapi ada juga <b>Skip Processing</b> = melompat otomatis beberapa tahap sekaligus. Mesin skip-nya (<span class="mono">SkipProcessingJob</span> / <span class="mono">ProcessingService</span>) <b>sama persis</b> dengan yang dipakai menu Skip Wave Process — bedanya sumber pemicunya (di sini: pilih order / approve menu; di Skip Wave: upload file).</p>
+  </div>
+
+  <div class="example">
+    <h3>📦 Contoh gampangnya (buat non-teknis)</h3>
+    <p>Bayangkan gudang. Ada 50 pesanan yang sudah masuk "gelombang" (Wave) dan siap diproses:</p>
+    <ol>
+      <li><b>Picking</b> — petugas ambil barang dari rak. Sistem mencetak <b>daftar ambil (picking list)</b>.</li>
+      <li><b>Checking</b> — QC: cek barang sesuai pesanan.</li>
+      <li><b>Packing</b> — barang dibungkus.</li>
+      <li><b>Collecting</b> — dikumpulkan di titik serah kurir.</li>
+      <li><b>Shipping</b> — terbit <b>surat jalan (Delivery Order)</b>, diserahkan ke kurir → status <b>Shipped</b>.</li>
+    </ol>
+    <p style="margin-top:12px">🪄 <b>Skip Processing = tombol sakti.</b> Untuk pesanan yang sudah pasti, sistem <b>melompati</b> tahap-tahap di atas otomatis (approve sendiri) tanpa scan manual satu-satu — cocok memproses banyak order sekaligus. Ini mesin yang sama dengan <b>Skip Wave Process</b> (bedanya: Skip Wave mulai dari upload file, ini dari pilih order di daftar).</p>
+  </div>
+
+  <h2 class="sec">Diagram alur — tahap fulfillment</h2>
+  <p class="secsub">Perjalanan 1 order dari Wave sampai Shipped. Label panah = pemicu tahap berikutnya. Kotak jingga putus-putus = jalur "Skip Processing" yang melompati tahap otomatis.</p>
+  <div class="chartwrap">
+    <svg id="flow" role="img" aria-label="Flowchart fulfillment Transfer Picking Packing"></svg>
+    <div class="fl-cap">Manual: approve tiap tahap (menu Transfer Picking/Checking/Packing). <b style="color:var(--manual)">Skip Processing</b> melompati Picking→Shipping otomatis via <b style="color:var(--manual)">SkipProcessingJob</b> / <b style="color:var(--manual)">SkipProcessingIndividualMenuJob</b>.</div>
+  </div>
+
+  <h2 class="sec">Katalog alur job</h2>
+  <p class="secsub">Aksi di menu Transfer Picking / Packing / Summary yang men-dispatch job.</p>
+  <div id="catalog"></div>
+
+  <h2 class="sec">Peta queue Horizon</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Queue</th><th>Job</th></tr></thead>
+      <tbody id="qtbl"></tbody>
+    </table>
+  </div>
+
+  <h2 class="sec">Routing — dokumentasi terkait</h2>
+  <p class="secsub">Doc ini melengkapi pipeline kanonik &amp; dokumentasi menu fungsional.</p>
+  <div class="routing">
+    <ul>
+      <li><span class="ic">🧩</span><div><a href="../../horizon-jobs/pipelines/skip-wave-process.md">horizon-jobs/pipelines/skip-wave-process.md</a><span class="desc">Pipeline kanonik mesin Skip Processing (SkipProcessingJob, chunk 10, runBatchFinally, DO di skipShipping, derived jobs). Rujukan detail teknis untuk "Skip Processing" di sini.</span></div></li>
+      <li><span class="ic">🔗</span><div><a href="./sales-order.md">sales-order.md</a><span class="desc">Hulu: Approve SO → masuk Wave (pintu ke tahap ini).</span></div></li>
+      <li><span class="ic">📁</span><div><a href="../../omni-picking-list/README.md">omni-picking-list</a> · <a href="../../omni-picking-process/README.md">omni-picking-process</a><span class="desc">Menu Picking. <code>docs/qa-docs/omni-picking-list/</code></span></div></li>
+      <li><span class="ic">📁</span><div><a href="../../omni-packing-list/README.md">omni-packing-list</a> · <a href="../../omni-packing-process/README.md">omni-packing-process</a><span class="desc">Menu Packing. <code>docs/qa-docs/omni-packing-list/</code></span></div></li>
+      <li><span class="ic">📁</span><div><a href="../../omni-skip-wave-process/README.md">omni-skip-wave-process</a><span class="desc">Menu Skip Wave Process (mesin skip yang sama). <code>docs/qa-docs/omni-skip-wave-process/</code></span></div></li>
+    </ul>
+  </div>
+
+  <footer>
+    <div>Sumber kode (branch <code>dev</code>): <code>TransferPickingController.php</code>, <code>TransferCheckingController.php</code>, <code>TransferPackingController.php</code>, <code>TransferSummaryController.php</code>, <code>Jobs/GeneratePicklistByWave*Job.php</code>, <code>Jobs/SkipProcessingIndividualMenuJob.php</code>, <code>Jobs/SkipProcessingJob.php</code>, <code>Jobs/SkipProcessingExportExcelJob.php</code>, <code>Services/PicklistService.php</code>, <code>Services/ProcessingService.php</code>.</div>
+    <div id="genline" style="margin-top:6px"></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  (function buildFlow(){
+    var W=380, cx=W/2, y=10;
+    var body=[], edges=[], labels=[], geo={};
+    function txt(x,yy,s,cls,anchor){return '<text x="'+x+'" y="'+yy+'" class="'+cls+'" text-anchor="'+(anchor||'middle')+'">'+esc(s)+'</text>';}
+    var flow=[
+      {id:'start', type:'pill-start', t1:'SO masuk Wave', t2:'hasil Approve SO'},
+      {id:'pick', type:'auto', t1:'Picking', t2:'picking list dibuat', lbl:'Generate Picklist (job)'},
+      {id:'check', type:'auto', t1:'Checking', t2:'verifikasi item', lbl:'approve picking'},
+      {id:'pack', type:'auto', t1:'Packing', t2:'barang dikemas', lbl:'approve checking'},
+      {id:'collect', type:'auto', t1:'Collecting', t2:'dikumpulkan', lbl:'approve packing'},
+      {id:'ship', type:'ship', t1:'Shipping + Delivery Order', t2:'DO dibuat & di-approve', lbl:'approve collecting'},
+      {id:'end', type:'pill-end', t1:'✓ Shipped', t2:'siap kirim', lbl:'DO selesai'}
+    ];
+    var prevBottom=null;
+    flow.forEach(function(node,i){
+      var h = (node.type.indexOf('pill')===0)?36:52;
+      var w = node.type.indexOf('pill')===0?210:214;
+      var top=y, cyy=y+h/2, left=cx-w/2;
+      if(prevBottom!=null){
+        edges.push('<line class="edge" x1="'+cx+'" y1="'+prevBottom+'" x2="'+cx+'" y2="'+top+'"/>');
+        if(node.lbl){
+          var midY=(prevBottom+top)/2, lw=node.lbl.length*4.6+10;
+          labels.push('<rect class="lblbg" x="'+(cx-lw/2)+'" y="'+(midY-8)+'" width="'+lw+'" height="13" rx="3"/>'+txt(cx,midY+2,node.lbl,'lbl'));
+        }
+      }
+      var clsMap={'auto':'n-auto','ship':'n-ship','pill-start':'n-start','pill-end':'n-end'};
+      body.push('<rect class="n '+(clsMap[node.type]||'n-auto')+'" x="'+left+'" y="'+top+'" width="'+w+'" height="'+h+'" rx="11"/>');
+      body.push(txt(cx,cyy-3,node.t1,'t1'));
+      var t2c=node.type==='ship'?'t2 t2s':(node.type==='pill-end'?'t2 t2e':(node.type==='pill-start'?'t2 t2p':'t2 t2a'));
+      body.push(txt(cx,cyy+11,node.t2,t2c));
+      geo[node.id]={top:top,cy:cyy,left:left,right:left+w,bottom:top+h};
+      prevBottom=top+h;
+      y=top+h+(flow[i+1] && flow[i+1].lbl ? 32 : 24);
+    });
+    // Skip Processing side rail (tap off Picking, drop back into Shipping)
+    var gp=geo['pick'], gs=geo['ship'], railX=350, midY=(gp.cy+gs.cy)/2;
+    // rail: from pick right edge → out to railX → down to ship level (no marker)
+    edges.push('<path class="skiparr" style="marker-end:none" d="M'+(gp.right+2)+','+gp.cy+' H'+railX+' V'+gs.cy+'"/>');
+    // drop back into ship (arrow into node)
+    edges.push('<line class="skiparr" x1="'+railX+'" y1="'+gs.cy+'" x2="'+(gs.right+3)+'" y2="'+gs.cy+'"/>');
+    // label box sitting on the rail
+    body.push('<rect class="skipbox" x="'+(railX-27)+'" y="'+(midY-24)+'" width="54" height="48" rx="8"/>');
+    body.push(txt(railX,midY-6,'Skip','skiptxt'));
+    body.push(txt(railX,midY+7,'Processing','skiptxt'));
+
+    var H=geo['end'].bottom+12;
+    var svg=document.getElementById('flow');
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    svg.innerHTML='<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" class="ah"/></marker>'
+      +'<marker id="ahm" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 Z" class="ahm"/></marker></defs>'
+      + edges.join('') + body.join('') + labels.join('');
+  })();
+
+  function chain(items){
+    var h='<div class="chain">';
+    items.forEach(function(it,i){
+      if(it.op==='+'){h+='<span class="cplus">+</span>';return;}
+      if(i>0 && items[i-1].op!=='+') h+='<span class="carr">→</span>';
+      h+='<span class="cbox '+(it.c||'')+'">'+esc(it.t)+'</span>';
+    });
+    return h+'</div>';
+  }
+  var flows=[
+    {title:"① Generate Picklist (Picking)", q:"default",
+     trig:"Menu <b>Transfer Picking</b> → Generate Picklist (per wave / order terpilih)",
+     chain:[{t:"generatePicklist() [inline]",c:"note"},{t:"GeneratePicklistByWaveJob / …ByWaveAndSOJob",c:"orch"},{t:"PicklistService::generatePicklist",c:"work"},{t:"StockMutation PICKING + detail",c:"note"}],
+     note:"Single wave = jalan inline; bulk (per wave / per SO terpilih) = via job async."},
+    {title:"② Skip per tahap (menu individual)", q:"salesorder",
+     trig:"Tombol <b>Approve</b> di menu Transfer Picking / Checking / Packing",
+     chain:[{t:"approve() → process_groups",c:"note"},{t:"SkipProcessingIndividualMenuJob",c:"orch"},{t:"skipPicking / skipChecking / skipPacking",c:"work"}],
+     note:"1 SO. process_groups menentukan tahap mana yang dilompati (generate+approve picking, approve picking→checking, approve checking→packing)."},
+    {title:"③ Bulk Skip Processing (Transfer Summary)", q:"salesorder",
+     trig:"Pilih banyak order → <b>Skip Processing</b>",
+     chain:[{t:"lock per SO",c:"note"},{t:"Bus::batch",c:"batch"},{t:"SkipProcessingJob × chunk 10",c:"orch"},{t:"finally: runBatchFinally",c:"work"},{t:"DO di skipShipping",c:"note"}],
+     note:"Mesin SAMA dengan Skip Wave Process — lihat pipeline kanonik. Batch code <code>SP-</code>. Job turunan (audit, ending stock, balance) menyusul otomatis."},
+    {title:"④ Export Skip Processing", q:"import",
+     trig:"Menu Transfer Summary → Export",
+     chain:[{t:"Bus::batch",c:"batch"},{t:"SkipProcessingExportExcelJob",c:"orch"},{t:"GenerateExcelPartJob",c:"work"},{t:"MergeExcelFilesJob",c:"work"},{t:"SalesOrderPlatformCleanupTempFilesJob",c:"work"}],
+     note:"Pola export → batch → part → merge → cleanup."}
+  ];
+  document.getElementById('catalog').innerHTML=flows.map(function(f){
+    return '<div class="fcard"><div class="fcard-h"><h3>'+f.title+'</h3><span class="qpill">q: '+f.q+'</span></div>'
+      +'<div class="trig">Pemicu: '+f.trig+'</div>'+chain(f.chain)+(f.note?'<div class="fnote">'+f.note+'</div>':'')+'</div>';
+  }).join('');
+
+  var qrows=[
+    ["salesorder_connection","SkipProcessingIndividualMenuJob · SkipProcessingJob (bulk, chunk 10)"],
+    ["(default)","GeneratePicklistByWaveJob · GeneratePicklistByWaveAndSOJob"],
+    ["import_connection","SkipProcessingExportExcelJob · GenerateExcelPartJob · MergeExcelFilesJob · SalesOrderPlatformCleanupTempFilesJob"],
+    ["(inline / sync)","generatePicklist() single wave → PicklistService (tanpa job)"]
+  ];
+  document.getElementById('qtbl').innerHTML=qrows.map(function(r){return '<tr><td><span class="qname">'+r[0]+'</span></td><td class="mono">'+r[1]+'</td></tr>';}).join('');
+
+  document.getElementById('genline').textContent='Tahap: Picking → Checking → Packing → Collecting → Shipping → DO · 4 alur job · mesin Skip Processing dipakai bersama Skip Wave Process.';
+
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('hz-theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    var next=cur==='dark'?'light':(cur==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'));
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('hz-theme',next);}catch(e){}
+  });
+})();
+</script>
