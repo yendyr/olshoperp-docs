@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-adjustment-deduction
 menu_name: "Stock Deduction"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -11,85 +11,94 @@ audience: operator
 
 # Stock Deduction — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
-
+> **Status v1.2 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira (ETM-15084, 15201, 15209, 16540, 17020, 17023, 17333, 17865, 17900, 18003, 18548). Banner DRAFT dicabut.
 
 ## 1. Apa itu Stock Deduction?
 
-Pengurangan stok manual (inventory adjustment outbound). `StockMutationDeduction` dengan `is_inventory_adjustment = 1`, kode `AO`. Detail di `OutboundMutationDetail`.
+Dokumen untuk **mengurangi stok tanpa penjualan**, misalnya barang hilang, selisih kurang saat opname, atau koreksi. Kode dokumen **AO**.
 
-| Item | Nilai |
-|------|-------|
-| Menu | Supply Chain → Stock Deduction |
-| Route UI | `/supplychain/adjustment-deduction` |
-| Kode dokumen | `AO` |
-| Tabel header | `scm_stock_mutations` |
-| Tabel detail | `scm_outbound_mutation_details` — FIFO item stock selection |
+Di menu SCM ini gudang **membuat dan menyusun** dokumennya. Persetujuan (approve) dilakukan Finance di menu **Stock Deduction Approval** (Accounting). Setelah disetujui, stok berkurang dan jurnal penyesuaian terbit.
 
-**Tujuan:** Mengurangi qty stok — opname minus, barang hilang, koreksi, auto dari transfer in-transit.
+**Lokasi menu:** SCM → Stock Adjustment → Stock Deduction (`/supplychain/adjustment-deduction`).
 
-## 2. Glosarium
+## 2. Asal Dokumen
 
-| Istilah | Arti |
-|---------|------|
-| Stock Mutation | Transaksi pergerakan stok di `scm_stock_mutations` |
-| Item Stock | Batch/lot stok fisik per produk di gudang (`scm_item_stocks`) |
-| Transaction status | `open`, `draft`, `approved`, `rejected`, `void`, dll. |
-| Approval log | Riwayat approve di `scm_stock_mutation_approvals` |
-| Fiscal period | Periode akuntansi — transaksi harus dalam periode terbuka |
+| Asal | Keterangan |
+|------|------------|
+| Dibuat manual | Tombol Create di menu ini |
+| Stock Opname | Selisih kurang saat opname di-approve |
+| Picking List | Barang hilang (Lost) saat Complete; dipecah per Store asal Sales Order (ETM-18548) |
+| Transfer Inbound / Transfer External | Barang hilang saat penerimaan |
+| Sales Return | Barang retur yang hilang |
+| Stock Remapping | SKU asal saat remapping di-approve (dikelola dari dokumen Stock Remapping) |
 
-## 3. Yang Bisa / Tidak Bisa Dilakukan
+## 3. Status
+
+| Status | Artinya | Bisa diubah? |
+|--------|---------|--------------|
+| **Draft** | Masih disusun | Ya |
+| **Open** | Siap diajukan ke Finance | Ya |
+| **Approved** | Stok sudah berkurang + jurnal terbit | Tidak |
+| **Rejected** | Ditolak Finance | Tidak |
+
+## 4. Yang Bisa / Tidak Bisa Dilakukan
 
 ### Bisa
-- Buat header transaksi (status `open` / `draft`)
-- Tambah/edit/hapus detail selama belum approved (`can_update`)
-- Import Excel detail (jika menu mendukung)
-- Approve dengan permission `approval` (lihat catatan approve per menu)
-- Export list dan detail, print label (jika tersedia)
-- Lihat audit log dan approval eligibility
+- Membuat dokumen: Transaction Date, Building Origin, Description (maks. 150 karakter), lampiran.
+- Menambah produk lewat **Select Product**, panel **Available Products** (centang lalu Use), atau **Import** Excel.
+- Melihat detail dalam **Group View** per produk (ETM-15201).
+- Mengubah Out Qty dan menghapus baris selama belum Approved.
+- Export daftar (dengan atau tanpa detail), Audit Log, Approval Log.
 
 ### Tidak Bisa
-- Ubah header/detail setelah approved (`can_update = false`)
-- Tanggal transaksi lebih besar dari hari ini
-- Approve tanpa detail
-- Approve saat import detail sedang berjalan (cache lock)
-- Transaksi di luar fiscal period terbuka
-- Hapus dokumen auto-generated (opname, in-transit) — baca error message spesifik
+- Approve dari menu ini — approve di **Stock Deduction Approval**.
+- Lebih dari **500 baris** detail per dokumen, lewat jalur apa pun (ETM-17333).
+- Tanggal transaksi lebih dari hari ini, atau sebelum tanggal barang terakhir masuk ke lokasi itu (ETM-17865).
+- Memakai SKU yang sedang dipakai transaksi stok lain yang masih terbuka (ETM-17020, ETM-17023).
+- Out Qty desimal untuk SKU bersatuan utuh, atau melebihi stok tersedia.
+- Memakai produk bundle, produk nonaktif, produk Service, atau produk ber-COA Asset.
+- Mengganti gudang atau tanggal bila detail sudah ada.
+- Menghapus dokumen hasil Stock Opname, Picking List, atau Transfer External; mengubah dokumen hasil Stock Opname atau Stock Remapping.
+- Mencetak (belum ada desain print).
 
-## 4. Cara Pakai (How-To)
+## 5. Cara Pakai
 
-### Skenario umum
-1. Buka menu **Stock Deduction** → **Create**.
-2. Isi header: tanggal transaksi, gudang (origin/destination sesuai tipe), deskripsi, lampiran opsional.
-3. Simpan → tambah detail produk (manual, bulk, atau import).
-4. Review **Approval Eligibility** di panel form.
-5. **Approve** — ikuti alur di bagian approve (SCM langsung atau via Accounting).
-6. Verifikasi stok di **Real Time Stock** / **Stock History**.
+1. Buka **SCM → Stock Adjustment → Stock Deduction** → **Create**.
+2. Isi Transaction Date, Building Origin, Description → Save.
+3. Tambah produk: Select Product, Available Products, atau Import.
+4. Periksa Out Qty tiap baris.
+5. Set status **Open** bila sudah siap.
+6. Finance menyetujui di **Accounting → Stock Deduction Approval**.
 
-```mermaid
-flowchart LR
-    A["SCM Stock Deduction"] --> B["Accounting Approval"]
-    B --> C["Stock out + journal"]
-```
-
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 | Gejala | Penyebab | Solusi |
 |--------|----------|--------|
-| Approve gagal "doesn't have any detail" | Belum ada baris detail | Tambah minimal 1 detail |
-| "Updating process is in progress" | Import Excel masih jalan | Tunggu selesai, cek import log |
-| "Transaction date cannot be greater than today" | Tanggal lebih besar dari hari ini | Koreksi tanggal transaksi |
-| Fiscal period error | Periode tutup | Buka periode di Accounting atau ubah tanggal |
-| Tidak bisa ubah gudang | Sudah ada detail terikat gudang | Hapus detail dulu atau buat dokumen baru |
-| Tombol Approve tidak muncul | Permission / menu SCM adjustment | Cek role; untuk Addition/Deduction approve di Accounting |
+| "Out quantity must be greater than 0 and less than current available stock" | Qty melebihi stok tersedia | Kurangi qty atau cek stok |
+| "...must be entered with a quantity in whole numbers not decimals." | SKU satuan utuh diisi desimal | Isi bilangan bulat |
+| "...already has prepared detail data ... can't modify warehouse" | Detail sudah ada | Hapus detail dulu atau buat dokumen baru |
+| "Please wait, other import is being process" | Import sebelumnya belum selesai | Tunggu, cek riwayat import |
+| "The file contains ... rows, but this Stock Deduction only has ..." | Melewati sisa kapasitas 500 baris | Pecah ke dokumen lain |
+| "You cannot delete this data because it auto generated from ..." | Dokumen otomatis | Kelola dari dokumen asal |
+| "This document is automatically generated from Stock Remapping..." | Dokumen dari Stock Remapping | Ubah lewat Stock Remapping |
+| "Another process is currently modifying this document..." | Dua proses mengubah dokumen bersamaan | Coba lagi sesaat lagi |
 
-## 6. FAQ
+## 7. FAQ
 
-**Q: Apa beda menu ini dengan Stock Adjustment?**  
-A: Menu mutation (`mutation-inbound/outbound/transfer`) untuk alur operasional normal. Menu `adjustment-addition/deduction` khusus `is_inventory_adjustment = 1` dengan approval finance terpisah.
+**Q: Kenapa tidak ada tombol Approve?**  
+A: Approve dilakukan Finance di Stock Deduction Approval, karena approve menerbitkan jurnal.
 
-**Q: Dokumen terkait menu lain?**  
-A: Lihat: accounting-adjustment-outbound, supplychain-stock-opname, supplychain-mutation-transfer-external.
+**Q: Availability di detail berbeda dengan file export?**  
+A: Patokan: Availability dikurangi qty yang sedang dipotong (ETM-16540). Perbedaan di file Export with Details masih terbuka (ETM-16379, RE-OPEN).
 
-**Q: Bagaimana cara approve?**  
-A: SCM: create/edit only. Approve via Accounting: POST `accounting/adjustment-deduction/{id}/approve` (`Accounting\StockMutationDeductionController`).
+**Q: Beda dengan Outbound External?**  
+A: Outbound External untuk barang keluar ke pihak luar; Stock Deduction untuk penyesuaian persediaan dengan jurnal penyesuaian.
+
+## Related Documents
+
+| Doc | Path |
+|-----|------|
+| Requirement | [requirement.md](./requirement.md) |
+| Technical | [technical.md](./technical.md) |
+| User Guide | [user-guide.md](./user-guide.md) |
+| Approval (Finance) | [../accounting-adjustment-outbound/](../accounting-adjustment-outbound/) |

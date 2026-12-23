@@ -2,20 +2,20 @@
 doc_type: requirement
 menu: supplychain-adjustment-deduction
 menu_name: "Stock Deduction"
-version: 1.1
-last_updated: 2026-07-09
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # Stock Deduction — Requirement Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.2 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Banner DRAFT dicabut. Pembaruan AS-IS di §10.
 
 
 **Modul:** SupplyChain  
 **Audience:** PM, Operations, QA, Support, Developer  
-**Status:** Sesuai perilaku sistem saat ini (AS-IS)
+**Status:** AS-IS (diverifikasi ke kode `dev` + card Jira, 23 Des 2026)
 
 ---
 
@@ -25,6 +25,7 @@ status: review
 |---------|------|--------|---------|
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft from codebase analysis |
 | 1.1 | 2026-07-09 | QA - Yemima | §9 relasi Stock Remapping (auto-generate AO) |
+| 1.2 | 2026-12-23 | QA - Yemima | §10 pembaruan AS-IS dari kode + card (batas 500 baris semua jalur, validasi SKU transaksi terbuka, tanggal masuk terakhir, Group View, sumber AO otomatis, aturan hapus/ubah); banner DRAFT dicabut; GAP-AO-01; user guide v1.0 |
 
 ## 1. Ringkasan Eksekutif
 
@@ -125,10 +126,48 @@ Menu terkait: **accounting-adjustment-outbound, supplychain-stock-opname, supply
 
 Detail sequencing: [accounting-stock-remapping requirement §8](../accounting-stock-remapping/requirement.md#8-approval--dokumen-auto-generated)
 
+## 10. Pembaruan AS-IS v1.2 (23 Des 2026)
+
+### 10.1 Sumber dokumen AO
+
+| Sumber | Catatan |
+|--------|---------|
+| Manual (Create) | Menu ini |
+| Stock Opname approve | Tidak bisa diubah/dihapus dari menu ini |
+| Picking List Complete (Lost) | Dipecah per Store asal SO (ETM-18548); tidak bisa dihapus |
+| Transfer Inbound / Transfer External (Lost) | Tidak bisa dihapus (TFE) |
+| Sales Return (Lost) | Store terisi otomatis (ETM-18664) |
+| Stock Remapping approve | Semua perubahan lewat dokumen RM |
+
+### 10.2 Rules tambahan
+
+| ID | Rule | Pesan / sumber |
+|----|------|----------------|
+| V-09 | Maks. 500 baris detail di semua jalur (store, bulk, Use, import, job) | `config('general.max_child_500')`; ETM-17333 |
+| V-10 | SKU yang dipakai transaksi stok terbuka lain ditolak di Select Product, Use, dan Group View | ETM-17020, ETM-17023 |
+| V-11 | Tanggal tidak boleh sebelum tanggal masuk terakhir Stock ID ke lokasi | Observer Outbound; ETM-17865 |
+| V-12 | Out Qty bilangan bulat untuk SKU satuan utuh | "SKU ... must be entered with a quantity in whole numbers not decimals." |
+| V-13 | Produk bundle, nonaktif, Service, COA Asset ditolak | store + import |
+| V-14 | Hapus/ubah baris bersamaan dikunci | "Another process is currently modifying this document..." (ETM-18003) |
+| V-15 | Import kedua ditolak selama import pertama berjalan | "Please wait, other import is being process" |
+| V-16 | Print belum tersedia | "Currently, there is no available print out design" |
+
+### 10.3 UI
+
+- Datalist: export (dengan/tanpa detail), bulk delete, advanced filter, Show Deleted Data.
+- Form: Basic Information (Transaction Code otomatis, Transaction Date, Building Origin, Description, lampiran), Available Products, Stock Deduction Detail (list + Group View).
+- Tombol Approve di form SCM tergantung `can_approve`, tetapi `ApprovalDialog` di-comment dan route approve tidak ada di SupplyChain → approve hanya di Accounting.
+
+### 10.4 Masih terbuka
+
+- ETM-16379 (Availability di Export with Details, RE-OPEN); ETM-15099 (optimasi import, RE-OPEN, digantikan ETM-15209 Done).
+- **GAP-AO-01:** tombol Approve masih bisa tampil di form SCM (`can_approve`), padahal dialognya dinonaktifkan dan tidak ada route approve di SCM.
+
 ## Related Documents
 
 | Doc | Path |
 |-----|------|
+| User Guide | [user-guide.md](./user-guide.md) |
 | Knowledge Base | [knowledge-base.md](./knowledge-base.md) |
 | Technical | [technical.md](./technical.md) |
 | Manifest | [../_meta/manifest.yaml](../_meta/manifest.yaml) |

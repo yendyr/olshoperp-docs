@@ -2,20 +2,27 @@
 doc_type: requirement
 menu: supplychain-transaction-history
 menu_name: "BETA - Transaction History"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # BETA - Transaction History — Requirement Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Banner DRAFT dicabut. Pembaruan utama:
+>
+> - **Select Period** = rentang tanggal, **maksimal 1 bulan** (ETM-17635). Lebih dari itu ditolak: "The maximum period is 1 month."
+> - **Transaction Type** = 16 pilihan (Stock Opname dinonaktifkan).
+> - Kolom **Description** mengikuti pembuat transaksi: dibuat user → deskripsi header; dibuat sistem → deskripsi dokumen referensi bila ada (ETM-13312). Deskripsi mentah ada di kolom **Dev-Description** (tersembunyi default).
+> - **Export All** maksimal 250.000 baris, dipecah 5.000 baris per file, mengikuti filter aktif (ETM-13308, ETM-17617, ETM-17649).
+> - **GAP-TH-01:** ETM-12177 (Done) meminta transaksi Stock Addition/Deduction hasil Stock Opname tidak tampil; di kode hanya baris detail opname dan pilihan tipe Stock Opname yang dimatikan — dokumen AA/AO turunan opname tidak difilter. Perlu dicek di data.
 
 ## 0. Metadata & Changelog
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.1 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card: periode maks 1 bulan, 16 tipe, aturan Description, batas export 250.000/5.000; banner DRAFT dicabut; GAP-TH-01; user guide v1.0 |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
 
 ## 1. Ringkasan Eksekutif
@@ -32,7 +39,7 @@ status: review
 | A-02 | Company scope | `owned_by = getToken()->company_id` | Multi-tenant |
 | A-03 | Visible mutations only | `is_visible = 1` | Filter |
 | A-04 | Filter building | `warehouse_id` CSV, building level | Origin OR destination |
-| A-05 | Filter periode | `select_periode` CSV [start,end] | Date on mutation |
+| A-05 | Filter periode, maks. 1 bulan (ETM-17635) | `select_periode` CSV [start,end] | Date on mutation |
 | A-06 | Filter transaction type | `transaction_type` CSV labels | Code prefix map |
 | A-07 | Kolom Date sortable | `transaction_date_formatted` | Default sort desc |
 | A-08 | Trx code link | `getLinkTransactionCodeFormatted` | Edit mutation |
@@ -149,7 +156,8 @@ sequenceDiagram
 
 | Gap | Detail |
 |-----|--------|
-| G-01 | **FE export URL** `transaction-history/export` vs route **`export-excel`** |
+| G-01 | FE `export_url` = `transaction-history/export`, route = `export-excel`; export terbukti jalan di TC ETM-17649 (Done) — perlu konfirmasi dev apakah komponen memakai URL lain |
+| GAP-TH-01 | Dokumen AA/AO turunan Stock Opname tidak difilter dari union (ETM-12177 Done) |
 | G-02 | `docs/api/supply_chain/routes.md` listing `/export` dan `/export/files` — tidak match `api.php` |
 | G-03 | Tidak ada policy check meski menu_class `ItemTransactionHistory` |
 | G-04 | Stock Opname type disabled |

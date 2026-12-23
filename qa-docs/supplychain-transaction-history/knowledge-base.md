@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-transaction-history
 menu_name: "BETA - Transaction History"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
@@ -14,7 +14,13 @@ sections:
 
 # BETA - Transaction History — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Banner DRAFT dicabut. Pembaruan utama:
+>
+> - **Select Period** = rentang tanggal, **maksimal 1 bulan** (ETM-17635). Lebih dari itu ditolak: "The maximum period is 1 month."
+> - **Transaction Type** = 16 pilihan (Stock Opname dinonaktifkan).
+> - Kolom **Description** mengikuti pembuat transaksi: dibuat user → deskripsi header; dibuat sistem → deskripsi dokumen referensi bila ada (ETM-13312). Deskripsi mentah ada di kolom **Dev-Description** (tersembunyi default).
+> - **Export All** maksimal 250.000 baris, dipecah 5.000 baris per file, mengikuti filter aktif (ETM-13308, ETM-17617, ETM-17649).
+> - **GAP-TH-01:** ETM-12177 (Done) meminta transaksi Stock Addition/Deduction hasil Stock Opname tidak tampil; di kode hanya baris detail opname dan pilihan tipe Stock Opname yang dimatikan — dokumen AA/AO turunan opname tidak difilter. Perlu dicek di data.
 
 ## 1. Apa itu BETA - Transaction History?
 
@@ -36,7 +42,7 @@ Menu **BETA - Transaction History** adalah laporan lintas-mutasi yang menggabung
 | Trx. Code | Kode `scm_stock_mutations.code` (IN-, OT-, TFI-, dll.) |
 | Trx. Ref | `transaction_reference` (SO, PO, Wave, dll.) atau PO code untuk purchase inbound |
 | Type | Label human-readable dari prefix kode (Purchase Inbound, Transfer Internal, dll.) |
-| Description | Kolom `new_description_formatted` — deskripsi mutasi atau referensi |
+| Description | Dibuat user → deskripsi header; dibuat sistem → deskripsi dokumen referensi (ETM-13312). Versi mentah di Dev-Description |
 | is_visible | Hanya mutasi `is_visible = 1` masuk laporan |
 
 ## 3. Yang Bisa / Tidak Bisa Dilakukan
@@ -44,12 +50,12 @@ Menu **BETA - Transaction History** adalah laporan lintas-mutasi yang menggabung
 ### Bisa
 
 - Filter multi Building (PrimeVue MultiSelect, data dari `real-stock/select2-warehouse`)
-- Filter periode tanggal (range date picker)
-- Filter multi Transaction Type (17 tipe di FE)
+- Filter periode tanggal (range date picker), maksimal 1 bulan
+- Filter multi Transaction Type (16 tipe di FE)
 - Search / advanced filter per kolom
 - Klik Trx. Code → buka form edit mutasi terkait
 - Klik Trx. Ref → buka dokumen referensi (SO, PO, Wave, dll.)
-- Export all async (chunk 1000 baris/file, combine ZIP)
+- Export all async (maks. 250.000 baris, 5.000 baris per file)
 
 ### Tidak Bisa
 
@@ -84,7 +90,8 @@ Menu **BETA - Transaction History** adalah laporan lintas-mutasi yang menggabung
 | Type "Other Inbound" vs "Purchase Inbound" | IN- dengan/tanpa `supplier_id` | Cek master supplier di mutasi |
 | Trx. Ref "-" | Tidak ada `transaction_reference_id` dan bukan PO inbound | Normal untuk mutasi standalone |
 | Export gagal "no data" | Filter menghasilkan 0 baris | Longgarkan filter |
-| Export URL 404 | FE memanggil `.../export` bukan `.../export-excel` | Known gap — lihat requirement |
+| "The maximum period is 1 month." | Rentang periode lebih dari 1 bulan | Pecah periode |
+| "Export is limited to 250,000 rows..." | Hasil filter terlalu banyak | Persempit filter |
 | Building tidak match | Warehouse bukan level building | Pilih warehouse level building |
 
 ## 6. FAQ

@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-setting
 menu_name: "Warehouse Setting"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Warehouse Setting — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.3 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.3. Kolom `warehouse_purchase_return_id` dan `warehouse_failed_ship_id` ikut divalidasi `isSmallestChild()` di `update`; helper umum `getWarehouseSetting($warehouse, $type)` (`app/Helpers/SupplyChain/WarehouseHelper.php`).
 
 **UI route:** `/supplychain/setting`  
 **API base:** `{VITE_API_URL}supplychain/setting-warehouse-scrap-n-void`
@@ -121,3 +121,10 @@ Resource registered but `store`/`destroy` are no-op.
 ## 7. Integration
 
 `getWarehouseOutRack($warehouse_id, $type)` — cached 5 min; used across mutation controllers for resolving outbound virtual/physical rack.
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.3 | 2026-12-23 | Lockstep requirement v1.3: kolom Purchase Return + Failed Ship, helper `getWarehouseSetting` |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |

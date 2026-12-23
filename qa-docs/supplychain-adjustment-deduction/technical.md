@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-adjustment-deduction
 menu_name: "Stock Deduction"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.2
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Stock Deduction — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.2 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.2. Batas baris `config('general.max_child_500')` (500) dicek di `StockDeductionDetailImport` dan jalur store/bulk; import lewat `StockDeductionDetailImport` + `DeductionDetailImportJob`, riwayat di `StockDeductionDetailImportHistory`.
 
 
 ## 1. Architecture Overview
@@ -129,6 +129,13 @@ Detail nested: `supplychain/adjustment-deduction/{id}/...-detail` — lihat `Mod
 ```
 `is_inventory_adjustment = 1` · `warehouse_destination` null · `warehouse_origin` not null
 ```
+
+## 8. Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.2 | 2026-12-23 | Lockstep requirement v1.2: batas 500 baris, kelas import, lock detail |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |
 
 ## Related Documents
 

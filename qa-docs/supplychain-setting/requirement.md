@@ -2,15 +2,22 @@
 doc_type: requirement
 menu: supplychain-setting
 menu_name: "Warehouse Setting"
-version: 1.2
-last_updated: 2026-07-05
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 ---
 
 # Warehouse Setting — Requirement Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.3 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira. Banner DRAFT dicabut.
+>
+> - Kolom setting sekarang **7**: Out Rack, Scrap, Return, **Purchase Return** (ETM-15342), WIP, Finish Goods, Failed Ship (ETM-11718). Semua divalidasi *smallest child* (V-01).
+> - Building tampil hanya milik company aktif (ETM-18166).
+> - Store Binding hanya menawarkan Building yang Out Rack + Scrap + Return-nya terisi (`select2WarehouseTransaction` `for_wh_binding`).
+> - Purchase Return membaca `getWarehouseSetting(..., 'purchase_return')` di `PurchaseReturnDetailController`.
+> - Masih terbuka: ETM-9172 (audit log tampil ID, RE-OPEN), ETM-11718 (Failed Ship, RE-OPEN), ETM-10751 (setting gudang Cancellation, PENDING DISCUSSION).
+> - **GAP-WHS-01:** kolom tidak bisa dikosongkan lagi setelah terisi (update hanya memproses nilai yang ada).
 
 ## 0. Metadata & Changelog
 
@@ -19,6 +26,7 @@ status: review
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
 | 1.1 | 2026-07-04 | QA - Yemima | Cross-reference Relasi Assembly (WIP + Finish Good) |
 | 1.2 | 2026-07-05 | QA - Yemima | Relasi Manual Picking List (Outrack Picking) |
+| 1.3 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card: 7 kolom (Purchase Return, Failed Ship), relasi Store Binding, scope company; banner DRAFT dicabut; GAP-WHS-01; user guide v1.0 |
 
 ## 1. Ringkasan Eksekutif
 
@@ -126,11 +134,13 @@ flowchart LR
 
 - `store`/`destroy` empty on controller — no create/delete UI.
 - Return/WIP/FG use same select2 URL as scrap (`select2-warehouse-scrap`).
+- GAP-WHS-01: tidak ada cara mengosongkan kolom yang sudah terisi.
 
 ## Related Documents
 
 | Doc | Path |
 |-----|------|
+| User Guide | [user-guide.md](./user-guide.md) |
 | Knowledge Base | [knowledge-base.md](./knowledge-base.md) |
 | Technical | [technical.md](./technical.md) |
 | Warehouse Structure | [../supplychain-warehouse-structure/requirement.md](../supplychain-warehouse-structure/requirement.md) |

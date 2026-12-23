@@ -2,63 +2,97 @@
 doc_type: knowledge-base
 menu: supplychain-setting
 menu_name: "Warehouse Setting"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.3
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 audience: operator
 sections:
   core: [what-is, glossary, can-cannot, faq, help]
-  modular: [data-source, status-badge, how-to, troubleshooting]
+  modular: [data-source, how-to, troubleshooting]
 ---
 
 # Warehouse Setting — Knowledge Base
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.3 (23 Des 2026):** dicocokkan ke kode `dev` + card Jira (ETM-8729, 8961, 9080, 9082, 11718, 14210, 14596, 15342, 18166). Banner DRAFT dicabut.
 
 ## 1. Apa itu Warehouse Setting?
 
-**Warehouse Setting** mengonfigurasi lokasi khusus per **building** (warehouse level 19): out rack picking, scrap, return, WIP, finish goods, dan failed ship. Mapping disimpan per building dan dipakai otomatis oleh proses mutasi, picking, dan void/scrap.
+Halaman untuk menentukan **lokasi khusus per Building**: ke mana barang dikeluarkan saat picking, ke mana barang rusak, retur, barang setengah jadi, barang jadi, dan barang gagal kirim disimpan. Sistem membaca setting ini otomatis di banyak proses gudang, jadi tidak perlu dipilih ulang di setiap transaksi.
 
-## 2. Glosarium
+**Lokasi menu:** SCM → Master Data → Warehouse Setting (`/supplychain/setting`, menu id 251).
 
-| Istilah | Arti |
-|---------|------|
-| **Building** | Warehouse non-virtual level 19 (active) |
-| **Out Rack Picking** | Lokasi keluar untuk picking (`SettingWarehouseOutRack` type picking) |
-| **Scrap / Return / WIP / FG / Failed Ship** | Virtual location targets di `SettingWarehouseScrapVoid` |
-| **Smallest child** | Node tanpa child non-virtual — satu-satunya yang boleh dipilih |
+## 2. Kolom Setting
+
+| Kolom | Dipakai untuk |
+|-------|---------------|
+| **Building Code / Building Name** | Building aktif (gudang fisik level 19) — tidak bisa diubah di sini |
+| **Out Rack Location** | Tujuan barang hasil picking (Picking List, Manual Picking List) |
+| **Scrap Location** | Tujuan barang rusak — dokumen Broken / TFS |
+| **Return Location** | Lokasi penampung barang retur penjualan (Sales Return) |
+| **Purchase Return Location** | Lokasi penampung barang yang akan diretur ke supplier (Purchase Return, ETM-15342) |
+| **WIP Location** | Lokasi barang setengah jadi di Assembly |
+| **Finish Goods Location** | Lokasi barang jadi hasil Assembly |
+| **Failed Ship Location** | Lokasi restock barang Failed Ship (ETM-11718) |
 
 ## 3. Yang Bisa / Tidak Bisa Dilakukan
 
 ### Bisa
-- Lihat daftar building aktif level 19
-- Set tiap kolom lokasi via dropdown inline (auto-save per field)
-- Pilih hanya leaf warehouse di bawah building yang sama
-- Lihat audit gabungan setting out rack + scrap/void
+- Mengisi atau mengganti tiap kolom langsung di tabel (inline); tiap kolom tersimpan sendiri.
+- Memilih lokasi paling bawah (tanpa anak lokasi) di dalam Building yang sama.
+- Melihat Audit Log perubahan.
 
 ### Tidak Bisa
-- Tambah building dari menu ini (building harus ada di Warehouse Structure)
-- Pilih warehouse yang masih punya child
-- Create record baru via form terpisah (inline update only)
+- Menambah atau menghapus Building (dikelola di Warehouse Structure).
+- Memilih lokasi yang masih punya anak lokasi.
+- Mengosongkan kolom yang sudah terisi (hanya bisa diganti ke lokasi lain).
+- Melihat Building milik company lain (ETM-18166).
 
-## 4. Cara Pakai (How-To)
+## 4. Cara Pakai
 
-1. Buka **SCM → Master → Warehouse Setting**.
-2. Pada baris building, klik dropdown **Out Rack Location**, **Scrap**, **Return**, dll.
-3. Pilih lokasi leaf di dalam hierarki building tersebut.
-4. Perubahan tersimpan otomatis via API update.
-5. **Audit Log** dari sidebar untuk riwayat perubahan.
+1. Buka **SCM → Master Data → Warehouse Setting**.
+2. Cari Building di tabel.
+3. Klik kolom yang mau diisi, cari lokasi, pilih.
+4. Perubahan tersimpan otomatis.
+5. Cek riwayat lewat **Audit Log**.
 
-## 5. Troubleshooting
+## 5. Dampak ke Menu Lain
+
+| Kalau kolom ini kosong | Akibatnya |
+|------------------------|-----------|
+| Out Rack | Picking List / Manual Picking List tidak bisa dibuat atau diselesaikan |
+| Out Rack, Scrap, atau Return | Building tidak muncul sebagai pilihan gudang di Store Binding |
+| Scrap | Transfer Inbound yang punya barang rusak tidak bisa di-approve |
+| WIP atau Finish Goods | Assembly ditolak saat Open / Approve |
+| Purchase Return (di semua Building) | Purchase Return menolak dengan pesan "Please set warehouse for purchase return in Warehouse Setting." |
+
+Mengganti setting **tidak mengubah** dokumen yang sudah terbentuk.
+
+## 6. Troubleshooting
 
 | Gejala | Penyebab | Solusi |
 |--------|----------|--------|
-| Building tidak muncul | Bukan level 19 / inactive | Buat/aktifkan building di Structure |
-| Dropdown kosong | Tidak ada leaf rack di bawah building | Lengkapi struktur hingga rack |
-| Error smallest child | Memilih parent node | Pilih lokasi paling bawah |
+| "You can only select a warehouse without child locations." | Memilih lokasi yang masih punya anak | Pilih lokasi paling bawah |
+| Building tidak muncul | Building nonaktif, virtual, atau milik company lain | Cek di Warehouse Structure |
+| Lokasi baru belum muncul di pilihan | Lokasi belum aktif / di luar Building itu | Cek struktur lokasi di Warehouse Structure |
+| Audit Log menampilkan angka, bukan nama gudang | Belum diperbaiki (ETM-9172, RE-OPEN) | Cocokkan ID ke Warehouse Structure |
 
-## 6. FAQ
+## 7. FAQ
 
-**Q: Apakah setting wajib sebelum transaksi?**
-A: Banyak alur mutasi memanggil `getWarehouseOutRack()` — tanpa setting, sistem fallback ke virtual warehouse by `process_group` config.
+**Q: Apakah setting wajib diisi sebelum transaksi?**  
+A: Ya untuk proses yang memakainya (lihat §5). Proses itu menolak dengan pesan bila lokasinya belum diisi.
+
+**Q: Kenapa dokumen lama tetap ke lokasi lama setelah setting diganti?**  
+A: Lokasi diambil saat dokumen dibuat, tidak dihitung ulang.
+
+## 8. Butuh Bantuan?
+
+Hubungi QA — Yemima atau tim SCM.
+
+## Related Documents
+
+| Doc | Path |
+|-----|------|
+| Requirement | [requirement.md](./requirement.md) |
+| Technical | [technical.md](./technical.md) |
+| User Guide | [user-guide.md](./user-guide.md) |

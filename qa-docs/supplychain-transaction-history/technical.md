@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-transaction-history
 menu_name: "BETA - Transaction History"
-version: 1.0
-last_updated: 2026-06-19
+version: 1.1
+last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # BETA - Transaction History — Technical Documentation
 
-> **DRAFT** — Dokumen ini adalah draft awal hasil analisis codebase otomatis per 2026-06-19. Perlu direview PM/QA sebelum final.
+> **Status v1.1 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.1. Validasi periode di `TransactionHistoryController` (`select_periode`, maks `addMonthNoOverflow`); export: batas 250.000 baris, `chunkSize` 5.000.
 
 **UI route:** `/supplychain/transaction-history`  
 **API prefix:** `supplychain/transaction-history`
@@ -213,7 +213,14 @@ Queue: `getQueueName('import')`
 
 ---
 
-## 9. Related docs
+## 9. Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.1 | 2026-12-23 | Lockstep requirement v1.1: validasi periode, batas export |
+| 1.0 | 2026-06-19 | Initial draft (AS-IS) |
+
+## 10. Related docs
 
 - [supplychain-product-transaction-history/technical.md](../supplychain-product-transaction-history/technical.md) — `ScmReport` + KPI
 - [supplychain-product-mutation/technical.md](../supplychain-product-mutation/technical.md) — mutation history per product
