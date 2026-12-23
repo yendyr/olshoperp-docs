@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: accounting-asset-category
 menu_name: "Asset Category"
-version: 1.1
-last_updated: 2026-12-14
+version: 1.2
+last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.3
+source_version: 1.4
 owner: QA - Hazel (yemimadocs)
 status: review
 ---
@@ -14,7 +14,7 @@ status: review
 
 ## 1. Apa Itu & Kenapa Penting
 
-Asset Category adalah cetakan penyusutan untuk aset tetap. Kamu mengatur metode penyusutan, jeda bulan, total bulan/periode, persen nilai sisa, dan tanggal posting. Saat jadwal sebuah aset dibuat di Asset List, cetakan ini disalin ke aset tersebut.
+Asset Category adalah cetakan penyusutan untuk aset tetap. Kamu mengatur metode penyusutan, jeda bulan, total bulan/periode, persen nilai sisa, dan tanggal posting. Saat jadwal sebuah aset disimpan di Asset List, cetakan ini disalin ke aset tersebut.
 
 ## 2. Overview Flow & Proses Bisnis
 
@@ -22,7 +22,7 @@ Asset Category adalah cetakan penyusutan untuk aset tetap. Kamu mengatur metode 
 2. Pilih metode penyusutan dan isi parameter angkanya.
 3. Klik Save All untuk menyimpan kategori.
 4. Pasang kategori tersebut pada produk aset di System Product.
-5. Buat jadwal depresiasi di detail aset (Asset List) memakai salinan angka kategori.
+5. Susun jadwal depresiasi di detail aset (Asset List) memakai angka kategori, lalu simpan.
 
 | Metode | Cara kerja singkat |
 |--------|--------------------|
@@ -33,19 +33,21 @@ Asset Category adalah cetakan penyusutan untuk aset tetap. Kamu mengatur metode 
 
 ## 3. Sebelum Mulai
 
-Siapkan nama kategori, lama penyusutan (dalam bulan/periode), dan persen nilai sisa. Untuk **Written Down Value** dan **Double Declining Balance**, jeda bulan hanya boleh `1`, `2`, `3`, `4`, `6`, atau `12` bulan.
+Siapkan nama kategori, lama penyusutan (dalam bulan/periode), dan persen nilai sisa. Untuk **Written Down Value** dan **Double Declining Balance**, jeda bulan hanya boleh `1`, `2`, `3`, `4`, `6`, atau `12` bulan, dan untuk **Written Down Value** nilai sisa harus di atas `0%`.
 
 ## 4. Setelah Selesai
 
-Kategori siap dipilih di produk aset. Saat jadwal dibuat di Asset List, sistem menyalin angka kategori pada saat itu.
+Kategori siap dipilih di produk aset. Saat jadwal disimpan di Asset List, sistem menyalin angka kategori pada saat itu.
 
 ## 5. Yang Perlu Diperhatikan
 
-Kalau kamu mengedit kategori setelah sebuah aset sudah punya jadwal, jadwal lama aset tersebut **tidak berubah** karena memakai salinan saat jadwal dibuat.
+Kalau kamu mengedit kategori setelah sebuah aset sudah punya jadwal tersimpan, jadwal lama aset tersebut **tidak berubah** karena memakai salinan saat jadwal disimpan.
 
-Kalau kamu mengisi tanggal posting `31`, sistem menolak karena tidak semua bulan punya tanggal 31. Pilih angka `1` sampai `30` (angka `30` pada Februari otomatis jatuh di akhir bulan).
+Kalau kamu mengisi tanggal posting `31`, layar langsung menampilkan pesan bahwa tanggal itu akan ditolak. Pilih angka `1` sampai `30` (angka `30` pada Februari otomatis jatuh di akhir bulan).
 
-Kalau kamu memakai **Written Down Value** dengan sisa nilai `0%`, pembuatan jadwal di Asset List akan ditolak.
+Kalau kamu memakai **Written Down Value** dengan sisa nilai `0%`, atau jeda bulan **Written Down Value** / **Double Declining Balance** selain `1`, `2`, `3`, `4`, `6`, `12`, kategori tidak bisa disimpan. Pesan merahnya muncul saat kamu mengisi dan saat menekan **Save All**.
+
+Kategori nonaktif tidak muncul lagi di pilihan kategori pada produk.
 
 **Contoh perbandingan 4 metode** (aset Rp 10.000.000, sisa nilai 10% = Rp 1.000.000, disusutkan Rp 9.000.000, 36 bulan, jeda 1 bulan):
 - **Straight Line:** Rp 250.000 tiap bulan selama 36 bulan.
@@ -59,7 +61,7 @@ Kalau kamu memakai **Written Down Value** dengan sisa nilai `0%`, pembuatan jadw
 
 1. Buka **FA → Asset → Asset Category**.
 2. Klik **Create**.
-3. Isi **Code**, **Name**, **Depreciation Method**, **Frequency of Depreciation** (`1` = tiap bulan), **Total Number of Depreciation** (jumlah bulan/kali), **Salvage Value (%)**, dan **Depreciation Posting Date** (`1–30`).
+3. Isi **Code**, **Name**, **Depreciation Method**, **Frequency of Depreciation** (`1` = tiap bulan), **Total Number of Depreciation** (jumlah bulan/kali), **Salvage Value (%)**, dan **Depreciation Posting Date** (`1–30`). Ikon info di samping label menjelaskan tiap isian, dan panel di bawah form menampilkan contoh simulasi metode.
 4. Klik **Save All**.
 5. Hubungkan kategori ini ke produk aset di **System Product**.
 
@@ -67,7 +69,9 @@ Kalau kamu memakai **Written Down Value** dengan sisa nilai `0%`, pembuatan jadw
 
 - **Frequency 1** artinya penyusutan jalan setiap 1 bulan; **Frequency 2** artinya setiap 2 bulan sekali; **12** artinya setiap 1 tahun sekali.
 - **Total Number of Depreciation** menunjukkan berapa kali jadwal dibuat (jika jeda `1`, angka `60` = masa manfaat 60 bulan).
-- Kategori nonaktif tetap tidak mengganggu aset yang sudah terlanjur memakai salinannya.
+- Simulasi di bawah form hanya gambaran contoh, bukan jadwal aset sungguhan.
+- Hari posting kategori hanya nilai bawaan. Di detail aset kamu bisa memilih hari posting lain untuk satu aset saja saat menekan **Generate Depreciation Plan**.
+- Aset yang sudah punya jadwal tersimpan tidak terganggu oleh perubahan atau penonaktifan kategorinya.
 
 ## 8. Referensi
 

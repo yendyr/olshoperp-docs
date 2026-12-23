@@ -3,11 +3,11 @@
 # Agents (Cursor, Antigravity, others): resolve a user phrase here, then open
 # docs/qa-docs/{slug}/README.md and ONE layer. Do not read full manifest.yaml for Q&A.
 version: 1
-generated: '2026-12-18T04:08:56Z'
+generated: '2026-12-23T05:42:35Z'
 source: docs/qa-docs/_meta/manifest.yaml + per-menu frontmatter + lookup-overrides.yaml
 regenerate: python3 docs/qa-docs/_meta/generate-lookup.py
 menu_count: 139
-alias_count: 913
+alias_count: 915
 ambiguous_count: 36
 aliases:
   3pl: supplychain-delivery-order
@@ -874,6 +874,7 @@ aliases:
   report harga: businessdevelopment-show-price
   report price: businessdevelopment-show-price
   report shortage: omni-stock-shortage-monitoring
+  reset plan: accounting-asset-list
   restock lost scrap: supplychain-failed-ship
   restore deleted: omni-sales-platform
   retry skip: omni-skip-processing
@@ -998,6 +999,7 @@ aliases:
   sr gudang: supplychain-sales-returns
   sr warehouse: supplychain-sales-returns
   ssm: omni-stock-shortage-monitoring
+  start depreciation: accounting-asset-list
   status restock: system-product
   stock acak: accounting-stock-remapping
   stock addition: supplychain-adjustment-addition
