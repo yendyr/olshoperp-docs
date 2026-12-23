@@ -25,6 +25,7 @@ Menu **Skip Wave Process** (SupplyChain / OmniChannel).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.9 | 2026-12-23 14:07 | TC Remove from Wave dibatalkan; Remove from Wave = catatan internal dev [yemimadocs] |
 | 1.8 | 2026-12-23 13:38 | TO-BE RQ-40: jeda tahap 1 ke 2: serah-terima kunci tanpa putus (ETM-18714) [yemimadocs] |
 | 1.7 | 2026-12-23 11:48 | TO-BE RQ-40: cek pemegang saat upload & job, job gagal hanya mengembalikan SO miliknya, Skip Wave Date kosong tetap kosong, notifikasi batch gagal (ETM-18714, 18717, 18719) [yemimadocs] |
 | ug-1.6 | 2026-12-23 11:48 | Sync user-guide ke sumber 1.7 (3 poin aturan baru) |

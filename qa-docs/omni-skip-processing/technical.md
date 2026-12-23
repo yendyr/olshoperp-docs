@@ -2,7 +2,7 @@
 doc_type: technical
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.4
+version: 1.5
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -215,7 +215,7 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 - Cover: lock duplicate, resume mid-stage, deadlock retry, WH contention, DO qty, Echo progress, Retry from failed log.
 - GAP-SP-01: cek description string di mutation/DO setelah skip.
 - Tidak ada feature test dedicated terdeteksi — `[VERIFY]`.
-- **RQ-40 (23 Des 2026):** 4 TC bentrokan job & data rusak — ETM-18763, ETM-18764, ETM-18765, ETM-18766 (Not Execute; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
+- **RQ-40 (23 Des 2026):** 4 TC bentrokan job & data rusak — ETM-18763, ETM-18765, ETM-18766 (Not Execute; ETM-18764 dibatalkan 23 Des karena bergantung Remove from Wave; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
 - **RQ-40 tambahan (23 Des 2026):** TC ETM-18798 (jeda tahap 1 ke 2 Skip Wave).
 
 ---
@@ -238,6 +238,7 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.5 | 2026-12-23 | Daftar TC RQ-40: ETM-18764 dibatalkan (Remove from Wave = catatan internal dev) |
 | 1.4 | 2026-12-23 | TO-BE RQ-40: INV-SP-10; Skip Processing manual menolak SO milik Skip Wave (ETM-18795) |
 | 1.3 | 2026-12-23 | TO-BE RQ-40: INV-SP-07..09; Known Issues GAP-SP-04..07 |
 | 1.2 | 2026-09-28 | Promote review; §4c Processing Date / `now()`; FE readonly picker; supersede SO+10m docs |

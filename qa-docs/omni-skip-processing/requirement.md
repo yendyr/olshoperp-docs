@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.4
+version: 1.5
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -25,6 +25,7 @@ Related: [Unassign Wave](../omni-unassign-wave/requirement.md) · [Skip Wave Pro
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.5 | 2026-12-23 | QA - Yemima | Daftar TC RQ-40 disesuaikan: TC Remove from Wave dibatalkan (catatan internal dev) |
 | 1.4 | 2026-12-23 | QA - Yemima | TO-BE RQ-40: GAP-SP-08 Skip Processing manual menolak SO milik Skip Wave (ETM-18795) |
 | 1.3 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40**: §6.7 bentrokan dengan Generate Pick List / Remove from Wave, notifikasi saat berhenti, pesan klik bukan penolakan; tanggal (ETM-18697..18699); GAP-SP-04..07 · ETM-18720 |
 | 1.2 | 2026-09-28 | QA - Yemima | Promote review; §6.5 trx date = Processing Date / `now()` (bukan SO+10m); Processing Date readonly di UI; cross-ref optim Sep 2026 |

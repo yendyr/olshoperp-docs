@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.8
+version: 1.9
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -25,6 +25,7 @@ Related: [Unassign Wave](../omni-unassign-wave/requirement.md) · [Skip Processi
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.9 | 2026-12-23 | QA - Yemima | Daftar TC RQ-40 disesuaikan: TC Remove from Wave dibatalkan (catatan internal dev) |
 | 1.8 | 2026-12-23 | QA - Yemima | TO-BE RQ-40: GAP-SW-12 jeda tahap 1 ke 2: serah-terima kunci tanpa putus (ETM-18714) |
 | 1.7 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40**: §6.5 cek pemegang saat upload & job, job gagal hanya mengembalikan SO miliknya, Skip Wave Date kosong tetap kosong, notifikasi batch gagal; GAP-SW-08..11 · ETM-18714, 18717, 18719 |
 | 1.6 | 2026-10-15 | QA - Yemima | **TO-BE** [ETM-16582](https://erpintegration.atlassian.net/browse/ETM-16582): tanpa limit jumlah file aktif; delay **10 menit** setelah batch selesai sebelum start `in_queue` berikutnya; fungsi cap ETM-16443 **dikomentari** (bukan dihapus) |

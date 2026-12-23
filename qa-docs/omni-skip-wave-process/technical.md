@@ -2,7 +2,7 @@
 doc_type: technical
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.8
+version: 1.9
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -276,7 +276,7 @@ Shared Skip Processing validations.
 - **TO-BE ETM-16582:** no file-count reject; assert ≥10 min gap between terminal status of active batch and next `pending`; cap helpers remain in codebase commented.
 - Related docs Unassign/Skip Processing harus tetap konsisten saat ubah shared jobs / shared date component.
 - **RQ-40 (23 Des 2026):** 9 TC bentrokan job & data rusak — ETM-18754, ETM-18755, ETM-18756, ETM-18757, ETM-18758, ETM-18759, ETM-18760, ETM-18761, ETM-18762 (Not Execute; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
-- **RQ-40 tambahan (23 Des 2026):** TC ETM-18796, ETM-18797, ETM-18798 (jeda tahap 1 ke 2).
+- **RQ-40 tambahan (23 Des 2026):** TC ETM-18796, ETM-18798 (jeda tahap 1 ke 2; ETM-18797 Remove dibatalkan).
 
 ---
 
@@ -303,6 +303,7 @@ Shared Skip Processing validations.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.9 | 2026-12-23 | Daftar TC: ETM-18797 dibatalkan (Remove from Wave = catatan internal dev) |
 | 1.8 | 2026-12-23 | TO-BE RQ-40: INV-SW-11; jeda tahap 1 ke 2: serah-terima kunci tanpa putus (ETM-18714) |
 | 1.7 | 2026-12-23 | TO-BE RQ-40: INV-SW-06..10; Known Issues GAP-SW-08..11 (petunjuk kode cabang `so-processing-date`, dibaca 23 Des 2026) |
 | 1.6 | 2026-10-15 | TO-BE ETM-16582: INV-SW-01c delay 10m; ETM-16443 gate dormant; GAP-SW-07 |

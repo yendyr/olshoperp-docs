@@ -2,7 +2,7 @@
 doc_type: technical
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 2.3
+version: 2.4
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: review
@@ -221,8 +221,8 @@ Race lock company: `[VERIFY: CODEBASE]` selain `job_batches` name uniqueness.
 - Cover: start/pause gate edit, matching any/all/exact, revert partial failure, transfer→MIX-TF→PL.
 - Regresi gaps: priority order (WM-01), `minimum_order` ignored (WM-02), NULL priority (WM-03), revert tanpa pause (WM-05), Transfer column labels (WM-06).
 - Ubah response/aggregates → update mock FE bila ada.
-- **RQ-40 (23 Des 2026):** 6 TC bentrokan job & data rusak — ETM-18767, ETM-18768, ETM-18769, ETM-18770, ETM-18771, ETM-18772 (Not Execute; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
-- **RQ-40 tambahan (23 Des 2026):** TC ETM-18796, ETM-18797 (jeda tahap 1 ke 2 Skip Wave). Tombol Remove from Wave ditambahkan 15 Des 2026 (ETM-18364); di FE dev disembunyikan, tampil di cabang `so-processing-date`.
+- **RQ-40 (23 Des 2026):** 6 TC bentrokan job & data rusak — ETM-18767, ETM-18770, ETM-18771 (Not Execute; ETM-18768, 18769, 18772 dibatalkan 23 Des karena Remove from Wave jadi catatan internal dev; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
+- **RQ-40 tambahan (23 Des 2026):** TC ETM-18796 (jeda tahap 1 ke 2 Skip Wave; ETM-18797 Remove dibatalkan). Tombol Remove from Wave ditambahkan 15 Des 2026 (ETM-18364); di FE dev disembunyikan, tampil di cabang `so-processing-date`.
 
 ---
 
@@ -251,3 +251,4 @@ Race lock company: `[VERIFY: CODEBASE]` selain `job_batches` name uniqueness.
 | 1.0 | 2026-06-19 | Initial AS-IS draft |
 | 2.2 | 2026-12-23 | TO-BE RQ-40: INV-WM-09..12; Known Issues GAP-WM-07..09 |
 | 2.3 | 2026-12-23 | TO-BE RQ-40: jeda tahap 1 ke 2 Skip Wave untuk Generate Pick List & Remove from Wave (ETM-18715) |
+| 2.4 | 2026-12-23 | Remove from Wave = catatan internal dev; daftar TC diperbarui |

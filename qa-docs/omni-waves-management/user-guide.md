@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 1.2
+version: 1.3
 last_updated: 2026-12-23
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.3
+source_version: 2.4
 owner: QA - Yemima
 status: review
 ---
@@ -111,7 +111,7 @@ Pastikan:
 - Saat revert berjalan, tunggu selesai sebelum aksi lain.
 - Filter **Choose Warehouse** mengubah angka total di kolom, bukan menyembunyikan baris wave.
 - Tab Transfer tidak punya toggle distribusi — jalur berbeda dari order.
-- **Aturan baru (sedang dikerjakan):** kalau order sedang di-Skip Processing rekan, **Generate Pick List** dan **Remove from Wave** melewati order itu dan memberi tahu alasannya.
+- **Aturan baru (sedang dikerjakan):** kalau order sedang di-Skip Processing rekan, **Generate Pick List** melewati order itu dan memberi tahu alasannya.
 - **Aturan baru:** kalau order sudah punya **Processing Date**, Pick List manual memakai tanggal itu; kalau kosong, memakai waktu kamu klik. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 ---
