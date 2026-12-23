@@ -2,17 +2,17 @@
 doc_type: user-guide
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.1
+version: 1.2
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: pending
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "1.1"
+source_version: "1.2"
 ---
 
 # Bulk Update Sales Order — User Guide
 
-> Status **pending** — sumber layer masih `draft` (TO-BE). Jangan publish eksternal sampai layer naik `review`/`final` dan guide di-generate ulang.
+> Menu sudah live. Status guide masih **pending**: jangan publish eksternal sampai semua layer sumber naik `review`/`final` dan guide di-generate ulang.
 
 ## 1. Apa Itu & Kenapa Penting
 
@@ -63,7 +63,7 @@ Fallback: buat dokumen → isi daftar order (filter atau Excel) → hentikan app
 4. **Stop Auto Approve** untuk semua order di daftar.
 5. Unapprove order Approved yang masih boleh diubah.
 6. Ganti SKU / qty / harga (Apply) atau **Add SKU**; Save All.
-7. **Process Bulk** → baca Process Log.
+7. Pastikan status **Open**, klik **Process Bulk**, lalu baca Process Log. Kalau ada yang gagal, perbaiki lalu klik **Re-process Failed**.
 8. **Approve All Orders** untuk menyetujui semua order yang sukses.
 9. Verifikasi di All Sales Order.
 

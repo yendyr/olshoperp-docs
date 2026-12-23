@@ -332,7 +332,7 @@ Edit SO tipe **general** dari ASO memakai form yang sama dengan Dev - Sales Orde
 
 Kanonik penuh: [SOG §5.1a](../sales-order-general/requirement.md).
 
-### 5.11 Bulk Update Sales Order — verifikasi hasil di ASO (TO-BE · ETM-17847)
+### 5.11 Bulk Update Sales Order — verifikasi hasil di ASO (ETM-17847)
 
 Menu [Bulk Update Sales Order](../bulk-update-sales-order/requirement.md) (dokumen `BS-…`) mengubah detail SO general/platform secara massal. **Kanonik aturan BUSO** ada di folder itu (ETM-17847 / [ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854) audit / [ETM-17855](https://erpintegration.atlassian.net/browse/ETM-17855) Import Detail Lines).
 
@@ -411,7 +411,7 @@ flowchart TB
 | **GAP-APR-01** | Auto-approve cron mengabaikan toggle/delay — berdampak baris platform di ASO | Open — [SP gaps](../omni-sales-platform/requirement.md) |
 | **GAP-ASO-09** | Nama file export sama bisa saling menimpa file (belum unik per export) — [ETM-16768](https://erpintegration.atlassian.net/browse/ETM-16768) | Open |
 | **GAP-ASO-11** | Paritas kunci header vs detail (Store / Warehouse Process / Transaction Date) — kanonik [SOG GAP-SOG-19](../sales-order-general/requirement.md); ASO tidak mendefinisikan ulang | Open (arah produk) |
-| **GAP-ASO-12** | Verifikasi lintas menu setelah BUSO Process Bulk (SKU/qty/price/VAT/Added SKU + Stop AA) di ASO — [§5.11](#511-bulk-update-sales-order--verifikasi-hasil-di-aso-to-be--etm-17847) · ETM-17847 | Open (TO-BE) |
+| **GAP-ASO-12** | Verifikasi lintas menu setelah BUSO Process Bulk (SKU/qty/price/VAT/Added SKU + Stop AA) di ASO — [§5.11](#511-bulk-update-sales-order--verifikasi-hasil-di-aso-etm-17847) · ETM-17847 | Open — BUSO sudah live; hasil verifikasi di layar ASO belum dicatat |
 
 ---
 

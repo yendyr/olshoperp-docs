@@ -23,7 +23,7 @@ Pakai All Sales Order bila Anda perlu:
 - Mengecek Failed Process lintas tipe  
 - Menjalankan **Recheck failed process**  
 - Export gabungan  
-- **(TO-BE)** Mengecek hasil setelah **Bulk Update Sales Order** selesai (SKU/qty/harga sudah berubah)
+- Mengecek hasil setelah **Bulk Update Sales Order** selesai (SKU/qty/harga sudah berubah)
 - Import order internal dengan **Import Processed** atau **Import Non-Processed** (sama seperti Dev - Sales Order)
 - **(TO-BE)** Edit detail order **platform** sebelum Approve (tambah/ganti SKU, harga, VAT) — perilaku sama Sales Platform
 - **(TO-BE)** Cek Order ID booking yang di-hold / booking tanpa Order ID lewat **Log Data** → tab **Pending Orders** (+ pill **Unmatched Bookings**)
@@ -141,4 +141,4 @@ Sama seperti di Sales Order General: kalau satu baris gagal (misalnya SKU tidak 
 ## Related
 
 - [requirement.md](./requirement.md) · [technical.md](./technical.md) · [user-guide.md](./user-guide.md)  
-- [Dev Sales Order](../sales-order-general/knowledge-base.md) · [Store](../omni-store-binding/knowledge-base.md) · [Bulk Update Sales Order](../bulk-update-sales-order/knowledge-base.md) (TO-BE)
+- [Dev Sales Order](../sales-order-general/knowledge-base.md) · [Store](../omni-store-binding/knowledge-base.md) · [Bulk Update Sales Order](../bulk-update-sales-order/knowledge-base.md)

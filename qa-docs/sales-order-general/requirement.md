@@ -485,7 +485,7 @@ flowchart TB
 | Point of Sales | Create SO retail + auto fulfill/invoice |
 | **All Sales Order** | View gabungan; Create/Import pola General; PillButtons + Recheck |
 | **Dev - Sales Platform** | Marketplace sync; tampil di ASO |
-| **[Bulk Update Sales Order](../bulk-update-sales-order/requirement.md)** | TO-BE mass update detail SO (termasuk general): Stop AA, Unapprove → Draft, Replace/Add SKU, Process Bulk; hasil diverifikasi di ASO (ETM-17847). Unapprove dari BUSO mengembalikan SO General ke **Draft** |
+| **[Bulk Update Sales Order](../bulk-update-sales-order/requirement.md)** | Mass update detail SO (termasuk general): Stop AA, Unapprove → Draft, Replace/Add SKU, Process Bulk; hasil diverifikasi di ASO (ETM-17847). Unapprove dari BUSO mengembalikan SO General ke **Draft** |
 
 ### 8.1 General vs Platform vs ASO
 

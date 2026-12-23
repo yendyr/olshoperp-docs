@@ -2,7 +2,7 @@
 doc_type: technical
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.1
+version: 1.2
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: draft
@@ -10,7 +10,7 @@ status: draft
 
 # Bulk Update Sales Order — Technical Documentation
 
-> **TO-BE** — path/class di bawah bertanda `[VERIFY: CODEBASE]` sampai modul diimplementasi. Perilaku kanonik: [requirement.md](./requirement.md) + ETM-17847 / 17854 / 17855.
+> **AS-IS** — path, route, dan tabel dicocokkan dengan kode branch `staging` (Merdian) 23 Des 2026. Yang masih TO-BE hanya Approve All Orders (ETM-18840). Perilaku kanonik: [requirement.md](./requirement.md) + ETM-17847 / 17854 / 17855.
 
 ---
 
@@ -18,50 +18,61 @@ status: draft
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-23 | QA - Yemima | File map, route, dan tabel usulan diganti dengan yang ada di kode; idempotency dan status Processed dipastikan |
 | 1.1 | 2026-12-23 | QA - Yemima | Trigger approve-orders pindah ke halaman utama (Approve All Orders), berjalan bertahap per 100 (TO-BE, ETM-18840) |
 | 1.0 | 2026-11-27 | QA - Yemima | Skeleton teknis TO-BE; globs usulan; invariants & failure modes dari card |
 
 ---
 
-## 1. File Map (usulan)
+## 1. File Map
 
-| Area | Path usulan | Catatan |
-|------|-------------|---------|
-| BE controller | `Modules/BusinessDevelopment/Http/Controllers/*BulkUpdateSalesOrder*` | `[VERIFY: CODEBASE]` |
-| BE jobs | Job Process Bulk per order + ATS recalc (ETM-17692) | Kunci per sales order id |
-| FE pages | `olshoperp-frontend/src/pages/BusinessDevelopment/BulkUpdateSalesOrder/**` | DataList + Form penuh (bukan modal) |
-| FE components | Pola `DataTablesV3`, Disclosure, Import toolbar standar, AuditLog slideover | Tanpa komponen UI baru |
-| Shared SO | Service approve / unapprove / prevent auto-approve existing Sales Order | Paritas pesan F01–F12 |
+| Area | Path | Catatan |
+|------|------|---------|
+| BE controller | `Modules/BusinessDevelopment/Http/Controllers/BulkUpdateSalesOrderController.php` | Datalist, form, lines, import, export, log |
+| BE service | `Modules/BusinessDevelopment/Services/BulkUpdateSalesOrderProcessService.php` | Filter, stop AA, unapprove, save, process, approve order, import, audit |
+| BE jobs | `Modules/BusinessDevelopment/Jobs/BulkUpdateSalesOrderProcessJob.php`, `BulkUpdateSalesOrderExportExcelJob.php` | Process: 1 job per dokumen (`tries = 1`), loop per order |
+| Entities / policy | `Modules/BusinessDevelopment/Entities/BulkUpdateSalesOrder*.php`, `Policies/BulkUpdateSalesOrderPolicy.php` | Update / delete hanya saat Draft atau Open |
+| FE pages | `olshoperp-frontend/src/pages/BusinessDevelopment/BulkUpdateSalesOrder/` | `Index.vue`, `Form.vue`, `DatalistDetail.vue` |
+| FE components | `…/BulkUpdateSalesOrder/components/` | `SelectSkuModal`, `ProcessResultDialog`, `ApproveUpdatedOrdersModal`, `ProcessSuccessModal`, `ProcessFailedModal` |
+| Shared SO | `SalesOrderApprovalController::approve` | Dipakai approve order dari BUSO |
 
-Route FE (TO-BE): `/businessdevelopment/bulk-update-sales-order` (+ `/create`, `/edit/:id`).
-
----
-
-## 2. API Routes (usulan)
-
-| Method | Path (usulan) | Fungsi |
-|--------|---------------|--------|
-| GET | `…/bulk-update-sales-order` | Datalist |
-| POST | `…/bulk-update-sales-order` | Create (status default Open) |
-| GET/PUT | `…/bulk-update-sales-order/{id}` | Show / update dokumen + lines |
-| POST | `…/bulk-update-sales-order/{id}/stop-auto-approve` | Stop AA daftar order |
-| POST | `…/bulk-update-sales-order/{id}/unapprove-orders` | Unapprove langsung |
-| POST | `…/bulk-update-sales-order/{id}/process-bulk` | Approve dokumen + apply per order |
-| POST | `…/bulk-update-sales-order/{id}/approve-orders` | Approve order sukses, ≤100 per request; Approve All Orders memanggil bertahap |
-| POST | `…/import` (SKU modal / Detail Lines) | Import + history/log standar |
-
-Semua `[VERIFY: CODEBASE]` saat wiring.
+Route FE: `/businessdevelopment/bulk-update-sales-order` (+ `/create`, `/edit/:id`).
 
 ---
 
-## 3. Database (usulan)
+## 2. API Routes
 
-| Entitas | Isi inti |
-|---------|----------|
-| Header dokumen BS | code (`BS-…`), trx_date, description, status (draft/open/approved), company, created_by |
-| Lines | sales_order_id, detail_id (nullable for add), old/new sku, qty, price, flags added/replaced, snapshots |
-| Process log | per order: success/fail, reason code F01–F12, message |
-| Pivot / flags on SO | prevent_auto_approve; audit entries dengan reference BS code |
+Prefix: `businessdevelopment/bulk-update-sales-order`.
+
+| Method | Path | Fungsi |
+|--------|------|--------|
+| GET / POST | `/` | Datalist / create (default Open) |
+| GET / DELETE | `/{id}` | Show (dokumen + lines + logs) / delete |
+| PUT | `/{id}/save-all` | Simpan dokumen + lines |
+| PATCH | `/{id}/transaction-status` | Draft atau Open |
+| POST | `/filter-orders` · `/skus-in-orders` · `/import-skus` | Filter order, SKU di order, import SKU modal |
+| GET | `/{id}/lines` · `/{id}/available-skus` | Datalist Detail Lines / SKU |
+| DELETE | `/{id}/lines` · `/{id}/lines/{lineId}` | Batal Added SKU (massal / satu) |
+| POST | `/stop-auto-approve` · `/unapprove` | Stop AA / unapprove daftar order |
+| POST | `/{id}/process-bulk` | Antrekan proses dokumen; juga dipakai Re-process Failed |
+| GET | `/{id}/process-log` · `/{id}/logs` · `/{id}/audit` | Hasil per order / audit dokumen |
+| POST | `/{id}/approve-orders` | Approve order sukses, ≤100 per request; Approve All Orders memanggil bertahap |
+| POST / GET | `/{id}/import-detail-lines` · `/{id}/export-detail-lines` | Import / export Detail Lines |
+| GET | `/{id}/import-history` · `/{id}/import-history/{historyId}/logs` · `/{id}/import-logs` · `/{id}/cek-import-log` | Riwayat + log import |
+| POST / GET | `/export-excel` · `/export-progress` · `/export-file` | Export datalist |
+
+---
+
+## 3. Database
+
+| Tabel | Isi inti |
+|-------|----------|
+| `bd_bulk_update_sales_orders` | code (`BS-…`), transaction_date, description, transaction_status_id, filter_payload, counter perubahan, success/failed_count |
+| `bd_bulk_update_sales_order_lines` | sales_order_id, sales_order_detail_id (null untuk Add), detail_type, is_added_sku, old/new product, qty, price, dpp, vat, total |
+| `bd_bulk_update_sales_order_logs` | Per order: status, error_code F01–F12, error_message, executed_at |
+| `bd_bulk_update_sales_order_import_histories` / `_import_logs` | Riwayat import + baris gagal |
+| `bd_bulk_update_sales_order_export_files` | File export datalist |
+| `omni_sales_orders.prevent_auto_approve` | Flag Stop Auto Approve |
 
 ---
 
@@ -79,6 +90,7 @@ sequenceDiagram
   API->>SO: set prevent_auto_approve
   U->>FE: Process Bulk
   FE->>API: process-bulk
+  API->>API: status Processed + antrekan job
   loop per order
     API->>SO: lock + apply replace/add or no-op on fail
     API-->>FE: Process Log row
@@ -141,7 +153,9 @@ sequenceDiagram
 | Concurrent approve SO | Lock per SO | F01/F02 |
 | Import file partial | Row-level Import Log | Valid rows masuk dokumen; invalid di log; SO belum berubah |
 
-Idempotency: Process Bulk ulang untuk order yang sudah sukses di dokumen Approved → tidak double-apply (definisikan di implementasi: skip atau fail jelas) `[VERIFY]`.
+Idempotency: Process Bulk ulang hanya diizinkan dari Open, atau dari Approved dengan `failed_count > 0`. Order yang sudah punya log `success` di dokumen itu dilewati; log non-sukses dihapus lalu dibuat ulang.
+
+Job gagal total: log `JOB_FAILED` / `JOB_ERROR` dibuat dan dokumen Processed kembali ke Open.
 
 ---
 
@@ -167,4 +181,4 @@ Testing lintas menu: setelah Process Bulk, assert di **All Sales Order** (dan fo
 - Permission: user tanpa menu BUSO tidak akses.
 - Race: auto-approve job vs Stopped flag.
 
-Known issues: GAP-BUSO-01…04 di requirement.
+Known issues: GAP-BUSO-05 dan GAP-BUSO-06 di requirement.

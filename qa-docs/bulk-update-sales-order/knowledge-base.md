@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.1
+version: 1.2
 last_updated: 2026-12-23
 owner: QA - Yemima
 status: draft
@@ -13,7 +13,7 @@ aliases: [BUSO, bulk update, ganti SKU massal, stop auto approve, process bulk]
 
 Menu untuk **mengubah banyak Sales Order sekaligus**: ganti System SKU, ubah qty/harga, atau tambah SKU baru — tanpa buka order satu per satu. Hasil akhirnya dicek di **All Sales Order**.
 
-> **TO-BE** — belum live. Ikuti alur di bawah saat fitur sudah di-deploy.
+> Menu ini **sudah bisa dipakai**. Satu hal yang masih menunggu: tombol **Approve All Orders** (setujui semua order sekaligus) di halaman utama.
 
 ---
 
@@ -47,6 +47,7 @@ flowchart TD
 
 - **Stop Auto Approve** wajib sebelum edit. Sekali di-stop, sistem tidak approve otomatis lagi — kamu yang approve manual.
 - Order **Approved** yang belum ke wave & belum invoice: Unapprove dulu (langsung jalan, tidak bisa dibatalkan).
+- Status dokumen harus **Open** saat Process Bulk. Kalau masih Draft, ubah ke Open dulu. Selama berjalan, dokumen menampilkan `Processing...`.
 - **Process Bulk** baru benar-benar menulis perubahan ke order. Yang gagal ada alasannya di Process Log; yang sukses tidak otomatis “undo”.
 - **Approve All Orders** (setujui semua order di dokumen ini) muncul di halaman utama setelah Process Bulk selesai, menggantikan tombol Process Bulk. Ini langkah terpisah: Process Bulk mengubah isi order, Approve All Orders menyetujui order-nya.
 - Setelah di-approve, status order di daftar langsung berubah. Approve dari All Sales Order juga ikut terlihat di sini.
@@ -87,9 +88,10 @@ Order yang auto-approve-nya sudah di-stop tetap berhenti. Order baru yang masuk 
 
 | Gejala | Kemungkinan | Solusi |
 |--------|-------------|--------|
-| Tombol Process Bulk tidak aktif | Masih ada order diubah tapi belum Stop Auto Approve | Stop Auto Approve dulu |
+| Tombol Process Bulk tidak aktif | Masih ada order di daftar yang belum Stop Auto Approve, atau dokumen masih Draft | Stop Auto Approve untuk semua order di daftar, lalu pastikan status Open |
 | Order Approved tidak bisa diedit | Belum Unapprove | Centang → Unapprove (cek dulu belum wave/invoice) |
-| Process Log Failed | Order sudah diubah orang lain / sudah approve / stok aturan / produk nonaktif | Baca pesan di log; perbaiki order atau proses ulang setelah kondisi aman |
+| Process Log Failed | Order sudah diubah orang lain / sudah approve / stok aturan / produk nonaktif | Baca pesan di log; perbaiki order, lalu klik **Re-process Failed** (proses ulang yang gagal saja) |
+| Sebagian order tidak ikut tampil | Hasil filter lebih dari 600 order | Persempit filter, misalnya per toko atau per tanggal |
 | SKU tidak muncul di Select SKU | SKU tidak ada di order hasil filter | Perlonggar filter atau pastikan SKU memang ada di order itu |
 | Import banyak baris gagal | Detail ID kosong padahal SKU sama di 2 baris; tanggal order setelah dokumen; qty 0 | Export Detail Lines dulu (Detail ID terisi), atau perbaiki Excel sesuai pesan Import Log |
 | Setelah sukses, order belum Approved | Process Bulk hanya mengubah isi; approve order terpisah | Klik **Approve All Orders**, atau approve dari All Sales Order. Kalau tombolnya belum ada, pakai **Approve Updated Orders** di View Process Log |

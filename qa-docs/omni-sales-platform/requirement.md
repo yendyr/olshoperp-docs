@@ -503,7 +503,7 @@ Edit detail apa pun → `prevent_auto_approve = 1` (keluar auto-approve; approve
 
 **Audit log (minimum):** SKU code + nama variable yang diubah + old value + new value (pola audit existing).
 
-**Mass path (TO-BE):** untuk banyak order sekaligus, pakai [Bulk Update Sales Order](../bulk-update-sales-order/requirement.md) (ETM-17847). Replace lewat BUSO **wajib tetap di baris yang sama** (Detail ID / Platform SKU / ikatan marketplace terbawa) — beda residual AS-IS form edit yang sering deleted+created. Audit dari BUSO: satu baris `updated` + `Reference: BS-…` ([ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854)). Hasil dicek di [All Sales Order §5.11](../all-sales-order/requirement.md).
+**Mass path:** untuk banyak order sekaligus, pakai [Bulk Update Sales Order](../bulk-update-sales-order/requirement.md) (ETM-17847). Replace lewat BUSO **wajib tetap di baris yang sama** (Detail ID / Platform SKU / ikatan marketplace terbawa) — beda residual AS-IS form edit yang sering deleted+created. Audit dari BUSO: satu baris `updated` + `Reference: BS-…` ([ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854)). Hasil dicek di [All Sales Order §5.11](../all-sales-order/requirement.md).
 
 **Accepted risk (end user):** inkonsistensi price/SKU vs marketplace diterima selama last input user menang dan sync lock + audit terpenuhi.
 
