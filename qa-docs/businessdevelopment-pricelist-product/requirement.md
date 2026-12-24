@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 2.1
-last_updated: 2026-12-16
+version: 2.2
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 ---
@@ -22,6 +22,7 @@ status: review
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.2 | 2026-12-24 14:55 WIB | **TO-BE** [ETM-18658](https://erpintegration.atlassian.net/browse/ETM-18658): Synchronize Price per SKU mengenai **semua** produk platform yang terikat ke system product (A-29, §4.4). Temuan [ETM-18931](https://erpintegration.atlassian.net/browse/ETM-18931) |
 | 2.1 | 2026-12-16 15:45 WIB | **AS-IS** (rilis 16 Des 2026, QA berjalan) [ETM-18277](https://erpintegration.atlassian.net/browse/ETM-18277): Default Price Header Bundle/BOM = otomatis dari komponen + Margin Default Price, terkunci, cascade, banner harga 0, import/export, log. [ETM-18278](https://erpintegration.atlassian.net/browse/ETM-18278): hitung ulang data lama (§4.7) |
 | 2.0 | 2026-12-07 | **TO-BE** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011): Modal **Sales Order History** saat klik SKU (fase 1 hanya Pricelist). Beda dari History Qty 30 hari OOS ETM-17831. Cross-ref Show Price / History Price |
 | 1.9 | 2026-11-27 | **TO-BE** [ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831): kolom **Benchmark COGS** (COGS efektif) + **Persentase Profit** setelah System Product SKU / sebelum Weight; History Qty 30 hari out of scope phase 1 |
@@ -65,6 +66,7 @@ Calc Final tetap untuk Applied Store **NULL** / **Others** (ETM-16884).
 | A-26 | Resep berputar (A memakai B, B memakai A, langsung atau tidak langsung) ditolak | **AS-IS** ETM-18277 |
 | A-27 | Banner jumlah SKU Default Price = 0 + filter cepat | **AS-IS** ETM-18277 |
 | A-28 | Header existing dihitung ulang satu kali (backfill) dan tercatat di Log | **AS-IS** ETM-18278 |
+| A-29 | Synchronize Price per SKU mengirim Final Price ke **semua** produk platform yang terikat ke system product tersebut, di toko category itu (termasuk >1 produk / varian di satu toko). Yang gagal disebut di pesan dan Sync Log | **TO-BE** ETM-18658 |
 | A-03 | Weight kosong/0 → warning "No weight" + skip tier by Weight | **TO-BE** |
 | A-04 | Hover User Set Margin / breakdown → komponen calc readable (default, tiers, final; + manual/stack bila ada) | **TO-BE** ETM-16883 |
 | A-05 | Edit Final atau User Set Margin = Manual Price; label **User Set Margin**; orange hanya jika edited | **TO-BE** ETM-16883 |
@@ -223,6 +225,10 @@ Hover header: summary tier Category + label jelas **Last Update to Pricelist:** 
 \*Eksekusi sync tetap syarat existing (produk bound ke platform). Calc Final tetap muncul untuk Others/NULL.
 
 Update tanpa perubahan harga **tidak** menaikkan waktu ubah baris, jadi Sync tidak memilih baris itu (0 baris). Aturan platform-only di tabel di atas tidak berubah. Detail: [Category §3.4](../businessdevelopment-category-price/requirement.md).
+
+**Sync per SKU — cakupan (TO-BE · [ETM-18658](https://erpintegration.atlassian.net/browse/ETM-18658) · RQ-36):** SKU di datalist Pricelist adalah SKU **system product**. Satu klik Synchronize Price di sel category mengirim Final Price kolom itu ke **semua** produk platform yang terikat ke system product tersebut, pada toko platform terotorisasi di Applied Store category itu. Contoh: satu toko punya 2 listing yang terikat ke SKU yang sama → keduanya berubah. Toko di luar category tidak disentuh. Bila sebagian gagal, pesan dan Sync Log menyebutnya.
+
+AS-IS dari baca kode 24/12/2026 (belum direproduksi di staging): hanya satu produk platform per toko yang dikirim → [ETM-18931](https://erpintegration.atlassian.net/browse/ETM-18931).
 
 ### 4.4a Sync All via Job (TO-BE pending · ETM-16258)
 
@@ -424,6 +430,7 @@ Master & band lengkap: final §7.
 | GAP-PL-14 | Kolom Benchmark COGS + Persentase Profit di datalist | **Open (TO-BE)** [ETM-17831](https://erpintegration.atlassian.net/browse/ETM-17831) — §4.0c; History Qty 30 hari ditunda |
 | GAP-PL-15 | Modal Sales Order History klik SKU | **Open (TO-BE)** [ETM-18011](https://erpintegration.atlassian.net/browse/ETM-18011) — §4.0d; map status order GAP-RP-01 |
 | GAP-PL-16 | Belum diatur di card: sel margin dikosongkan saat import, satu baris salah menolak seluruh file, harga setelah Header dihapus, margin minus melebihi jumlah komponen | **Open** — menunggu hasil QA ETM-18277 |
+| GAP-PL-17 | Sync per SKU hanya mengirim ke satu produk platform per toko, pesan tetap sukses | **Open** — Error [ETM-18931](https://erpintegration.atlassian.net/browse/ETM-18931); TC ETM-18919 |
 
 ---
 

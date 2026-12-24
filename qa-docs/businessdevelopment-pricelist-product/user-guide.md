@@ -2,8 +2,8 @@
 doc_type: user-guide
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 2.1
-last_updated: 2026-12-16
+version: 2.2
+last_updated: 2026-12-24
 source_docs: [requirement.md, knowledge-base.md, technical.md]
 source_version: "2.1"
 owner: QA - Yemima
@@ -93,6 +93,8 @@ Advanced Filter → **Manual Margin** → **Yes** atau **No**.
 ## 4. Sync ke toko platform
 
 Icon Sync muncul hanya jika category punya store **platform**. Category hanya store Others atau tanpa store → tidak ada Sync. Tombol Sync All juga hanya untuk category ber-platform.
+
+Klik icon Sync di sel harga untuk mengirim harga satu SKU. Semua produk marketplace yang terhubung ke SKU itu, di toko yang masuk category tersebut, seharusnya ikut berubah. Kalau satu toko punya lebih dari satu listing untuk SKU yang sama, cek tiap listing di seller center: saat ini bisa hanya satu yang berubah.
 
 ---
 

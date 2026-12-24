@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 2.1
-last_updated: 2026-12-16
+version: 2.2
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 aliases: [Pricelist Product, product pricelist, harga jual SKU, tier breakdown, Manual Margin, User Set Margin, Benchmark COGS, Persentase Profit, Sales Order History, modal sales history, Margin Default Price, harga bundle otomatis, harga BOM, Default Price terkunci]
@@ -90,6 +90,8 @@ Ubah weight DnW **default** (atau ganti radio default) → Weight + Final Catego
 Icon Sync (per baris & header kolom) hanya muncul jika Category punya minimal satu store **platform**. Category Applied Store kosong atau hanya **Others** → tidak ada Sync. **Sync All** hanya category ber-platform. Final tetap dihitung untuk Others / kosong.
 
 Update dari Category yang tidak mengubah harga tidak membuat Sync mengirim ulang baris itu.
+
+**Sync per SKU ([ETM-18658](https://erpintegration.atlassian.net/browse/ETM-18658)):** satu klik harus mengubah harga **semua** produk di marketplace yang terhubung ke SKU itu, pada toko yang masuk category kolom tersebut, termasuk bila satu toko punya 2 listing. Saat ini hanya satu produk per toko yang terkirim ([ETM-18931](https://erpintegration.atlassian.net/browse/ETM-18931)); cek harga tiap listing di seller center.
 
 **TO-BE pending [ETM-16258](https://erpintegration.atlassian.net/browse/ETM-16258):** Sync All akan dipindah ke job latar belakang agar tidak Out of Memory saat data besar. Cara potong data, status progress, dan retry **belum final** — menunggu diskusi end user.
 

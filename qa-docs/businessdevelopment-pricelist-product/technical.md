@@ -2,8 +2,8 @@
 doc_type: technical
 menu: businessdevelopment-pricelist-product
 menu_name: "Pricelist Product"
-version: 2.1
-last_updated: 2026-12-16
+version: 2.2
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 related_docs:
@@ -87,6 +87,7 @@ Untuk tiap tier snapshot di Category:
 | Tooltip header category | Tier summary + `Last Update to Pricelist`. Harus baca penanda snapshot, bukan hanya log (GAP-CP-08) |
 | Sync visibility | `category.has_platform_store` (Applied Store contains platform); Sync All filter sama |
 | Sync action | Existing binding / platform product checks. Seleksi baris: `latest_sync` kosong atau `updated_at` lebih baru dari `latest_sync`. Update tanpa perubahan harga tidak menaikkan `updated_at`, jadi 0 baris |
+| Sync per SKU (18658) | `POST pricelist/{product_id}/sync` → `syncSingle`: TO-BE loop semua `ProductOmni` terikat di toko category. AS-IS hanya `$platform_products->first()` per toko ([ETM-18931](https://erpintegration.atlassian.net/browse/ETM-18931)) |
 | Weight sync (16668) | After DnW default change → recalc calculated rows + log |
 | Filter Manual Margin (16861) | `is_edited` any category; Yes/No dropdown |
 | Datalist Aktif (17072) | `PricelistController::index()` dan `showRowDatatable($id)`: `where products.status = 1` hanya jika request `show_archived` bukan true (`boolean('show_archived')`). FE `DataList.vue` mengirim `show_archived=true` lewat DataTablesV3 (`is_show_archived`, `show_archived`, `whenShowArchived`). Default OFF = hanya Aktif |
