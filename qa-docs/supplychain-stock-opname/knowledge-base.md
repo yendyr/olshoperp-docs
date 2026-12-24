@@ -3,7 +3,7 @@ doc_type: knowledge-base
 menu: supplychain-stock-opname
 menu_name: "Stock Opname"
 version: 1.3
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 audience: operator
@@ -56,7 +56,7 @@ Sejak ETM-14490 tugasnya dipisah:
 
 ## Unit Price (diisi Finance)
 
-- Kode `dev` sudah **menerima harga desimal** (pengecekan bilangan bulat di input, import, dan approve dimatikan, commit ETM-15968) dan **harga 0**. Card ETM-15968 dan ETM-14258 masih **RE-OPEN** — cek di server masing-masing sebelum mengandalkannya.
+- Kode `dev` sudah **menerima harga desimal** (pengecekan bilangan bulat di input, import, dan approve dimatikan, commit ETM-15968) dan **harga 0**. Perbaikannya sudah selesai lewat card lanjutan ETM-15982 (desimal) dan ETM-14355 (harga 0), keduanya **Done**.
 - Bila harga kosong, sistem memakai Benchmark COGS.
 
 ## Status dokumen

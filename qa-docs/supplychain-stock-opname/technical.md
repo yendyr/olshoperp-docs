@@ -3,7 +3,7 @@ doc_type: technical
 menu: supplychain-stock-opname
 menu_name: "Stock Opname"
 version: 1.3
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 related_docs:
@@ -13,7 +13,7 @@ related_docs:
 
 # Stock Opname — Technical Documentation
 
-> **Status v1.3 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.3. Guard harga bilangan bulat di §9.1 sudah di-comment (commit `2daacfd680`, ETM-15968): `StockOpnameDetailController` store/update, `StockOpnameController@approve`, `StockOpnameDetailImport::validationUnitPrice`. Guard qty bilangan bulat tetap aktif.
+> **Status v1.3 (23 Des 2026):** dicocokkan ke kode `dev`; lockstep requirement v1.3. Guard harga bilangan bulat di §9.1 sudah di-comment (commit `2daacfd680`, ETM-15968): `StockOpnameDetailController` store/update, `StockOpnameController@approve`, `StockOpnameDetailImport::validationUnitPrice`. Guard qty bilangan bulat tetap aktif. Card lanjutan ETM-15982 dan ETM-14355 sudah Done.
 
 **Stack:** Laravel 13 API · Vue 3 SPA  
 **Primary module:** `Modules/SupplyChain` (+ `Modules/Accounting` for finance approval)  

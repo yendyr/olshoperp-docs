@@ -3,7 +3,7 @@ doc_type: requirement
 menu: supplychain-stock-opname
 menu_name: "Stock Opname"
 version: 1.3
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 ---
@@ -15,12 +15,13 @@ status: review
 > - **Pemisahan peran (ETM-14490):** SCM isi qty + lokasi; Unit Price disembunyikan di SCM dan di template import SCM (ETM-14734); Finance isi Unit Price, Store, dan approve di Stock Opname Approval. Tombol Approve di SCM hanya muncul bila role punya izin approval (tidak di-hardcode).
 > - **Aturan lokasi (ETM-14014):** SKU sama boleh beda lokasi dalam satu Building; lokasi + SKU sama ditolak di baris lain dokumen yang sama dan di opname lain yang masih open. Label kolom "Location Destination" → "Location".
 > - **Batas 500 baris** termasuk baris Stock Deduction turunan; 1 Stock Opname = 1 Stock Addition dan/atau 1 Stock Deduction; pesan dibedakan per kasus (ETM-17341, ETM-17536).
-> - **GAP-SOPNAME-01 (§3.4):** semua pengecekan harga bilangan bulat (store, update, import, approve) sudah di-comment di `dev` (commit `2daacfd680`, ETM-15968, 18 Sep 2026); harga 0 juga diterima. Card ETM-15968 dan ETM-14258/14309/14320 masih **RE-OPEN** → status TO-BE di §3.4 dibaca sebagai "kode sudah, menunggu card ditutup".
-> - Masih terbuka: ETM-13940 (import history, RE-OPEN), ETM-14018 (opsi lokasi hilang saat interaksi cepat, RE-OPEN), ETM-13973 (Colli untuk Addition, PENDING DISCUSSION).
+> - **GAP-SOPNAME-01 (§3.4):** semua pengecekan harga bilangan bulat (store, update, import, approve) sudah di-comment di `dev` (commit `2daacfd680`, ETM-15968, 18 Sep 2026); harga 0 juga diterima. Card asal ETM-15968 dan ETM-14258 tetap berstatus RE-OPEN, tetapi perbaikannya sudah selesai lewat card lanjutan: ETM-15982 **Done** (desimal) dan rantai ETM-14309 → ETM-14320 → ETM-14355 **Done** (harga 0). §3.4 dibaca sebagai **selesai**.
+> - Selesai lewat card lanjutan (card asal tetap RE-OPEN): ETM-13940 import history → ETM-15008 **Done**; ETM-14018 opsi lokasi hilang saat interaksi cepat → ETM-14039 **Done**.
+> - Masih terbuka: ETM-13973 (Colli untuk Addition, PENDING DISCUSSION; belum ada card lanjutan).
 
 **Modul:** SupplyChain + Accounting  
 **Audience:** PM, Operations, QA, Support, Developer  
-**Status:** AS-IS + GAP TO-BE (unit price desimal) — lihat §3.4
+**Status:** AS-IS (GAP unit price desimal sudah selesai — lihat §3.4)
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
@@ -196,9 +197,9 @@ flowchart TD
 | Concurrent update | Cache `Stock Opname Update` |
 | Fiscal period | `validate_fiscal_period()` |
 
-### 3.4 GAP-SOPNAME-01 — Unit price desimal (TO-BE → sudah di kode `dev`, card ETM-15968 RE-OPEN)
+### 3.4 GAP-SOPNAME-01 — Unit price desimal (selesai: kode `dev` + ETM-15982 Done)
 
-> **Update 23 Des 2026:** keempat guard di bawah sudah di-comment di `dev` (commit `2daacfd680`). Kolom "AS-IS (production)" di tabel ini adalah kondisi sebelum commit tersebut; cek server tujuan sebelum menguji.
+> **Update 23 Des 2026:** keempat guard di bawah sudah di-comment di `dev` (commit `2daacfd680`). Kolom "AS-IS (production)" di tabel ini adalah kondisi sebelum commit tersebut; Card lanjutan ETM-15982 sudah Done (23 Sep 2026), jadi TO-BE di tabel ini sudah berlaku.
 
 **Tujuan:** selaraskan kontrak harga Stock Opname dengan **Purchase Order**: unit price boleh diinput desimal; qty input manual tetap bilangan bulat.
 

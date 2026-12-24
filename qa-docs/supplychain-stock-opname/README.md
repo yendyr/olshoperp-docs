@@ -14,6 +14,7 @@
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3 · UG 1.0 | 2026-12-24 09:14 | Status card dirapikan: ETM-15968/14258/13940/14018 selesai lewat card lanjutan (15982, 14355, 15008, 14039 Done); GAP-SOPNAME-01 selesai; yang masih terbuka hanya Colli ETM-13973 [yemimadocs] |
 | 1.3 · UG 1.0 | 2026-12-23 18:25 | Diverifikasi ke kode `dev` + card: pemisahan SCM (qty) / Finance (harga + approve), aturan lokasi SKU, batas 500 baris, GAP-SOPNAME-01 sudah di kode dev (card ETM-15968 RE-OPEN); User Guide v1.0 [yemimadocs] |
 | 1.2 | 2026-09-18 09:45 | GAP-SOPNAME-01: unit price desimal TO-BE (selaras Purchase Order); qty manual tetap bilangan bulat; cross-ref Opening Stock |
 | 1.1 | 2026-07-09 | Relasi Benchmark COGS · Stock Remapping |

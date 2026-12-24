@@ -3,7 +3,7 @@ doc_type: requirement
 menu: supplychain-warehouse-structure
 menu_name: "Warehouse Structure"
 version: 1.1
-last_updated: 2026-12-23
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 ---
@@ -17,7 +17,8 @@ status: review
 > - Virtual child dari `VirtualWarehouseTemplate` (pick, check, pack, ship/**Shipped** ETM-10754, in transit, wave, scrap, voided order); ikut nonaktif bila induk nonaktif (ETM-11133) dan ikut terhapus bila induk dihapus (ETM-17356).
 > - Lokasi 3PL/Shipper tidak tampil di menu ini (ETM-11092). Daftar & pohon mengikuti Warehouse Area user (ETM-17926, ETM-18166, ETM-18254).
 > - Rules tambahan: induk tidak boleh diri sendiri; Type harus di antara level induk dan anak; induk tidak boleh lokasi Out Rack/Scrap/Return Warehouse Setting; Drop Off wajib punya anak; generator tidak boleh paralel; prefix huruf & unik.
-> - Masih terbuka: ETM-14941 (initial data company baru, RE-OPEN; clone ETM-14967 Done), ETM-11082 (search audit log, RE-OPEN), ETM-17926 (Warehouse Area di User, RE-OPEN).
+> - Selesai lewat card lanjutan (card asal tetap RE-OPEN): ETM-14941 initial data company baru → ETM-14967 **Done**; ETM-11082 search audit log → ETM-14661 **Done**; ETM-17926 Warehouse Area di User → 24 TC Done, Error ETM-18191/18192/18193/18211/18254/18260 **Done** (ETM-18205/18255/18257 Cancelled).
+> - Tidak ada card terbuka yang tersisa untuk menu ini.
 
 ## 0. Metadata & Changelog
 
