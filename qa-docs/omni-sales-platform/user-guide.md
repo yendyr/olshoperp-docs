@@ -2,12 +2,12 @@
 doc_type: user-guide
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.9
+version: 1.10
 last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 source_docs: [./requirement.md, ./knowledge-base.md, ./technical.md]
-source_version: 1.21
+source_version: 1.23
 ---
 
 # Panduan Pengguna — Dev - Sales Platform
@@ -193,6 +193,7 @@ Edit field booking (Other Information) dari **All Sales Order**, bukan dari list
 - **Order tidak muncul** → cek Start Date sync, platform Inactive, atau toko belum authorized. Pakai **Order Synchronize Status**.
 - **Pill Failed Sync terisi** → produk belum sync, baris kosong, atau toko unauthorized. Perbaiki master lalu **Retry**.
 - **Tidak auto-approve** → ada error flag, harga di bawah Benchmark COGS, booking, atau order sudah ditandai cegah approve (misalnya setelah ganti produk). Perbaiki lalu approve manual.
+- **Order sudah dihapus** → tidak lagi mengikuti perubahan dari marketplace, dan tidak ada pesan error. Jangan hapus order yang masih berjalan.
 - **Create membuka form lain** → memang begitu. Order manual = Dev - Sales Order.
 - **Apa beda Log Data dan API Data Log?** Log Data = batch sync toko. API Data Log = detail di form order.
 - **Export All** minta judul file. Kosongkan **File name** → **File name is required.** Contoh `Laporan SO 05/11` tersimpan `Laporan SO 05-11`.

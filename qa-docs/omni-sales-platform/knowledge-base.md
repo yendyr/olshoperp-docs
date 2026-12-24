@@ -2,12 +2,12 @@
 doc_type: knowledge-base
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.21
+version: 1.23
 last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 audience: operator
-aliases: [sales platform, order marketplace, sync shopee, failed process, booking shopee, Below Benchmark COGS, Auto Add VAT, Manual COGS, Benchmark COGS snapshot, Extract bundle, MATCHED, advance package, Pending Orders, Unmatched Bookings, TikTok price, ETM-16805, order dobel, duplicate order]
+aliases: [order terhapus, order deleted, soft delete, sales platform, order marketplace, sync shopee, failed process, booking shopee, Below Benchmark COGS, Auto Add VAT, Manual COGS, Benchmark COGS snapshot, Extract bundle, MATCHED, advance package, Pending Orders, Unmatched Bookings, TikTok price, ETM-16805, order dobel, duplicate order]
 ---
 
 # Dev - Sales Platform — Knowledge Base
@@ -172,6 +172,19 @@ Edit field booking (Other Information) dilakukan dari **All Sales Order**, bukan
 
 ---
 
+### Order yang sudah dihapus tidak ikut berubah lagi
+
+Order platform yang sudah dihapus **tidak lagi menerima perubahan dari marketplace**. Status, pembatalan, dan pengirimannya berhenti di kondisi saat dihapus. Sync juga tidak membuat order baru untuk Order ID yang sama.
+
+- Tidak ada pesan error, dan order itu tidak muncul di **Failed Sync**.
+- Jangan hapus order yang masih berjalan. Kalau pembeli membatalkan atau paketnya terkirim, kamu tidak akan melihatnya di OlshopERP.
+- Kalau order terlanjur terhapus, cek status terbarunya di Seller Center, lalu laporkan ke tim QA.
+- Untuk order dobel yang salinannya sudah dibersihkan, perubahan tetap masuk ke order yang dipertahankan.
+
+**Contoh:** SO-FCFOB8ZQ dihapus saat statusnya masih menunggu pembatalan (IN_CANCEL). Statusnya tetap begitu sampai sekarang.
+
+Berlaku untuk Shopee dan TikTok. Detail: [requirement §5.4.1](./requirement.md#541-order-yang-sudah-dihapus-soft-delete-tidak-menerima-perubahan-as-is).
+
 ### Void & recreate (TO-BE · ETM-15859)
 
 | Aksi | Artinya |
@@ -223,6 +236,7 @@ Pill di Failed Ship menonjolkan return platform yang **belum** outbound penuh. D
 | Pill Failed Sync isi | Produk belum sync, line kosong, toko unauthorized | Perbaiki master → Retry |
 | Ikon bind / COA / warehouse | Binding atau setting gudang kurang | Ikat produk / lengkapi COA / set WH Process |
 | Harga Shopee terlalu kecil vs seller | Voucher/discount ditanggung Shopee tidak dijumlahkan (order lama / escrow miss) | Sync ulang order; cek escrow di API Data Log; eskalasi jika tetap understated |
+| Status order tidak berubah padahal di marketplace sudah berubah | Order sudah dihapus di OlshopERP | Cek dengan **Show Deleted**. Order terhapus memang tidak ikut sync — lihat §5 *Order yang sudah dihapus tidak ikut berubah lagi* |
 | Tidak auto-approve | Error flag, harga &lt; benchmark, booking | Perbaiki lalu approve manual atau tunggu retry error-approve |
 | Booking: Get Resi gagal | Tracking number belum ada | Sync/ambil resi dulu; cek status booking di Shopee |
 | Settlement: *Unable to find order* pada booking | Platform Order ID masih kosong (belum **MATCHED**) | Tunggu MATCHED → pastikan Order ID terisi di baris booking, baru upload settlement |
@@ -251,6 +265,8 @@ Pill di Failed Ship menonjolkan return platform yang **belum** outbound penuh. D
 **Kenapa Order ID sudah ada di Shopee tapi di OlshopERP masih `-` / belum nempel?** Sering Order ID datang dulu tanpa Booking Number. Sistem menahan create baris baru sampai webhook **MATCHED** menggabungkan keduanya — supaya tidak dobel. Contoh: booking `260831AASC74GOWV7FM` digabung ke `2609031XP6RKDK` baru saat MATCHED. **TO-BE:** pantau Order ID yang di-hold di **Log Data → Pending Orders**; booking tanpa Order ID lewat pill **Unmatched Bookings** (ETM-15798).
 
 **Apa beda Log Data dan API Data Log?** Log Data = batch sync toko (+ TO-BE Pending Orders); API Data Log = payload/detail di form order (mis. escrow Shopee).
+
+**Order yang sudah dihapus masih ikut berubah kalau ada perubahan dari marketplace?** Tidak. Datanya berhenti di kondisi saat dihapus, tanpa pesan error. Lihat §5.
 
 **Order sudah dihapus (deleted) — boleh di-restore supaya sync masuk lagi?** Jangan anggap ini fitur siap pakai. Restore SO platform yang deleted **masih pending** (high risk: banyak relasi = banyak validasi; end user belum mau handle). Card: [ETM-13987](https://erpintegration.atlassian.net/browse/ETM-13987). Sync biasa **tidak** menghidupkan order yang sudah deleted.
 

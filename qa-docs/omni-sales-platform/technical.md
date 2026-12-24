@@ -2,7 +2,7 @@
 doc_type: technical
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.21
+version: 1.23
 last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
@@ -15,6 +15,7 @@ related_docs:
 
 **UI:** `/omni/sales-order` · **API base:** `omnichannel/sales-order` · **type=platform`**
 
+> Changelog **1.23 (2026-12-24):** Order soft delete dilewati semua jalur sync Shopee/TikTok — [requirement §5.4.1](./requirement.md#541-order-yang-sudah-dihapus-soft-delete-tidak-menerima-perubahan-as-is); invariant 22 (AS-IS, dibaca di `staging` `0144b5854`).  
 > Changelog **1.21 (2026-12-24):** 1 pesanan = 1 SO — [requirement §5.6.1](./requirement.md#561-satu-pesanan--1-so-tahan-dan-gabung-otomatis-to-be--etm-18875); ETM-18875 (Decided TO-BE). Invariant 15 diluruskan: gerbang `advance_package` hanya di jalur create. Urutan hard delete + FK di §10.  
 > Changelog **1.20 (2026-12-23):** Lazada tidak aktif — catatan GAP-SP-LZ-01: alur shipping Lazada masih membaca `platform_logistic_type` yang sudah tidak diisi / di-drop (ETM-18252). Keputusan Yemima: cukup dicatat di docs, tanpa card perbaikan (ETM-18803 Cancelled).  
 > Changelog **1.18 (2026-11-20):** Restore deleted SO platform — **GAP-SP-RST-01** pending / high risk / EU not ready ([ETM-13987](https://erpintegration.atlassian.net/browse/ETM-13987)). No production AC for formal restore rules.  
@@ -222,6 +223,7 @@ sequenceDiagram
 19. **Void while an active Wave transfer detail still exists (ETM-17110, `8ef9876`):** inside `handleVoid`'s transaction, after `$sales_order->approve($request, $sales_order)` and before `$this->createTransferVoid($sales_order)`, call `(new WaveController)->deleteDetailTransferWave($sales_order->id)`. The helper loads `WaveDetailSO`; if none, it returns and stock is unchanged. Otherwise each invisible Wave `TransferMutationDetail` for that SO is removed via `ItemStockMutation::deleteTransferDetailRow(..., is_wave: true)`, which does `reserved_quantity - transfer_quantity_in_base_unit` and `available_quantity +` the same qty, then the `WaveDetailSO` row is deleted. `createTransferVoid` (destination `PROCESS_GROUP_VOIDED_ORDER` / TFV) still runs after this call. Same path for `with_copy` true or false. Doors: `SalesOrderController::approve` (form SP/SOG, datalist/bulk, Void+Copy), Checking List `voidOnly` / `voidAndRecreate`, and auto-void of an **Approved** SO on platform cancel/sync (Shopee, Lazada, TikTok).
 20. **TO-BE (ETM-18875):** untuk SO aktif, (`store_id`, `platform_order_id`) dan (`store_id`, `booking_number`) masing-masing unik, tanpa bergantung pada `platform_logistic`. AS-IS unique index = (`platform_order_id`, `platform_logistic`, `status`, `owned_by`), dan `booking_number` tidak punya unique index.
 21. **TO-BE (ETM-18875):** lock order dan lock booking untuk pesanan yang sama harus saling mengunci. AS-IS `ManagesLock` memakai kunci berbeda, jadi `SalesOrderStatusNotificationJob` dan `SalesBookingStatusNotificationJob` bisa berjalan bersamaan.
+22. **Order soft delete dilewati (AS-IS, Shopee/TikTok):** `SalesOrderStatusNotificationJob` dan `SalesBookingStatusNotificationJob` mencari SO **tanpa** `withTrashed()`, jadi jatuh ke jalur create. `storeSalesOrder` / `storeSalesOrderBooking` memakai `withTrashed()` dan return `success('Accepted')` bila SO `trashed()` atau void. Sync berkala memakai `withTrashed()` dan return `success()` tanpa update. `SalesOrderLogisticStatusNotificationJob` memakai `whereHas('sales_order')`, jadi paket milik SO terhapus tidak ditemukan. Tidak ada Failed Synchronize dan tidak ada log error. Hard delete menghilangkan pelindung ini.
 
 ---
 

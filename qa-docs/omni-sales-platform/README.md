@@ -10,12 +10,14 @@ Menu **Dev - Sales Platform** (SO marketplace hasil sync). Route: `/omni/sales-o
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal | review |
 
 **SoT (6 file):** datalist · order-detail · sync-ingestion · sync-price-mapping · **booking v1.3** · approval-automation  
-**Version:** 1.21 · **User-guide:** v1.9 · `source_version` 1.21 · **Last updated:** 2026-12-24 10:24
+**Version:** 1.23 · **User-guide:** v1.10 · `source_version` 1.23 · **Last updated:** 2026-12-24 13:15
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.23 | 2026-12-24 13:15 | Order platform yang sudah dihapus tidak lagi menerima perubahan dari marketplace dan tidak dibuat ulang oleh sync (Shopee, TikTok). 4 pasangan dobel lama cukup soft delete (ETM-18877) |
+| 1.22 | 2026-12-24 11:31 | Bunyi pesan penolakan order yang ditahan (ETM-18875) |
 | 1.21 | 2026-12-24 10:24 | 1 pesanan marketplace selalu 1 SO (TO-BE ETM-18875): tahan order yang belum pasti, gabung otomatis, hapus permanen salinan yang belum diproses; pengaman lama ternyata hanya jalan saat order pertama dibuat. Pembersihan 4 pasangan dobel: ETM-18877 |
 | 1.20 | 2026-12-23 | Technical saja: catatan GAP-SP-LZ-01 Lazada |
 | 1.19 | 2026-11-27 16:28 | Relates TO-BE [Bulk Update Sales Order](../bulk-update-sales-order/) (ETM-17847/17854): mass replace tetap baris sama; hasil di ASO |

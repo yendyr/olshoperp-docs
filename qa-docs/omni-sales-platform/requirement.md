@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.22
+version: 1.23
 last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
@@ -25,6 +25,7 @@ aliases: [sales platform, SO platform, marketplace sales order, Dev - Sales Plat
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.23 | 2026-12-24 | QA - Yemima | §5.4.1 / V-S08 / FAQ (AS-IS): order platform yang sudah soft delete tidak menerima perubahan dari marketplace dan tidak dibuat ulang oleh sync. §5.6.1: 4 pasangan lama ETM-18877 cukup soft delete; hard delete untuk data berikutnya |
 | 1.22 | 2026-12-24 | QA - Yemima | TO-BE §5.6.1 / V-S06: bunyi pesan penolakan order yang ditahan = `Awaiting order to be matched with booking by Shopee`, sama dengan alasan yang sudah tampil di Pending Orders (ETM-18875) |
 | 1.21 | 2026-12-24 | QA - Yemima | TO-BE §5.6.1: 1 pesanan = 1 SO — cek identitas di semua jalur, tahan juga SO yang sudah masuk, gabung otomatis + hard delete salinan yang belum diproses, masa tunggu 60 menit / Needs Review 24 jam (ETM-18875). GAP-BOOK-02: pengaman AS-IS hanya jalan saat create. Data: ETM-18877 |
 | 1.20 | 2026-12-23 | QA - Yemima | Hanya technical (GAP-SP-LZ-01) |
@@ -268,6 +269,25 @@ Timezone scheduler: **Asia/Jakarta**. Detail command & pecah job: [Store §4.5](
 
 Outcome counters: Created / Updated / Skipped / Failed.
 
+#### 5.4.1 Order yang sudah dihapus (soft delete) tidak menerima perubahan (AS-IS)
+
+Order platform yang sudah di-delete berhenti di kondisi terakhir saat dihapus. Perubahan dari marketplace (status, batal, kirim, paket) **tidak** masuk lagi, dan sync **tidak** membuat SO baru untuk Order ID yang sama.
+
+| Jalur | Yang terjadi pada order terhapus |
+|-------|----------------------------------|
+| Webhook status order | Order terhapus tidak ikut dicari. Sistem mencoba membuat SO baru, menemukan order yang terhapus, lalu berhenti |
+| Sync berkala | Order terhapus ditemukan, lalu dilewati |
+| Webhook status paket | Dilewati |
+
+- **Tanpa peringatan:** prosesnya dianggap berhasil, jadi order tidak muncul di Failed Synchronize.
+- **Salah hapus:** order yang masih berjalan tidak lagi mengikuti marketplace. Batal atau terkirim di marketplace tidak terlihat di OlshopERP.
+- **Salinan order dobel dengan akhiran `-deleted` di Order ID** (ETM-18877): perubahan masuk ke SO yang dipertahankan, karena Order ID aslinya hanya ada di sana.
+- **Hard delete** (TO-BE §5.6.1): order tidak meninggalkan jejak, jadi pelindung ini tidak berlaku. Order ID wajib sudah ada di SO yang dipertahankan sebelum salinannya dihapus.
+
+**Bukti (Merdian, 24 Des 2026):** 17.083 order Shopee dan TikTok terhapus sejak 24 Nov 2026, dan 0 (0%) berubah lebih dari 5 menit sesudah dihapus. Contoh: SO-FCFOB8ZQ dihapus saat **IN_CANCEL** dan tetap IN_CANCEL.
+
+**Batas:** berlaku untuk Shopee dan TikTok. Lazada belum diperiksa tuntas. Perubahan yang terlewat setelah order di-restore belum punya aturan (GAP-SP-RST-01).
+
 ### 5.5 Price & mapping (sync)
 
 | Platform | Rule harga unit (per line) |
@@ -372,7 +392,7 @@ flowchart TD
 | TikTok, dua proses bersamaan | 9 | 28,13% |
 | Shopee, dua proses bersamaan | 1 | 3,13% |
 
-28 pasangan sudah dibereskan, 4 masih aktif ([ETM-18877](https://erpintegration.atlassian.net/browse/ETM-18877)). Pasangan booking ditemukan lewat nomor resi yang sama, jadi yang tanpa resi bisa terlewat.
+28 pasangan sudah dibereskan lebih dulu. 4 sisanya digabung 24 Des 2026 ([ETM-18877](https://erpintegration.atlassian.net/browse/ETM-18877)); salinannya **soft delete**, karena dibersihkan sebelum aturan ini final. Hard delete berlaku untuk data berikutnya. Pasangan booking ditemukan lewat nomor resi yang sama, jadi yang tanpa resi bisa terlewat.
 
 **Dasar angka tunggu:** dari 750 sampel order yang akhirnya match, 98,0% match dalam 1 jam (median 15 menit) dan yang terlama 23 jam.
 
@@ -455,6 +475,7 @@ Kartu data: [ETM-17109](https://erpintegration.atlassian.net/browse/ETM-17109). 
 | V-S05 | **TO-BE (ETM-18875):** identitas toko + Order ID atau toko + Booking Number sudah ada → update SO itu, jangan create. Kurir tidak ikut dicek | Semua jalur masuk |
 | V-S06 | **TO-BE (ETM-18875):** SO yang ditahan ditolak saat approve (manual, bulk, auto) dan saat masuk wave, dengan pesan `Awaiting order to be matched with booking by Shopee` | Approve / wave |
 | V-S07 | **TO-BE (ETM-18875):** hard delete salinan ditolak bila sudah punya wave, dokumen gudang, invoice, settlement, atau retur → Needs Review | Gabung otomatis |
+| V-S08 | Order platform yang sudah soft delete dilewati: tidak di-update dan tidak dibuat ulang (AS-IS, Shopee dan TikTok) — §5.4.1 | Webhook / sync berkala |
 
 ### 6.2 Approve (manual & auto)
 
@@ -803,6 +824,9 @@ A: Tidak lewat jalur normal. Approve platform tidak auto-SI; Instant Settlement 
 
 **Q: Export All minta judul file?**  
 A: Ya. **With Details** dan **Without Details** membuka dialog **Export File Name**. Kosongkan **File name** → **File name is required.** Saran awal boleh dipakai atau diganti (maks. 150 karakter). **Export Active Page Only** tidak menanyakan nama. Lihat §5.9 (ETM-16768).
+
+**Q: Order platform sudah deleted — apakah masih menerima perubahan dari marketplace?**  
+A: **Tidak.** Datanya berhenti di kondisi terakhir saat dihapus, tanpa pesan error, dan sync tidak membuat SO baru untuk Order ID itu. Lihat §5.4.1.
 
 **Q: Order platform sudah deleted — bisa masuk lagi lewat sync / restore?**  
 A: Order yang sudah deleted **tidak** masuk lagi lewat sync biasa kecuali di-restore (UI Show Deleted). **Requirement formal restore** masih **pending** ([ETM-13987](https://erpintegration.atlassian.net/browse/ETM-13987) / **GAP-SP-RST-01**): proses **high risk** karena SO sering punya banyak relasi; end user belum mau handle sampai aturan validasi jelas. Jangan anggap restore sebagai fitur siap produksi.
