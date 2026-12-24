@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.3
+version: 1.4
 last_updated: 2026-12-24
 owner: QA - Yemima
 status: draft
@@ -13,7 +13,7 @@ aliases: [BUSO, bulk update, ganti SKU massal, stop auto approve, process bulk]
 
 Menu untuk **mengubah banyak Sales Order sekaligus**: ganti System SKU, ubah qty/harga, atau tambah SKU baru — tanpa buka order satu per satu. Hasil akhirnya dicek di **All Sales Order**.
 
-> Menu ini **sudah bisa dipakai**. Satu hal yang masih menunggu: memindahkan order **Draft** ke Open langsung dari menu ini.
+> Menu ini **sudah bisa dipakai**. Yang masih menunggu: memindahkan order **Draft** ke Open langsung dari menu ini, dan jam default **Trx. Date To** menjadi 23:59:59.
 
 ---
 
@@ -83,6 +83,8 @@ Dua cara mengisi daftar baris:
 1. **Filter** (status, toko, tanggal, nomor order, pilih SKU) lalu **Show Detail Lines**.
 2. **Import** file Excel (Download Template / Upload / riwayat import).
 
+**Jam di filter tanggal:** Trx. Date From otomatis mulai jam 00:00:00. Trx. Date To saat ini mengikuti jam dokumen, dan nantinya otomatis 23:59:59. Kamu tetap bisa mengganti jamnya.
+
 Keduanya **mengganti seluruh** daftar. Kalau daftar sudah terisi, sistem minta konfirmasi dulu.
 
 Order yang auto-approve-nya sudah di-stop tetap berhenti. Order baru yang masuk dari import/filter ulang harus di-stop lagi sebelum diedit.
@@ -97,6 +99,7 @@ Order yang auto-approve-nya sudah di-stop tetap berhenti. Order baru yang masuk 
 | Order Approved tidak bisa diedit | Belum Unapprove | Centang → Unapprove (cek dulu belum wave/invoice) |
 | Process Log Failed | Order sudah diubah orang lain / sudah approve / stok aturan / produk nonaktif | Baca pesan di log; perbaiki order, lalu klik **Re-process Failed** (proses ulang yang gagal saja) |
 | Sebagian order tidak ikut tampil | Hasil filter lebih dari 600 order | Persempit filter, misalnya per toko atau per tanggal |
+| Order hari ini tidak ikut tampil | Trx. Date order lebih baru daripada Trx. Date dokumen | Buat dokumen Bulk Update baru setelah order itu masuk |
 | SKU tidak muncul di Select SKU | SKU tidak ada di order hasil filter | Perlonggar filter atau pastikan SKU memang ada di order itu |
 | Import banyak baris gagal | Detail ID kosong padahal SKU sama di 2 baris; tanggal order setelah dokumen; qty 0 | Export Detail Lines dulu (Detail ID terisi), atau perbaiki Excel sesuai pesan Import Log |
 | Setelah sukses, order belum Approved | Process Bulk hanya mengubah isi; approve order terpisah | Klik **Approve All Orders**, atau approve dari All Sales Order |

@@ -2,12 +2,12 @@
 doc_type: user-guide
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.3
+version: 1.4
 last_updated: 2026-12-24
 owner: QA - Yemima
 status: pending
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "1.3"
+source_version: "1.4"
 ---
 
 # Bulk Update Sales Order — User Guide
@@ -54,6 +54,7 @@ Fallback: buat dokumen → isi daftar order (filter atau Excel) → hentikan app
 - Process Bulk yang sukses tidak otomatis “kembalikan” perubahan.
 - **Process Bulk** dan **Approve All Orders** adalah dua langkah berbeda: yang pertama mengubah isi order, yang kedua menyetujui order.
 - Order yang masih **Draft** belum bisa disetujui. Ubah dulu ke Open di halaman Sales Order.
+- Pesanan yang tanggal dan jamnya setelah dokumen dibuat tidak ikut tampil. Buat dokumen baru kalau perlu.
 - Maksimal sekitar 500 baris per dokumen.
 
 ## 6. Langkah-Langkah (Step by Step)

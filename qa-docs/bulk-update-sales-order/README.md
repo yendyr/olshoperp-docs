@@ -11,8 +11,8 @@ Sidebar: **Business Development** → di bawah **All Sales Order**
 | Technical | [technical.md](./technical.md) | Developer | draft |
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal | pending |
 
-**Version (3 layer):** 1.3 · **Last updated:** 2026-12-24 11:09  
-**Jira:** [ETM-17847](https://erpintegration.atlassian.net/browse/ETM-17847) (menu) · [ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854) (audit log) · [ETM-17855](https://erpintegration.atlassian.net/browse/ETM-17855) (Import Detail Lines) · [ETM-18840](https://erpintegration.atlassian.net/browse/ETM-18840) (Approve All Orders) · [ETM-18902](https://erpintegration.atlassian.net/browse/ETM-18902) (order Draft)  
+**Version (3 layer):** 1.4 · **Last updated:** 2026-12-24 13:10  
+**Jira:** [ETM-17847](https://erpintegration.atlassian.net/browse/ETM-17847) (menu) · [ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854) (audit log) · [ETM-17855](https://erpintegration.atlassian.net/browse/ETM-17855) (Import Detail Lines) · [ETM-18840](https://erpintegration.atlassian.net/browse/ETM-18840) (Approve All Orders) · [ETM-18902](https://erpintegration.atlassian.net/browse/ETM-18902) (order Draft, default jam filter)  
 **Prototype (info only):** [Claude artifact](https://claude.ai/artifact/KeyhPfGdij3vRYa7Xzxcxx) — visual UI bukan acuan; ikut standar komponen OlshopERP.
 
 ## Related menus
@@ -29,6 +29,7 @@ Sidebar: **Business Development** → di bawah **All Sales Order**
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.4 | 2026-12-24 13:10 | Default jam filter Trx. Date: From 00:00:00, To 23:59:59; aturan batas Trx. Date order tidak berubah (TO-BE, ETM-18902) |
 | 1.3 | 2026-12-24 11:09 | Approve All Orders jadi AS-IS (ETM-18840, diuji 24 Des 2026); aturan order Draft ditambah sebagai TO-BE: pilihan pindah ke Open saat Process Bulk, Set Draft to Open, Approve All Orders hanya order Open (ETM-18902). GAP-BUSO-05 / 06 ditutup, GAP-BUSO-07 dibuka |
 | 1.2 | 2026-12-23 18:22 | Status belum live jadi AS-IS setelah dicocokkan dengan kode Merdian (ETM-17847 / 17854 / 17855); GAP-BUSO-01 s.d. 04 ditutup, GAP-BUSO-06 ditambah (ETM-18839). Approve All Orders tetap TO-BE (ETM-18840) |
 | 1.1 | 2026-12-23 18:06 | Approve order pindah dari Process Log ke tombol **Approve All Orders** di halaman utama setelah BUSO Approved; status Detail Lines langsung ter-update. Ketentuan lama (Approve Updated Orders dari Process Log) jadi AS-IS sampai card selesai (TO-BE, ETM-18840) |

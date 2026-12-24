@@ -2,7 +2,7 @@
 doc_type: technical
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.3
+version: 1.4
 last_updated: 2026-12-24
 owner: QA - Yemima
 status: draft
@@ -10,7 +10,7 @@ status: draft
 
 # Bulk Update Sales Order — Technical Documentation
 
-> **AS-IS** — path, route, dan tabel dicocokkan dengan kode branch `staging` (Merdian) 24 Des 2026. Yang masih TO-BE hanya penanganan order Draft (ETM-18902). Perilaku kanonik: [requirement.md](./requirement.md) + ETM-17847 / 17854 / 17855.
+> **AS-IS** — path, route, dan tabel dicocokkan dengan kode branch `staging` (Merdian) 24 Des 2026. Yang masih TO-BE hanya penanganan order Draft dan default jam filter (ETM-18902). Perilaku kanonik: [requirement.md](./requirement.md) + ETM-17847 / 17854 / 17855.
 
 ---
 
@@ -18,6 +18,7 @@ status: draft
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.4 | 2026-12-24 | QA - Yemima | Default jam filter Trx. Date (TO-BE, ETM-18902) |
 | 1.3 | 2026-12-24 | QA - Yemima | Approve All Orders jadi AS-IS (ETM-18840); payload halaman edit dipangkas (ETM-18839); tambah kebutuhan order Draft (TO-BE, ETM-18902) |
 | 1.2 | 2026-12-23 | QA - Yemima | File map, route, dan tabel usulan diganti dengan yang ada di kode; idempotency dan status Processed dipastikan |
 | 1.1 | 2026-12-23 | QA - Yemima | Trigger approve-orders pindah ke halaman utama (Approve All Orders), berjalan bertahap per 100 (TO-BE, ETM-18840) |
@@ -142,6 +143,7 @@ sequenceDiagram
 - Approve All Orders (ETM-18840): di halaman utama saat dokumen Approved, menggantikan Process Bulk; Detail Lines di-reload setelah approve (`handleOrdersApproved` di `Form.vue`). Aturan: [requirement §6.9](./requirement.md).
 - AS-IS `successfulOrderIds` di `Form.vue` hanya mengecualikan Approved, Void, Closed, sehingga Draft dan Rejected ikut terkirim; `SalesOrderApprovalController::approve` menolak Draft.
 - Order Draft (TO-BE, ETM-18902 / GAP-BUSO-07): pilihan pindah ke Open di Process Bulk, aksi Set Draft to Open, filter approve hanya Open. Endpoint dan payload ditentukan saat implementasi. Aturan: [requirement §6.10](./requirement.md).
+- Default filter Trx. Date: `initFilterDates` di `Form.vue` (dokumen baru dan `resetFilter`). AS-IS From 00:00:00, To = Trx. Date dokumen; `maxDateTo` = Trx. Date dokumen. TO-BE (ETM-18902) To 23:59:59, `maxDateTo` perlu mengizinkannya. Aturan: [requirement §5.2](./requirement.md).
 - Halaman edit (ETM-18839): `show()` dan `linesDatalist()` hanya memuat kolom yang dipakai layar; load awal paralel dengan overlay loading.
 - Prototype visual **bukan** acuan styling.
 

@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.3
+version: 1.4
 last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
@@ -15,7 +15,7 @@ aliases: [BUSO, Bulk Update Sales Order, BS-, Process Bulk, Stop Auto Approve, D
 **UI route:** `/businessdevelopment/bulk-update-sales-order`  
 **Audience:** PM, Ops, QA  
 
-> **AS-IS** — sudah live dan dipakai di Merdian (dicocokkan dengan kode 24 Des 2026). Yang masih TO-BE hanya **penanganan order Draft** (§6.10). Sumber keputusan: end user 27 Nov 2026 (**Opsi 1**), card [ETM-17847](https://erpintegration.atlassian.net/browse/ETM-17847), [ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854), [ETM-17855](https://erpintegration.atlassian.net/browse/ETM-17855). Prototype hanya referensi informasi (data / posisi / fungsi); implementasi UI wajib komponen standar OlshopERP.
+> **AS-IS** — sudah live dan dipakai di Merdian (dicocokkan dengan kode 24 Des 2026). Yang masih TO-BE hanya **penanganan order Draft** (§6.10) dan **default jam filter Trx. Date** (§5.2). Sumber keputusan: end user 27 Nov 2026 (**Opsi 1**), card [ETM-17847](https://erpintegration.atlassian.net/browse/ETM-17847), [ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854), [ETM-17855](https://erpintegration.atlassian.net/browse/ETM-17855). Prototype hanya referensi informasi (data / posisi / fungsi); implementasi UI wajib komponen standar OlshopERP.
 
 **Request ID:** `reczz28dQtfaO6jG` · **Notion Page:** Bulk Update Sales Order
 
@@ -25,6 +25,7 @@ aliases: [BUSO, Bulk Update Sales Order, BS-, Process Bulk, Stop Auto Approve, D
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.4 | 2026-12-24 | QA - Yemima | §5.2 default jam filter: Trx. Date From 00:00:00, Trx. Date To 23:59:59 (TO-BE, ETM-18902) |
 | 1.3 | 2026-12-24 | QA - Yemima | Approve All Orders jadi AS-IS (ETM-18840, diuji 24 Des 2026); tambah §6.10 order Draft: pilihan pindah ke Open saat Process Bulk, tombol Set Draft to Open, Approve All Orders hanya order Open (TO-BE, ETM-18902). GAP-BUSO-05 dan 06 ditutup, GAP-BUSO-07 ditambah |
 | 1.2 | 2026-12-23 | QA - Yemima | Status TO-BE jadi AS-IS setelah dicocokkan dengan kode: menu, audit log, import. GAP-BUSO-01 s.d. 04 ditutup; ditambah status Processed, batas filter 600 order, Process Bulk hanya dari Open, dan proses ulang order gagal |
 | 1.1 | 2026-12-23 | QA - Yemima | Approve order pindah dari Process Log ke tombol **Approve All Orders** di halaman utama setelah BUSO Approved; status Detail Lines langsung ter-update (TO-BE, ETM-18840) |
@@ -129,6 +130,17 @@ Jumlah order yang terfilter-out dan alasannya ditulis di atas tabel Detail Lines
 ### 5.2 Filter Order & SKU
 
 Urutan: **Trx. Status → Store → Trx. Date (sampai jam) → Trx. Code / Platform Order → Select SKU (modal)** → **Show Detail Lines**.
+
+**Default Trx. Date:**
+
+| Field | Default tanggal | Jam AS-IS | Jam TO-BE ([ETM-18902](https://erpintegration.atlassian.net/browse/ETM-18902)) |
+|-------|-----------------|-----------|-----------|
+| Trx. Date From | 7 hari sebelum Trx. Date dokumen | 00:00:00 | 00:00:00 |
+| Trx. Date To | Sama dengan Trx. Date dokumen | Ikut jam Trx. Date dokumen | **23:59:59** |
+
+- Berlaku saat membuat dokumen baru dan saat Reset filter; user boleh mengganti jamnya. Dokumen dengan filter tersimpan tetap menampilkan filter itu.
+- Batas maksimal field To sekarang Trx. Date dokumen sampai jamnya; TO-BE mengizinkan 23:59:59 di tanggal dokumen.
+- V-03 (§7) tidak berubah: order dengan Trx. Date setelah Trx. Date dokumen tetap tidak masuk, walau masih di dalam rentang filter. Contoh: dokumen jam 10:00, order jam 11:00 di hari yang sama tidak masuk.
 
 **Select SKU (modal):** hanya SKU yang ada di detail order hasil filter (tampil total order, baris, qty). Cari, centang massal, Import SKU (template System Product SKU). SKU di luar hasil filter ditolak pesan jelas.
 
