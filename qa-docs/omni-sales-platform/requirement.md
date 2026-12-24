@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.21
+version: 1.22
 last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
@@ -25,6 +25,7 @@ aliases: [sales platform, SO platform, marketplace sales order, Dev - Sales Plat
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.22 | 2026-12-24 | QA - Yemima | TO-BE §5.6.1 / V-S06: bunyi pesan penolakan order yang ditahan = `Awaiting order to be matched with booking by Shopee`, sama dengan alasan yang sudah tampil di Pending Orders (ETM-18875) |
 | 1.21 | 2026-12-24 | QA - Yemima | TO-BE §5.6.1: 1 pesanan = 1 SO — cek identitas di semua jalur, tahan juga SO yang sudah masuk, gabung otomatis + hard delete salinan yang belum diproses, masa tunggu 60 menit / Needs Review 24 jam (ETM-18875). GAP-BOOK-02: pengaman AS-IS hanya jalan saat create. Data: ETM-18877 |
 | 1.20 | 2026-12-23 | QA - Yemima | Hanya technical (GAP-SP-LZ-01) |
 | 1.19 | 2026-11-27 | QA - Yemima | Relates §6.8: mass path [Bulk Update Sales Order](../bulk-update-sales-order/requirement.md) (ETM-17847/17854); replace tetap baris sama + Reference BS-… |
@@ -325,7 +326,7 @@ Label baru unmapped → sidebar dot.
 | # | Aturan | Tahap |
 |---|--------|-------|
 | 1 | Identitas pesanan = toko + Order ID, dan toko + Booking Number. Kurir **tidak** ikut menentukan. Dicek di semua jalur masuk (webhook order, webhook booking, sync terjadwal, sync manual, Retry Failed Sync, Recreate), Shopee dan TikTok | 1 |
-| 2 | `advance_package` diperiksa juga saat SO **sudah ada**. Selama ditahan, SO tidak bisa approve (manual, bulk, auto) dan tidak bisa masuk wave; tampil di **Pending Orders** beserta alasannya | 1 |
+| 2 | `advance_package` diperiksa juga saat SO **sudah ada**. Selama ditahan, SO tidak bisa approve (manual, bulk, auto) dan tidak bisa masuk wave; tampil di **Pending Orders** beserta alasannya. Pesan penolakan approve dan masuk wave memakai kalimat yang sama dengan alasan di Pending Orders: **`Awaiting order to be matched with booking by Shopee`** | 1 |
 | 3 | Bila Booking Number dan Order ID terbukti satu pesanan tetapi ada di 2 SO, sistem menggabungkan dalam satu proses utuh (tabel di bawah) | 1 |
 | 4 | Salinan yang belum diproses dihapus permanen (**hard delete**) setelah Order ID, Booking Number, dan data terkait pindah ke SO yang dipertahankan | 1 |
 | 5 | Riwayat gabung tersimpan di SO yang dipertahankan: kode SO yang dihapus, Order ID, Booking Number, status, qty, total, waktu, pemicu | 1 |
@@ -452,7 +453,7 @@ Kartu data: [ETM-17109](https://erpintegration.atlassian.net/browse/ETM-17109). 
 | V-S03 | Bulk Sync anti-overlap lock | Bulk Sync |
 | V-S04 | Failed sync → row Failed Synchronize | Sync fail |
 | V-S05 | **TO-BE (ETM-18875):** identitas toko + Order ID atau toko + Booking Number sudah ada → update SO itu, jangan create. Kurir tidak ikut dicek | Semua jalur masuk |
-| V-S06 | **TO-BE (ETM-18875):** SO yang ditahan ditolak saat approve (manual, bulk, auto) dan saat masuk wave, dengan alasan | Approve / wave |
+| V-S06 | **TO-BE (ETM-18875):** SO yang ditahan ditolak saat approve (manual, bulk, auto) dan saat masuk wave, dengan pesan `Awaiting order to be matched with booking by Shopee` | Approve / wave |
 | V-S07 | **TO-BE (ETM-18875):** hard delete salinan ditolak bila sudah punya wave, dokumen gudang, invoice, settlement, atau retur → Needs Review | Gabung otomatis |
 
 ### 6.2 Approve (manual & auto)
