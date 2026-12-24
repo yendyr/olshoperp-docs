@@ -3,11 +3,11 @@
 # Agents (Cursor, Antigravity, others): resolve a user phrase here, then open
 # docs/qa-docs/{slug}/README.md and ONE layer. Do not read full manifest.yaml for Q&A.
 version: 1
-generated: '2026-12-23T05:42:35Z'
+generated: '2026-12-24T03:27:24Z'
 source: docs/qa-docs/_meta/manifest.yaml + per-menu frontmatter + lookup-overrides.yaml
 regenerate: python3 docs/qa-docs/_meta/generate-lookup.py
 menu_count: 139
-alias_count: 915
+alias_count: 926
 ambiguous_count: 36
 aliases:
   3pl: supplychain-delivery-order
@@ -206,6 +206,8 @@ aliases:
   beta transaction history: supplychain-transaction-history
   bill of material: bill-of-material
   bill-of-material: bill-of-material
+  billed return status: accounting-purchase-return
+  billed unbilled: accounting-purchase-return
   booking shopee: omni-sales-platform
   box: supplychain-colli-type
   box pallet: supplychain-colli-type
@@ -337,6 +339,7 @@ aliases:
   delete variant type: system-product
   delivery order: supplychain-delivery-order
   deposit credit note: accounting-credit-note
+  deposit of purchase return: accounting-purchase-return
   depreciation category: accounting-asset-category
   depreciation method: accounting-asset-category
   depreciation schedule: accounting-asset-list
@@ -363,12 +366,15 @@ aliases:
   dev sales order: sales-order-general
   dev sales platform: omni-sales-platform
   dev stock monitoring: supplychain-stock-monitoring
+  dimension & weight label: supplychain-dimension-and-weight-label
   dimension and weight label: supplychain-dimension-and-weight-label
+  dimension weight label: supplychain-dimension-and-weight-label
   dn: accounting-debit-note
   dnr: accounting-debit-note-refund
   dnr technical: accounting-debit-note-refund
   do: supplychain-delivery-order
   duplicate: system-product
+  duplicate order: omni-sales-platform
   edit detail before approve: omni-sales-platform
   edit platform detail: all-sales-order
   ending balance per warehouse: supplychain-product-mutation-stock
@@ -376,7 +382,6 @@ aliases:
   etm 15673: accounting-purchase-report
   etm 15674: accounting-purchase-report
   etm 15713: order-processing-trace
-  etm 15726: accounting-purchase-return
   etm 15728: accounting-account-payable-report
   etm 15729: accounting-purchase-report
   etm 16011: accounting-purchase-report
@@ -546,6 +551,7 @@ aliases:
   kb store monitor: kb-store-monitor
   kb-store-monitor: kb-store-monitor
   keluarkan stok: supplychain-mutation-outbound
+  kembalikan barang ke supplier: accounting-purchase-return
   klaim supplier: accounting-debit-note
   laba rugi:
     slugs:
@@ -693,6 +699,7 @@ aliases:
   opening balance stock: accounting-opening-stock
   opening stock: accounting-opening-stock
   opening stock api: accounting-opening-stock
+  order dobel: omni-sales-platform
   order marketplace: omni-sales-platform
   order process: omni-process-summary
   order process api: omni-process-summary
@@ -779,6 +786,7 @@ aliases:
       supplychain-purchase-requisition: Purchase Requisition — permintaan pembelian
       accounting-purchase-return: Purchase Return — retur beli / PR billed
   pr billed: accounting-purchase-return
+  pr unbilled: accounting-purchase-return
   price before vat bundle: system-product
   pricelist category: businessdevelopment-category-price
   pricelist product: businessdevelopment-pricelist-product
@@ -798,6 +806,7 @@ aliases:
       omni-skip-processing: SupplyChain = Skip Processing (/omni/skip-processing)
       omni-skip-wave-process: SupplyChain = Skip Wave Process (/omni/skip-wave-process)
       omni-unassign-wave: SupplyChain = Unassign Wave (/omni/unassign-wave)
+  processing location: supplychain-location
   processing order date:
     slugs:
     - omni-skip-wave-process
@@ -849,6 +858,7 @@ aliases:
   purchase report: accounting-purchase-report
   purchase requisition: supplychain-purchase-requisition
   purchase return: accounting-purchase-return
+  purchase return location: accounting-purchase-return
   purchase return report: accounting-purchase-report
   py: accounting-supplier-payment
   qc procedure: supplychain-qc-procedure
@@ -1163,6 +1173,7 @@ aliases:
     by_slug:
       all-sales-order: BusinessDevelopment = All Sales Order (/businessdevelopment/all-sales-order)
       omni-unassign-wave: SupplyChain = Unassign Wave (/omni/unassign-wave)
+  unbilled return status: accounting-purchase-return
   unit: supplychain-unit
   unit price before vat: accounting-purchase-return
   unmatched bookings:

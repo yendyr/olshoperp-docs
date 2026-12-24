@@ -271,6 +271,7 @@ Sync lock, booking price `0` vs `> 0`, baris tanpa platform product id, audit, `
 | Setelah MATCHED / `platform_order_id` terisi di SO booking | Baris **hilang** dari Pending Orders |
 | Pill **Unmatched Bookings** ON | Tampil booking yang sudah SO tapi belum punya Platform Order ID |
 | Anti-duplikat | **Tidak** mengubah guard: tetap jangan create SO kedua sebelum MATCHED |
+| SO yang sudah terlanjur masuk **(TO-BE · ETM-18875)** | Ikut ditahan bila `advance_package` muncul belakangan: tidak bisa approve atau masuk wave. Kanonik: [SP §5.6.1](../omni-sales-platform/requirement.md#561-satu-pesanan--1-so-tahan-dan-gabung-otomatis-to-be--etm-18875) |
 | Paritas menu | Surface setara wajib di **Dev - Sales Platform** Log Data — [SP §5.3](../omni-sales-platform/requirement.md#53-log-data-batch-sync) |
 
 **Kartu:** [ETM-15798](https://erpintegration.atlassian.net/browse/ETM-15798) (menu card = All Sales Order; scope SP ikut).

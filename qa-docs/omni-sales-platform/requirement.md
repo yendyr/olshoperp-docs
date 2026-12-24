@@ -2,11 +2,11 @@
 doc_type: requirement
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.19
-last_updated: 2026-11-27
+version: 1.21
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
-aliases: [sales platform, SO platform, marketplace sales order, Dev - Sales Platform, omni sales order, Below Benchmark COGS, Auto Add VAT, Manual COGS, Benchmark COGS snapshot, Extract bundle, Extract Bundle Details, edit detail before approve, sync lock, Shopee booking, MATCHED, advance package, Pending Orders, Unmatched Bookings, Void, Void & Recreate, Recreate, restore deleted]
+aliases: [sales platform, SO platform, marketplace sales order, Dev - Sales Platform, omni sales order, Below Benchmark COGS, Auto Add VAT, Manual COGS, Benchmark COGS snapshot, Extract bundle, Extract Bundle Details, edit detail before approve, sync lock, Shopee booking, MATCHED, advance package, Pending Orders, Unmatched Bookings, Void, Void & Recreate, Recreate, restore deleted, duplicate order, order dobel]
 ---
 
 # Dev - Sales Platform — Requirement Documentation
@@ -14,10 +14,10 @@ aliases: [sales platform, SO platform, marketplace sales order, Dev - Sales Plat
 **Modul:** OmniChannel  
 **UI route:** `/omni/sales-order` · **type:** `platform`  
 **Audience:** PM, Ops, QA  
-**SoT:** 6 file `omni-sales-platform-*-source-of-truth.md` (booking v1.1)  
+**SoT:** 6 file `omni-sales-platform-*-source-of-truth.md` (booking v1.3)  
 **Status:** AS-IS verified + PM SoT merge · lihat §Gaps  
 **Jira (edit detail TO-BE):** [ETM-15749](https://erpintegration.atlassian.net/browse/ETM-15749) · pasangan ASO [ETM-15748](https://erpintegration.atlassian.net/browse/ETM-15748)  
-**Related:** [ETM-16762](https://erpintegration.atlassian.net/browse/ETM-16762) / [ETM-16763](https://erpintegration.atlassian.net/browse/ETM-16763) — Additional Cost/Disc SO → SI · [ETM-16805](https://erpintegration.atlassian.net/browse/ETM-16805) (TikTok unit price) supersedes rumus [ETM-14808](https://erpintegration.atlassian.net/browse/ETM-14808) · [ETM-16768](https://erpintegration.atlassian.net/browse/ETM-16768) (judul file Export All) · [ETM-17109](https://erpintegration.atlassian.net/browse/ETM-17109) (data: void masih menahan reserved TF Wave) · [ETM-17110](https://erpintegration.atlassian.net/browse/ETM-17110) (proses: void di Wave melepas reserved) · [ETM-13987](https://erpintegration.atlassian.net/browse/ETM-13987) (restore SO deleted — pending)
+**Related:** [ETM-16762](https://erpintegration.atlassian.net/browse/ETM-16762) / [ETM-16763](https://erpintegration.atlassian.net/browse/ETM-16763) — Additional Cost/Disc SO → SI · [ETM-16805](https://erpintegration.atlassian.net/browse/ETM-16805) (TikTok unit price) supersedes rumus [ETM-14808](https://erpintegration.atlassian.net/browse/ETM-14808) · [ETM-16768](https://erpintegration.atlassian.net/browse/ETM-16768) (judul file Export All) · [ETM-17109](https://erpintegration.atlassian.net/browse/ETM-17109) (data: void masih menahan reserved TF Wave) · [ETM-17110](https://erpintegration.atlassian.net/browse/ETM-17110) (proses: void di Wave melepas reserved) · [ETM-13987](https://erpintegration.atlassian.net/browse/ETM-13987) (restore SO deleted — pending) · [ETM-18875](https://erpintegration.atlassian.net/browse/ETM-18875) (1 pesanan = 1 SO: tahan + gabung otomatis) · [ETM-18862](https://erpintegration.atlassian.net/browse/ETM-18862) (error 1062 saat Bulk Retry) · [ETM-18877](https://erpintegration.atlassian.net/browse/ETM-18877) (bersihkan 4 pasangan dobel)
 
 ---
 
@@ -25,6 +25,8 @@ aliases: [sales platform, SO platform, marketplace sales order, Dev - Sales Plat
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.21 | 2026-12-24 | QA - Yemima | TO-BE §5.6.1: 1 pesanan = 1 SO — cek identitas di semua jalur, tahan juga SO yang sudah masuk, gabung otomatis + hard delete salinan yang belum diproses, masa tunggu 60 menit / Needs Review 24 jam (ETM-18875). GAP-BOOK-02: pengaman AS-IS hanya jalan saat create. Data: ETM-18877 |
+| 1.20 | 2026-12-23 | QA - Yemima | Hanya technical (GAP-SP-LZ-01) |
 | 1.19 | 2026-11-27 | QA - Yemima | Relates §6.8: mass path [Bulk Update Sales Order](../bulk-update-sales-order/requirement.md) (ETM-17847/17854); replace tetap baris sama + Reference BS-… |
 | 1.18 | 2026-11-20 | QA - Yemima | **GAP-SP-RST-01:** restore Sales Platform yang deleted — **pending**; high risk (banyak relasi → banyak validasi); EU belum mau handle; [ETM-13987](https://erpintegration.atlassian.net/browse/ETM-13987) |
 | 1.17 | 2026-11-05 | QA - Yemima | TO-BE §5.8.1 / §6.9: Void atau Void & Recreate saat SO masih di Wave (belum picking) menghapus detail Wave milik SO itu, reserved turun, available naik, SO keluar dari Wave. Semua pintu void pusat. Jalur void setelah picking tidak diganti. SO lain yang belum void tidak dihapus (ETM-17110; data ETM-17109) |
@@ -131,7 +133,7 @@ stateDiagram-v2
     BookingOpen --> Processed: Manual approve + waves
 ```
 
-**Invariant anti-duplikat (major):** satu pesanan Shopee = **satu** SO OlshopERP. Dilarang dua baris dengan Platform Order ID sama (satu with booking, satu without). Kegagalan ini pernah fatal di sistem legacy **UPFOS** yang masih dipakai sebagian end user.
+**Invariant anti-duplikat (major):** satu pesanan Shopee = **satu** SO OlshopERP. Dilarang dua baris dengan Platform Order ID sama (satu with booking, satu without). Kegagalan ini pernah fatal di sistem legacy **UPFOS** yang masih dipakai sebagian end user. **AS-IS** pengaman ini hanya jalan saat order pertama dibuat, jadi masih bisa bocor; penutupnya di [§5.6.1](#561-satu-pesanan--1-so-tahan-dan-gabung-otomatis-to-be--etm-18875).
 
 **ETM-13108:** approve/waves **boleh** saat `platform_order_id` NULL. Booking **dikecualikan** dari auto-approve.
 
@@ -245,6 +247,7 @@ Paritas dengan [All Sales Order §5.7](../all-sales-order/requirement.md#57-log-
 | Pill | **Unmatched Bookings** | SO dengan Booking Number ada + Platform Order ID kosong |
 | Setelah MATCHED | — | Baris Order ID hilang dari Pending Orders |
 | Guard | — | Tidak mengubah skip create SO kedua sebelum MATCHED (§3b) |
+| SO yang sudah terlanjur masuk **(TO-BE · ETM-18875)** | — | Ikut tampil di Pending Orders beserta alasannya bila `advance_package` baru muncul belakangan (§5.6.1) |
 
 ### 5.4 Sync ingestion
 
@@ -312,6 +315,69 @@ Label baru unmapped → sidebar dot.
 - **Resi/ship booking:** `shipSalesOrderBooking` / Get Resi gagal jika tracking number kosong.
 - **Instant Settlement:** tidak menjaring booking unmatched; tunggu Platform Order ID terisi setelah MATCHED — lihat §3b + [Instant Settlement](../accounting-settlement-upload/requirement.md).
 - **Contoh angka & timeline:** §3b (booking `260831AASC74GOWV7FM` → order `2609031XP6RKDK`).
+
+#### 5.6.1 Satu pesanan = 1 SO: tahan dan gabung otomatis (TO-BE · ETM-18875)
+
+**Kenapa perlu:** AS-IS, tanda `advance_package` hanya diperiksa saat order **pertama kali dibuat**. Bila tanda itu muncul setelah order tersimpan, order tidak ditahan. Saat booking menjadi **MATCHED**, sistem juga belum memeriksa apakah Order ID sudah dipakai SO lain: kurir sama menghasilkan error *Duplicate entry* (1062) di Retry Failed Sync, kurir beda menghasilkan 2 SO aktif.
+
+**Keputusan (24 Des 2026, usulan dev + QA, disetujui Yemima):**
+
+| # | Aturan | Tahap |
+|---|--------|-------|
+| 1 | Identitas pesanan = toko + Order ID, dan toko + Booking Number. Kurir **tidak** ikut menentukan. Dicek di semua jalur masuk (webhook order, webhook booking, sync terjadwal, sync manual, Retry Failed Sync, Recreate), Shopee dan TikTok | 1 |
+| 2 | `advance_package` diperiksa juga saat SO **sudah ada**. Selama ditahan, SO tidak bisa approve (manual, bulk, auto) dan tidak bisa masuk wave; tampil di **Pending Orders** beserta alasannya | 1 |
+| 3 | Bila Booking Number dan Order ID terbukti satu pesanan tetapi ada di 2 SO, sistem menggabungkan dalam satu proses utuh (tabel di bawah) | 1 |
+| 4 | Salinan yang belum diproses dihapus permanen (**hard delete**) setelah Order ID, Booking Number, dan data terkait pindah ke SO yang dipertahankan | 1 |
+| 5 | Riwayat gabung tersimpan di SO yang dipertahankan: kode SO yang dihapus, Order ID, Booking Number, status, qty, total, waktu, pemicu | 1 |
+| 6 | Status yang datang terlambat tidak memundurkan status dan tidak membuat SO baru | 1 |
+| 7 | Order Shopee baru ditahan **60 menit** sejak dibuat, **hanya** untuk toko yang masih punya booking belum match. Sebelum dilepas, detail order diambil ulang dari Shopee | 2 |
+| 8 | Lebih dari **24 jam** belum jelas: tandai **Needs Review**, tidak dilepas otomatis | 2 |
+| 9 | Database menolak SO aktif kedua dengan identitas yang sama. Dipasang setelah data dobel lama bersih ([ETM-18877](https://erpintegration.atlassian.net/browse/ETM-18877)) | 2 |
+
+**SO mana yang dipertahankan:**
+
+| Kondisi 2 SO | Hasil |
+|--------------|-------|
+| Keduanya belum diproses | Pertahankan **SO booking**, hapus permanen salinannya |
+| Salah satu sudah diproses | Pertahankan yang **sudah diproses**, walaupun itu SO order asli |
+| Keduanya sudah diproses | **Jangan hapus**. Tandai **Needs Review** |
+
+**Belum diproses** = belum masuk wave dan belum punya dokumen gudang, invoice, settlement, atau retur. SO **Approved** yang memenuhi syarat ini boleh dihapus permanen.
+
+```mermaid
+flowchart TD
+    A[Order atau booking masuk] --> B{Pesanan sudah punya SO?}
+    B -->|Belum| C{advance_package?}
+    C -->|Ya| D[Tahan di Pending Orders]
+    C -->|Tidak| E[Buat 1 SO]
+    B -->|Sudah, 1 SO| F[Update SO yang sama]
+    B -->|Terpisah di 2 SO| G{Keduanya sudah diproses?}
+    G -->|Ya| H[Needs Review]
+    G -->|Tidak| I[Pindahkan data, catat riwayat, hapus salinan]
+```
+
+**Contoh kasus nyata (Merdian):**
+
+| Order ID | Urutan kejadian | Akibat |
+|----------|-----------------|--------|
+| `2612175DMF3RA3` (17 Des 2026) | 13:01 UNPAID tanpa `advance_package`, tersimpan sebagai order biasa (SO-NLRTFQOT). 13:03 READY_TO_SHIP. 13:17 SHIPPED. 13:41 booking `261209AASDG2MNNZP74` (SO-5VBCHZSF) gagal digabung | 2 SO untuk 1 pesanan. Yang sudah diproses justru SO order asli, jadi aturan "selalu hapus order asli" tidak aman. Data sudah dibereskan 24 Des ([ETM-18862](https://erpintegration.atlassian.net/browse/ETM-18862)) |
+| `261222HQKP0BB7` (22 Des 2026) | READY_TO_SHIP tiba 1 detik **sebelum** UNPAID. Order tersimpan sebagai SO-R6A4Z4R8, booking-nya di SO-5VD7VOLY | Pengaman tidak boleh bergantung pada urutan status |
+
+**Skala (cek 24 Des 2026, Merdian):** 32 pasangan dobel dari 2.369.317 order Shopee dan TikTok (0,00135%).
+
+| Pola | Jumlah | % |
+|------|--------|---|
+| Booking dan order asli jadi 2 SO | 22 | 68,75% |
+| TikTok, dua proses bersamaan | 9 | 28,13% |
+| Shopee, dua proses bersamaan | 1 | 3,13% |
+
+28 pasangan sudah dibereskan, 4 masih aktif ([ETM-18877](https://erpintegration.atlassian.net/browse/ETM-18877)). Pasangan booking ditemukan lewat nomor resi yang sama, jadi yang tanpa resi bisa terlewat.
+
+**Dasar angka tunggu:** dari 750 sampel order yang akhirnya match, 98,0% match dalam 1 jam (median 15 menit) dan yang terlama 23 jam.
+
+**Belum terbukti:** kapan tepatnya Shopee mulai mengirim `advance_package`. Dokumentasi Shopee menjelaskan artinya, bukan waktunya.
+
+**Di luar scope:** Lazada, restore SO deleted (GAP-SP-RST-01), Void/Recreate (§5.8), dan penghapusan booking batal.
 
 ### 5.7 Approval automation
 
@@ -385,6 +451,9 @@ Kartu data: [ETM-17109](https://erpintegration.atlassian.net/browse/ETM-17109). 
 | V-S02 | Before Start Date → skip sync | Semua trigger |
 | V-S03 | Bulk Sync anti-overlap lock | Bulk Sync |
 | V-S04 | Failed sync → row Failed Synchronize | Sync fail |
+| V-S05 | **TO-BE (ETM-18875):** identitas toko + Order ID atau toko + Booking Number sudah ada → update SO itu, jangan create. Kurir tidak ikut dicek | Semua jalur masuk |
+| V-S06 | **TO-BE (ETM-18875):** SO yang ditahan ditolak saat approve (manual, bulk, auto) dan saat masuk wave, dengan alasan | Approve / wave |
+| V-S07 | **TO-BE (ETM-18875):** hard delete salinan ditolak bila sudah punya wave, dokumen gudang, invoice, settlement, atau retur → Needs Review | Gabung otomatis |
 
 ### 6.2 Approve (manual & auto)
 
@@ -662,7 +731,7 @@ Detail: [Failed Ship §4.0.5](../supplychain-failed-ship/requirement.md) · [Sal
 | **GAP-SPD-01** | Void vs Void & Recreate vs Recreate + sync anti auto-create — [§5.8](#58-duplicate-void--recreate-to-be--etm-15859) / [§6.9](#69-void--void--recreate--recreate--sync-gate-to-be--etm-15859) · ETM-15859 · ASO GAP-ASO-08 | Duplikat SO setelah void | **Decided** (TO-BE; Open until impl) |
 | **GAP-SPD-02** | SO void masih menyisakan detail TF Wave aktif yang menahan reserved — [§5.8.1](#581-reserved-transfer-wave-saat-void-to-be--etm-17109) / [§6.9](#69-void--void--recreate--recreate--sync-gate-to-be--etm-15859) · [ETM-17109](https://erpintegration.atlassian.net/browse/ETM-17109) · proses [ETM-17110](https://erpintegration.atlassian.net/browse/ETM-17110) | Reserved tidak kembali available | **Open** (TO-BE) |
 | **GAP-BOOK-01** | Approve booking amount 0 — risiko jurnal 0 via **Instant Settlement** hampir tertutup (null `platform_order_id` tidak match; approve SP tidak buat SI). Residual: SI manual amount 0 | Accounting | **Accepted residual** (verified 2026-07-15) |
-| **GAP-BOOK-02** | Dual-path: Order ID (advance package) sering tanpa `booking_sn` sebelum **MATCHED** — wajib skip create SO kedua; merge di MATCHED. Contoh: `260831AASC74GOWV7FM` ↔ `2609031XP6RKDK`. Pelanggaran = 2 SO 1 order (fatal UPFOS) | Ops/fulfillment | **Design guard** (documented 2026-09-04) |
+| **GAP-BOOK-02** | Dual-path: Order ID (advance package) sering tanpa `booking_sn` sebelum **MATCHED** — wajib skip create SO kedua; merge di MATCHED. Contoh: `260831AASC74GOWV7FM` ↔ `2609031XP6RKDK`. Pelanggaran = 2 SO 1 order (fatal UPFOS). **Pengaman AS-IS hanya jalan saat create**: order yang sudah tersimpan tidak ditahan, dan MATCHED tidak memeriksa Order ID di SO lain — [§5.6.1](#561-satu-pesanan--1-so-tahan-dan-gabung-otomatis-to-be--etm-18875) · [ETM-18875](https://erpintegration.atlassian.net/browse/ETM-18875) · [ETM-18862](https://erpintegration.atlassian.net/browse/ETM-18862) · data [ETM-18877](https://erpintegration.atlassian.net/browse/ETM-18877) | Ops/fulfillment; 3 kasus booking dobel sejak 29 Sep 2026 | **Decided** (TO-BE; Open until impl) |
 | **GAP-SP-RP-01** | Convert booking / sync reprice **delete-reinsert** child bundle setelah processing — putus FK fulfillment/IS — [§6.10](#610-sync--convert-booking--update-harga-in-place-to-be--etm-16212) · [ETM-16212](https://erpintegration.atlassian.net/browse/ETM-16212) | SO-5UGMAEZY Meridian | **Open** (TO-BE) |
 | **GAP-SP-BD-01** | Breakdown bundle child random AS-IS pakai Benchmark COGS; TO-BE Retail Price + before/after processing — [§6.11](#611-breakdown-harga-bundle--random-sku-to-be--etm-16216) · [ETM-16216](https://erpintegration.atlassian.net/browse/ETM-16216) · [System Product §11.6](../system-product/requirement.md#116-random-sku-di-breakdown-bundle--retail-price-to-be--etm-16216) | Dev proporsi | **Open** (TO-BE) |
 | **GAP-SYN-01** | Optimasi skip-sync Shopee (cancel/complete, dll.) belum diimplementasi | API waste | Open |
@@ -687,6 +756,7 @@ Detail: [Failed Ship §4.0.5](../supplychain-failed-ship/requirement.md) · [Sal
 - [ ] Log Data **Pending Orders** + pill **Unmatched Bookings** (ETM-15798 / §5.3.1; paritas ASO §5.7)
 - [ ] Booking NULL id processable; excluded auto-approve; IS tidak match hingga Order ID ada
 - [ ] Booking dual-path: booking_sn-only create; order_id tanpa booking_sn tidak INSERT kedua; MATCHED merge (§3b contoh nyata)
+- [ ] **1 pesanan = 1 SO TO-BE (ETM-18875 / §5.6.1):** semua urutan status menghasilkan 1 SO; SO ditahan tidak bisa approve atau masuk wave; gabung mempertahankan yang sudah diproses; keduanya diproses → Needs Review; hard delete hanya salinan yang belum diproses; riwayat gabung tersimpan; Retry tanpa error 1062
 - [ ] Auto-approve 19:00 filters + validate tanpa stock
 - [ ] prevent_auto_approve + Error Flag Below Benchmark COGS saat PbV (primary) &lt; Benchmark; filter by label; detail SKU (GAP-BM-13)
 - [ ] Shopee unit price = escrow `discounted_price + shopee_discount` (bukan order-detail `model_discounted_price`); kasus voucher Shopee-borne tidak understate penjualan
@@ -720,6 +790,12 @@ A: Ya (manual approve + gudang). Auto-approve tidak mengambil booking. Tracking 
 
 **Q: Kenapa harus tunggu MATCHED — kenapa Order ID yang datang lebih dulu tidak langsung bikin SO baru?**  
 A: Shopee sering kirim Order ID dulu **tanpa** Booking Number (jalur advance package). Kalau sistem create SO baru di situ, nanti setelah MATCHED ada **2 SO** dengan Platform Order ID sama (satu with booking, satu without) — hanya boleh diproses **1×**. Contoh nyata: booking `260831AASC74GOWV7FM` (31 Agu) vs order `2609031XP6RKDK` (2 Sep malam) digabung baru di MATCHED 3 Sep ~18:11 — lihat §3b. Fatal yang sama pernah di UPFOS.
+
+**Q: Terlanjur ada 2 SO untuk 1 pesanan, yang mana dipertahankan?**  
+A (TO-BE · ETM-18875): yang sudah diproses. Kalau keduanya belum diproses, SO booking. Kalau keduanya sudah diproses, tidak ada yang dihapus dan ditandai **Needs Review**. Contoh: `2612175DMF3RA3`, SO order asli (SO-NLRTFQOT) yang dipertahankan karena sudah diproses. Lihat §5.6.1.
+
+**Q: Kenapa order Shopee baru tertahan sampai 60 menit?**  
+A (TO-BE · ETM-18875, tahap 2): hanya terjadi pada toko yang masih punya booking belum match. Sistem memastikan dulu order itu bukan pasangan booking. Lewat 24 jam belum jelas → **Needs Review**.
 
 **Q: Approve booking amount 0 apakah langsung jurnal revenue 0?**  
 A: Tidak lewat jalur normal. Approve platform tidak auto-SI; Instant Settlement butuh `platform_order_id`. Setelah MATCHED, amount biasanya sudah dari order reguler.

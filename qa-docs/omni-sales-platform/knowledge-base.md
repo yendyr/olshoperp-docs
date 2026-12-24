@@ -2,12 +2,12 @@
 doc_type: knowledge-base
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.19
-last_updated: 2026-11-27
+version: 1.21
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 audience: operator
-aliases: [sales platform, order marketplace, sync shopee, failed process, booking shopee, Below Benchmark COGS, Auto Add VAT, Manual COGS, Benchmark COGS snapshot, Extract bundle, MATCHED, advance package, Pending Orders, Unmatched Bookings, TikTok price, ETM-16805]
+aliases: [sales platform, order marketplace, sync shopee, failed process, booking shopee, Below Benchmark COGS, Auto Add VAT, Manual COGS, Benchmark COGS snapshot, Extract bundle, MATCHED, advance package, Pending Orders, Unmatched Bookings, TikTok price, ETM-16805, order dobel, duplicate order]
 ---
 
 # Dev - Sales Platform — Knowledge Base
@@ -132,6 +132,28 @@ flowchart TD
 
 Kalau tidak ditahan sampai MATCHED, bisa muncul **2 order** dengan nomor yang sama (satu ada booking, satu tidak) — padahal hanya **1** pesanan dan hanya boleh diproses **1×** (masalah fatal yang sama pernah di UPFOS).
 
+### Kalau 1 pesanan terlanjur jadi 2 order
+
+Saat ini pengaman di atas hanya bekerja ketika order pertama kali masuk. Kalau tanda booking dari Shopee datang belakangan, order bisa telanjur tersimpan dua kali. Perbaikannya sudah terdaftar (ETM-18875).
+
+**Yang perlu kamu lakukan sekarang:**
+
+1. **Jangan proses keduanya.** Cari lewat Order ID, Booking Number, atau nomor resi yang sama.
+2. Kalau salah satu sudah jalan di gudang, lanjutkan yang itu saja. Jangan kirim yang satunya ke wave.
+3. Laporkan kedua kode order ke tim QA. Jangan hapus atau void sendiri.
+
+**Setelah perbaikan live (TO-BE):**
+
+| Kondisi dua order | Yang dilakukan sistem |
+|-------------------|-----------------------|
+| Keduanya belum diproses | Order booking dipertahankan, salinannya dihapus permanen |
+| Salah satu sudah diproses | Yang sudah diproses dipertahankan |
+| Keduanya sudah diproses | Tidak ada yang dihapus. Ditandai **Needs Review** untuk dicek manual |
+
+Order yang belum pasti akan ditahan: tidak bisa di-approve dan tidak bisa masuk wave. Order Shopee baru dari toko yang masih punya booking belum match bisa tertahan sampai 60 menit. Alasannya terlihat di **Log Data → Pending Orders**.
+
+**Contoh nyata:** 17 Des 2026, order `2612175DMF3RA3` masuk sebagai order biasa (SO-NLRTFQOT), padahal booking-nya sudah ada di SO-5VBCHZSF. SO-NLRTFQOT sudah diproses gudang, jadi itu yang dipertahankan.
+
 Edit field booking (Other Information) dilakukan dari **All Sales Order**, bukan dari form list Sales Platform.
 
 ---
@@ -204,7 +226,8 @@ Pill di Failed Ship menonjolkan return platform yang **belum** outbound penuh. D
 | Tidak auto-approve | Error flag, harga &lt; benchmark, booking | Perbaiki lalu approve manual atau tunggu retry error-approve |
 | Booking: Get Resi gagal | Tracking number belum ada | Sync/ambil resi dulu; cek status booking di Shopee |
 | Settlement: *Unable to find order* pada booking | Platform Order ID masih kosong (belum **MATCHED**) | Tunggu MATCHED → pastikan Order ID terisi di baris booking, baru upload settlement |
-| Dua baris order dengan Order ID sama (satu ada booking) | Order ID sempat di-create terpisah sebelum MATCHED | Eskalasi ke tech/QA — seharusnya tidak terjadi; lihat §4 contoh `260831AASC74GOWV7FM` |
+| Dua baris order dengan Order ID sama (satu ada booking) | Order ID sempat tersimpan terpisah sebelum MATCHED | Jangan proses keduanya, laporkan ke QA — lihat §4 *Kalau 1 pesanan terlanjur jadi 2 order* |
+| Retry Failed Sync gagal terus dengan pesan *Duplicate entry* | Order ID itu sudah dipakai order lain (order dobel) | Jangan Retry berulang. Cari order dengan Order ID yang sama, lalu laporkan ke QA (ETM-18862) |
 | **Extract** bundle gagal / *price must be greater than zero* | Price baris bundle masih **0** (booking belum punya harga) | Tunggu convert / harga terisi (> 0), lalu Extract lagi — [requirement §6.7](./requirement.md) |
 | Detail order hilang / diganti ID setelah sync harga | Sync convert booking sempat **hapus+buat ulang** baris | **TO-BE:** sync hanya **edit harga** di baris yang sama (ETM-16212). Extract Bundle hanya sebelum masuk gudang |
 | Pecahan harga bundle random aneh / berubah setelah wave | Proporsi sempat pakai Benchmark / rebuild dari random | **TO-BE:** pecah pakai **Retail Price** random; setelah wave pakai **SKU asli** yang sudah dipilih (ETM-16216) |

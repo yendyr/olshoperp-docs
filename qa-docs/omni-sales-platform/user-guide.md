@@ -2,12 +2,12 @@
 doc_type: user-guide
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.7
-last_updated: 2026-11-05
+version: 1.9
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 source_docs: [./requirement.md, ./knowledge-base.md, ./technical.md]
-source_version: 1.16
+source_version: 1.21
 ---
 
 # Panduan Pengguna — Dev - Sales Platform
@@ -113,6 +113,8 @@ Setelah order **Approved**:
 - **Kalau stok kurang**, auto-approve **tetap jalan**; cek stok menyusul dan bisa muncul sebagai Failed Process.
 - **Kalau order adalah Booking Shopee** (Platform Order ID tampil `-`), auto-approve **tidak** mengambilnya. Approve & proses gudang **manual** boleh — itu artinya order **sudah masuk** lewat Booking Number. **Get Resi / cetak label** gagal tanpa tracking. **Instant Settlement** belum bisa selama nomor order masih kosong.
 - **Kalau Order ID sudah kelihatan di Shopee tapi di OlshopERP masih `-`**, jangan panik buat order manual / jangan anggap “belum sync”. Sering Order ID datang dulu **tanpa** Booking Number; sistem menahan baris kedua sampai status booking **MATCHED**, supaya tidak dobel.
+- **Kalau kamu menemukan 2 order untuk 1 pesanan** (Order ID atau nomor resi sama), jangan proses keduanya. Lanjutkan yang sudah jalan di gudang, lalu laporkan kedua kodenya ke tim QA. **(TO-BE)** Sistem akan menggabungkannya otomatis dan mempertahankan order yang sudah diproses.
+- **(TO-BE)** **Kalau order Shopee baru belum bisa di-approve**, bisa jadi order itu sedang ditahan sampai 60 menit untuk dipastikan bukan pasangan booking. Cek alasannya di **Log Data → Pending Orders**.
 - **Kalau kamu approve booking bernilai 0**, itu **tidak** langsung membuat invoice/jurnal penjualan. Jurnal baru lewat settlement setelah Platform Order ID terisi (setelah MATCHED).
 - **Kalau kamu unggah settlement untuk booking yang belum match**, sistem tidak menemukan order — tunggu Order ID terisi di baris booking dulu.
 - **Kalau kamu Extract SKU bundle** padahal **Price** masih **0**, sistem menolak sampai harga lebih dari 0 (sering setelah MATCHED / harga masuk).

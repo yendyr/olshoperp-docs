@@ -9,13 +9,15 @@ Menu **Dev - Sales Platform** (SO marketplace hasil sync). Route: `/omni/sales-o
 | Technical | [technical.md](./technical.md) | Developer | review |
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal | review |
 
-**SoT (6 file):** datalist · order-detail · sync-ingestion · sync-price-mapping · **booking v1.1** · approval-automation  
-**Version:** 1.19 · **User-guide:** v1.8 · `source_version` 1.17 · **Last updated:** 2026-11-27 16:28
+**SoT (6 file):** datalist · order-detail · sync-ingestion · sync-price-mapping · **booking v1.3** · approval-automation  
+**Version:** 1.21 · **User-guide:** v1.9 · `source_version` 1.21 · **Last updated:** 2026-12-24 10:24
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.21 | 2026-12-24 10:24 | 1 pesanan marketplace selalu 1 SO (TO-BE ETM-18875): tahan order yang belum pasti, gabung otomatis, hapus permanen salinan yang belum diproses; pengaman lama ternyata hanya jalan saat order pertama dibuat. Pembersihan 4 pasangan dobel: ETM-18877 |
+| 1.20 | 2026-12-23 | Technical saja: catatan GAP-SP-LZ-01 Lazada |
 | 1.19 | 2026-11-27 16:28 | Relates TO-BE [Bulk Update Sales Order](../bulk-update-sales-order/) (ETM-17847/17854): mass replace tetap baris sama; hasil di ASO |
 | 1.18 | 2026-11-20 15:44 | GAP-SP-RST-01: restore SO deleted **pending** — high risk (banyak relasi); EU belum mau handle ([ETM-13987](https://erpintegration.atlassian.net/browse/ETM-13987)) [yemimadocs] |
 | 1.17 | 2026-11-05 17:05 | Void atau Void & Recreate pada order yang masih di Wave (belum diambil) mengeluarkan order itu dari Wave dan mengembalikan stok yang ditahan. Order lain yang masih aktif tidak ikut hilang. Berlaku dari form, daftar, Checking List, dan pembatalan otomatis marketplace. Void setelah barang diambil tetap seperti semula (ETM-17110) |

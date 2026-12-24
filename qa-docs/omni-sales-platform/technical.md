@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.20
-last_updated: 2026-12-23
+version: 1.21
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 related_docs:
@@ -15,6 +15,7 @@ related_docs:
 
 **UI:** `/omni/sales-order` · **API base:** `omnichannel/sales-order` · **type=platform`**
 
+> Changelog **1.21 (2026-12-24):** 1 pesanan = 1 SO — [requirement §5.6.1](./requirement.md#561-satu-pesanan--1-so-tahan-dan-gabung-otomatis-to-be--etm-18875); ETM-18875 (Decided TO-BE). Invariant 15 diluruskan: gerbang `advance_package` hanya di jalur create. Urutan hard delete + FK di §10.  
 > Changelog **1.20 (2026-12-23):** Lazada tidak aktif — catatan GAP-SP-LZ-01: alur shipping Lazada masih membaca `platform_logistic_type` yang sudah tidak diisi / di-drop (ETM-18252). Keputusan Yemima: cukup dicatat di docs, tanpa card perbaikan (ETM-18803 Cancelled).  
 > Changelog **1.18 (2026-11-20):** Restore deleted SO platform — **GAP-SP-RST-01** pending / high risk / EU not ready ([ETM-13987](https://erpintegration.atlassian.net/browse/ETM-13987)). No production AC for formal restore rules.  
 > Changelog **1.17 (2026-11-05):** Void while still in Wave — [requirement §5.8.1](./requirement.md#581-reserved-transfer-wave-saat-void-to-be--etm-17109); ETM-17110 (`8ef9876`). `handleVoid` calls `deleteDetailTransferWave` after approve, before `createTransferVoid`. Non-void SO details stay. Post-picking void transfer still runs.  
@@ -214,11 +215,13 @@ sequenceDiagram
 12. Failed Synchronize uniqueness key: `(platform_id, store_id, platform_order_id, owned_by)`.
 13. Log Data Success display = `order_created + order_updated`.
 14. **Booking anti-dupe:** satu pesanan Shopee = satu `omni_sales_orders` row. Dedup by `booking_number` **atau** `platform_order_id` / `order_sn` → UPDATE, bukan INSERT kedua.
-15. **Advance package without booking link:** `OmniShopeeService::storeSalesOrder` — jika `advance_package` dan order status masih sebelum gate yang disepakati / belum ter-link ke booking (**MATCHED**), return success skip (**bukan** Failed Sync) agar tidak materialisasi SO kedua saat webhook order_id tanpa `booking_sn`.
-16. **MATCHED:** `update_so_booking_fields` / convert path mengisi `platform_order_id` pada SO booking existing + escrow reprice (`converting_booking`).
+15. **Advance package without booking link:** `OmniShopeeService::storeSalesOrder` — jika `advance_package` dan order status masih sebelum gate yang disepakati / belum ter-link ke booking (**MATCHED**), return success skip (**bukan** Failed Sync) agar tidak materialisasi SO kedua saat webhook order_id tanpa `booking_sn`. **Batas AS-IS:** gerbang ini hanya ada di `storeSalesOrder` (create). `updateSalesOrder` tidak memeriksanya, jadi SO yang sudah tersimpan tidak ditahan.
+16. **MATCHED:** `update_so_booking_fields` / convert path mengisi `platform_order_id` pada SO booking existing + escrow reprice (`converting_booking`). **Batas AS-IS:** tidak memeriksa apakah `platform_order_id` sudah dipegang SO lain. Kurir sama → 1062 pada `so_plat_order_plat_logist_stat`; kurir beda atau NULL → 2 SO aktif.
 17. Export All With/Without Details: `sanitizeExportFileName(export_filename)` non-empty (max 150). History action uses `export_type` when set, not a parse of `file_name`.
 18. **TO-BE (ETM-17109 / GAP-SPD-02):** a void SO has no active TF Wave detail row holding reserved. Release deletes only that SO's details. Details of an SO that is not void are not deleted.
 19. **Void while an active Wave transfer detail still exists (ETM-17110, `8ef9876`):** inside `handleVoid`'s transaction, after `$sales_order->approve($request, $sales_order)` and before `$this->createTransferVoid($sales_order)`, call `(new WaveController)->deleteDetailTransferWave($sales_order->id)`. The helper loads `WaveDetailSO`; if none, it returns and stock is unchanged. Otherwise each invisible Wave `TransferMutationDetail` for that SO is removed via `ItemStockMutation::deleteTransferDetailRow(..., is_wave: true)`, which does `reserved_quantity - transfer_quantity_in_base_unit` and `available_quantity +` the same qty, then the `WaveDetailSO` row is deleted. `createTransferVoid` (destination `PROCESS_GROUP_VOIDED_ORDER` / TFV) still runs after this call. Same path for `with_copy` true or false. Doors: `SalesOrderController::approve` (form SP/SOG, datalist/bulk, Void+Copy), Checking List `voidOnly` / `voidAndRecreate`, and auto-void of an **Approved** SO on platform cancel/sync (Shopee, Lazada, TikTok).
+20. **TO-BE (ETM-18875):** untuk SO aktif, (`store_id`, `platform_order_id`) dan (`store_id`, `booking_number`) masing-masing unik, tanpa bergantung pada `platform_logistic`. AS-IS unique index = (`platform_order_id`, `platform_logistic`, `status`, `owned_by`), dan `booking_number` tidak punya unique index.
+21. **TO-BE (ETM-18875):** lock order dan lock booking untuk pesanan yang sama harus saling mengunci. AS-IS `ManagesLock` memakai kunci berbeda, jadi `SalesOrderStatusNotificationJob` dan `SalesBookingStatusNotificationJob` bisa berjalan bersamaan.
 
 ---
 
@@ -260,9 +263,19 @@ sequenceDiagram
 | Approve validation fail | `commitError`, SO tetap OPEN | Failed Process + manual fix + re-approve / error-approve |
 | Auto-approve exception | Job catch + clear lock | Next cron / error-approve |
 | Bulk Sync overlap | Cache lock | Message processing in progress |
+| MATCHED saat Order ID sudah dipakai SO lain (AS-IS) | Rollback `update_so_booking_fields`; Order ID booking tetap NULL | Error 1062 berulang tiap Retry Failed Sync (ETM-18862). TO-BE: gabung otomatis |
+| Gabung + hard delete **(TO-BE ETM-18875)** | Satu `DB::transaction`: pindahkan data, catat riwayat, lalu hapus | Gagal di tengah → rollback penuh, tidak ada data berubah |
 | Duplicate job | `preventDuplicateJob` | Skip |
 | Void leaves TF Wave detail (GAP-SPD-02) | Reserved stays; available does not rise | TO-BE: delete only that void SO's TF Wave details. Do not delete a non-void SO's details |
 | Void throws after wave detail delete | Same `DB::transaction` as approve and `createTransferVoid` | Rollback includes the wave-detail delete and the reserved release |
+
+**Urutan hard delete salinan SO (TO-BE ETM-18875), dicek di Merdian 24 Des 2026:**
+
+1. `omni_sales_order_bookings.sales_order_id` = `ON DELETE CASCADE`. Pindahkan baris booking dulu; kalau tidak, nomor booking ikut hilang.
+2. 19 FK lain ke `omni_sales_orders` = `RESTRICT` (detail, other infos, packages, payment, approvals, sync histories, wave detail, dst.). Hapus anaknya dulu.
+3. Dokumen gudang (`scm_stock_mutations`) dan invoice menunjuk SO lewat `transaction_reference_id` + `transaction_reference_class` **tanpa FK**. Database tidak menahan, jadi wajib dicek di aplikasi.
+4. `accounting_product_profit_losses` bisa sudah punya baris bernilai 0 untuk SO yang belum diproses. Ikut dibersihkan.
+5. Order ID harus sudah melekat di SO yang dipertahankan sebelum salinan dihapus; kalau tidak, webhook berikutnya membuat SO baru.
 
 ---
 
@@ -281,6 +294,8 @@ sequenceDiagram
 ## 12. Tests & QA Notes
 
 - [ ] Booking dual-path: booking_sn-only create; order_id tanpa booking_sn tidak INSERT kedua; MATCHED mengisi `platform_order_id` + escrow (case `260831AASC74GOWV7FM` / `2609031XP6RKDK`)
+- [ ] 1 pesanan = 1 SO (ETM-18875): UNPAID→READY_TO_SHIP→SHIPPED, READY_TO_SHIP→UNPAID, langsung SHIPPED, MATCHED sebelum SHIPPED, webhook order + booking bersamaan, TikTok 2 job dengan kurir kosong
+- [ ] Gabung: baris booking tidak hilang, rollback saat gagal di tengah, webhook berikutnya tidak membuat SO baru
 - [ ] Cron filter set vs booking exclusion
 - [ ] Shopee price = escrow `discounted_price + shopee_discount` (match `line_item_id`); not order-detail `model_discounted_price`
 - [ ] Booking convert reprice via escrow; regular status update does not zero prices
@@ -303,7 +318,7 @@ sequenceDiagram
 | GAP-SPD-01 | Void vs Recreate + sync anti auto-create (ETM-15859) — Decided TO-BE |
 | GAP-SPD-02 | Void SO still holds reserved on active TF Wave details — ETM-17109 data / ETM-17110 process. TO-BE: detail-delete path. See requirement §5.8.1 |
 | GAP-BOOK-01 | **Accepted residual:** jalur IS mitigated — null `platform_order_id` → no settlement match; approve SP no SI. Residual = manual SI amount 0 only. See requirement §3b |
-| GAP-BOOK-02 | **Design guard:** dual-path booking vs advance package tanpa `booking_sn` — skip create sampai MATCHED; pelanggaran = 2 SO 1 order_id (fatal UPFOS). See requirement §3b / invariants 14–16 |
+| GAP-BOOK-02 | **Decided TO-BE (ETM-18875)**, guard AS-IS hanya di create (invariant 15, 16, 20, 21): dual-path booking vs advance package tanpa `booking_sn` — skip create sampai MATCHED; pelanggaran = 2 SO 1 order_id (fatal UPFOS). See requirement §3b / invariants 14–16 |
 | GAP-SYN-01 | No Shopee skip-sync optimization |
 | GAP-BM-05 / GAP-BM-13 | Auto-approve + Error Flag Below Benchmark COGS — formula FX primary + UX icon/filter/detail; kanonik di Benchmark COGS docs |
 | GAP-SPR-01 | Escrow miss → price 0; historical SO understated until backfill/re-sync; legacy seeders `FixShopee*` still use `model_discounted_price` |

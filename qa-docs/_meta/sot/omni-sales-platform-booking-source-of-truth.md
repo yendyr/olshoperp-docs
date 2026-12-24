@@ -2,8 +2,8 @@
 doc_type: source-of-truth
 menu: omni-sales-platform-booking
 menu_name: "Dev - Sales Platform (Booking Order — Shopee)"
-version: 1.2
-last_updated: 2026-09-04
+version: 1.3
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: draft
 ---
@@ -16,7 +16,7 @@ status: draft
 
 Booking adalah mekanisme Shopee saat Shopee membeli barang dari seller untuk dikelola Shopee. Order booking belum punya buyer dan belum punya Order ID — hanya Booking Number. Sistem menyimpan booking sebagai Sales Order (internal OPEN, `total_amount` 0) memakai Booking Number sebagai identitas sementara agar bisa diproses ops. Ketika status booking **MATCHED**, Order ID resmi digabung ke **SO yang sama** (bukan SO baru). Audience: Ops (proses booking) dan dev.
 
-**Invariant major:** satu pesanan Shopee = satu SO. Order ID yang datang lewat jalur advance package **tanpa** `booking_sn` **tidak** boleh create SO kedua sebelum MATCHED — pelanggaran = duplikat fatal (pernah di UPFOS).
+**Invariant major:** satu pesanan Shopee = satu SO. Order ID yang datang lewat jalur advance package **tanpa** `booking_sn` **tidak** boleh create SO kedua sebelum MATCHED — pelanggaran = duplikat fatal (pernah di UPFOS). **AS-IS** pengaman hanya jalan saat create; **TO-BE** ada di §6e (ETM-18875).
 
 ```mermaid
 flowchart LR
@@ -121,6 +121,16 @@ Booking order dengan `platform_order_id` NULL tetap bisa di-approve, masuk defau
 
 Yang menjaga jurnal pendapatan 0 dari sisi otomatis: booking **di-exclude** dari kandidat auto-approve. Booking hanya bisa di-approve **manual**. Instant Settlement menunggu `platform_order_id` setelah MATCHED (GAP-BOOK-01 mitigated via IS).
 
+### 6e. Satu pesanan = 1 SO: tahan dan gabung otomatis (TO-BE · ETM-18875)
+
+Keputusan 24 Des 2026 (usulan dev + QA, disetujui Yemima). Detail kanonik: [requirement SP §5.6.1](../../omni-sales-platform/requirement.md#561-satu-pesanan--1-so-tahan-dan-gabung-otomatis-to-be--etm-18875).
+
+- Identitas = toko + Order ID, dan toko + Booking Number, dicek di semua jalur masuk. Kurir tidak ikut menentukan.
+- `advance_package` diperiksa juga pada SO yang sudah ada. SO ditahan tidak bisa approve atau masuk wave.
+- Dua SO untuk satu pesanan digabung: pertahankan yang sudah diproses; keduanya belum, pertahankan SO booking; keduanya sudah, **Needs Review**.
+- Hard delete hanya untuk salinan tanpa wave, dokumen gudang, invoice, settlement, dan retur, setelah datanya pindah dan riwayat tercatat.
+- Tahap 2: tahan 60 menit (toko dengan booking belum match), Needs Review setelah 24 jam, lalu kunci di database.
+
 ## 7. Validasi
 
 | # | Kondisi | Behavior | Message |
@@ -164,7 +174,7 @@ flowchart TB
 | ID | Deskripsi | Dampak | Status |
 |---|---|---|---|
 | GAP-BOOK-01 | Manual approve booking amount 0 — residual SI manual; IS mitigated | Risiko jurnal 0 hanya jalur manual | Accepted residual |
-| GAP-BOOK-02 | Dual-path order_id tanpa booking_sn harus skip sampai MATCHED | Duplikat 2 SO 1 order (fatal UPFOS) | **Design guard** (documented 2026-09-04) |
+| GAP-BOOK-02 | Dual-path order_id tanpa booking_sn harus skip sampai MATCHED | Duplikat 2 SO 1 order (fatal UPFOS) | **Decided** TO-BE ETM-18875 (guard AS-IS hanya saat create; ETM-18862; data ETM-18877) |
 | GAP-BOOK-03 | Visibility Order ID di-hold / booking unmatched di Log Data | Ops mengira order belum masuk | **TO-BE** ETM-15798 (Pending Orders + Unmatched Bookings) |
 
 ## 10. FAQ
@@ -191,6 +201,7 @@ Jika belum match, sistem cek data booking. Jika ternyata sudah MATCHED, sistem m
 
 | Tanggal | Versi | Perubahan |
 |---|---|---|
+| 2026-12-24 | 1.3 | §6e: tahan + gabung otomatis + hard delete salinan (ETM-18875); GAP-BOOK-02 Decided |
 | 2026-09-04 | 1.2 | GAP-BOOK-03 / ETM-15798: Log Data Pending Orders + Unmatched Bookings (visibility) |
 | 2026-09-04 | 1.1 | Dual-path + MATCHED anti-dupe + contoh kasus nyata; GAP-BOOK-02 |
 | 2026-07-15 | 1.0 | Draft awal — booking order Shopee |
