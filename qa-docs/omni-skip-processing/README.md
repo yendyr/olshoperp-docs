@@ -21,6 +21,7 @@ Menu **Skip Processing** (SupplyChain / OmniChannel).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.6 | 2026-12-24 10:02 | Pick List bersama: SO lain cukup selesai picking, tercatat Picked dan dapat Checking List sendiri (ETM-18863) [yemimadocs] |
 | 1.5 | 2026-12-23 14:07 | TC Remove from Wave dibatalkan; Remove from Wave = catatan internal dev [yemimadocs] |
 | 1.4 | 2026-12-23 13:38 | TO-BE RQ-40: Skip Processing manual menolak SO milik Skip Wave (ETM-18795) [yemimadocs] |
 | 1.3 | 2026-12-23 11:48 | TO-BE RQ-40: bentrokan dengan Pick List manual / Remove from Wave, notifikasi saat berhenti, pesan klik = diterima; tanggal ETM-18697..18699 (ETM-18720) [yemimadocs] |

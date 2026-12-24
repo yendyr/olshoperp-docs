@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.5
-last_updated: 2026-12-23
+version: 1.6
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 aliases: [skip processing, bulk skip, skip picking, skip processing log, retry skip, processing date]
@@ -112,3 +112,6 @@ A: Order Process = pantau + Generate Pick List + resi. Skip Processing = loncat 
 
 **Q: Siapa yang menang kalau saya Skip Processing dan rekan membuat Pick List / mengeluarkan order dari wave bersamaan?**
 A: Aturan baru (sedang dikerjakan tim IT): kalau dua orang atau dua menu memproses order yang sama, yang lebih dulu mengeksekusi yang memproses. Yang kedua ditolak dengan pesan yang menyebut menu dan nama pemegangnya. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
+
+**Q: Saya Skip Processing satu order, kok order lain di Pick List yang sama ikut selesai picking?**  
+A: Memang begitu: satu Pick List adalah satu dokumen, jadi saat di-approve semua order di dalamnya selesai picking. Order yang di-skip lanjut sampai DO; order lain berhenti di tahap Checking dan dilanjutkan sendiri (manual atau Skip Processing). Aturan baru (sedang dikerjakan tim IT): order lain itu langsung mendapat Checking List sendiri supaya tidak nyangkut.

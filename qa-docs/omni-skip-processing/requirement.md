@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.5
-last_updated: 2026-12-23
+version: 1.6
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 aliases: [skip processing, bulk skip processing, skip picking packing, skip processing log, processing date]
@@ -25,6 +25,7 @@ Related: [Unassign Wave](../omni-unassign-wave/requirement.md) · [Skip Wave Pro
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.6 | 2026-12-24 | QA - Yemima | GAP-SP-09: Pick List bersama — SO lain cukup selesai picking, tercatat Picked dan dapat Checking List sendiri (keputusan user, ETM-18863) |
 | 1.5 | 2026-12-23 | QA - Yemima | Daftar TC RQ-40 disesuaikan: TC Remove from Wave dibatalkan (catatan internal dev) |
 | 1.4 | 2026-12-23 | QA - Yemima | TO-BE RQ-40: GAP-SP-08 Skip Processing manual menolak SO milik Skip Wave (ETM-18795) |
 | 1.3 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40**: §6.7 bentrokan dengan Generate Pick List / Remove from Wave, notifikasi saat berhenti, pesan klik bukan penolakan; tanggal (ETM-18697..18699); GAP-SP-04..07 · ETM-18720 |
@@ -272,6 +273,7 @@ flowchart TB
 | GAP-SP-06 | Processing Date tidak tersimpan ke order setelah Skip Processing | Kolom Processing Date order tetap kosong | Open — [ETM-18698](https://erpintegration.atlassian.net/browse/ETM-18698) |
 | GAP-SP-07 | Processing Date lebih awal dari tanggal transaksi SO diterima | Dokumen gudang terbit bertanggal sebelum order | Open — [ETM-18697](https://erpintegration.atlassian.net/browse/ETM-18697) |
 | GAP-SP-08 | Skip Processing manual tidak memeriksa kunci Skip Wave | SO file Skip Wave yang sudah di Default Waves bisa diambil Skip Processing manual sebelum tahap 2 Skip Wave | TO-BE — [ETM-18795](https://erpintegration.atlassian.net/browse/ETM-18795) |
+| GAP-SP-09 | Skip Processing satu SO yang Pick List-nya dipakai bersama SO lain: PL di-approve utuh, tetapi hanya SO yang di-skip yang tercatat Picked dan mendapat Checking List | SO lain di PL itu berisiko nyangkut (stok sudah dipick, status bukan Picked, tanpa Checking List). Keputusan user 24 Des 2026: SO lain cukup selesai picking, lalu lanjut sendiri | TO-BE — [ETM-18863](https://erpintegration.atlassian.net/browse/ETM-18863) |
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-skip-processing
 menu_name: "Skip Processing"
-version: 1.5
-last_updated: 2026-12-23
+version: 1.6
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 aliases: [skip processing API, SkipProcessingJob, ProcessingService skip, processing date]
@@ -165,6 +165,7 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 | INV-SP-08 | **TO-BE (ETM-18720):** SO yang dikeluarkan dari wave tidak berlabel "SO Completed" |
 | INV-SP-09 | Per SO hanya 1 rantai PL..DO walau Skip Processing bentrok dengan Generate Pick List manual / Remove from Wave; 0 SO setengah jadi (PL tanpa wave, atau keluar wave dengan PL) |
 | INV-SP-10 | **TO-BE RQ-40 (ETM-18795):** Skip Processing manual menolak SO yang memegang kunci Skip Wave (`skip_wave_batch_lock:{id}`) dengan alasan per SO; SO lain di pilihan yang sama tetap diproses |
+| INV-SP-11 | **TO-BE RQ-40 (ETM-18863):** Skip Processing SO-A dengan PL bersama → SO-A sampai DO; SO lain di PL itu tercatat Picked dan masing-masing punya 1 Checking List; 0 SO dengan PL Approved tanpa Checking List. AS-IS: `PickingListLogic::skipApprove` 35-56 hanya menandai SO-A, `CheckingListLogic::generate` hanya untuk SO-A; `allow_manual_to_skip`=false (config/supplychain.php 6) membuat Skip berhenti bila PL dibuat manual |
 
 ---
 
@@ -217,6 +218,7 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 - Tidak ada feature test dedicated terdeteksi — `[VERIFY]`.
 - **RQ-40 (23 Des 2026):** 4 TC bentrokan job & data rusak — ETM-18763, ETM-18765, ETM-18766 (Not Execute; ETM-18764 dibatalkan 23 Des karena bergantung Remove from Wave; dijalankan setelah card origin dirilis ke Staging). Tiap TC bentrokan wajib cek: 1 SO = 1 baris wave, reserved = qty, On Process kembali 0, 1 PL per SO, 0 SO setengah jadi.
 - **RQ-40 tambahan (23 Des 2026):** TC ETM-18798 (jeda tahap 1 ke 2 Skip Wave).
+- **RQ-40 tambahan (24 Des 2026):** TC ETM-18864, ETM-18865 (Pick List bersama, jawaban user P1).
 
 ---
 
@@ -238,6 +240,7 @@ Cross-ref: [omni-skip-wave-process/technical.md](../omni-skip-wave-process/techn
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.6 | 2026-12-24 | INV-SP-11 Pick List bersama (ETM-18863) |
 | 1.5 | 2026-12-23 | Daftar TC RQ-40: ETM-18764 dibatalkan (Remove from Wave = catatan internal dev) |
 | 1.4 | 2026-12-23 | TO-BE RQ-40: INV-SP-10; Skip Processing manual menolak SO milik Skip Wave (ETM-18795) |
 | 1.3 | 2026-12-23 | TO-BE RQ-40: INV-SP-07..09; Known Issues GAP-SP-04..07 |
