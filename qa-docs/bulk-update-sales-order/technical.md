@@ -2,15 +2,15 @@
 doc_type: technical
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: draft
 ---
 
 # Bulk Update Sales Order — Technical Documentation
 
-> **AS-IS** — path, route, dan tabel dicocokkan dengan kode branch `staging` (Merdian) 23 Des 2026. Yang masih TO-BE hanya Approve All Orders (ETM-18840). Perilaku kanonik: [requirement.md](./requirement.md) + ETM-17847 / 17854 / 17855.
+> **AS-IS** — path, route, dan tabel dicocokkan dengan kode branch `staging` (Merdian) 24 Des 2026. Yang masih TO-BE hanya penanganan order Draft (ETM-18902). Perilaku kanonik: [requirement.md](./requirement.md) + ETM-17847 / 17854 / 17855.
 
 ---
 
@@ -18,6 +18,7 @@ status: draft
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-24 | QA - Yemima | Approve All Orders jadi AS-IS (ETM-18840); payload halaman edit dipangkas (ETM-18839); tambah kebutuhan order Draft (TO-BE, ETM-18902) |
 | 1.2 | 2026-12-23 | QA - Yemima | File map, route, dan tabel usulan diganti dengan yang ada di kode; idempotency dan status Processed dipastikan |
 | 1.1 | 2026-12-23 | QA - Yemima | Trigger approve-orders pindah ke halaman utama (Approve All Orders), berjalan bertahap per 100 (TO-BE, ETM-18840) |
 | 1.0 | 2026-11-27 | QA - Yemima | Skeleton teknis TO-BE; globs usulan; invariants & failure modes dari card |
@@ -138,7 +139,10 @@ sequenceDiagram
 - Detail Lines: strikethrough old DPP/VAT/Total when changed; Added rows recognizable without relying on hidden Line column.
 - Import toolbar pola standar (Upload / Template / History) di modal SKU dan di Detail Lines (ETM-17855).
 - Konfirmasi modal saat replace seluruh Detail Lines.
-- Approve All Orders (TO-BE, ETM-18840 / GAP-BUSO-05): di halaman utama saat dokumen Approved, menggantikan Process Bulk; Detail Lines di-reload setelah approve. Aturan: [requirement §6.9](./requirement.md).
+- Approve All Orders (ETM-18840): di halaman utama saat dokumen Approved, menggantikan Process Bulk; Detail Lines di-reload setelah approve (`handleOrdersApproved` di `Form.vue`). Aturan: [requirement §6.9](./requirement.md).
+- AS-IS `successfulOrderIds` di `Form.vue` hanya mengecualikan Approved, Void, Closed, sehingga Draft dan Rejected ikut terkirim; `SalesOrderApprovalController::approve` menolak Draft.
+- Order Draft (TO-BE, ETM-18902 / GAP-BUSO-07): pilihan pindah ke Open di Process Bulk, aksi Set Draft to Open, filter approve hanya Open. Endpoint dan payload ditentukan saat implementasi. Aturan: [requirement §6.10](./requirement.md).
+- Halaman edit (ETM-18839): `show()` dan `linesDatalist()` hanya memuat kolom yang dipakai layar; load awal paralel dengan overlay loading.
 - Prototype visual **bukan** acuan styling.
 
 ---
@@ -181,4 +185,4 @@ Testing lintas menu: setelah Process Bulk, assert di **All Sales Order** (dan fo
 - Permission: user tanpa menu BUSO tidak akses.
 - Race: auto-approve job vs Stopped flag.
 
-Known issues: GAP-BUSO-05 dan GAP-BUSO-06 di requirement.
+Known issues: GAP-BUSO-07 di requirement.

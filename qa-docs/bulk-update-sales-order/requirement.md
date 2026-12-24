@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: review
 aliases: [BUSO, Bulk Update Sales Order, BS-, Process Bulk, Stop Auto Approve, Detail Lines, Add SKU, Replace SKU, Import Detail Lines]
@@ -15,7 +15,7 @@ aliases: [BUSO, Bulk Update Sales Order, BS-, Process Bulk, Stop Auto Approve, D
 **UI route:** `/businessdevelopment/bulk-update-sales-order`  
 **Audience:** PM, Ops, QA  
 
-> **AS-IS** — sudah live dan dipakai di Merdian (dicocokkan dengan kode 23 Des 2026). Yang masih TO-BE hanya **Approve All Orders** (§6.9). Sumber keputusan: end user 27 Nov 2026 (**Opsi 1**), card [ETM-17847](https://erpintegration.atlassian.net/browse/ETM-17847), [ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854), [ETM-17855](https://erpintegration.atlassian.net/browse/ETM-17855). Prototype hanya referensi informasi (data / posisi / fungsi); implementasi UI wajib komponen standar OlshopERP.
+> **AS-IS** — sudah live dan dipakai di Merdian (dicocokkan dengan kode 24 Des 2026). Yang masih TO-BE hanya **penanganan order Draft** (§6.10). Sumber keputusan: end user 27 Nov 2026 (**Opsi 1**), card [ETM-17847](https://erpintegration.atlassian.net/browse/ETM-17847), [ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854), [ETM-17855](https://erpintegration.atlassian.net/browse/ETM-17855). Prototype hanya referensi informasi (data / posisi / fungsi); implementasi UI wajib komponen standar OlshopERP.
 
 **Request ID:** `reczz28dQtfaO6jG` · **Notion Page:** Bulk Update Sales Order
 
@@ -25,6 +25,7 @@ aliases: [BUSO, Bulk Update Sales Order, BS-, Process Bulk, Stop Auto Approve, D
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-24 | QA - Yemima | Approve All Orders jadi AS-IS (ETM-18840, diuji 24 Des 2026); tambah §6.10 order Draft: pilihan pindah ke Open saat Process Bulk, tombol Set Draft to Open, Approve All Orders hanya order Open (TO-BE, ETM-18902). GAP-BUSO-05 dan 06 ditutup, GAP-BUSO-07 ditambah |
 | 1.2 | 2026-12-23 | QA - Yemima | Status TO-BE jadi AS-IS setelah dicocokkan dengan kode: menu, audit log, import. GAP-BUSO-01 s.d. 04 ditutup; ditambah status Processed, batas filter 600 order, Process Bulk hanya dari Open, dan proses ulang order gagal |
 | 1.1 | 2026-12-23 | QA - Yemima | Approve order pindah dari Process Log ke tombol **Approve All Orders** di halaman utama setelah BUSO Approved; status Detail Lines langsung ter-update (TO-BE, ETM-18840) |
 | 1.0 | 2026-11-27 | QA - Yemima | Initial TO-BE dari ETM-17847/17854/17855 + keputusan Opsi 1; Import Detail Lines ditulis lengkap di menu yang sama; Warehouse Process Import SO General **tidak** masuk scope |
@@ -161,7 +162,8 @@ Kolom: Trx. Code / Trx. Date, Description, Order Type (General / Platform / All 
 5. Ubah: centang baris → Change Selected SKU to / Qty (`Input new qty`) / Unit Price (`Input new price`) → **Apply**; atau edit per baris. **Add SKU to Selected Orders** untuk baris baru. Batal Added SKU lewat ikon Action (bukan hapus baris order).
 6. Cek **Summary** → **Save All**.
 7. **Process Bulk** (= approve dokumen). Terkunci jika masih ada order di Detail Lines yang auto approve-nya aktif. Per order: semua baris sukses **atau** order itu tidak berubah sama sekali. Lihat Process Log (Success / Failed + alasan). **Re-process Failed** hanya memproses ulang order yang gagal; order yang sudah sukses dilewati.
-8. **Approve All Orders** di halaman utama BUSO (§6.9): approve semua order yang sukses di-update. Aksi ini terpisah dari Process Bulk.
+8. Bila masih ada order Draft: pindahkan ke Open dulu (§6.10, TO-BE).
+9. **Approve All Orders** di halaman utama BUSO (§6.9): approve semua order yang sukses di-update. Aksi ini terpisah dari Process Bulk.
 
 ### 6.2 Replace System SKU
 
@@ -253,7 +255,7 @@ Contoh reject Import Log: SKU duplikat tanpa Detail ID; Trx. Date order setelah 
 
 **Import SKU di modal Select SKU** (tahap 1 / ETM-17847): template [System Product SKU](https://drive.google.com/file/d/1WdBnTM5xBfVjG4QwB_ERfTR3Kmi3Ai0B/view?usp=drivesdk); SKU di luar filter ditolak.
 
-### 6.9 Approve All Orders (TO-BE · [ETM-18840](https://erpintegration.atlassian.net/browse/ETM-18840))
+### 6.9 Approve All Orders ([ETM-18840](https://erpintegration.atlassian.net/browse/ETM-18840))
 
 **Process Bulk** meng-approve dokumen BUSO dan menjalankan perubahan ke order. **Approve All Orders** meng-approve Sales Order di dalamnya. Keduanya aksi berbeda.
 
@@ -261,7 +263,7 @@ Contoh reject Import Log: SKU duplikat tanpa Detail ID; Trx. Date order setelah 
 |--------|--------|
 | Kapan tampil | Dokumen BUSO sudah Approved **dan** masih ada order eligible |
 | Posisi | Halaman utama BUSO, menggantikan tombol Process Bulk; label memuat jumlah order |
-| Order eligible | Sukses di Process Bulk dokumen ini dan belum Approved; Void dan Closed tidak ikut |
+| Order eligible | Sukses di Process Bulk dokumen ini dan belum Approved; Void dan Closed tidak ikut. **AS-IS:** Draft dan Rejected masih ikut dihitung. **TO-BE:** hanya order Open (§6.10) |
 | Lebih dari 100 order | Satu klik tetap mencakup semuanya; sistem menjalankannya bertahap |
 | Konfirmasi & hak akses | Ada konfirmasi; aturan, hak akses approve, dan pesan gagal sama dengan approve di Sales Order |
 | Order gagal approve | Tampil dengan alasan, bisa dicoba lagi; order lain tetap ter-approve |
@@ -270,9 +272,33 @@ Contoh reject Import Log: SKU duplikat tanpa Detail ID; Trx. Date order setelah 
 | Note | `"Approved, not yet sent to Default Waves. Unapprove first."` tidak tampil bila dokumen BUSO sudah Approved |
 | Process Log | Hanya untuk melihat hasil; tombol Approve Updated Orders dihapus |
 
-**AS-IS (sebelum ETM-18840):** tombol **Approve Updated Orders** ada di panel **View Process Log**, maks. 100 order per klik.
-
 **Contoh:** BS-6B2B9A02 berisi 85 order yang sukses diproses dan masih Open. Setelah dokumen Approved, halaman utama menampilkan **Approve All Orders (85)**.
+
+### 6.10 Order Draft di dalam BUSO (TO-BE · [ETM-18902](https://erpintegration.atlassian.net/browse/ETM-18902))
+
+Bagian ini tentang status **Sales Order** di dalam BUSO, bukan status dokumen BUSO (§3). Alur status order tetap **Draft → Open → Approved**; Approve All Orders tidak boleh melompati Open.
+
+**AS-IS:** Process Bulk tidak mengubah status order. Order Draft tetap Draft, ikut dihitung di Approve All Orders, lalu gagal dengan pesan `"This sales order is draft, you can't approve this data."` User mengubah statusnya ke Open satu per satu di Sales Order, lalu approve ulang.
+
+**TO-BE:**
+
+| Titik | Aturan |
+|-------|--------|
+| Konfirmasi Process Bulk | Bila ada order Draft: tampilkan jumlahnya dan dua pilihan, **Move Draft orders to Open** (terpilih di awal) atau **Keep as Draft**. Bila tidak ada, konfirmasi seperti biasa |
+| Move Draft orders to Open | Hanya order yang sukses diproses yang pindah ke Open; order yang gagal diproses tetap Draft |
+| Tombol **Set Draft to Open (jumlah)** | Tampil setelah dokumen Approved bila masih ada order Draft yang sukses diproses; ada konfirmasi |
+| Tombol **Approve All Orders (jumlah)** | Hanya menghitung dan mengeksekusi order **Open** yang sukses diproses. Tidak disembunyikan bila sebagian order masih Draft |
+| Konfirmasi Approve All Orders | Bila masih ada Draft, beri tahu jumlah yang tidak ikut di-approve |
+| Setelah Set Draft to Open | Status di Detail Lines dan jumlah di kedua tombol ter-update tanpa refresh; order yang gagal pindah tampil dengan alasannya |
+| Auto approve | Tetap Stopped; pindah ke Open tidak membuat order ter-approve otomatis |
+| Hak akses | Sama dengan ubah status di Sales Order |
+| Audit log | Tercatat di dokumen BS dan Sales Order, dengan Reference BS-… |
+
+| Kondisi order setelah dokumen Approved | Tombol yang tampil |
+|----------------------------------------|--------------------|
+| Semua Open | Approve All Orders |
+| 80 Open, 5 Draft | Approve All Orders (80) dan Set Draft to Open (5) |
+| Semua Draft | Set Draft to Open saja |
 
 ---
 
@@ -320,8 +346,9 @@ flowchart TD
 | GAP-BUSO-02 | Audit log dual BS + SO ETM-17854 | - | Closed (live) |
 | GAP-BUSO-03 | Import Detail Lines ETM-17855 | - | Closed (live) |
 | GAP-BUSO-04 | Draft → Process Bulk langsung tanpa Open? | - | Closed — ditolak, Process Bulk hanya dari Open (§3) |
-| GAP-BUSO-05 | Approve order masih di panel Process Log, belum di halaman utama (§6.9) | User sulit menemukan tombol; order tetap Open | Open (TO-BE, [ETM-18840](https://erpintegration.atlassian.net/browse/ETM-18840)) |
-| GAP-BUSO-06 | Halaman edit lambat untuk dokumen 85 baris | Halaman sempat kosong saat dibuka | Open ([ETM-18839](https://erpintegration.atlassian.net/browse/ETM-18839)) |
+| GAP-BUSO-05 | Approve order di halaman utama (§6.9) | - | Closed (live, [ETM-18840](https://erpintegration.atlassian.net/browse/ETM-18840)) |
+| GAP-BUSO-06 | Halaman edit lambat untuk dokumen 85 baris | - | Closed ([ETM-18839](https://erpintegration.atlassian.net/browse/ETM-18839), diuji 24 Des 2026) |
+| GAP-BUSO-07 | Order Draft ikut dihitung di Approve All Orders tapi selalu gagal (§6.10) | User mengubah status order satu per satu | Open (TO-BE, [ETM-18902](https://erpintegration.atlassian.net/browse/ETM-18902)) |
 
 ---
 
@@ -338,6 +365,9 @@ A: Tidak. Approve manual (Approve All Orders di BUSO atau menu Sales Order / ASO
 
 **Q: Setelah Process Bulk sukses, apakah order langsung Approved?**  
 A: Tidak. Process Bulk hanya meng-approve dokumen BUSO. Order di-approve lewat Approve All Orders (§6.9) atau All Sales Order.
+
+**Q: Kenapa order Draft gagal di-approve dari BUSO?**  
+A: Order harus Open dulu. Saat ini ubah statusnya di Sales Order; pemindahan dari BUSO menyusul (§6.10).
 
 **Q: Di mana cek hasil akhir untuk testing?**  
 A: [All Sales Order](../all-sales-order/requirement.md) (dan form order terkait) setelah Process Bulk sukses.

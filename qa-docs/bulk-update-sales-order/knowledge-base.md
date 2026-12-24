@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: bulk-update-sales-order
 menu_name: "Bulk Update Sales Order"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-24
 owner: QA - Yemima
 status: draft
 aliases: [BUSO, bulk update, ganti SKU massal, stop auto approve, process bulk]
@@ -13,7 +13,7 @@ aliases: [BUSO, bulk update, ganti SKU massal, stop auto approve, process bulk]
 
 Menu untuk **mengubah banyak Sales Order sekaligus**: ganti System SKU, ubah qty/harga, atau tambah SKU baru — tanpa buka order satu per satu. Hasil akhirnya dicek di **All Sales Order**.
 
-> Menu ini **sudah bisa dipakai**. Satu hal yang masih menunggu: tombol **Approve All Orders** (setujui semua order sekaligus) di halaman utama.
+> Menu ini **sudah bisa dipakai**. Satu hal yang masih menunggu: memindahkan order **Draft** ke Open langsung dari menu ini.
 
 ---
 
@@ -39,7 +39,10 @@ flowchart TD
   G --> H[Ganti SKU / qty / harga atau Add SKU]
   H --> I[Save All lalu Process Bulk]
   I --> J[Lihat Process Log]
-  J --> K[Approve All Orders]
+  J --> M{Ada order Draft?}
+  M -->|Ya| N[Ubah order ke Open]
+  N --> K[Approve All Orders]
+  M -->|Tidak| K
   K --> L[Cek hasil di All Sales Order]
 ```
 
@@ -53,7 +56,9 @@ flowchart TD
 - Setelah di-approve, status order di daftar langsung berubah. Approve dari All Sales Order juga ikut terlihat di sini.
 - Maksimal sekitar **500 baris** per dokumen.
 
-> **Saat ini** tombol di halaman utama belum tersedia. Buka **View Process Log**, lalu klik **Approve Updated Orders** (maksimal 100 order per klik), atau approve dari All Sales Order.
+> **Order Draft tidak bisa langsung di-approve.** Order harus Open dulu. Saat ini ubah statusnya ke Open di halaman Sales Order, lalu klik Approve All Orders lagi. Order General yang di-Unapprove dari menu ini juga kembali ke Draft.
+>
+> **Segera hadir:** saat Process Bulk kamu bisa memilih memindahkan order Draft ke Open, dan ada tombol **Set Draft to Open** di halaman utama. Setelah itu, Approve All Orders hanya memproses order Open.
 
 ---
 
@@ -94,7 +99,8 @@ Order yang auto-approve-nya sudah di-stop tetap berhenti. Order baru yang masuk 
 | Sebagian order tidak ikut tampil | Hasil filter lebih dari 600 order | Persempit filter, misalnya per toko atau per tanggal |
 | SKU tidak muncul di Select SKU | SKU tidak ada di order hasil filter | Perlonggar filter atau pastikan SKU memang ada di order itu |
 | Import banyak baris gagal | Detail ID kosong padahal SKU sama di 2 baris; tanggal order setelah dokumen; qty 0 | Export Detail Lines dulu (Detail ID terisi), atau perbaiki Excel sesuai pesan Import Log |
-| Setelah sukses, order belum Approved | Process Bulk hanya mengubah isi; approve order terpisah | Klik **Approve All Orders**, atau approve dari All Sales Order. Kalau tombolnya belum ada, pakai **Approve Updated Orders** di View Process Log |
+| Setelah sukses, order belum Approved | Process Bulk hanya mengubah isi; approve order terpisah | Klik **Approve All Orders**, atau approve dari All Sales Order |
+| Approve All Orders gagal: "This sales order is draft" | Status order masih Draft | Ubah order ke Open di Sales Order, lalu klik **Retry Failed** atau Approve All Orders lagi |
 
 ---
 

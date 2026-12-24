@@ -337,7 +337,7 @@ Kanonik penuh: [SOG §5.1a](../sales-order-general/requirement.md).
 
 Menu [Bulk Update Sales Order](../bulk-update-sales-order/requirement.md) (dokumen `BS-…`) mengubah detail SO general/platform secara massal. **Kanonik aturan BUSO** ada di folder itu (ETM-17847 / [ETM-17854](https://erpintegration.atlassian.net/browse/ETM-17854) audit / [ETM-17855](https://erpintegration.atlassian.net/browse/ETM-17855) Import Detail Lines).
 
-**Peran ASO (testing & ops):** setelah **Process Bulk** sukses, order yang ter-update **wajib terlihat benar** di datalist/form ASO (System SKU, qty, unit price, VAT, baris Added SKU). Approve order bisa dari Process Log BUSO atau dari ASO/SO — perilaku approve sama.
+**Peran ASO (testing & ops):** setelah **Process Bulk** sukses, order yang ter-update **wajib terlihat benar** di datalist/form ASO (System SKU, qty, unit price, VAT, baris Added SKU). Approve order bisa dari tombol Approve All Orders di BUSO atau dari ASO/SO — perilaku approve sama.
 
 | Efek dari BUSO yang terlihat di ASO | Catatan |
 |-------------------------------------|---------|
