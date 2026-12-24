@@ -330,7 +330,7 @@ Label baru unmapped → sidebar dot.
 | 4 | Salinan yang belum diproses dihapus permanen (**hard delete**) setelah Order ID, Booking Number, dan data terkait pindah ke SO yang dipertahankan | 1 |
 | 5 | Riwayat gabung tersimpan di SO yang dipertahankan: kode SO yang dihapus, Order ID, Booking Number, status, qty, total, waktu, pemicu | 1 |
 | 6 | Status yang datang terlambat tidak memundurkan status dan tidak membuat SO baru | 1 |
-| 7 | Order Shopee baru ditahan **60 menit** sejak dibuat, **hanya** untuk toko yang masih punya booking belum match. Sebelum dilepas, detail order diambil ulang dari Shopee | 2 |
+| 7 | Order Shopee baru ditahan **60 menit** sejak dibuat, **hanya** untuk toko yang masih punya booking belum match. Sebelum dilepas, detail order diambil ulang dari Shopee: sudah match → gabungkan; order biasa → lepaskan; batal → tutup dan keluarkan dari Pending Orders; masih `advance_package` → tetap ditahan | 2 |
 | 8 | Lebih dari **24 jam** belum jelas: tandai **Needs Review**, tidak dilepas otomatis | 2 |
 | 9 | Database menolak SO aktif kedua dengan identitas yang sama. Dipasang setelah data dobel lama bersih ([ETM-18877](https://erpintegration.atlassian.net/browse/ETM-18877)) | 2 |
 
