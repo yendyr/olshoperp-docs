@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.23
-last_updated: 2026-12-24
+version: 1.24
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [sales platform, SO platform, marketplace sales order, Dev - Sales Platform, omni sales order, Below Benchmark COGS, Auto Add VAT, Manual COGS, Benchmark COGS snapshot, Extract bundle, Extract Bundle Details, edit detail before approve, sync lock, Shopee booking, MATCHED, advance package, Pending Orders, Unmatched Bookings, Void, Void & Recreate, Recreate, restore deleted, duplicate order, order dobel]
@@ -25,6 +25,7 @@ aliases: [sales platform, SO platform, marketplace sales order, Dev - Sales Plat
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.24 | 2026-12-28 | QA - Yemima | §5.6.1: aturan tahan/gabung booking **hanya Shopee**; TikTok tidak ikut (tidak punya Booking Number, satu pesanan = satu Order ID; dobel TikTok = dua proses bersamaan, ditutup ETM-18604). Hard delete hanya untuk penggabungan sesudah kode rilis (cut-off 24 Des 2026 15:15 WIB); data lama tetap soft delete. Penjaga approve wajib di server (ETM-18974, ETM-18975) |
 | 1.23 | 2026-12-24 | QA - Yemima | §5.4.1 / V-S08 / FAQ (AS-IS): order platform yang sudah soft delete tidak menerima perubahan dari marketplace dan tidak dibuat ulang oleh sync. §5.6.1: 4 pasangan lama ETM-18877 cukup soft delete; hard delete untuk data berikutnya |
 | 1.22 | 2026-12-24 | QA - Yemima | TO-BE §5.6.1 / V-S06: bunyi pesan penolakan order yang ditahan = `Awaiting order to be matched with booking by Shopee`, sama dengan alasan yang sudah tampil di Pending Orders (ETM-18875) |
 | 1.21 | 2026-12-24 | QA - Yemima | TO-BE §5.6.1: 1 pesanan = 1 SO — cek identitas di semua jalur, tahan juga SO yang sudah masuk, gabung otomatis + hard delete salinan yang belum diproses, masa tunggu 60 menit / Needs Review 24 jam (ETM-18875). GAP-BOOK-02: pengaman AS-IS hanya jalan saat create. Data: ETM-18877 |
@@ -345,8 +346,8 @@ Label baru unmapped → sidebar dot.
 
 | # | Aturan | Tahap |
 |---|--------|-------|
-| 1 | Identitas pesanan = toko + Order ID, dan toko + Booking Number. Kurir **tidak** ikut menentukan. Dicek di semua jalur masuk (webhook order, webhook booking, sync terjadwal, sync manual, Retry Failed Sync, Recreate), Shopee dan TikTok | 1 |
-| 2 | `advance_package` diperiksa juga saat SO **sudah ada**. Selama ditahan, SO tidak bisa approve (manual, bulk, auto) dan tidak bisa masuk wave; tampil di **Pending Orders** beserta alasannya. Pesan penolakan approve dan masuk wave memakai kalimat yang sama dengan alasan di Pending Orders: **`Awaiting order to be matched with booking by Shopee`** | 1 |
+| 1 | Identitas pesanan = toko + Order ID, dan toko + Booking Number. Kurir **tidak** ikut menentukan. Dicek di semua jalur masuk (webhook order, webhook booking, sync terjadwal, sync manual, Retry Failed Sync, Recreate). **Hanya Shopee** — TikTok lihat [Cakupan marketplace](#cakupan-marketplace-shopee-saja-tiktok-tidak-ikut) | 1 |
+| 2 | `advance_package` diperiksa juga saat SO **sudah ada**. Selama ditahan, SO tidak bisa approve (manual, bulk, auto) dan tidak bisa masuk wave — penolakan **wajib di server** (endpoint approve), bukan hanya menyembunyikan tombol, supaya semua pintu approval konsisten; tampil di **Pending Orders** beserta alasannya. Pesan penolakan approve dan masuk wave memakai kalimat yang sama dengan alasan di Pending Orders: **`Awaiting order to be matched with booking by Shopee`** | 1 |
 | 3 | Bila Booking Number dan Order ID terbukti satu pesanan tetapi ada di 2 SO, sistem menggabungkan dalam satu proses utuh (tabel di bawah) | 1 |
 | 4 | Salinan yang belum diproses dihapus permanen (**hard delete**) setelah Order ID, Booking Number, dan data terkait pindah ke SO yang dipertahankan | 1 |
 | 5 | Riwayat gabung tersimpan di SO yang dipertahankan: kode SO yang dihapus, Order ID, Booking Number, status, qty, total, waktu, pemicu | 1 |
@@ -397,6 +398,27 @@ flowchart TD
 **Dasar angka tunggu:** dari 750 sampel order yang akhirnya match, 98,0% match dalam 1 jam (median 15 menit) dan yang terlama 23 jam.
 
 **Belum terbukti:** kapan tepatnya Shopee mulai mengirim `advance_package`. Dokumentasi Shopee menjelaskan artinya, bukan waktunya.
+
+##### Cakupan marketplace: Shopee saja, TikTok tidak ikut
+
+**Keputusan (28 Des 2026, Yemima):** seluruh aturan §5.6.1 (tahan order, gabung 2 SO, hard delete salinan, Needs Review, masa tunggu 60 menit / 24 jam) **hanya berlaku untuk toko Shopee**. Toko TikTok **tidak** ikut alur ini.
+
+| Pertanyaan | Shopee | TikTok |
+|------------|--------|--------|
+| Berapa nomor untuk 1 pesanan? | **2**: Booking Number (`booking_sn`) dan Order ID (`order_sn`). Pada program booking, keduanya bisa datang di waktu berbeda | **1**: Order ID saja. Tidak ada booking, tidak ada `advance_package` |
+| Kenapa bisa jadi 2 SO? | Booking dan order asli masuk lewat jalur berbeda dan belum saling dikenali (22 dari 32 pasangan dobel, 68,75%) | **Bukan** karena booking. Dua proses (webhook dan sync) menyimpan Order ID yang sama di detik yang sama (9 dari 32 pasangan, 28,13%) |
+| Penutupnya | §5.6.1 (ETM-18875) | [ETM-18604](https://erpintegration.atlassian.net/browse/ETM-18604), rilis 21 Des 2026: kunci 30 detik per Order ID, SO dicari/dibuat dengan kunci toko + Order ID + platform (kurir tidak ikut), SO yang sudah ada tidak dibuat ulang |
+| Ada SO "tertahan" di Pending Orders? | Ya, alasan `Awaiting order to be matched with booking by Shopee` | Tidak pernah. TikTok tidak punya kondisi "menunggu match" |
+
+**Alur API TikTok (kode `OmniTikTokService::storeSalesOrder`, dev 28 Des 2026):**
+1. Order masuk dari webhook atau sync, sistem ambil detail order lewat API TikTok (1 Order ID).
+2. Cek apakah Order ID sudah punya SO (termasuk yang sudah dihapus). Kalau sudah ada, berhenti, tidak membuat SO baru.
+3. Pasang kunci 30 detik untuk Order ID itu. Kalau proses lain sedang memegang kunci, proses ini berhenti.
+4. Buat SO dengan kunci unik toko + Order ID + platform.
+
+**Sisa risiko TikTok (dicatat, bukan bagian §5.6.1):** kunci 30 detik bisa habis bila penyimpanan lebih lama dari 30 detik; index unik database belum menutup kasus kolom kosong (NULL). Bila TikTok dobel muncul lagi, ditangani sebagai kasus *dua proses bersamaan*, bukan alur booking.
+
+**Batas waktu berlaku (cut-off):** aturan hard delete dan riwayat gabung hanya berlaku untuk penggabungan yang terjadi **sesudah** kode ETM-18875 rilis (24 Des 2026 15:15 WIB, merge `73585d9`). Data dobel yang dibereskan sebelum itu (termasuk 4 pasangan ETM-18877) tetap soft delete dan tidak diulang.
 
 **Di luar scope:** Lazada, restore SO deleted (GAP-SP-RST-01), Void/Recreate (§5.8), dan penghapusan booking batal.
 
