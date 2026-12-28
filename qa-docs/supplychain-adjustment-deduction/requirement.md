@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-adjustment-deduction
 menu_name: "Stock Deduction"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -26,6 +26,7 @@ status: review
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft from codebase analysis |
 | 1.1 | 2026-07-09 | QA - Yemima | §9 relasi Stock Remapping (auto-generate AO) |
 | 1.2 | 2026-12-23 | QA - Yemima | §10 pembaruan AS-IS dari kode + card (batas 500 baris semua jalur, validasi SKU transaksi terbuka, tanggal masuk terakhir, Group View, sumber AO otomatis, aturan hapus/ubah); banner DRAFT dicabut; GAP-AO-01; user guide v1.0 |
+| 1.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19028](https://erpintegration.atlassian.net/browse/ETM-19028)) |
 
 ## 1. Ringkasan Eksekutif
 
@@ -162,6 +163,22 @@ Detail sequencing: [accounting-stock-remapping requirement §8](../accounting-st
 
 - ETM-16379 (Availability di Export with Details, RE-OPEN); ETM-15099 (optimasi import, RE-OPEN, digantikan ETM-15209 Done).
 - **GAP-AO-01:** tombol Approve masih bisa tampil di form SCM (`can_approve`), padahal dialognya dinonaktifkan dan tidak ada route approve di SCM.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19028)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** **Bulk Use**, **Select Product FIFO**, input detail otomatis, inline edit, dan **Import Excel**.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Tombol Bulk Use dan field Select Product FIFO memilih stok dengan Purchase Inbound Date paling lama di rak yang sama (Single Rack Fulfillment tetap prioritas #1). |
+| AC-2 | Input detail otomatis & inline edit produk mengikuti urutan Single Rack + Purchase Inbound Date (fallback Stock In Date jika kosong). |
+| AC-3 | Import Excel detail Stock Deduction (kasus 1 rak cukup dan kasus pecah rak) mengalokasikan Stock ID sesuai aturan FIFO baru. |
+| AC-4 | Transaksi backdate pada seluruh jalur tetap melewati stok yang baru tiba setelah Transaction Date (Stock History tidak minus). |
+| AC-5 | Data Stock Deduction yang terbentuk terbaca konsisten di Stock Deduction Approval tanpa menampilkan harga di sisi SCM. |
 
 ## Related Documents
 

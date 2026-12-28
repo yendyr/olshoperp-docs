@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 2.4
-last_updated: 2026-12-23
+version: 2.5
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [waves management, wave management, automated distribution, default waves, generate pick list wave]
@@ -30,6 +30,7 @@ aliases: [waves management, wave management, automated distribution, default wav
 | 2.2 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40**: §6.5 Generate Pick List & Remove from Wave cek pemegang (Skip Processing / Skip Wave), satu kunci tahap Wave & Pick, tanggal PL manual, notifikasi Remove gagal; GAP-WM-07..09 · ETM-18715, 18721, 18701 |
 | 2.3 | 2026-12-23 | QA - Yemima | TO-BE RQ-40: GAP-WM-10 jeda tahap 1 ke 2 Skip Wave untuk Generate Pick List & Remove from Wave (ETM-18715) |
 | 2.4 | 2026-12-23 | QA - Yemima | Remove from Wave jadi catatan internal dev (tidak diuji QA langsung); TC Remove dibatalkan |
+| 2.5 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19021](https://erpintegration.atlassian.net/browse/ETM-19021)) |
 
 ---
 
@@ -378,6 +379,22 @@ A: **TO-BE (RQ-40):** yang lebih dulu memegang order. Yang kalah dilewati dengan
 
 **Q: Tanggal Pick List manual kok waktu klik, bukan Processing Date order?**
 A: AS-IS (GAP-WM-08). **TO-BE:** memakai Processing Date order; kalau kosong baru waktu klik.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19021)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** **Automated Distribution / Generate Wave** dan pemenuhan **Random SKU**.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Automated Distribution / Generate Wave pada order reguler memilih stok dengan Purchase Inbound Date paling lama di rak yang sama. |
+| AC-2 | Prioritas Single Rack Fulfillment tetap berlaku (1 rak cukup dipilih; jika >1 rak cukup, menang tanggal FIFO tertua; jika tidak ada 1 rak cukup, pecah rak sesuai urutan). |
+| AC-3 | Stok tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama saat distribusi wave. |
+| AC-4 | Order dengan Random SKU pada Waves Management memilih batch sesuai Purchase Inbound Date (fallback Stock In Date). |
+| AC-5 | Generate Wave batch besar berjalan lancar tanpa error/timeout dan alokasi lokasi/Stock ID di Picking List hasil wave sesuai urutan FIFO baru. |
 
 ---
 

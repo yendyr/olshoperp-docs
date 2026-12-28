@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-other-inbound
 menu_name: "Other Inbound"
-version: 2.0
-last_updated: 2026-10-11
+version: 2.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [other inbound API, OtherInboundController]
@@ -71,6 +71,12 @@ Purchase Inbound: `supplier_id` not null.
 |----|------|
 | GAP-OI-01 / 03 | ETM-16440 |
 | GAP-OI-02 | ETM-16441 |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `ItemStockMutation::approveInbound()` mengisi `initial_inbound_mutation_date` = `transaction_date` dokumen inbound.
 
 ---
 

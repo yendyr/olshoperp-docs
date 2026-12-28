@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-new-purchase-inbound
 menu_name: "BETA - New Purchase Inbound"
-version: 1.5
-last_updated: 2026-12-14
+version: 1.6
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.6
+source_version: 2.7
 owner: QA - Hazel (yemimadocs)
 status: review
 ---
@@ -125,6 +125,7 @@ Jika colli **baru** belum pernah Approve, hapus semua inbound draft yang memakai
 - **Kalau SKU random**, tidak bisa di-inbound.
 - **Kalau kamu mengharapkan PPN di GRN**, tidak ada — PPN di Purchase Invoice.
 - **Kalau kamu klik Void pada GRN approved**, saat ini tidak berhasil (fitur belum siap).
+- **(TO-BE)** Tanggal transaksi Purchase Inbound menentukan urutan keluar stok nantinya, jadi pastikan tanggalnya benar. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

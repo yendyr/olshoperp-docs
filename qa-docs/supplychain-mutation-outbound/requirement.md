@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-mutation-outbound
 menu_name: "Outbound External"
-version: 2.1
-last_updated: 2026-10-26
+version: 2.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [outbound external, inventory out, OT outbound, mutation outbound]
@@ -24,6 +24,7 @@ aliases: [outbound external, inventory out, OT outbound, mutation outbound]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.2 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19027](https://erpintegration.atlassian.net/browse/ETM-19027)) |
 | 2.1 | 2026-10-26 | QA - Yemima | Cross-ref TO-BE ETM-16807: random harus lewat Outbound sebelum SI; auto-SI tetap per detail tanpa invoice qty |
 | 1.0–1.2 | 2026-06 ~ 07 | QA - Yemima | Draft auto + cross-ref Settlement / Assembly / Unit |
 | 2.0 | 2026-10-11 | QA - Yemima | Rewrite dari SoT v1.0; type SO/Other; FIFO/manual; journal; gaps DO & approve |
@@ -236,6 +237,23 @@ flowchart TB
 **Q: Group vs Detail?** Agregat SKU vs pecahan stock id (contoh pensil).  
 **Q: Edit OT Settlement?** Tidak — auto-approved.  
 **Q: Unapprove?** Tidak di staging/prod; hapus via delete settlement bila OT dari settlement.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19027)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** **Bulk Use** (Other / SO Detail / By SO), **Create Group SO FIFO**, **Select Product FIFO**, input detail otomatis, inline edit, dan **Import Excel**.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Tombol Bulk Use (Other / SO Detail / By SO) memilih stok dengan Single Rack Fulfillment + Purchase Inbound Date paling lama (fallback Stock In Date). |
+| AC-2 | Aksi Create Group SO FIFO dan field Select Product FIFO menampilkan/mengalokasikan batch sesuai urutan Purchase Inbound Date paling lama. |
+| AC-3 | Input detail otomatis & inline edit produk mengikuti Single Rack Fulfillment + Purchase Inbound Date (fallback Stock In Date). |
+| AC-4 | Import Excel detail Outbound External (kasus 1 rak cukup dan kasus pecah rak) mengalokasikan Stock ID sesuai aturan FIFO baru. |
+| AC-5 | Transaksi backdate pada seluruh jalur di atas tetap melewati stok yang baru tiba setelah Transaction Date (Stock History tidak minus). |
+| AC-6 | Setelah Approve, Stock History dan nilai jurnal persediaan sesuai Stock ID yang terpilih. |
 
 ---
 

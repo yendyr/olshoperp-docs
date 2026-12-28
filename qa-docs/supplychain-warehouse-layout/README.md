@@ -16,4 +16,5 @@ Menu **Warehouse Layout** (Supply Chain — Master Data).
 
 | Date | Version | Changes |
 |------|---------|---------|
+| 2026-12-28 17:00 | 1.2 · UG 1.1 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19031](https://erpintegration.atlassian.net/browse/ETM-19031)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |
 | 2026-12-23 17:18 | 1.1 · UG 1.0 | Diverifikasi ke kode `dev` + card Jira; banner DRAFT dicabut; User Guide v1.0 |

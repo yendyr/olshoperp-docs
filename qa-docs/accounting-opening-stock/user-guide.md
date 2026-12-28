@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: accounting-opening-stock
 menu_name: "Opening Stock"
-version: 1.1
-last_updated: 2026-08-31
+version: 1.2
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.0
+source_version: 1.2
 owner: QA - Yemima
 status: review
 ---
@@ -93,6 +93,7 @@ Setelah **Approve**:
 - **Kalau kamu mencari Building Origin di header**, tidak ada — lokasi hanya di baris detail.  
 - **Kalau Item Stock Status lama loading**, tunggu job background (ribuan SKU wajar lebih lama).  
 - **Kalau sudah Approved**, tidak bisa diedit/dibatalkan di production.
+- **(TO-BE)** Stok saldo awal dihitung umurnya dari tanggal Opening Stock. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

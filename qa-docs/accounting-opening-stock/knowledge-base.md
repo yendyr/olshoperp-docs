@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-opening-stock
 menu_name: "Opening Stock"
-version: 1.1
-last_updated: 2026-09-18
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [OS, opening stock, saldo awal stok, opening balance]
@@ -85,6 +85,10 @@ flowchart TD
 | Approve 3 SKU | 3 Stock ID (job) + **satu** jurnal dari COA header |
 | Lokasi beda company | Ditolak |
 | Header tanpa Building Origin | By design |
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Stok saldo awal dihitung umurnya dari tanggal Opening Stock. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

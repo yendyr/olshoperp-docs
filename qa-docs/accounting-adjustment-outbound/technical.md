@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-adjustment-outbound
 menu_name: "Stock Deduction Approval"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -36,3 +36,11 @@ status: review
 | **Update & Approve** | `Accounting\StockMutationDeductionController@approve` menerima `store_id` (nullable, hanya untuk dokumen manual / `ManualPickingList` tanpa link SO) dan menyimpannya di dalam transaksi DB sebelum `ItemStockMutation::approveOutbound` |
 | **Auto-Journal** | `JournalProcess::stockOutboundAutoJournal` mengecek `$stockMutationRow->store_id` dan memasukkannya ke `JournalStorePivot` (`accounting_journal_store_pivots`) apabila belum terisi dari referensi `SalesOrder` / `SalesReturn` / `StockMutationTransfer` |
 | **Locking UI** | Read-only di FE bila sudah Approved/Rejected atau berasal dari `StockOpname`, `SalesReturn`, `StockMutationTransfer` (Failed Ship), maupun `PickingList` berbasis `SalesOrderDetail` |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19035)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `Accounting\…\StockMutationDeductionDetailController` mendelegasikan ke controller SupplyChain.
+- `StockMutationDeductionDetailController::store()` dan `StockDeductionDetailImport` → `getFulfillAfterFifo()` dengan `request_date` = `transaction_date` header.
+- `bulkCreate()` masih sort lokal `transaction_date_sm`; `inlineUpdateProduct()` dan `store_group()` tanpa urutan FIFO eksplisit (GAP-FIFO-01). `bulkUseOther()` menerima `item_stock_ids` pilihan user (GAP-FIFO-04).

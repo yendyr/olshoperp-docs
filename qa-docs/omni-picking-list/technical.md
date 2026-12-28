@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: developer
@@ -116,6 +116,13 @@ Implementasi fix building = alignment query join ke warehouse process order, buk
 - Card ETM-18774; TC ETM-18783, ETM-18784.
 - Petunjuk kode (cabang `so-processing-date`, dibaca 23 Des 2026): `TransferPickingController::approve` (mode `skip_processing` / `skip_processing_validation`, cek `isPicklistQueued` saja) → `SkipProcessingIndividualMenuJob` tanpa kunci; FE `src/pages/Omni/Processing/PickingList/DataList.vue` (div `hidden`); approve detail `PickingListController::approve` 2139 (sudah `lockForUpdate` dokumen, belum cek kunci Skip Processing).
 - Invariant TO-BE: per SO hanya 1 jalur pemroses; tiap dokumen di-approve 1 kali; stok bergerak 1 kali per dokumen.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19023)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `PickingListController::changeLocation()`, `pickItems()`, `pickItemDetail()` → `getFifoProduct($new_location_id, …, $transfer_mutation->transaction_date, …)`.
+- Karena rak sudah ditentukan user, yang berubah adalah urutan Stock ID di rak pengganti.
 
 ## 9. Related code_globs (manifest)
 

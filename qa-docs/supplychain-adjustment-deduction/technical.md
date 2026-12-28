@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-adjustment-deduction
 menu_name: "Stock Deduction"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -130,10 +130,18 @@ Detail nested: `supplychain/adjustment-deduction/{id}/...-detail` — lihat `Mod
 `is_inventory_adjustment = 1` · `warehouse_destination` null · `warehouse_origin` not null
 ```
 
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19028)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `StockMutationDeductionDetailController::store()` dan `StockDeductionDetailImport` → `getFulfillAfterFifo()` dengan `request_date` = `transaction_date` header.
+- `bulkCreate()` masih sort lokal `transaction_date_sm`; `inlineUpdateProduct()` dan `store_group()` tanpa urutan FIFO eksplisit (GAP-FIFO-01). `bulkUseOther()` menerima `item_stock_ids` pilihan user (GAP-FIFO-04).
+
 ## 8. Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19028](https://erpintegration.atlassian.net/browse/ETM-19028)) |
 | 1.2 | 2026-12-23 | Lockstep requirement v1.2: batas 500 baris, kelas import, lock detail |
 | 1.0 | 2026-06-19 | Initial draft (AS-IS) |
 

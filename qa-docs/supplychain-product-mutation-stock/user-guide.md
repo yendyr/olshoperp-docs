@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-product-mutation-stock
 menu_name: "Stock History"
-version: 1.1
-last_updated: 2026-12-23
+version: 1.2
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.3
+source_version: 2.4
 owner: QA - Yemima
 status: review
 ---
@@ -125,6 +125,7 @@ Ditulis dari sudut pandang yang kamu alami di layar:
 - **Kalau produk bertipe jasa**, tidak akan muncul di laporan ini.
 - **Kalau tidak bisa buka menu**, minta privilege Stock History ke admin.
 - **Terima bertahap:** setiap penerimaan dari New Transfer Inbound muncul sebagai satu baris barang masuk.
+- **(TO-BE)** Kalau urutan Stock ID yang keluar terlihat berbeda dari biasanya, cek tanggal pembelian stok itu di **Dev - Stock Monitoring**. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

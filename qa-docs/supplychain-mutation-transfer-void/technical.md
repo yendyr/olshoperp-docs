@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-mutation-transfer-void
 menu_name: "Void Transfer"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -64,10 +64,17 @@ Router: `mutation-transfer-void` (index), `/create` (`create_void_form`), `/edit
 - GAP-TFV-01: `store` tanpa `code`/`process_type_id` → prefix `TFI`, tak tampil di datalist Void; route FE `/create` masih ada.
 - GAP-TFV-02: key `transaction_statu_ids` (typo) di `createVoidToTransferVoid`.
 
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `StockMutationTransferVoidDetailController` mendelegasikan ke `StockMutationTransferDetailController`; generator void meneruskan `item_stock_id`.
+
 ## 7. Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 1.2 | 2026-12-23 | Ditulis ulang: wrapper, generator, destination select2, aturan form, index filter |
 | 1.1 | 2026-11-05 | Klarifikasi TFV ≠ void saat masih di Wave |
 | 1.0 | 2026-06-19 | Initial draft (template generik) |

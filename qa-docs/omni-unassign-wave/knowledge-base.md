@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-unassign-wave
 menu_name: "Unassign Wave"
-version: 1.7
-last_updated: 2026-12-23
+version: 1.8
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [unassign wave, send to default waves, default wave queue, send wave logs, failed process wave, processing order date, processing date, unavailable stock, last checked]
@@ -137,6 +137,10 @@ Buka **Log Data** untuk melihat histori kirim ke Default Wave: sukses/gagal, pes
 ### Export with Details per produk
 
 **Export with Details** mengeluarkan satu baris per produk dalam order, dengan 23 kolom yang urutannya tetap. Produk Bundle ditampilkan beserta isinya, termasuk isi bundle yang bertipe SKU Random.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Saat **Send to Default Waves**, sistem memilih stok yang paling lama dibeli. Hasilnya tetap bisa dicek di **Send Wave Logs**. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

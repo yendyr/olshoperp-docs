@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-other-inbound
 menu_name: "Other Inbound"
-version: 2.0
-last_updated: 2026-10-11
+version: 2.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -52,6 +52,10 @@ Halaman ini untuk **melihat / export** (dan print setelah tersedia). **Jangan** 
 | Sumber | Assembly (non-PO) | Purchase Order |
 | Supplier | Tidak ada | Ada |
 | Create manual | Tidak | Ya |
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Tanggal transaksi Other Inbound menentukan urutan keluar stok nantinya, jadi pastikan tanggalnya benar. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

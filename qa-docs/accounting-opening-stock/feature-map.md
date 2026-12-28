@@ -2,8 +2,8 @@
 doc_type: feature-map
 menu: accounting-opening-stock
 menu_name: "Opening Stock"
-version: 1.0
-last_updated: 2026-08-31
+version: 1.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [OS feature map, opening stock features, saldo awal features]
@@ -39,6 +39,7 @@ Proposal: [`_meta/proposals/feature-map-and-capability-lingo.md`](../_meta/propo
 | SF-IMP-01 | Import detail Excel | menu | AS-IS | stub | KB/requirement · Import skip max 500 | Ya | overview |
 | SF-LOG-01 | [Approval Log](#sf-lingo:SF-LOG-01) | shared | AS-IS | stub | shared · approval-audit-log | — | slice |
 | SF-LOG-02 | [Audit Log](#sf-lingo:SF-LOG-02) | shared | AS-IS | stub | shared · approval-audit-log | — | slice |
+| SF-FIFO-01 | [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01) | shared | TO-BE | detailed | shared · fifo-stock-selection | Ya | tips |
 
 **Siap Lingo (ada card):** Opening Balance COA, Expected Stock & Adjustment, Generated Trx, Item Stock Status, Beda dari Stock Opname.  
 **Backlog card:** Import depth, bulk actions depth.

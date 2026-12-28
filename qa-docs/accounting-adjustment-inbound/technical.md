@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-adjustment-inbound
 menu_name: "Stock Addition Approval"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -36,3 +36,9 @@ status: review
 | **Update & Approve** | `InboundValueAdjustmentController@update` dan `@approve` menerima `store_id` (nullable, validasi active Store Platform/Others); pada `@approve`, persist `store_id` dulu di dalam transaksi sebelum `ItemStockMutation::approveInbound` (kecuali turunan `StockOpname::class` / `OpeningStock` / `StockRemapping` yang locked/dikecualikan) |
 | **Auto-Journal** | `JournalProcess::stockInboundAutoJournal` & `additionCoaAutoJournal` menyisipkan baris `JournalStorePivot` (`accounting_journal_store_pivots`) apabila `$stockMutationRow->store_id` terisi |
 | **FE** | Dropdown single-select Store hanya dirender pada mode approval Accounting (tidak di SCM), read-only bila `transaction_reference_class === StockOpname` atau status non-pending |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `ItemStockMutation::approveInbound()` mengisi `initial_inbound_mutation_date` = `transaction_date` dokumen inbound.

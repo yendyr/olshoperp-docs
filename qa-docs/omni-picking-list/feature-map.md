@@ -2,8 +2,8 @@
 doc_type: feature-map
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.0
-last_updated: 2026-09-29
+version: 1.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -19,5 +19,6 @@ status: review
 | SF-PL-05 | Generate split WH process + SO↔PL M:N | requirement §3 | AS-IS (upstream) |
 | SF-PL-06 | Multi-store display + export | requirement §7 | TO-BE |
 | SF-PL-07 | Building dari WH process order | requirement §7 | TO-BE / gap |
+| SF-FIFO-01 | [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01) | shared · fifo-stock-selection | TO-BE |
 
 Capabilities: [capabilities/](./capabilities/)

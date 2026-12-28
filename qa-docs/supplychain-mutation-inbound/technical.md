@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-mutation-inbound
 menu_name: "Purchase Inbound"
-version: 1.1
-last_updated: 2026-10-09
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -130,6 +130,12 @@ Detail nested: `supplychain/mutation-inbound/{id}/...-detail` — lihat `Modules
 ```
 `warehouse_origin` null · `supplier_id` not null · `is_inventory_adjustment = 0` · `is_return_process = 0`
 ```
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `ItemStockMutation::approveInbound()` mengisi `initial_inbound_mutation_date` = `transaction_date` dokumen inbound.
 
 ## Related Documents
 

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-stock-opname-approval
 menu_name: "Stock Opname Approval"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [Stock Opname Approval, approval stock opname]
@@ -22,6 +22,7 @@ aliases: [Stock Opname Approval, approval stock opname]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19036](https://erpintegration.atlassian.net/browse/ETM-19036)) |
 | 1.1 | 2026-12-18 | QA - Yemima | **TO-BE** ETM-18547: single-select Store (opsional) di Stock Opname Approval reguler, save-on-approve tanpa Save All, auto-inherit ke Stock Addition & Stock Deduction turunan |
 | 1.0 | 2026-06-19 | QA - Yemima | Baseline awal |
 
@@ -63,3 +64,18 @@ flowchart LR
 - [ ] Auto-journal dari Addition dan Deduction turunan mencatat `JournalStorePivot` sesuai Store Opname, dan field Store tampil terkunci di Stock Addition Approval & Stock Deduction Approval.
 - [ ] Opening Stock Opname tidak menampilkan / mewajibkan input Store.
 - [ ] Setelah **Approved**, Store terkunci dan muncul di **General Ledger** serta **Profit & Loss** sesuai Store terkait (atau **Tanpa Store** jika kosong).
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19036)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** Edit/revisi selisih minus dan Approve Stock Opname Approval.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Edit/revisi qty selisih minus di Stock Opname Approval men-generate ulang detail Stock Deduction dengan urutan Single Rack + Purchase Inbound Date paling lama (fallback Stock In Date jika kosong). |
+| AC-2 | Saat Stock Opname Approval di-Approve, Stock ID yang terpotong pada Stock Deduction turunan sesuai aturan FIFO baru. |
+| AC-3 | Transaksi Stock Opname bertanggal backdate tidak memotong stok yang baru tiba setelah tanggal opname (Stock History tidak minus). |
+| AC-4 | Nilai kerugian persediaan / jurnal akuntansi yang terbentuk mengikuti harga modal batch Stock ID yang terpilih. |

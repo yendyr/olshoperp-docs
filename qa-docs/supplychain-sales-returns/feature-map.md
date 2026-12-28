@@ -2,8 +2,8 @@
 doc_type: feature-map
 menu: supplychain-sales-returns
 menu_name: "Sales Return"
-version: 1.0
-last_updated: 2026-10-26
+version: 1.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [sales return SCM feature map, warehouse return features, SR gudang]
@@ -29,6 +29,7 @@ Indeks sub-feature untuk proses retur oleh tim gudang. **Klik Label UI** untuk m
 | SF-SR-08 | Multi-order → one SR | menu | GAP | missing | Belum diimplementasi; satu order per scan | Ya | pending |
 | SF-PRT-01 | Print Summary | menu | GAP | missing | Seeder ada; UI belum tersedia | — | pending |
 | SF-IMP-01 | Import | — | N/A | — | Route aktif tidak tersedia | — | — |
+| SF-FIFO-01 | [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01) | shared | TO-BE | detailed | shared · fifo-stock-selection | Ya | tips |
 
 **Siap Lingo:** Scan eligibility, lokasi retur, platform Sync, pembagian qty, dan handoff ke Finance.  
 **Backlog:** Delete card lebih dalam, multi-order, dan Print Summary.

@@ -10,8 +10,8 @@ Route: `/businessdevelopment/all-sales-order`
 | Technical | [technical.md](./technical.md) | Developer | review |
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal | review |
 
-**User-guide:** v1.11 · `source_version` 1.19  
-**Version (3 layer):** 1.19 · **Last updated:** 2026-12-23
+**User-guide:** v1.12 · `source_version` 1.20  
+**Version (3 layer):** 1.20 · **Last updated:** 2026-12-28 17:00
 
 ## Peran vs dua menu sumber
 
@@ -29,6 +29,7 @@ Route: `/businessdevelopment/all-sales-order`
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.20 | 2026-12-28 17:00 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19032](https://erpintegration.atlassian.net/browse/ETM-19032)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |
 | 1.19 | 2026-12-23 15:00 | TO-BE ETM-18688 (Testing Progress): Import Non-Processed — 1 baris gagal → seluruh SO gagal, SO lain tetap jalan (detail SOG §6.3.2a) · 15:58 layer disamakan: KB + technical v1.19, user-guide v1.11 (source 1.19) |
 | 1.18 | 2026-11-27 16:28 | Relates TO-BE [Bulk Update Sales Order](../bulk-update-sales-order/): setelah Process Bulk, verifikasi hasil di ASO (ETM-17847 / 17854 / 17855) |
 | 1.17 | 2026-11-23 10:00 | Edit SO General di All Sales Order: perubahan Basic Information tersimpan otomatis tanpa Save All (sama Dev - Sales Order). SO Platform tetap ambil data dari marketplace (ETM-17544) |

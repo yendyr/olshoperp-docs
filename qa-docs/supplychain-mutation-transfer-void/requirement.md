@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-mutation-transfer-void
 menu_name: "Void Transfer"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -20,6 +20,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 1.2 | 2026-12-23 | QA - Yemima | Ditulis ulang dari kode + card: TFV hanya auto-generate (tanpa Create), destination kosong dipilih user, satu-satunya field editable, aturan hapus/approve; banner DRAFT dicabut; GAP-TFV-01..02; user guide v1.0 |
 | 1.1 | 2026-11-05 | QA - Yemima | Klarifikasi: TFV = pasca pick/check (voided_order). Void saat order **masih di Wave** ≠ TFV — cleanup detail TF Wave / lepas reserved → [SP §5.8.1](../omni-sales-platform/requirement.md#581-reserved-transfer-wave-saat-void-to-be--etm-17109) |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft from codebase analysis |
@@ -97,6 +98,14 @@ flowchart TB
 - **GAP-TFV-01:** Tidak ada tombol Create, tetapi route `POST mutation-transfer-void` dan halaman `/create` masih ada. Bila dipanggil, kode berawalan `TFI-` dan process type kosong → dokumen tidak tampil di menu Void.
 - **GAP-TFV-02:** Generator mengirim key `transaction_statu_ids` (salah ketik); status tetap Open karena nilai default, tetapi key itu diabaikan.
 - Masih terbuka: ETM-9470 (kolom Source di audit log detail, RE-OPEN); ETM-10717 / ETM-10738 (default destination Transfer Internal mengambil Voided Order level 19, RE-OPEN — menu Transfer Internal).
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Void Transfer meneruskan Stock ID dari dokumen asal dan membawa **Purchase Inbound Date** awalnya.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ## Related Documents
 

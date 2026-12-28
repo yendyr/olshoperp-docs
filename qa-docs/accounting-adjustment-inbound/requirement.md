@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-adjustment-inbound
 menu_name: "Stock Addition Approval"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [Stock Addition Approval, approval penambahan stok]
@@ -22,6 +22,7 @@ aliases: [Stock Addition Approval, approval penambahan stok]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 1.2 | 2026-12-23 | QA - Yemima | **ETM-18633** (RQ-00985, Done): footer Total Price di detail, kolom Total Price di datalist (sort/filter), Unit Price per satuan transaksi, Export All ikut visibilitas kolom; harga tidak boleh tampil di SCM |
 | 1.1 | 2026-12-18 | QA - Yemima | **TO-BE** ETM-18545: single-select Store (opsional) pada Stock Addition Approval, save-on-approve tanpa Save All, auto-lock untuk turunan Opname, tulis pivot Store ke Journal |
 | 1.0 | 2026-06-19 | QA - Yemima | Baseline awal |
@@ -94,3 +95,10 @@ Request user RQ-00985 (mba April, Finance): Stock Addition Approval punya ringka
 - [ ] Export All memuat Total Price hanya saat kolomnya tampil.
 - [ ] Menu SCM Stock Addition tidak menampilkan atau mengekspor harga.
 
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Tanggal transaksi Stock Addition disimpan sebagai **Purchase Inbound Date** pada stok yang terbentuk dan menjadi dasar urutan FIFO (AC-5).
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.

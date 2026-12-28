@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 1.3
-last_updated: 2026-12-23
+version: 1.4
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.4
+source_version: 2.5
 owner: QA - Yemima
 status: review
 ---
@@ -113,6 +113,7 @@ Pastikan:
 - Tab Transfer tidak punya toggle distribusi — jalur berbeda dari order.
 - **Aturan baru (sedang dikerjakan):** kalau order sedang di-Skip Processing rekan, **Generate Pick List** melewati order itu dan memberi tahu alasannya.
 - **Aturan baru:** kalau order sudah punya **Processing Date**, Pick List manual memakai tanggal itu; kalau kosong, memakai waktu kamu klik. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
+- **(TO-BE)** Lokasi rak dan Stock ID di Picking List hasil wave mengikuti stok yang paling lama dibeli. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

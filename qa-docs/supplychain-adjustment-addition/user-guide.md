@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-adjustment-addition
 menu_name: "Stock Addition"
-version: 1.0
-last_updated: 2026-09-03
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.2
+source_version: 1.3
 owner: QA - Yemima
 status: review
 ---
@@ -114,6 +114,7 @@ Jika colli **baru** belum pernah Approve, lalu semua draft yang memakai kode itu
 - **Kalau baris tanpa colli**, itu boleh — colli tidak wajib.
 - **Kalau kamu hapus draft** yang generate colli baru (belum Approve, tidak dipakai dokumen lain), kode colli bisa hilang — itu normal.
 - **Kalau kamu mengharapkan approve di layar SCM**, tombolnya tidak dipakai; lanjut ke **Stock Addition Approval**.
+- **(TO-BE)** Tanggal transaksi Stock Addition menentukan urutan keluar stok nantinya, jadi pastikan tanggalnya benar. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

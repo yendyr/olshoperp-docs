@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-transfer-scrap
 menu_name: "Broken (Transfer Scrap)"
-version: 1.1
-last_updated: 2026-12-23
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -82,6 +82,10 @@ flowchart LR
     CL["Checking - ganti produk"] --> TFS
     TFS -->|Approve| SC["Gudang Scrap"]
 ```
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Barang rusak yang dipindah tetap membawa tanggal pembelian awalnya. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## 6. Troubleshooting
 

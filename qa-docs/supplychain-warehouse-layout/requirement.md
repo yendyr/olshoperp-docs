@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-warehouse-layout
 menu_name: "Warehouse Layout"
-version: 1.1
-last_updated: 2026-12-23
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -18,6 +18,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19031](https://erpintegration.atlassian.net/browse/ETM-19031)) |
 | 1.1 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card; banner DRAFT dicabut; user guide v1.0 |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
 
@@ -76,6 +77,20 @@ flowchart TD
 - [ ] Import invalid row → rollback transaction
 - [ ] Delete removes S3/local file via job
 - [ ] Detail grid shows `code_name_formatted`
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19031)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** Simulasi / saran pengambilan stok FIFO.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Simulasi / saran pengambilan stok FIFO memprioritaskan stok dengan Purchase Inbound Date paling lama di rak yang sama. |
+| AC-2 | Stok tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama. |
+| AC-3 | Hasil saran lokasi/batch konsisten dengan urutan yang tampil di Dev - Stock Monitoring. |
 
 ## Related Documents
 

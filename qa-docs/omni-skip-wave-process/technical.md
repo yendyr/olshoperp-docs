@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.10
-last_updated: 2026-12-23
+version: 1.11
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [skip wave process API, SkipWaveProcessJob, SkipWaveLogic, processing order date, processing date, skip wave horizon jobs]
@@ -298,12 +298,20 @@ Shared Skip Processing validations.
 | GAP-SW-10 | `SkipWaveProcessController` 1852-1856 `parseDate(skip_wave_date) ?: now()` — ETM-18717 |
 | GAP-SW-11 | `SkipWaveProcessImport` 259 memakai `$so` tak terdefinisi → "Current Status: -"; alasan gagal hanya di log batch — ETM-18719 |
 
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19022)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `SkipWaveProcessJob` / `SkipWaveLogic` → `SOApproveToWave` → `MoveToDefaultWaveLogic` → `SalesOrderValidationLogic` → `getFulfillAfterFifo()` / `getFifoProductRandomV2()`, lalu `WaveService::addToDefaultWave()` menyimpan Stock ID terpilih.
+- Dokumen turunan meneruskan `item_stock_id` yang sama. Uji performa batch besar.
+
 ---
 
 ## 13. Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.11 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19022](https://erpintegration.atlassian.net/browse/ETM-19022)) |
 | 1.10 | 2026-12-23 | Keputusan C ETM-18714: bentrokan = skip per SO, kesalahan file = all-or-nothing |
 | 1.9 | 2026-12-23 | Daftar TC: ETM-18797 dibatalkan (Remove from Wave = catatan internal dev) |
 | 1.8 | 2026-12-23 | TO-BE RQ-40: INV-SW-11; jeda tahap 1 ke 2: serah-terima kunci tanpa putus (ETM-18714) |

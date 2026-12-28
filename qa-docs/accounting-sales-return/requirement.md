@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-sales-return
 menu_name: "Sales Return"
-version: 3.3
-last_updated: 2026-12-18
+version: 3.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -24,6 +24,7 @@ status: review
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 3.4 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 3.3 | 2026-12-18 | **TO-BE (ETM-18549 / RQ-00984):** Lengkapi fallback store auto-journal lost items Sales Return non-platform (`General`) dari `SalesOrder.store_id` agar `JournalStorePivot` konsisten terisi saat approve lost items seperti jalur Platform Return (AC item 6a) |
 | 3.2 | 2026-11-12 | SCM §7.5 bagian E: slot Deposit of Sales Return di Store dan pembacaan akun dari Store untuk Credit Note order platform diputuskan sebagai TO-BE (card ETM-17378 Improvement: field baru di Store, pilihan COA wajib dari company Default Owner Data dan dicek di backend; card ETM-17379 Change Requirement: sumber baca dipindah ke Store). Perilaku saat ini (slot company) tetap berlaku sampai rilis |
 | 3.1 | 2026-11-12 | Tambah SCM §7.5: retur order platform dari setting Store sampai jurnal, termasuk dua jenis pemilik Store (owned_by vs Default Owner Data), larangan ganti owner setelah ada transaksi, tabel akun Deposit of Sales Return per jenis order (customer general memakai slot customer; platform memakai slot company pemilik transaksi; Store tidak punya slot), contoh nyata Staging (CN-5V11936P; Store 30 / SO-698ACD90) dan keputusan terbuka slot Deposit of Sales Return di Store |
@@ -185,6 +186,14 @@ Kontrak lengkap, contoh 2 SKU, dan gap ada di [Sales Return SCM §9](../supplych
 **Show/Hide Column (TO-BE):** kolom yang disembunyikan tidak boleh muncul di header maupun sel. Backend belum menerima atau menyaring kolom tersembunyi (GAP-SR-14, kartu yang sama). Contoh: sembunyikan Assignee atau Trx. Ref — kedua kolom masih ada di file.
 
 **Contoh:** dokumen 2 SKU `HOME-DEC-CORTRAYWOOD` dan `TECH-ACC-MULTICARDREADER` → Without Details 1 baris; With Details 2 baris, harga terisi di menu ini.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Stok hasil retur memakai tanggal transaksi Sales Return sebagai **Purchase Inbound Date**, dan tanggal itu menjadi dasar urutan FIFO (AC-5).
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ---
 

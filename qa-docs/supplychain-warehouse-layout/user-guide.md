@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-warehouse-layout
 menu_name: "Warehouse Layout"
-version: 1.0
-last_updated: 2026-12-23
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.1
+source_version: 1.2
 owner: QA - Yemima
 status: review
 ---
@@ -65,6 +65,7 @@ flowchart LR
 - **Spasi berlebih di Excel dirapikan otomatis** saat diunggah.
 - **Kalau kode bagian gudang di Excel tidak cocok** dengan Warehouse Structure, bagian itu tidak tampil di layout.
 - **Menghapus layout juga menghapus file dan daftar detailnya.**
+- **(TO-BE)** Saran lokasi pengambilan mengikuti stok yang paling lama dibeli. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 2.4
-last_updated: 2026-12-23
+version: 2.5
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [waves management, automated distribution, default waves, revert wave, generate pick list]
@@ -102,6 +102,10 @@ Saat Create/Edit, isi aturan kelompok (nama, store wajib, label group, platform/
 - Transfer muncul jika: dibuat dengan **With Picking List**, sudah **approve**, belum punya picking list.
 - Generate picking list bisa manual/bulk; biasanya satu transfer → satu picking list.
 - Angka di kolom picking list bisa diklik untuk melihat daftar dokumen.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Lokasi rak dan Stock ID di Picking List hasil wave mengikuti stok yang paling lama dibeli. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

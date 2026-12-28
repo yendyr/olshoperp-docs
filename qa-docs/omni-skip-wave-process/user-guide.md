@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.7
-last_updated: 2026-12-23
+version: 1.8
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.10
+source_version: 1.11
 owner: QA - Yemima
 status: review
 ---
@@ -104,6 +104,7 @@ Pastikan:
 - **Aturan baru (sedang dikerjakan):** kalau order di file kamu sudah lebih dulu dikirim rekan lewat Unassign Wave, order itu ditolak saat upload dengan alasannya — bukan diterima lalu gagal belakangan.
 - **Aturan baru:** kalau batch kamu punya order yang gagal, kamu mendapat notifikasi berisi kode order dan alasannya.
 - **Aturan baru:** kalau **Skip Wave Date** dikosongkan, dokumen bertanggal waktu tiap tahap dikerjakan, bukan waktu upload. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
+- **(TO-BE)** Saat upload order, sistem memilih stok yang paling lama dibeli, dan Stock ID itu diteruskan sampai DO. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

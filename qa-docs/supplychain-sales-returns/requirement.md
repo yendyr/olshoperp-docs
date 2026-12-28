@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-sales-returns
 menu_name: "Sales Return"
-version: 3.2
-last_updated: 2026-11-12
+version: 3.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -32,6 +32,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 3.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 3.2 | 2026-11-12 | QA - Yemima | SCM §7.5 bagian E: slot Deposit of Sales Return di Store dan pembacaan akun dari Store untuk Credit Note order platform diputuskan sebagai TO-BE (card ETM-17378 Improvement: field baru di Store, pilihan COA wajib dari company Default Owner Data dan dicek di backend; card ETM-17379 Change Requirement: sumber baca dipindah ke Store). Perilaku saat ini (slot company) tetap berlaku sampai rilis |
 | 3.1 | 2026-11-12 | QA - Yemima | Tambah SCM §7.5: retur order platform dari setting Store sampai jurnal, termasuk dua jenis pemilik Store (owned_by vs Default Owner Data), larangan ganti owner setelah ada transaksi, tabel akun Deposit of Sales Return per jenis order (customer general memakai slot customer; platform memakai slot company pemilik transaksi; Store tidak punya slot), contoh nyata Staging (CN-5V11936P; Store 30 / SO-698ACD90) dan keputusan terbuka slot Deposit of Sales Return di Store |
 | 3.0 | 2026-11-12 | QA - Yemima | Koreksi jurnal retur Billed: jurnal retur hanya Return Inventory (D) / COGS (K); Credit Note adalah dokumen terpisah (otomatis Approved) dengan jurnal sendiri Sales COA (D) / Deposit of Sales Return (K), bukan "Credit Note (D) / AR (K)"; piutang turun saat CN dipakai di Account Receive, bukan saat Complete. Contoh nyata Billed: SO-5V1113IU / SR-5V116RYM / CN-5V11936P. Catatan: hapus SR Unbilled lama tidak mengembalikan prepared_to_amount_return di SI |
@@ -689,6 +690,14 @@ Canonical SP: [omni-sales-platform/requirement.md §7.1](../omni-sales-platform/
 - Dual menu SCM/Finance split ✓  
 - IDR-only enforcement ✓  
 - Failed Ship routing pre-outbound ✓
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Stok hasil retur memakai tanggal transaksi Sales Return sebagai **Purchase Inbound Date**, dan tanggal itu menjadi dasar urutan FIFO (AC-5).
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ---
 

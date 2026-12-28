@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-new-purchase-inbound
 menu_name: "BETA - New Purchase Inbound"
-version: 2.6
-last_updated: 2026-12-14
+version: 2.7
+last_updated: 2026-12-28
 owner: QA - Hazel (yemimadocs)
 status: review
 ---
@@ -288,6 +288,12 @@ Do **not** add a read-only Supplier Name field on Basic Information.
 | DEV-PI-01…05 | Wire void/close; ClosedDialog; unapprove policy; typo; journal deep links |
 
 Full registry: [requirement §19–§21](./requirement.md).
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `ItemStockMutation::approveInbound()` mengisi `initial_inbound_mutation_date` = `transaction_date` dokumen inbound.
 
 ---
 

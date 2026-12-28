@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-adjustment-addition
 menu_name: "Stock Addition"
-version: 1.1
-last_updated: 2026-09-03
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -80,6 +80,10 @@ flowchart LR
     B --> C["Accounting Approval"]
     C --> D["Stock in + journal + colli permanen"]
 ```
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Tanggal transaksi Stock Addition menentukan urutan keluar stok nantinya, jadi pastikan tanggalnya benar. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## 5. Troubleshooting
 

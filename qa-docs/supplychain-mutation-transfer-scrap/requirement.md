@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-mutation-transfer-scrap
 menu_name: "Broken (Transfer Scrap)"
-version: 1.1
-last_updated: 2026-12-23
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -20,6 +20,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 1.1 | 2026-12-23 | QA - Yemima | Ditulis ulang dari kode + card: TFS hanya auto-generate (tanpa Create), 5 sumber + status auto-approve, aturan edit/hapus, gudang Scrap per Building; banner DRAFT dicabut; GAP-TFS-01..02; user guide v1.0 |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft from codebase analysis |
 
@@ -98,6 +99,14 @@ flowchart TB
 
 - **GAP-TFS-01:** Tidak ada tombol Create di datalist, tetapi route `POST mutation-transfer-scrap` dan halaman `/create` masih ada. Bila dipanggil, kode yang terbentuk berawalan `TFI-` (bukan `TFS-`) dan process type kosong, sehingga dokumen tidak muncul di menu Broken.
 - **GAP-TFS-02:** Status awal TFS beda per sumber (sebagian auto-approve, sebagian Open) — belum ada requirement tertulis yang menetapkan aturan ini.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Dokumen Broken meneruskan Stock ID dari dokumen asal dan membawa **Purchase Inbound Date** awalnya. Jika detail ditambah otomatis, pemilihannya ikut aturan FIFO baru.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ## Related Documents
 

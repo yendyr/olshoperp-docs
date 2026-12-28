@@ -10,8 +10,8 @@ Menu **Failed Ship** (Supply Chain / OmniChannel / Accounting).
 | User Guide | [user-guide.md](./user-guide.md) (v1.3) | Publish eksternal (Notion/Lark) | review |
 
 **Sumber requirement bisnis:** `failed_ship_requirement.md` (23 Juni 2026)  
-**User-guide:** v1.3 · `source_version` 2.8  
-**Version (3 layer):** 2.8 · **Last updated:** 2026-10-05  
+**User-guide:** v1.4 · `source_version` 2.10  
+**Version (3 layer):** 2.10 · **Last updated:** 2026-12-28 17:00  
 **Import E2E brief:** `~/Downloads/failed-ship-import-e2e-implementer-brief.md`  
 **Completion Summary mockup:** [Claude Artifact](https://claude.ai/code/artifact/3f60e9e8-b275-45b0-b568-227c627050f0)  
 **Extract Bundle @ FS:** [ETM-16255](https://erpintegration.atlassian.net/browse/ETM-16255)
@@ -20,6 +20,7 @@ Menu **Failed Ship** (Supply Chain / OmniChannel / Accounting).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.10 | 2026-12-28 17:00 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |
 | 2.9 | 2026-11-12 08:45 | Export With/Without Details wajib judul file (Export File Name); Active Page Only tanpa dialog (ETM-16772) |
 | 2.0–2.3 | 2026-06-26 | Konsolidasi FS, eligibility, cross-menu stock flow |
 | 2.4 | 2026-07-15 | Relasi Sales Platform |

@@ -7,8 +7,8 @@ aliases: [processing order date, tanggal processing unassign]
 scope: menu
 summary: >-
   Tanggal & jam untuk cek stok FIFO dan dokumen gudang saat Send / Refresh. Shared dengan Skip Wave Process per company.
-version: 1.0
-last_updated: 2026-09-28
+version: 1.1
+last_updated: 2026-12-28
 status: review
 ---
 
@@ -32,6 +32,7 @@ Field date-time di **kiri** tombol **Refresh Availability Stock**. Dipakai siste
 
 ## Catatan
 
+- **TO-BE:** tanggal ini tetap menentukan stok mana yang boleh dipakai; urutan pengambilannya nanti mengikuti [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 - Icon **Unavailable Stock** dievaluasi memakai tanggal ini.
 - Tidak bisa simpan jika tanggal masa depan atau periode akuntansi ditutup.
 
@@ -44,6 +45,7 @@ Field date-time di **kiri** tombol **Refresh Availability Stock**. Dipakai siste
 
 ## Lihat juga
 
+- [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01) — aturan FIFO baru (TO-BE)
 - [Refresh Availability Stock](#sf-lingo:SF-UW-04)
 - Skip Wave: [Processing Date](../../omni-skip-wave-process/capabilities/sf-sw-02-processing-date.md)
 

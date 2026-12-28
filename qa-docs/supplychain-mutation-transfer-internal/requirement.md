@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-mutation-transfer-internal
 menu_name: "Transfer Internal"
-version: 2.2
-last_updated: 2026-12-14
+version: 2.3
+last_updated: 2026-12-28
 owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [TFI, transfer internal, colli v2 TF, mutation-transfer-internal]
@@ -35,6 +35,7 @@ aliases: [TFI, transfer internal, colli v2 TF, mutation-transfer-internal]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19025](https://erpintegration.atlassian.net/browse/ETM-19025)) |
 | 2.2 | 2026-12-14 | QA - Hazel (yemimadocs) | Tambah aturan Fix Asset E2E (§11): full transfer (`qty = 1` serial) memindahkan `stock_id` yang sama & menjaga jadwal depresiasi Asset List; partial transfer `qty > 1` membuat `item_stock` baru tanpa jadwal ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) |
 | 2.1 | 2026-11-20 | QA - Yemima | Callout: Colli TF Internal **not ready for EU** — requirement belum diputus C-level; banyak GAP; [ETM-15915](https://erpintegration.atlassian.net/browse/ETM-15915) |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft from codebase |
@@ -112,6 +113,8 @@ stateDiagram-v2
 ## 6. Alokasi Stok & Sumber Insert
 
 ### 6.1 Fulfill-after-FIFO (AS-IS)
+
+> **TO-BE (RQ-41):** setelah rilis, urutan FIFO mengikuti [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Bagian ini tetap AS-IS sampai rilis.
 
 Helper `getFulfillAfterFifo`:
 
@@ -303,6 +306,22 @@ Detail: [Manual Picking List §12](../supplychain-manual-picking-list/requiremen
 - [ ] Import colli TO-BE vs AS-IS (GAP-TFI-02)
 - [ ] TC-MTIN-001..007 regression
 - [ ] Show Virtual + Failed Ship chain — [technical §8](./technical.md#8-relasi-failed-ship--rantai-fulfillment)
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19025)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** **Bulk FIFO**, input detail otomatis, inline edit produk & qty, dan **Import Excel**.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Tombol Bulk FIFO memilih stok pindahan dengan Purchase Inbound Date paling lama di rak yang sama dan tetap mengutamakan Single Rack Fulfillment. |
+| AC-2 | Input detail otomatis / inline edit produk & qty mengikuti urutan Single Rack + Purchase Inbound Date (fallback Stock In Date jika kosong). |
+| AC-3 | Import Excel detail Transfer Internal (kasus 1 rak cukup dan kasus pecah rak) mengalokasikan Stock ID sesuai aturan FIFO baru. |
+| AC-4 | Transaksi backdate pada Bulk FIFO, input detail, maupun Import Excel tetap melewati stok yang belum tiba pada tanggal transaksi (Stock History tidak minus). |
+| AC-5 | Setelah Transfer Internal di-Approve, stok yang berpindah ke gudang tujuan tetap membawa Purchase Inbound Date awal (tidak tertimpa tanggal transfer) dan Stock History akurat. |
 
 ## Related Documents
 

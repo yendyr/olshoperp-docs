@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-product-mutation-stock
 menu_name: "Stock History"
-version: 2.3
-last_updated: 2026-12-23
+version: 2.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [stock history technical, stock history API, ending balance per warehouse]
@@ -255,12 +255,19 @@ Automated: `docs/qa-docs/supplychain-product-mutation-stock/test-cases/`.
 
 **V1 vs V2 API:** `indexPerWarehouse` join space type via warehouse; `indexStockHistory` via EB per WH space type + filter root WH exclude TF saat tanpa building. Menu aktif memakai V2.
 
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- Tidak ada perubahan perhitungan saldo. Regresi: pastikan tidak ada saldo minus pada transaksi backdate (ETM-17848).
+
 ---
 
 ## 13. Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.4 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 2.3 | 2026-12-23 | **GAP-SH-06 / RQ-00983:** penerimaan bertahap menulis 1 baris masuk per penerimaan Approved (ETM-18710, `8fe3e45e6`: `app/Helpers/SupplyChain/StockAfterApproveHandler.php`). |
 | 2.1 | 2026-09-25 | Document CalculateEndingBalance* optim: timeout 480, flush 2000 + deadlock retry, composite indexes (ETM-15967, ETM-15984) |
 | 2.0 | 2026-07-17 | Rewrite SoT v2.0 + AS-IS Stock History V2 |

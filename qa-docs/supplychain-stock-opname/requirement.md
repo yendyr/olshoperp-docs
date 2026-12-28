@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-stock-opname
 menu_name: "Stock Opname"
-version: 1.3
-last_updated: 2026-12-24
+version: 1.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -25,6 +25,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.4 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19029](https://erpintegration.atlassian.net/browse/ETM-19029)) |
 | 1.3 | 2026-12-23 | QA - Yemima | Diverifikasi ke kode + card: pemisahan SCM/Finance, aturan lokasi, batas 500 baris, status GAP-SOPNAME-01 (kode dev sudah menerima desimal & 0, card RE-OPEN); banner DRAFT dicabut; user guide v1.0 |
 | 1.2 | 2026-09-18 | QA - Yemima | GAP-SOPNAME-01: AS-IS vs TO-BE unit price desimal (selaras PO); qty manual tetap whole |
 | 1.1 | 2026-07-09 | QA - Yemima | Relasi Benchmark COGS v1.1 · cross-ref Stock Remapping |
@@ -295,3 +296,19 @@ A: Jika selisih = 0, tidak ada adjustment in/out untuk baris tersebut.
 
 **Q: Import detail didukung?**  
 A: Ya — `POST stock-opname/{id}/stock-opname-detail/upload` → `StockOpnameDetailImportJob`.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19029)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** Stock Deduction otomatis dari selisih minus (input manual, inline edit, **Import Excel**) dan regenerasinya sebelum Approve.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Input hasil hitung fisik selisih minus (manual / inline edit) pada SKU yang memiliki stok pindahan lama vs stok baru di rak yang sama men-generate Stock Deduction dengan Stock ID ber-Purchase Inbound Date paling lama. |
+| AC-2 | Prioritas Single Rack Fulfillment tetap berlaku saat Stock Opname men-generate Stock Deduction otomatis (termasuk saat qty selisih minus perlu pecah batch/rak). |
+| AC-3 | Stok tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama saat generate Stock Deduction dari Stock Opname. |
+| AC-4 | Import Excel detail Stock Opname yang menghasilkan selisih minus men-generate Stock Deduction sesuai aturan FIFO baru. |
+| AC-5 | Jika terjadi update/ubah qty selisih minus sebelum Approve, regenerasi detail Stock Deduction tetap mengikuti aturan FIFO baru dan tidak membuat Stock History minus. |

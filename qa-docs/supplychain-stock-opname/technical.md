@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-stock-opname
 menu_name: "Stock Opname"
-version: 1.3
-last_updated: 2026-12-24
+version: 1.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -23,6 +23,7 @@ related_docs:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.4 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19029](https://erpintegration.atlassian.net/browse/ETM-19029)) |
 | 1.1 | 2026-09-18 | §9 GAP-SOPNAME-01 — unit price decimal guard map + implementation notes |
 | 1.0 | 2026-06-19 | Draft awal dari codebase |
 
@@ -298,6 +299,13 @@ Qty manual tetap di-guard dengan `ctype_digit` / pesan *quantity in whole number
 
 - `PurchaseOrderDetailController`: `each_price_*` → `numeric` + `roundHalfDown(..., 4)` — **tidak** ada floor-whole pada unit price.
 - Qty manual PO: whole; import boleh desimal qty — Opname **tidak** mengikuti longgarnya import qty PO; Opname qty manual tetap whole.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19029)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `StockOpnameDetailController` → `StockMutationDeductionDetailController::store()` tanpa `item_stock_id` → `getFulfillAfterFifo()`.
+- Tanggal kelayakan = `transaction_date` header Stock Deduction turunan.
 
 ## Changelog
 

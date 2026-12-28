@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: accounting-stock-opname-approval
 menu_name: "Stock Opname Approval"
-version: 1.0
-last_updated: 2026-12-23
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.1
+source_version: 1.2
 owner: QA - Yemima
 status: review
 ---
@@ -83,6 +83,7 @@ flowchart LR
 - **Kalau satu dokumen menghasilkan penambahan dan pengurangan sekaligus,** keduanya otomatis memakai Store yang sama. Store tidak bisa dipisah di dalam satu dokumen.
 - **Pilihan Store hanya ada di menu Finance ini,** tidak di menu Stock Opname milik gudang.
 - **Pilihan Store adalah fitur baru yang sedang disiapkan.** Kalau belum muncul di layarmu, berarti belum dirilis di server itu.
+- **(TO-BE)** Nilai kerugian persediaan mengikuti harga modal stok yang dipilih sistem. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: feature-map
 menu: supplychain-mutation-transfer-internal
 menu_name: "Transfer Internal"
-version: 1.0
-last_updated: 2026-09-01
+version: 1.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [TFI feature map, transfer internal features, colli v2 TF]
@@ -43,6 +43,7 @@ Legacy: `/supplychain/mutation-transfer-internal` · BETA Colli: `/supplychain/n
 | SF-LOG-02 | [Audit Log](#sf-lingo:SF-LOG-02) | shared | AS-IS | stub | shared · approval-audit-log | — | slice |
 | SF-PRT-01 | Print | menu | AS-IS | missing | technical — print route | — | pending |
 | SF-Void | Void | — | N/A | — | TFI manual tidak punya Void | — | — |
+| SF-FIFO-01 | [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01) | shared | TO-BE | detailed | shared · fifo-stock-selection | Ya | tips |
 
 **Siap Lingo:** SF-DET-01, SF-TFI-01..04, SF-VIEW-01, SF-IMP-01 + shared datalist/export/log.  
 **Backlog:** Bulk datalist card, Print, Help Center overview.

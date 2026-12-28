@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-manual-picking-list
 menu_name: "Manual Picking List"
-version: 2.0
-last_updated: 2026-07-05
+version: 2.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -136,6 +136,10 @@ Unpicked    = otomatis (sisa yang tidak di-input)
 - Start picking saat masih **Draft**.
 - Edit header setelah picking dimulai.
 - Expect stok dari Outrack/WIP sebagai sumber picking.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Saat menambah produk atau **Import Excel**, sistem memilih stok yang paling lama dibeli. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

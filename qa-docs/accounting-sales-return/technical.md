@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-sales-return
 menu_name: "Sales Return"
-version: 3.3
-last_updated: 2026-12-18
+version: 3.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -141,6 +141,12 @@ Implementasi bersama menu SCM: [supplychain-sales-returns/technical.md](../suppl
 | Without / With Details | 1 baris per dokumen / 1 baris per SKU, header diulang |
 | Tanpa detail | 1 baris; teks `-`; angka detail `0` (GAP-SR-15, kontrak `-`) |
 | Show/Hide | Tidak dibaca (`hidden_columns` / `visible_columns` tidak ada). GAP-SR-14, TO-BE [ETM-17067](https://erpintegration.atlassian.net/browse/ETM-17067) |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `SalesReturnDetail::generateItemStock()` mengisi `initial_inbound_mutation_date` = `sales_return.transaction_date`.
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-stock-opname
 menu_name: "Stock Opname"
-version: 1.3
-last_updated: 2026-12-24
+version: 1.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -68,6 +68,10 @@ Sejak ETM-14490 tugasnya dipisah:
 | Rejected | Ditolak |
 
 Menghapus dokumen Open juga menghapus Addition/Deduction turunannya dan melepas reserved (ETM-16086, ETM-17516).
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Kalau hasil hitung lebih sedikit dari stok sistem, stok yang paling lama dibeli dikurangi duluan. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## Troubleshooting
 

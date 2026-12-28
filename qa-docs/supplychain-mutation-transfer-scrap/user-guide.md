@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-mutation-transfer-scrap
 menu_name: "Broken (Transfer Scrap)"
-version: 1.0
-last_updated: 2026-12-23
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.1
+source_version: 1.2
 owner: QA - Yemima
 status: review
 ---
@@ -86,6 +86,7 @@ flowchart LR
 - **Dokumen dari Transfer External tidak bisa dihapus.**
 - **Dokumen yang sudah Approved tidak bisa dihapus atau dibatalkan.**
 - **Kalau sistem sedang menghitung stok akhir** produk di dokumen itu, persetujuan ditolak sementara. Tunggu sebentar lalu coba lagi.
+- **(TO-BE)** Barang rusak yang dipindah tetap membawa tanggal pembelian awalnya. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

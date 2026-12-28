@@ -2,8 +2,8 @@
 doc_type: feature-map
 menu: accounting-sales-return
 menu_name: "Sales Return"
-version: 1.0
-last_updated: 2026-10-26
+version: 1.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [sales return approval feature map, SR finance features, complete sales return]
@@ -41,6 +41,7 @@ Proposal: [`_meta/proposals/feature-map-and-capability-lingo.md`](../_meta/propo
 | SF-LOG-01 | [Approval Log](#sf-lingo:SF-LOG-01) | shared | AS-IS | stub | shared · approval-audit-log | — | slice |
 | SF-LOG-02 | [Audit Log](#sf-lingo:SF-LOG-02) | shared | AS-IS | stub | shared · approval-audit-log | — | slice |
 | SF-IMP-01 | Import | — | N/A | — | Bukan fokus menu Finance ini | — | — |
+| SF-FIFO-01 | [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01) | shared | TO-BE | detailed | shared · fifo-stock-selection | Ya | tips |
 
 **Siap Lingo (ada card):** shared datalist + Complete, Billed/Unbilled, Price/COGS, Restock/Broken/Lost, Auto-approve.  
 **Backlog:** Reject (setelah ada), Print/Summary, Credit Note card depth.

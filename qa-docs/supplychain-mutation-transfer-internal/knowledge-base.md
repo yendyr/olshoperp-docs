@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-transfer-internal
 menu_name: "Transfer Internal"
-version: 2.2
-last_updated: 2026-12-14
+version: 2.3
+last_updated: 2026-12-28
 owner: QA - Hazel (yemimadocs)
 status: review
 audience: operator
@@ -78,6 +78,10 @@ Stok SKUPENSIL: 1 Jan rack A 50, 2 Jan B 100, 3 Jan C 150, 4 Jan D 200.
 | 50 | A saja |
 | 75 | B saja |
 | 250 | A + B + C (gabungan batch) |
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Stok yang dipindah tetap membawa tanggal pembelian awalnya di gudang tujuan. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## 5. Troubleshooting
 

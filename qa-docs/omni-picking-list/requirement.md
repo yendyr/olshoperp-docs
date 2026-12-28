@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [picking list, PL, incomplete so picklist, scm picking list]
@@ -25,6 +25,7 @@ Related: [Manual Picking List](../supplychain-manual-picking-list/requirement.md
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19023](https://erpintegration.atlassian.net/browse/ETM-19023)) |
 | 1.2 | 2026-12-23 | QA - Yemima | TO-BE RQ-40 satu order satu pemegang (ETM-18774) |
 | 1.1 | 2026-12-18 | QA - Yemima | **TO-BE** [ETM-18548](https://erpintegration.atlassian.net/browse/ETM-18548) (RQ-00984): lost items di Review Unpicked otomatis dipecah menjadi Stock Deduction per `store_id` Sales Order asal (COA Inventory Adjustment); Completion Summary tampilkan seluruh kode Deduction |
 | 1.0 | 2026-09-29 | QA - Yemima | Initial dari AS-IS Yemima + codebase; TO-BE ETM-16131 + gap building/multi-store |
@@ -190,3 +191,19 @@ TC: ETM-18783, ETM-18784 (Not Execute; dijalankan setelah card dirilis ke Stagin
 - Menulis ulang pipeline Horizon / Skip Wave di dokumen ini  
 - Menyatukan Manual PL sebagai satu menu dengan Omni PL  
 - Menganggap building datalist sudah benar AS-IS (lihat GAP-PL-01)
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19023)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** Ganti lokasi rak pada item Picking List dan pemilihan Stock ID pengganti.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Saat user mengganti lokasi rak pada item di Picking List, sistem memilih Stock ID di rak tujuan baru berdasarkan Purchase Inbound Date paling lama. |
+| AC-2 | Jika stok di rak pengganti tidak memiliki Purchase Inbound Date ('-'), sistem otomatis fallback ke Stock In Date paling lama. |
+| AC-3 | Jika qty yang dibutuhkan melebihi 1 Stock ID di rak pengganti, pemecahan batch mengikuti urutan Purchase Inbound Date (fallback Stock In Date) paling lama. |
+| AC-4 | Tanggal transaksi Picking List yang lebih awal dari tanggal tiba stok di rak pengganti tetap tidak mengambil stok tersebut (Stock History tidak minus). |
+| AC-5 | Setelah Picking List di-Approve, mutasi stok ke outrack/checking dan catatan di Stock History sesuai Stock ID yang terpilih. |

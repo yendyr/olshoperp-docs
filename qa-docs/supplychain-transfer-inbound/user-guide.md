@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 1.1
-last_updated: 2026-12-23
+version: 1.2
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "2.2"
+source_version: "2.3"
 owner: QA - Yemima
 status: review
 ---
@@ -95,6 +95,7 @@ Tidak perlu (dan tidak bisa) membuat dokumen baru di menu ini.
 - Saat proses approve masih jalan, tunggu dan refresh.
 - Cari dokumen potongan Lost dengan **kode TF utama**, bukan kode dokumen tersembunyi sistem.
 - **Menu terpisah New Transfer Inbound** (untuk kiriman dari External - In Transit) bisa menerima bertahap dan punya tombol **Create**; penerimaan di sana tidak bisa dibatalkan, Lost otomatis jadi pengurangan stok, dan Broken pindah ke gudang scrap.
+- **(TO-BE)** Barang yang diterima tetap membawa tanggal pembelian awalnya. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

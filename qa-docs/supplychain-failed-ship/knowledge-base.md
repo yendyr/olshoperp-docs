@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-failed-ship
 menu_name: "Failed Ship"
-version: 2.8
-last_updated: 2026-10-05
+version: 2.10
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -230,6 +230,10 @@ Di detail Sales Order, kolom **Failed Ship Status** menampilkan **Prepared** / *
 3. Tunggu job selesai → download dari daftar file export.
 
 **Import:** belum tersedia di produksi. Spesifikasi lengkap di [requirement §5.5](./requirement.md#55-import-failed-ship--to-be). Setelah live: download template → isi → upload → pantau progress → cek **Log Data** (file download maks 24 jam).
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Barang yang kembali dari Failed Ship tetap membawa tanggal pembelian awalnya. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

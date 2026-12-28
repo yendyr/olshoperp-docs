@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-product-mutation-stock
 menu_name: "Stock History"
-version: 2.3
-last_updated: 2026-12-23
+version: 2.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -109,6 +109,10 @@ Jika qty masih di Receiving Process, cek dulu status approval di menu Transfer E
 ### Penerimaan bertahap dari External - In Transit
 
 Kiriman dari External - In Transit yang diterima bertahap lewat New Transfer Inbound tercatat satu kali barang masuk untuk setiap penerimaan yang disetujui. Saldo In Transit kiriman itu berkurang sampai 0 setelah semuanya diterima.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Kalau urutan Stock ID yang keluar terlihat berbeda dari biasanya, cek tanggal pembelian stok itu di **Dev - Stock Monitoring**. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

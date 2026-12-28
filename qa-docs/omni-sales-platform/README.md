@@ -10,12 +10,13 @@ Menu **Dev - Sales Platform** (SO marketplace hasil sync). Route: `/omni/sales-o
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal | review |
 
 **SoT (6 file):** datalist · order-detail · sync-ingestion · sync-price-mapping · **booking v1.3** · approval-automation  
-**Version:** 1.23 · **User-guide:** v1.10 · `source_version` 1.23 · **Last updated:** 2026-12-24 13:15
+**Version:** 1.25 · **User-guide:** v1.11 · `source_version` 1.25 · **Last updated:** 2026-12-28 17:00
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.25 | 2026-12-28 17:00 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19033](https://erpintegration.atlassian.net/browse/ETM-19033)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |
 | 1.23 | 2026-12-24 13:15 | Order platform yang sudah dihapus tidak lagi menerima perubahan dari marketplace dan tidak dibuat ulang oleh sync (Shopee, TikTok). 4 pasangan dobel lama cukup soft delete (ETM-18877) |
 | 1.22 | 2026-12-24 11:31 | Bunyi pesan penolakan order yang ditahan (ETM-18875) |
 | 1.21 | 2026-12-24 10:24 | 1 pesanan marketplace selalu 1 SO (TO-BE ETM-18875): tahan order yang belum pasti, gabung otomatis, hapus permanen salinan yang belum diproses; pengaman lama ternyata hanya jalan saat order pertama dibuat. Pembersihan 4 pasangan dobel: ETM-18877 |

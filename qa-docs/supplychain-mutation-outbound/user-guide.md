@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-mutation-outbound
 menu_name: "Outbound External"
-version: 1.0
-last_updated: 2026-10-11
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.0
+source_version: 2.2
 owner: QA - Yemima
 status: review
 ---
@@ -97,6 +97,7 @@ stateDiagram-v2
 - Unapprove **tidak tersedia** di staging/production.
 - Kolom DO Status saat ini menampilkan status Prepared/Processed, belum daftar nomor DO.
 - Setelah ada baris detail, tipe Sales Order / Other tidak bisa diganti.
+- **(TO-BE)** Saat sistem memilih stok keluar sendiri, stok yang paling lama dibeli diambil duluan. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

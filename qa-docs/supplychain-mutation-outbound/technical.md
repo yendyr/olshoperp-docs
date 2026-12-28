@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-mutation-outbound
 menu_name: "Outbound External"
-version: 2.0
-last_updated: 2026-10-11
+version: 2.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [outbound external API, StockMutationOutbound, InventoryOut]
@@ -115,6 +115,14 @@ Credit: Inventory. Missing COA → validation exception.
 | GAP-OB-02 | No BE type↔3PL validation on store |
 | GAP-OB-03 | Approve block rules — pending discussion |
 | GAP-OB-04 | `unApprove` env-gated |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19027)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `StockMutationOutboundDetailController::store()` → `getFulfillAfterFifo()` jika `ful_fill=true`, selain itu `getFifoProduct()`. `StockMutationOutboundImport` → `getFulfillAfterFifo()`.
+- `bulkCreate()` memanggil `store()` tanpa `ful_fill`; `store_group()` dan `store_outbound_detail_fifo()` memakai `getFifoProduct()` (GAP-FIFO-01).
+- `bulkUseSoDetail()` dan `inlineUpdateProduct()` memakai `->first()` tanpa urutan FIFO (GAP-FIFO-01). `bulkUseOther()` dan `bulkUseBySo()` meneruskan Stock ID yang sudah ada (GAP-FIFO-04).
 
 ---
 

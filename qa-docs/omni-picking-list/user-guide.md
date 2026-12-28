@@ -2,8 +2,10 @@
 doc_type: user-guide
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.1
-last_updated: 2026-12-23
+version: 1.2
+source_docs: [requirement.md, knowledge-base.md, technical.md]
+source_version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: end-user
@@ -56,6 +58,7 @@ Cara memakai menu **Picking List** di Supply Chain › Processing.
 - Satu PL bisa berisi beberapa Sales Order; satu Sales Order bisa ada di beberapa PL (beda warehouse process).  
 - Pill Incomplete SO = tentang **order**, bukan “apakah PL ini Complete”.  
 - Jangan pakai menu ini untuk **buat** PL manual — gunakan **Manual Picking List**.
+- **(TO-BE)** Kalau kamu mengganti lokasi rak, sistem mengambil stok paling lama dibeli di rak pengganti. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

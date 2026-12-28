@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-unassign-wave
 menu_name: "Unassign Wave"
-version: 1.7
-last_updated: 2026-12-23
+version: 1.8
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [unassign wave, unassign waves, send to default waves, default wave, send wave logs, processing order date, processing date, unavailable stock, last checked, FIFO invalid, void wave reserved]
@@ -23,6 +23,7 @@ aliases: [unassign wave, unassign waves, send to default waves, default wave, se
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.8 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19020](https://erpintegration.atlassian.net/browse/ETM-19020)) |
 | 1.7 | 2026-12-23 | QA - Yemima | **AS-IS [ETM-18244](https://erpintegration.atlassian.net/browse/ETM-18244) (Done):** Export with Details POV per produk, 23 kolom (urutan tetap), aturan Bundle / SKU Random / SKU platform terlepas / Booking Number / Error Flag header-detail / berat-dimensi; **[ETM-18372](https://erpintegration.atlassian.net/browse/ETM-18372) (Done):** komponen bundle bertipe SKU Random ikut tampil |
 | 1.6 | 2026-12-23 | QA - Yemima | **TO-BE RQ-40** satu order satu pemegang: §6.7 (cek pemegang, klik ganda, tanggal ditangkap saat klik, kosong tetap kosong, kolom Send Wave Logs); GAP-UW-08..12 · ETM-18713, 18716, 18718, 18700, 18701, 18703 |
 | 1.5 | 2026-11-05 | QA - Yemima | Cross-ref: setelah Send to Default Waves, void SO wajib lepas reserved (hapus detail TF Wave) — [SP §5.8.1](../omni-sales-platform/requirement.md#581-reserved-transfer-wave-saat-void-to-be--etm-17109) · ETM-17110 |
@@ -419,6 +420,23 @@ A: **TO-BE:** Send ditolak karena order dipegang batch Skip Wave. AS-IS: Send di
 
 **Q: Processing Date kosong saat Send — dokumen gudang bertanggal apa?**
 A: **TO-BE:** order tetap tanpa tanggal; Generate Pick List manual = jam klik; Skip Processing = Processing Date Skip Processing atau jam proses (GAP-UW-11).
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19020)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** **Send to Default Waves** (single/bulk), pemenuhan **Random SKU**, dan cek stok pada Processing Date.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Aksi Send to Default Waves pada order SKU reguler di 1 rak memilih stok pindahan dengan Purchase Inbound Date lebih tua dibanding stok baru di gudang tujuan. |
+| AC-2 | Aksi Send to Default Waves tetap mengutamakan Single Rack Fulfillment (rak cukup penuh dipilih; jika >1 rak cukup, pilih tanggal FIFO paling lama). |
+| AC-3 | Stok tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama saat proses Send to Default Waves. |
+| AC-4 | Order dengan Random SKU pada Unassign Wave mengikuti aturan urutan Purchase Inbound Date (fallback Stock In Date) + Single Rack Fulfillment. |
+| AC-5 | Transaksi dengan Processing Order Date backdate tidak mengambil stok yang baru tiba setelah tanggal proses (Stock History tidak minus) dan hasil tercatat akurat di Send Wave Logs. |
+| AC-6 | Proses batch besar Unassign Wave berjalan normal tanpa timeout, tanpa double-allocation, dan Stock History tetap balance. |
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.4
-last_updated: 2026-12-23
+version: 2.5
+last_updated: 2026-12-28
 owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [TF Ext, transfer external, mutation-transfer-external]
@@ -33,6 +33,7 @@ aliases: [TF Ext, transfer external, mutation-transfer-external]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.5 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19026](https://erpintegration.atlassian.net/browse/ETM-19026)) |
 | 2.4 | 2026-12-23 | QA - Yemima | §8A status: **sudah rilis** (Staging + branch produksi) sebagai menu **External - In Transit**, card asal masih RE-OPEN. §8A.1 perilaku layar hasil perbaikan: Advanced Filter (Trx Status In/Not In, Trx Date 10 operator, Qty desimal & multi-value, Building Origin Starts With, Trx Ref operator negatif, `%` `_` literal, Description di global search), Export 3 opsi + kolom Remaining, Qty Received/Lost/Broken akumulasi, item Group wajib punya alokasi, kunci stok In Transit, kolom Transit Real Time Stock ([ETM-18538](https://erpintegration.atlassian.net/browse/ETM-18538), [ETM-18585](https://erpintegration.atlassian.net/browse/ETM-18585), [ETM-18607](https://erpintegration.atlassian.net/browse/ETM-18607), [ETM-18608](https://erpintegration.atlassian.net/browse/ETM-18608), [ETM-18659](https://erpintegration.atlassian.net/browse/ETM-18659), [ETM-18660](https://erpintegration.atlassian.net/browse/ETM-18660), [ETM-18663](https://erpintegration.atlassian.net/browse/ETM-18663), [ETM-18676](https://erpintegration.atlassian.net/browse/ETM-18676), [ETM-18679](https://erpintegration.atlassian.net/browse/ETM-18679), [ETM-18681](https://erpintegration.atlassian.net/browse/ETM-18681), [ETM-18702](https://erpintegration.atlassian.net/browse/ETM-18702), [ETM-18712](https://erpintegration.atlassian.net/browse/ETM-18712), [ETM-18583](https://erpintegration.atlassian.net/browse/ETM-18583), [ETM-18662](https://erpintegration.atlassian.net/browse/ETM-18662)) |
 | 2.3 | 2026-12-18 | QA - Yemima | §8A TO-BE Transfer External baru: kirim ke In Transit gudang tujuan, Delivery Status Partially Delivered, terima bertahap via Transfer Inbound baru (RQ-00983, ETM-18536/37/38) |
 | 2.2 | 2026-12-14 | QA - Hazel (yemimadocs) | Tambah aturan Fix Asset E2E (§8): full transfer (`qty = 1` serial) memindahkan `stock_id` yang sama sampai Delivered; partial transfer `qty > 1` membuat baris `ItemStock` baru tanpa jadwal ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) |
@@ -173,6 +174,8 @@ Building Origin di export = **nama building** (level building), bukan full path 
 ## 6. How It Works
 
 ### 6.1 Alokasi stok — Single Rack FIFO lalu FIFO klasik
+
+> **TO-BE (RQ-41):** setelah rilis, urutan FIFO mengikuti [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Bagian ini tetap AS-IS sampai rilis.
 
 Exclude **WIP** dan **Outrack** dari setting WH origin. Exclude WH destination dari kandidat.
 
@@ -394,3 +397,22 @@ Keputusan 23/12/2026 (case closed, tanpa tanggapan end user): batal penerimaan y
 **Qty Available Products ditolak padahal total SKU cukup?** Terikat satu stock ID. Pakai Select Product / Import.
 
 **Show Virtual?** Tidak dipakai di produksi TF Ext.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19026)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** **Bulk FIFO** (reguler dan In-Transit), input detail otomatis, dan **Import Excel**.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+Pengerjaan dan pengujian wajib menunggu RQ-24 selesai dan stabil.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Tombol Bulk FIFO (jalur reguler maupun In-Transit) memilih stok dengan Purchase Inbound Date paling lama di rak yang sama. |
+| AC-2 | Prioritas Single Rack Fulfillment tetap berlaku pada Bulk FIFO dan input detail (1 rak cukup dipilih; jika >1 rak cukup pilih tanggal FIFO tertua). |
+| AC-3 | Stok tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama. |
+| AC-4 | Import Excel detail Transfer External (kasus 1 rak cukup dan kasus pecah rak) mengalokasikan Stock ID sesuai aturan FIFO baru. |
+| AC-5 | Transaksi backdate tetap melewati stok yang baru tiba setelah Transaction Date (Stock History tidak minus). |
+| AC-6 | Setelah Transfer External dikirim dan diterima di Transfer Inbound (full maupun partial), stok yang masuk di gudang tujuan tetap mempertahankan Purchase Inbound Date awal dan Stock History tetap balance. |

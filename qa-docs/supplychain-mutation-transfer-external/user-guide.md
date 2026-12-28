@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "2.4"
+source_version: "2.5"
 owner: QA - Hazel (yemimadocs)
 status: review
 ---
@@ -110,6 +110,7 @@ Setelah Delivered: stok yang diterima bisa dipakai di gudang tujuan.
 - Setelah approve pengirim, dokumen **tidak bisa dihapus**.
 - Saat approve sedang diproses (jam pasir), tunggu lalu refresh — jangan spam approve.
 - **External - In Transit:** barang yang masih di In Transit dikunci sampai diterima lewat **New Transfer Inbound**; cek kolom **Remaining** untuk sisa kiriman.
+- **(TO-BE)** Setelah diterima di **Transfer Inbound**, stok tetap membawa tanggal pembelian awalnya. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

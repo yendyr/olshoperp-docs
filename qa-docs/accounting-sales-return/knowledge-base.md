@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-sales-return
 menu_name: "Sales Return"
-version: 3.3
-last_updated: 2026-12-18
+version: 3.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -94,6 +94,10 @@ Di menu Finance ini, harga dan HPP **terisi**. Di menu gudang, keempat angka itu
 Dokumen tanpa baris SKU tetap satu baris. Nama, SKU, varian, dan satuan sudah tanda strip. Angka qty dan harga masih 0, padahal seharusnya strip juga. Perbaikan sudah terdaftar.
 
 **Show/Hide Column** (atur kolom yang terlihat) seharusnya membuat kolom tersembunyi hilang dari Excel, judul maupun isi. Saat ini kolom yang kamu sembunyikan, misalnya Assignee atau Trx. Ref, masih ikut. Perbaikan sudah terdaftar.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Barang retur yang masuk lagi dihitung umurnya dari tanggal Sales Return. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

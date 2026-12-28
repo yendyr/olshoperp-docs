@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-outbound
 menu_name: "Outbound External"
-version: 2.1
-last_updated: 2026-10-26
+version: 2.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -74,6 +74,10 @@ SKU-PENSIL datang 2 kali: 1.500 pcs lalu 500 pcs. Outbound **1.700** pcs:
 - Order terkait bisa memicu Sales Invoice otomatis (kondisional — detail SO belum punya qty invoice).
 - **TO-BE ETM-16807:** kalau SO masih punya SKU random, buat SI di menu Sales Invoice dulu **tidak boleh** — Outbound dulu sampai random jadi SKU tetap.
 - **Tidak ada unapprove** di staging/production. OT dari settlement dihapus lewat **delete Instant Settlement**.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Saat sistem memilih stok keluar sendiri, stok yang paling lama dibeli diambil duluan. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

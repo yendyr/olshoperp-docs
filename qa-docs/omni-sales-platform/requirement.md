@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.24
+version: 1.25
 last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
@@ -25,6 +25,7 @@ aliases: [sales platform, SO platform, marketplace sales order, Dev - Sales Plat
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.25 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19033](https://erpintegration.atlassian.net/browse/ETM-19033)) |
 | 1.24 | 2026-12-28 | QA - Yemima | §5.6.1: aturan tahan/gabung booking **hanya Shopee**; TikTok tidak ikut (tidak punya Booking Number, satu pesanan = satu Order ID; dobel TikTok = dua proses bersamaan, ditutup ETM-18604). Hard delete hanya untuk penggabungan sesudah kode rilis (cut-off 24 Des 2026 15:15 WIB); data lama tetap soft delete. Penjaga approve wajib di server (ETM-18974, ETM-18975) |
 | 1.23 | 2026-12-24 | QA - Yemima | §5.4.1 / V-S08 / FAQ (AS-IS): order platform yang sudah soft delete tidak menerima perubahan dari marketplace dan tidak dibuat ulang oleh sync. §5.6.1: 4 pasangan lama ETM-18877 cukup soft delete; hard delete untuk data berikutnya |
 | 1.22 | 2026-12-24 | QA - Yemima | TO-BE §5.6.1 / V-S06: bunyi pesan penolakan order yang ditahan = `Awaiting order to be matched with booking by Shopee`, sama dengan alasan yang sudah tampil di Pending Orders (ETM-18875) |
@@ -852,3 +853,19 @@ A: **Tidak.** Datanya berhenti di kondisi terakhir saat dihapus, tanpa pesan err
 
 **Q: Order platform sudah deleted — bisa masuk lagi lewat sync / restore?**  
 A: Order yang sudah deleted **tidak** masuk lagi lewat sync biasa kecuali di-restore (UI Show Deleted). **Requirement formal restore** masih **pending** ([ETM-13987](https://erpintegration.atlassian.net/browse/ETM-13987) / **GAP-SP-RST-01**): proses **high risk** karena SO sering punya banyak relasi; end user belum mau handle sampai aturan validasi jelas. Jangan anggap restore sebagai fitur siap produksi.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19033)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** Validasi ketersediaan stok, alokasi FIFO menuju Wave/Picking, dan pemenuhan **Random SKU**.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Validasi ketersediaan stok & alokasi FIFO untuk Sales Order Platform (SKU reguler) memilih stok pindahan dengan Purchase Inbound Date paling lama di rak yang sama. |
+| AC-2 | Prioritas Single Rack Fulfillment tetap berlaku saat pengecekan/alokasi stok Sales Order Platform. |
+| AC-3 | Stok tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama. |
+| AC-4 | Pemenuhan Random SKU pada Sales Order Platform mengikuti urutan Purchase Inbound Date (fallback Stock In Date) + Single Rack Fulfillment. |
+| AC-5 | Alur dari Dev - Sales Platform menuju Wave/Picking tetap konsisten tanpa error unavailable stock palsu dan Stock History tidak minus. |

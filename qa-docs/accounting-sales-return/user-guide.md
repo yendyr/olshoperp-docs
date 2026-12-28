@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: accounting-sales-return
 menu_name: "Sales Return"
-version: 1.4
-last_updated: 2026-11-12
+version: 1.5
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 3.2
+source_version: 3.4
 owner: QA - Yemima
 status: review
 ---
@@ -112,6 +112,7 @@ Dialog ringkasan “Sales Return Processed” + print summary **belum** tersedia
 - **Kalau kamu unduh With Details** pada dokumen dua SKU (misalnya `HOME-DEC-CORTRAYWOOD` dan `TECH-ACC-MULTICARDREADER`), file harus dua baris. Data dokumen diulang, dan harga serta HPP terisi di menu ini.
 - **Kalau dokumen tidak punya baris SKU**, Excel tetap satu baris. Nama dan SKU sudah tanda strip; angka qty dan harga masih 0. Seharusnya angka itu juga strip.
 - **Kalau kamu menyembunyikan kolom lewat Show/Hide Column** (atur kolom yang terlihat), kolom itu seharusnya tidak ada di Excel. Saat ini masih ikut. Perbaikan masih berjalan.
+- **(TO-BE)** Barang retur yang masuk lagi dihitung umurnya dari tanggal Sales Return. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

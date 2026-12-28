@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: accounting-adjustment-outbound
 menu_name: "Stock Deduction Approval"
-version: 1.0
-last_updated: 2026-12-23
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.2
+source_version: 1.3
 owner: QA - Yemima
 status: review
 ---
@@ -87,6 +87,7 @@ Unit Price dan Total Price tampil di semua status.
 - **Tampilan Group View tidak menampilkan harga.** Pakai Detail View untuk melihat Unit Price dan Total Price.
 - **Pilihan Store, kolom Unit Price, dan kolom Qty/Total Price di daftar masih dalam pengujian.** Kalau belum muncul di layarmu, berarti belum dirilis di server itu.
 - Pencatatan Store berlaku untuk dokumen sejak fitur itu dirilis; dokumen lama tidak diisi ulang.
+- **(TO-BE)** Unit Price, Total Price, dan jurnal kerugian mengikuti stok yang dipilih sistem. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: all-sales-order
 menu_name: "All Sales Order"
-version: 1.19
-last_updated: 2026-12-23
+version: 1.20
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [all sales order, ASO, gabungan SO, Import Processed, Import Non-Processed, Fulfillment Mode, Below Benchmark COGS, Auto Add VAT, Manual COGS, Benchmark COGS snapshot, Extract bundle, Extract Bundle Details, edit platform detail, Pending Orders, Unmatched Bookings, Log Data, Unavailable Stock, Last Checked, Void, Void & Recreate, Recreate, platform_order_id, auto-save, Save All, Bulk Update Sales Order, BUSO]
@@ -27,6 +27,7 @@ aliases: [all sales order, ASO, gabungan SO, Import Processed, Import Non-Proces
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.20 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19032](https://erpintegration.atlassian.net/browse/ETM-19032)) |
 | 1.19 | 2026-12-23 | QA - Yemima | **TO-BE [ETM-18688](https://erpintegration.atlassian.net/browse/ETM-18688) (Testing Progress, RQ-21):** Import Non-Processed — 1 baris gagal (SKU tidak ada di System Product, atau alasan lain per tambahan 23/12) → seluruh SO gagal, SO lain tetap jalan; detail di [SOG §6.3.2a](../sales-order-general/requirement.md#632a-satu-baris-gagal--seluruh-so-gagal-to-be--etm-18688--testing-progress) |
 | 1.18 | 2026-11-27 | QA - Yemima | Relates TO-BE §5.11 Bulk Update Sales Order (ETM-17847/17854/17855): ASO = tempat verifikasi hasil setelah Process Bulk; Stop AA / audit Reference BS- |
 | 1.17 | 2026-11-23 | QA - Yemima | AS-IS §4/§5.10: auto-save Basic Information SO General di form ASO (paritas SOG §5.1a, ETM-17544); SO Platform Basic Information tetap dari marketplace |
@@ -454,3 +455,13 @@ A: Cek **Price** baris bundle. Jika masih **0** (umum pada booking), sistem meno
 
 **Q: Export All minta judul file?**  
 A: Ya. **With Details** dan **Without Details** membuka dialog **Export File Name**. Kosongkan **File name** → **File name is required.** Saran awal boleh dipakai atau diganti (maks. 150 karakter). **Export Active Page Only** tidak menanyakan nama. Lihat §5.9.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19032)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Order General dan Platform yang tampil di menu ini ikut aturan FIFO baru saat validasi stok, pemenuhan Random SKU, dan proses order.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+Card: [ETM-19032](https://erpintegration.atlassian.net/browse/ETM-19032) dan [ETM-19033](https://erpintegration.atlassian.net/browse/ETM-19033).

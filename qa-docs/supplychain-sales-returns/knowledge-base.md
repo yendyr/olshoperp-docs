@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-sales-returns
 menu_name: "Sales Return"
-version: 3.2
-last_updated: 2026-11-12
+version: 3.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -118,6 +118,10 @@ Total SR Qty ≤ (Qty outbound - retur sebelumnya)
 ```
 
 Minimal **satu** dari Restock/Broken/Lost di **seluruh dokumen** harus lebih dari 0 sebelum Finance bisa menyelesaikan retur. Satu baris SKU boleh 0/0/0 dan tetap tersimpan.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Barang retur yang masuk lagi dihitung umurnya dari tanggal Sales Return. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

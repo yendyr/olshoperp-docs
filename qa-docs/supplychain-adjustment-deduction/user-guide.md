@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-adjustment-deduction
 menu_name: "Stock Deduction"
-version: 1.0
-last_updated: 2026-12-23
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.2
+source_version: 1.3
 owner: QA - Yemima
 status: review
 ---
@@ -82,6 +82,7 @@ Selain dibuat manual, dokumen AO juga muncul otomatis dari Stock Opname, Picking
 - **Gudang dan tanggal tidak bisa diganti** kalau sudah ada baris produk.
 - **Dokumen otomatis punya batasan.** Dokumen dari Stock Opname, Picking List, atau Transfer External tidak bisa dihapus dari sini. Dokumen dari Stock Remapping harus diubah lewat Stock Remapping.
 - **Belum ada fitur cetak.**
+- **(TO-BE)** Saat sistem memilih stok yang dikurangi, stok yang paling lama dibeli diambil duluan. Harga tetap tidak tampil di menu ini. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

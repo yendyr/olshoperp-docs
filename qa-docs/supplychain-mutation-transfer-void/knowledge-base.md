@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-transfer-void
 menu_name: "Void Transfer"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -75,6 +75,10 @@ Jalur yang men-*generate* TFV: void dari Sales Order, serta penyelesaian Picking
 3. Pilih **Location Destination** (lokasi fisik tempat barang dikembalikan), klik **Save**.
 4. Klik **Approve**.
 5. Stok pindah dari Voided Order ke lokasi tujuan dan kembali tersedia.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Barang yang dikembalikan lewat Void Transfer tetap membawa tanggal pembelian awalnya. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## 6. Troubleshooting
 

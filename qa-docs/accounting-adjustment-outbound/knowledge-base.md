@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-adjustment-outbound
 menu_name: "Stock Deduction Approval"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -49,6 +49,10 @@ Supaya tim Accounting bisa langsung melihat nilai barang yang dikurangi.
 - **Export All** ikut menampilkan kolom tersebut.
 - Harga hanya tampil di menu Approval (Accounting), tidak di menu Stock Deduction milik Supply Chain.
 - Fitur ini masih dalam pengujian QA.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Unit Price, Total Price, dan jurnal kerugian mengikuti stok yang dipilih sistem. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

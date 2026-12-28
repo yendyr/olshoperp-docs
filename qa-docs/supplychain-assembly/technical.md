@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-assembly
 menu_name: "Assembly"
-version: 2.3
-last_updated: 2026-11-19
+version: 2.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -473,6 +473,13 @@ Implementasi: expand `ProcessWorkOrderDetailsJob` / export mapping agar With Det
 ## 15. PPC WorkOrder — Not This Menu
 
 `Modules/PPC/Entities/WorkOrder` is a **separate** module. Assembly menu uses `Modules/SupplyChain/Entities/WorkOrder` only.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19030)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `WorkorderController` → `StockMutationTransferDetailController::store()` tanpa `item_stock_id` → `getFulfillAfterFifo()` (GAP-FIFO-05).
+- `WorkOrderApprovalJob` → `StockMutationOutboundDetailController::store()` dengan `item_stock_id` hasil transfer.
 
 ---
 

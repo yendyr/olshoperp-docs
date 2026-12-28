@@ -2,8 +2,8 @@
 doc_type: feature-map
 menu: supplychain-new-purchase-inbound
 menu_name: "BETA - New Purchase Inbound"
-version: 1.1
-last_updated: 2026-08-14
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [GRN feature map, purchase inbound features, COLLI features, colli v2]
@@ -45,6 +45,7 @@ Legacy UI (`/supplychain/mutation-inbound`) memakai API yang sama; **Colli v2 pa
 | SF-LOG-01 | [Approval Log](#sf-lingo:SF-LOG-01) | shared | AS-IS | stub | shared · approval-audit-log | — | slice |
 | SF-LOG-02 | [Audit Log](#sf-lingo:SF-LOG-02) | shared | AS-IS | stub | shared · approval-audit-log | — | slice |
 | SF-PRICE-01 | DPP & VAT di detail | — | N/A | — | GRN tidak tampil DPP/VAT baris; harga sebelum PPN ke Unbilled | — | — |
+| SF-FIFO-01 | [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01) | shared | TO-BE | detailed | shared · fifo-stock-selection | Ya | tips |
 
 **Siap Lingo (ada card):** shared datalist/export/log + Bulk/Single Use, Allocate Full, Colli v2, Partial receiving, Service/Fix Asset/Inventory, Import.  
 **Backlog card:** Bulk datalist actions, Attachment, Print (depth naik), Void (setelah fitur siap).

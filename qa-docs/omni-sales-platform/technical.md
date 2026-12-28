@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.23
-last_updated: 2026-12-24
+version: 1.25
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -328,3 +328,10 @@ sequenceDiagram
 | GAP-SP-BD-01 | Random proportion uses benchmark AS-IS — ETM-16216 / requirement §6.11 · System Product §11.6 |
 | GAP-SP-EX-01 | Same export title is not unique per export (ETM-16768). Open. Do not treat a colliding name as accepted behaviour |
 | GAP-SP-LZ-01 | **Lazada tidak aktif (dicatat saja, keputusan Yemima 23 Des 2026).** `OmniLazadaService.php:1748`, `:1789`, `:2031` masih membandingkan `omni_sales_orders.platform_logistic_type` dengan `shipping_provider_type` Lazada. Sejak ETM-18252 kolom ini tidak diisi lagi (keluar dari fillable, `:2229` diabaikan) dan sudah di-drop di Tyas, jadi perbandingan selalu gagal → Confirm Shipping, cek status, dan Get Resi Lazada akan gagal mencocokkan paket kalau Lazada diaktifkan lagi. `DeleteDuplicateSOSeeder.php:32,42` juga masih memakai kolom ini (Unknown column di Tyas). Data 23 Des: Merdian 0 order Lazada, Staging terakhir 6 Mei 2026. Wajib dibereskan sebelum Lazada dipakai lagi |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19033)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `SalesOrderValidationLogic::validate()` / `validateDetail()` → `getFulfillAfterFifo()` (termasuk `lock_for_update` → `allocateFifoStocksFromLockedRows()`) dan `getFifoProductRandomV2()`.
+- `SalesOrderController::validateOrderDetails()` dan `SalesOrderDetailController` juga memanggil helper FIFO.

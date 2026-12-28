@@ -2,8 +2,8 @@
 doc_type: feature-map
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 1.0
-last_updated: 2026-09-01
+version: 1.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [TF Inbound feature map, transfer inbound features, penerimaan TF Ext]
@@ -41,6 +41,7 @@ Pasangan kirim: [Transfer External](../supplychain-mutation-transfer-external/fe
 | SF-LOG-01 | [Approval Log](#sf-lingo:SF-LOG-01) | shared | AS-IS | stub | shared · approval-audit-log | — | slice |
 | SF-LOG-02 | [Audit Log](#sf-lingo:SF-LOG-02) | shared | AS-IS | stub | shared · approval-audit-log | — | slice |
 | SF-Void | Void / Reject penerimaan | — | N/A | — | Koreksi angka sebelum Approve ke-2 | — | — |
+| SF-FIFO-01 | [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01) | shared | TO-BE | detailed | shared · fifo-stock-selection | Ya | tips |
 
 **Siap Lingo:** SF-TFINB-01..03, SF-VIEW-01 + shared datalist/export/log.  
 **Backlog:** Bulk Approve card, Help Center overview.

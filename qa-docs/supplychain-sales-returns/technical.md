@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-sales-returns
 menu_name: "Sales Return"
-version: 3.2
-last_updated: 2026-11-12
+version: 3.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -288,6 +288,12 @@ Query kosong mengembalikan `Data not found.` Batch gagal lewat `handleExportExce
 10. FE Return COGS tooltip vs BE average (regression GAP-SR-02)
 11. Multi-SKU row with restock/lost/broken all 0 saves; approve 422 only when every detail qty is 0 (ETM-17054)
 12. Export: 2 SKU → 2 baris With Details; dokumen tanpa detail → 1 baris (teks `-`, angka `0`, GAP-SR-15). Menu SCM: sel harga/COGS 0. Kolom di-hide masih ada (GAP-SR-14)
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `SalesReturnDetail::generateItemStock()` mengisi `initial_inbound_mutation_date` = `sales_return.transaction_date`.
 
 ---
 

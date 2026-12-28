@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.4
-last_updated: 2026-12-23
+version: 2.5
+last_updated: 2026-12-28
 owner: QA - Hazel (yemimadocs)
 status: review
 related_docs:
@@ -173,3 +173,11 @@ Approve-time origin level: *Warehouse Origin level must be greater than or equal
 ## 13. Known Issues
 
 Refer [requirement §9](./requirement.md): GAP-TFEXT-01..06.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19026)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `StockMutationTransferDetailController` dan `TransferExternalImport` → `getFulfillAfterFifo()`.
+- `bulkFifo()` (termasuk jalur In-Transit) masih sort lokal `transaction_date_sm` (GAP-FIFO-01).
+- Propagasi: `TransferExternalApproveService` menyalin `initial_inbound_mutation_date`.

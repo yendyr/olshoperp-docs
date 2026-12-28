@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-adjustment-addition
 menu_name: "Stock Addition"
-version: 1.2
-last_updated: 2026-09-03
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -26,6 +26,7 @@ status: review
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft from codebase analysis |
 | 1.1 | 2026-07-09 | QA - Yemima | §9 Benchmark COGS v1.1 · §10 relasi Stock Remapping |
 | 1.2 | 2026-09-03 | QA - Yemima | §11 Colli v2 TO-BE (parity PI §8) · ETM-15633 · Relates ETM-15610 |
+| 1.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 
 ## 1. Ringkasan Eksekutif
 
@@ -221,6 +222,14 @@ Sisanya (Existing/New, WH exact, Colli Type, import 1 kolom, lifecycle, 1 colli/
 - [ ] Import 1 kolom Colli (numbering / existing / kosong); colli tidak wajib
 - [ ] Colli Type Inactive tidak muncul di New Colli
 - [ ] Tidak ada regresi qty/harga detail karena assign colli saja
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Tanggal transaksi Stock Addition disimpan sebagai **Purchase Inbound Date** pada stok yang terbentuk dan menjadi dasar urutan FIFO (AC-5).
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ## Related Documents
 

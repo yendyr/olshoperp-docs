@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-failed-ship
 menu_name: "Failed Ship"
-version: 1.3
-last_updated: 2026-10-05
+version: 1.4
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.8
+source_version: 2.10
 owner: QA - Yemima
 status: review
 ---
@@ -132,6 +132,7 @@ Ditulis dari sudut pandang yang kamu alami di layar:
 - **Kalau Shipper belum diisi**, simpan/proses bisa ditolak.
 - **Kalau sudah ada baris detail**, Shipper biasanya tidak bisa diganti — hapus detail atau buat dokumen baru.
 - **Kalau settlement terjadi di antara scan dan approve**, saat ini sistem belum selalu menolak ulang di tombol Approve — cek ulang status order sebelum approve; perbaikan sudah terdaftar.
+- **(TO-BE)** Barang yang kembali dari Failed Ship tetap membawa tanggal pembelian awalnya. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

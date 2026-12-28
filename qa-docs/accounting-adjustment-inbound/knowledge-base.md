@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-adjustment-inbound
 menu_name: "Stock Addition Approval"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -49,6 +49,10 @@ Supaya tim Accounting bisa langsung melihat nilai barang yang ditambahkan tanpa 
 - Di daftar dokumen ada kolom **Total Price** yang bisa diurutkan dan difilter.
 - **Export All** hanya mengeluarkan kolom yang sedang tampil di layar.
 - Harga hanya tampil di menu Approval (Accounting), tidak di menu Stock Addition milik Supply Chain.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Tanggal transaksi Stock Addition menentukan urutan keluar stok nantinya, jadi pastikan tanggalnya benar. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

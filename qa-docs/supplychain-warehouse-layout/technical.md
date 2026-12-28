@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-warehouse-layout
 menu_name: "Warehouse Layout"
-version: 1.1
-last_updated: 2026-12-23
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -106,9 +106,17 @@ sequenceDiagram
     API-->>UI: IMPORTING_MSG + layout id
 ```
 
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19031)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `WarehouseLayoutController::getPathReq()` → `getFifoProduct($request->warehouse_id, $product_id, now(), $request->req_quantity, flat: true)`.
+- Urutan argumen tampak bergeser dari signature `getFifoProduct($warehouse_ids, $unit_id, $product_id, $request_date, $outbound_qty)`; perlu dicek (GAP-FIFO-01).
+
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19031](https://erpintegration.atlassian.net/browse/ETM-19031)) |
 | 1.1 | 2026-12-23 | Lockstep requirement v1.1 (verifikasi kode, tanpa perubahan teknis) |
 | 1.0 | 2026-06-19 | Initial draft (AS-IS) |

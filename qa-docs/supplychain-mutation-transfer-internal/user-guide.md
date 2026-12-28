@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-mutation-transfer-internal
 menu_name: "Transfer Internal"
-version: 1.1
-last_updated: 2026-12-14
+version: 1.2
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "2.2"
+source_version: "2.3"
 owner: QA - Hazel (yemimadocs)
 status: review
 ---
@@ -131,6 +131,7 @@ Kalau pakai **Available Product** dan qty melebihi stok batch yang dipilih, sist
 - Kalau kamu **ganti lokasi tujuan** baris, pilihan colli tujuan biasanya **kosong lagi** — assign ulang colli.
 - Pindah **seluruh isi colli** sekaligus: lewat **Available Product**, pilih semua SKU dalam colli yang sama, lalu bulk action colli.
 - Kalau masih ada qty colli yang “dipegang” transaksi lain, approve pindah colli utuh bisa **gagal** — selesaikan transaksi lain dulu atau pakai colli baru.
+- **(TO-BE)** Stok yang dipindah tetap membawa tanggal pembelian awalnya di gudang tujuan. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

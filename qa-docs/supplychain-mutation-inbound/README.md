@@ -30,3 +30,9 @@ Kedua menu memakai API **`supplychain/mutation-inbound`**. Perbedaan: route UI (
 - [Colli Type](../supplychain-colli-type/README.md) — jenis wadah New Colli
 - [Purchase Order](../supplychain-purchase-order/README.md) — source PO
 - [Other Inbound](../supplychain-other-inbound/README.md) — non-PO inbound
+
+## Changelog
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.3 · UG 1.1 | 2026-12-28 17:00 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |

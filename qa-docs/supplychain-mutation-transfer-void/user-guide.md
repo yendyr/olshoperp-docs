@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-mutation-transfer-void
 menu_name: "Void Transfer"
-version: 1.0
-last_updated: 2026-12-23
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.2
+source_version: 1.3
 owner: QA - Yemima
 status: review
 ---
@@ -78,6 +78,7 @@ flowchart LR
 - **Dokumen tidak bisa disetujui sebelum Location Destination diisi.**
 - **Pilihan lokasi hanya lokasi fisik yang aktif** dalam gudang yang sama.
 - **Dokumen yang sudah Approved tidak bisa dihapus atau dibatalkan.**
+- **(TO-BE)** Barang yang dikembalikan lewat Void Transfer tetap membawa tanggal pembelian awalnya. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

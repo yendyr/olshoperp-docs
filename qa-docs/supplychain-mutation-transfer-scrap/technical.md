@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-mutation-transfer-scrap
 menu_name: "Broken (Transfer Scrap)"
-version: 1.1
-last_updated: 2026-12-23
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -74,10 +74,17 @@ Router: `mutation-transfer-scrap` (index), `mutation-transfer-scrap/create` (`cr
 
 - GAP-TFS-01: `store` tanpa `code`/`process_type_id` menghasilkan prefix `TFI` → dokumen tak tampil di datalist Broken; FE masih punya route `/create`.
 
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `StockMutationTransferScrapDetailController` mendelegasikan `store()`, `bulkFifo()`, `inlineUpdateProduct()`, dan import ke `StockMutationTransferDetailController`.
+
 ## 7. Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 1.1 | 2026-12-23 | Ditulis ulang: wrapper, generator, auto-approve, aturan form, index filter |
 | 1.0 | 2026-06-19 | Initial draft (template generik) |
 

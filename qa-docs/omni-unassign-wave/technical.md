@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-unassign-wave
 menu_name: "Unassign Wave"
-version: 1.7
-last_updated: 2026-12-23
+version: 1.8
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [unassign wave API, SOApproveToWave, send wave logs technical, processing order date, processing date, FIFO stock date, Last Checked]
@@ -294,12 +294,21 @@ sequenceDiagram
 | GAP-UW-11 | `MoveToDefaultWaveLogic` 117-119 `processing_date = stock_date ?: now()` — ETM-18716 |
 | GAP-UW-12 | Baris log dibuat di dalam job (`SOApproveToWave` 79) sehingga Started At = job mulai; FE `LogTables.vue` 44-51 tanpa kolom tangkapan — ETM-18718 |
 
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19020)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `SOApproveToWave` → `MoveToDefaultWaveLogic` → `SalesOrderValidationLogic` → `getFulfillAfterFifo()` / `getFifoProductRandomV2()`, lalu `WaveService::addToDefaultWave()` menyimpan Stock ID terpilih.
+- `request_date` tetap dari `SalesOrderValidationLogic::getStockDate()` (Processing Date atau `now()`).
+- Uji performa batch besar dan pastikan tidak ada double-allocation.
+
 ---
 
 ## 13. Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.8 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19020](https://erpintegration.atlassian.net/browse/ETM-19020)) |
 | 1.7 | 2026-12-23 | **ETM-18244 (Done):** Export with Details POV per produk, 23 kolom tetap (merge `b622c957d`: `Modules/OmniChannel/Exports/UnassignWaveDetailExportAll.php`, `Modules/OmniChannel/Jobs/UnassignWaveExportExcelJob.php`, `UnassignWaveExportExcelPartJob.php`). **ETM-18372 (Done):** komponen bundle bertipe SKU Random ikut diekspor (`19b840734`). |
 | 1.6 | 2026-12-23 | TO-BE RQ-40: INV-UW-11..15; Known Issues GAP-UW-08..12 (petunjuk kode cabang `so-processing-date`, dibaca 23 Des 2026) |
 | 1.4 | 2026-09-28 | Processing Date AS-IS: `supplychain/settings` + NULL→`now()` (bukan 23:59:59); FE shared tooltip |

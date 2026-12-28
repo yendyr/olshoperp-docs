@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-stock-monitoring
 menu_name: "Dev - Stock Monitoring"
-version: 1.0
-last_updated: 2026-12-23
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.2
+source_version: 1.3
 owner: QA - Yemima
 status: review
 ---
@@ -68,6 +68,7 @@ Menu ini hanya untuk dilihat; angka stok tidak bisa diubah dari sini.
 - **Export yang tertahan lebih dari 30 menit** otomatis direset.
 - **Hasil Export All belum persis sama dengan tabel di layar.** Urutan kolomnya berbeda, dan kolom Last Move di file hanya berisi kode transaksi tanpa gudangnya. Perbaikannya sudah direncanakan. Sementara itu, bandingkan manual dengan tabel.
 - **File export lebih dari 5.000 baris** diunduh dalam bentuk ZIP.
+- **(TO-BE)** Lihat kolom **Purchase Inbound Date** dan **WH Inbound Date** untuk tahu stok mana yang akan keluar duluan. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

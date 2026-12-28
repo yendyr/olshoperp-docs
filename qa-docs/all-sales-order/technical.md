@@ -2,8 +2,8 @@
 doc_type: technical
 menu: all-sales-order
 menu_name: "All Sales Order"
-version: 1.19
-last_updated: 2026-12-23
+version: 1.20
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -41,6 +41,7 @@ related_docs:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.20 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19032](https://erpintegration.atlassian.net/browse/ETM-19032)) |
 | 1.19 | 2026-12-23 | **TO-BE ETM-18688 (Testing Progress):** import Non-Processed per SO (all-or-nothing per SO), memakai jalur import yang sama dengan SOG (`d8c034db5`, `Modules/OmniChannel/Import/SalesOrderValidateDetailSheet.php`). Detail di [SOG technical](../sales-order-general/technical.md). |
 | 1.17 | 2026-11-23 | Cross-ref auto-save Basic Information SO General (ETM-17544); shared `SalesOrderGeneral/Form.vue`. GAP-ASO-11 / SOG GAP-SOG-19 |
 | 1.16 | 2026-11-05 | Cross-ref only: void in Wave releases reserved via `handleVoid` → `deleteDetailTransferWave` (ETM-17110). See Sales Platform technical invariant 19 |
@@ -189,3 +190,9 @@ sequenceDiagram
 - GAP-ASO-03 / GAP-BM-13 — Below Benchmark COGS Error Flag UX + filter
 - GAP-APR-01 (dampak baris platform)
 - Related: [omni-sales-platform technical §13](../omni-sales-platform/technical.md) · [sales-order-general](../sales-order-general/technical.md) · [Benchmark COGS technical §6.6](../accounting-product-benchmark-price/technical.md)
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19032)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- Tidak ada alokasi sendiri; mengikuti `SalesOrderValidationLogic` (lihat Dev - Sales Order dan Dev - Sales Platform).

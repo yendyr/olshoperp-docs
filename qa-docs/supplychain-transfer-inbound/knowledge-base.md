@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 2.2
-last_updated: 2026-12-23
+version: 2.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -79,6 +79,10 @@ Menu **New Transfer Inbound** dipakai untuk menerima kiriman dari External - In 
 - Setelah penerimaan disetujui, kolom **Remaining** langsung berkurang.
 - Barang **Lost** otomatis dibuatkan pengurangan stok, barang **Broken** dipindah ke gudang scrap, keduanya dengan tanggal penerimaan.
 - Penerimaan tidak bisa dibatalkan. Sisa kiriman diselesaikan lewat penerimaan berikutnya.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Barang yang diterima tetap membawa tanggal pembelian awalnya. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## 5. Troubleshooting
 

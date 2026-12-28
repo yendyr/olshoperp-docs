@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-manual-picking-list
 menu_name: "Manual Picking List"
-version: 2.0
-last_updated: 2026-07-05
+version: 2.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [manual picking list, MPL, PL manual, ad-hoc picking, picking list SCM]
@@ -29,6 +29,7 @@ aliases: [manual picking list, MPL, PL manual, ad-hoc picking, picking list SCM]
 |---------|------|--------|---------|
 | 1.0 | 2026-06-19 | QA - Yemima | Draft awal codebase AS-IS (singkat) |
 | 2.0 | 2026-07-05 | QA - Yemima | Full rewrite PM requirement + codebase verify; gaps §16; relasi Transfer Internal & warehouse §12 |
+| 2.1 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19024](https://erpintegration.atlassian.net/browse/ETM-19024)) |
 
 ---
 
@@ -235,6 +236,8 @@ Insert inline juga memanggil `checkAvailableProduct()` → `getFulfillAfterFifo`
 ---
 
 ## 5. Mekanisme Pengambilan Stok — Single Rack Fulfillment + FIFO
+
+> **TO-BE (RQ-41):** setelah rilis, urutan FIFO mengikuti [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Bagian ini tetap AS-IS sampai rilis.
 
 **Helper:** `getFulfillAfterFifo()` — `app/Helpers/SupplyChain/WarehouseHelper.php`  
 **Config:** `config('warehouse.item_stock.ful_fill_method')` = `'fulfill_after_fifo'`
@@ -588,6 +591,22 @@ Detail TF rules: [supplychain-mutation-transfer-internal](../supplychain-mutatio
 | 13 | Delete releases reserve | **Yes** §6 |
 | 14 | New PL iteration | No safeguard |
 | 15 | Outrack validation timing | **Create** time via getWarehouseOutRack |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19024)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** Tambah detail otomatis, inline edit produk, dan **Import Excel**.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Tambah detail otomatis / inline edit produk memilih stok pindahan dengan Purchase Inbound Date lebih tua dibanding stok baru di rak yang sama. |
+| AC-2 | Prioritas Single Rack Fulfillment tetap berlaku saat tambah detail otomatis maupun saat pecah rak bila 1 rak tidak cukup. |
+| AC-3 | Stok tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama. |
+| AC-4 | Import Excel detail (kasus 1 rak cukup dan kasus pecah beberapa rak) mengalokasikan Stock ID sesuai Single Rack + Purchase Inbound Date (fallback Stock In Date). |
+| AC-5 | Transaksi backdate pada input manual maupun Import Excel tetap melewati stok yang baru tiba setelah Transaction Date (Stock History tidak minus). |
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-new-purchase-inbound
 menu_name: "BETA - New Purchase Inbound"
-version: 2.6
-last_updated: 2026-12-14
+version: 2.7
+last_updated: 2026-12-28
 owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [GRN requirement, purchase inbound docs, goods receipt, COLLI, colli v2]
@@ -37,6 +37,7 @@ aliases: [GRN requirement, purchase inbound docs, goods receipt, COLLI, colli v2
 | 2.4 | 2026-08-14 | QA - Yemima | Colli v2 (wadah multi-SKU) parity BETA + legacy; takedown Colli ID v1 UX; Gap GAP-CIV2-01..09 |
 | 2.5 | 2026-09-02 | QA - Yemima | Supplier display **code-only** (UI/export; print name exception) — CR ETM-15721 / wiring ETM-15715 |
 | 2.6 | 2026-12-14 | QA - Hazel (yemimadocs) | §11.1.2 / §17 Asset E2E: Stock ID `Fix Asset` masuk **Asset List** (`initial_inbound_mutation_date` + `each_price_before_vat`); wajib Serial Number (`qty = 1` per Stock ID, TO-BE [ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)); direct non-PO mengecualikan `Fix Asset` |
+| 2.7 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 
 ---
 
@@ -656,6 +657,14 @@ A: Status kembali Open; approve ulang. Path v2: availability setelah Approve, bu
 
 **Q: Service vs Fix Asset?**  
 A: Service = tanpa Stock ID + jurnal OpEx. Fix Asset = Stock ID + jurnal Assets.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Tanggal transaksi Purchase Inbound disimpan sebagai **Purchase Inbound Date** pada stok yang terbentuk dan menjadi dasar urutan FIFO (AC-5).
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ## Related Documents
 

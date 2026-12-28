@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-adjustment-deduction
 menu_name: "Stock Deduction"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -69,6 +69,10 @@ Di menu SCM ini gudang **membuat dan menyusun** dokumennya. Persetujuan (approve
 4. Periksa Out Qty tiap baris.
 5. Set status **Open** bila sudah siap.
 6. Finance menyetujui di **Accounting → Stock Deduction Approval**.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Saat sistem memilih stok yang dikurangi, stok yang paling lama dibeli diambil duluan. Harga tetap tidak tampil di menu ini. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## 6. Troubleshooting
 

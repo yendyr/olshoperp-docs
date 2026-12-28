@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: all-sales-order
 menu_name: "All Sales Order"
-version: 1.19
-last_updated: 2026-12-23
+version: 1.20
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [all sales order, lihat semua order, gabungan sales order, Import Processed, Import Non-Processed, Below Benchmark COGS, Auto Add VAT, Manual COGS, Extract bundle, Pending Orders, Unmatched Bookings, Unavailable Stock, Last Checked, Void, Void & Recreate, Recreate, auto-save, Save All, Bulk Update Sales Order]
@@ -113,6 +113,10 @@ Jangan harap schedule sync “menghidupkan” order void. Detail: [requirement �
 ### Import Non-Processed: satu baris gagal, satu SO gagal
 
 Sama seperti di Sales Order General: kalau satu baris gagal (misalnya SKU tidak ada di System Product), seluruh SO itu tidak dibuat, sedangkan SO lain di file tetap diproses. Perbaiki baris itu lalu import ulang. Fitur ini masih dalam pengujian QA.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Order di menu ini memakai stok yang paling lama dibeli saat diproses. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

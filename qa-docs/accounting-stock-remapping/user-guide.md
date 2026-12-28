@@ -2,15 +2,15 @@
 doc_type: user-guide
 menu: accounting-stock-remapping
 menu_name: "Stock Remapping"
-version: 1.3
-last_updated: 2026-11-30
+version: 1.5
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 source_docs:
   - ./requirement.md
   - ./knowledge-base.md
   - ./technical.md
-source_version: 2.3
+source_version: 2.5
 ---
 
 # Panduan Pengguna — Stock Remapping
@@ -83,11 +83,12 @@ flowchart LR
 - Qty selalu dalam **satuan dasar** (kolom Avl. Base Unit = batas).  
 - SKU tujuan **boleh sama** di beberapa baris (misalnya dua batch beda → satu SKU hasil).  
 - Tidak bisa remap ke Single / BOM / Bundle di luar variant seinduk.  
-- Import: isi SKU Origin, Remapped To, Qty — **tanpa Unit**; sistem memecah otomatis jika qty melebihi satu batch.  
+- Import: isi SKU Origin, Remapped To, Qty — **tanpa Unit**; sistem memecah otomatis jika qty melebihi satu batch *(hanya tersedia di versi Finance Accounting; versi Supply Chain/SCM tetap input manual per Stock ID sesuai keputusan C-Level 2026-12-28)*.  
 - Jika approve ditolak karena Unit Class: perbaiki master product dulu.
 - Kalau kamu menambah atau mengubah SKU Origin (Select Product, Available Products, tambah manual, atau ganti SKU di baris) sementara SKU itu masih ada di Stock Addition, Stock Deduction, atau Stock Remapping lain yang belum selesai di lokasi yang sama, sistem menolak dan baris tidak tersimpan.
 - Pengurangan atau penambahan stok yang otomatis dari baris remapping ini sendiri tidak menghalangi.
 - **Tanggal transaksi** tidak boleh lebih awal dari saat batch itu masuk ke gudang (misalnya lewat transfer). Kalau lebih awal, batch ditolak — saat tambah baris maupun saat Approve.
+- **(TO-BE)** Saat **Import Excel**, sistem memecah qty mulai dari stok yang paling lama dibeli. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-stock-remapping
 menu_name: "Stock Remapping"
-version: 2.3
-last_updated: 2026-11-30
+version: 2.5
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -54,6 +54,8 @@ flowchart TD
 
 **Import:** isi SKU Origin, Remapped To, Qty (tanpa Unit). Qty besar otomatis dipecah ke beberapa baris mengikuti urutan stok masuk (FIFO).
 
+> **TO-BE:** setelah rilis, urutan stok mengikuti [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
+
 ---
 
 ## 4. Yang bisa / tidak bisa (setelah rilis v2.1)
@@ -65,8 +67,13 @@ flowchart TD
 | Pakai Remapped To yang sama di 2+ baris | ✅ (baru) |
 | Pilih Primary Unit lain untuk qty | ❌ — Base Unit saja |
 | Lolos approve meski Unit Class beda | ❌ |
+| Import Excel detail di Stock Remapping **SCM** (`/supplychain/stock-remapping`) | ❌ — Ditolak C-Level (hanya tersedia di versi Finance Accounting) |
 
 > **Sementara (sebelum rilis):** sistem masih menolak Remapped To duplikat, Unit masih bisa ganti, dan Origin masih agregat FIFO. Ikuti status rilis dari tech lead.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Saat **Import Excel**, sistem memecah qty mulai dari stok yang paling lama dibeli. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 
@@ -86,6 +93,9 @@ Contoh: SKU `ABC-001` masih ada di Stock Deduction yang statusnya Open, di gudan
 ---
 
 ## 6. FAQ
+
+**Q: Kenapa di Stock Remapping modul SCM (Gudang) tidak ada tombol Import Excel detail?**  
+A: Memang sengaja tidak disediakan dan request pembukaannya sudah **ditolak oleh C-Level** (`2026-12-28`, bukti Telegram `24813`). Di gudang, remapping harus menunjuk **Stock ID** yang tepat sesuai Inbound aslinya — sedangkan Import Excel memotong stok otomatis secara FIFO yang berisiko salah potong dus/batch dan menukar harga modal Finance. Fitur Import Excel hanya tersedia di Stock Remapping versi Finance Accounting.
 
 **Q: Kenapa harus pilih Stock ID?**  
 A: Supaya harga ikut batch yang benar, tidak digabung rata-rata.

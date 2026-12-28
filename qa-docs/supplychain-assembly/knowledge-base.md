@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-assembly
 menu_name: "Assembly"
-version: 2.3
-last_updated: 2026-11-19
+version: 2.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -218,6 +218,10 @@ File: **`Template-Import-Assembly.xlsx`** (download dari form detail, Draft only
 | Jangan pilih building tanpa WIP/FG | Tidak muncul di selector |
 | Jangan approve jika ada error flag merah | Blocked by validation |
 | Jangan input qty desimal | UI memblok; gunakan unit alternate jika perlu qty berbeda |
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Bahan komponen yang paling lama dibeli dipakai duluan, dan nilai HPP mengikuti stok komponen itu. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

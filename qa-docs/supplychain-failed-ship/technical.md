@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-failed-ship
 menu_name: "Failed Ship"
-version: 2.8
-last_updated: 2026-10-05
+version: 2.10
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -535,6 +535,12 @@ Header OPEN; shipper from 3PL DO; all SO details present (imported qty or 0/0/0)
 Suggested: `scm_failed_ship_import_logs` + `scm_failed_ship_import_log_details` (batch, SO, FS code, row_from/to, is_success, message). Upload file downloadable **24h**.
 
 English message catalog: implementer brief `failed-ship-import-e2e-implementer-brief.md`.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `FailedShipDetailController` dan `FailedShipApprovalJob` meneruskan `item_stock_id` eksplisit; tidak memilih ulang FIFO.
 
 ---
 

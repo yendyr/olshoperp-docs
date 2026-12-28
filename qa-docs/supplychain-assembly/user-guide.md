@@ -2,15 +2,15 @@
 doc_type: user-guide
 menu: supplychain-assembly
 menu_name: "Assembly"
-version: 1.1
-last_updated: 2026-10-20
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 source_docs:
   - ./requirement.md
   - ./knowledge-base.md
   - ./technical.md
-source_version: 2.2
+source_version: 2.4
 ---
 
 # Panduan Pengguna — Assembly
@@ -113,6 +113,7 @@ Kalau progress macet di bawah 100% lebih dari 2 menit → **Retry** dari datalis
 - **Kalau ada bendera error merah** di baris, Approve diblok.  
 - **Kalau tanggal mulai lebih awal dari tanggal transaksi**, sistem menolak.  
 - Hapus header hanya **Draft** atau **Open**. Approved tidak bisa dihapus.
+- **(TO-BE)** Bahan komponen yang paling lama dibeli dipakai duluan, dan nilai HPP mengikuti stok komponen itu. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

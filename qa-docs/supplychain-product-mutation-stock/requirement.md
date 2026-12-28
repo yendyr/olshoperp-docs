@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-product-mutation-stock
 menu_name: "Stock History"
-version: 2.3
-last_updated: 2026-12-23
+version: 2.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [stock history, stock history v2, stock history docs, riwayat stok, mutation stock]
@@ -23,6 +23,7 @@ aliases: [stock history, stock history v2, stock history docs, riwayat stok, mut
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.4 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 2.3 | 2026-12-18 | QA - Yemima | GAP-SH-06: dampak TO-BE terima bertahap Transfer Inbound baru (RQ-00983) |
 | 2.2 | 2026-10-11 | Dev | AS-IS schedule: `stock:calculate-ending-balance` `hourlyAt(5)` Asia/Jakarta, skip dump **22:30–01:30 WIB** — §6.4 |
 | 1.0 | 2026-06-19 | QA - Yemima | Draft awal analisis otomatis |
@@ -269,6 +270,14 @@ A: Cek Status Calculating; jika Up to date tapi saldo salah — escalate Dev (se
 
 **Q: Kolom Building selalu muncul?**  
 A: Saat ini setelah Apply selalu tampil (lihat GAP-SH-04).
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Stock History mencatat Stock ID yang dipilih aturan FIFO baru. Transaksi backdate tetap tidak boleh membuat saldo minus.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ---
 

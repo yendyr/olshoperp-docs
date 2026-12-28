@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 2.2
-last_updated: 2026-12-23
+version: 2.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [TF Inbound, transfer inbound, penerimaan TF Ext]
@@ -26,6 +26,7 @@ Share datalist/form produksi TF External dengan flag inbound. **Tidak ada Create
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19026](https://erpintegration.atlassian.net/browse/ETM-19026)) |
 | 2.2 | 2026-12-23 | QA - Yemima | §8A status: **sudah rilis** sebagai menu **New Transfer Inbound** (card asal RE-OPEN). §8A.1 perilaku hasil perbaikan: cari by kode Transfer External, tombol pengingat + Create, unit kirim, Remaining setelah approve, Save All lalu Approve langsung, Lost/Broken membentuk AO/TFS, Stock History 1× masuk + In Transit tertutup ([ETM-18661](https://erpintegration.atlassian.net/browse/ETM-18661), [ETM-18680](https://erpintegration.atlassian.net/browse/ETM-18680), [ETM-18710](https://erpintegration.atlassian.net/browse/ETM-18710), [ETM-18711](https://erpintegration.atlassian.net/browse/ETM-18711), [ETM-18727](https://erpintegration.atlassian.net/browse/ETM-18727)). GAP-TFINB-07/08 **Closed** (keputusan 23/12) |
 | 2.1 | 2026-12-18 | QA - Yemima | §8A TO-BE Transfer Inbound baru: terima bertahap + Received Date (RQ-00983, ETM-18536/37/38); GAP-TFINB-06..10 |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft stub |
@@ -242,3 +243,11 @@ Menu pengirim: **External - In Transit** ([Transfer External §8A.1](../supplych
 **Broken ke gudang mana?** WH scrap setting **destination**.
 
 **Bisa reject penerimaan?** Tidak — koreksi sebelum Approve ke-2.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19026)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Stok yang diterima (full maupun partial) tetap membawa **Purchase Inbound Date** awal dari gudang asal.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.

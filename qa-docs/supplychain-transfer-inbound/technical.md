@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 2.2
-last_updated: 2026-12-23
+version: 2.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -151,3 +151,9 @@ sequenceDiagram
 ## 13. Known Issues
 
 Refer [requirement §9](./requirement.md): GAP-TFINB-01..05; related GAP-TFEXT-05.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19026)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `TransferExternalApproveService` menyalin `initial_inbound_mutation_date` ke stok tujuan; partial transfer lewat `ItemStockMutation::partialTransferItemStock()`.

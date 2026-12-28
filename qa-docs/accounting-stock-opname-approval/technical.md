@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-stock-opname-approval
 menu_name: "Stock Opname Approval"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -32,3 +32,11 @@ status: review
 | **Header Update & Approve** | `SupplyChain\StockOpnameController@update` dan `@approve` (saat `!$is_opening_stock`) menerima `store_id` (nullable); pada `@approve`, simpan `store_id` ke `$stock_opname` dan sinkronkan ke seluruh `InboundValueAdjustment` / `StockMutationDeductionFA` turunan sebelum memanggil approval masing-masing |
 | **Detail Sync** | `StockOpnameDetailController` saat men-generate `StockMutationAddition` / `StockMutationDeduction` baru menyalin `$stock_opname->store_id` |
 | **Exclusions** | Skip input & inheritance saat `$is_opening_stock === true` |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19036)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `Accounting\…\StockOpnameDetailController` mendelegasikan ke controller SupplyChain.
+- `StockOpnameDetailController` → `StockMutationDeductionDetailController::store()` tanpa `item_stock_id` → `getFulfillAfterFifo()`.
+- Tanggal kelayakan = `transaction_date` header Stock Deduction turunan.

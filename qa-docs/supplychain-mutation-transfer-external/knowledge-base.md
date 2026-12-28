@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.4
-last_updated: 2026-12-23
+version: 2.5
+last_updated: 2026-12-28
 owner: QA - Hazel (yemimadocs)
 status: review
 audience: operator
@@ -96,6 +96,10 @@ Menu **External - In Transit** adalah Transfer External versi baru: barang dikir
 - Stok yang masih di In Transit tidak bisa dipakai transaksi lain sampai diterima.
 - Export punya 3 pilihan: tanpa detail, dengan detail, atau halaman aktif saja.
 - Sisa kiriman harus diselesaikan lewat penerimaan. Tidak ada tombol batal untuk penerimaan.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Setelah diterima di **Transfer Inbound**, stok tetap membawa tanggal pembelian awalnya. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## 5. Troubleshooting
 

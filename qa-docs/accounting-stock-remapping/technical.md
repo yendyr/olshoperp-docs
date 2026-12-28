@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-stock-remapping
 menu_name: "Stock Remapping"
-version: 2.3
-last_updated: 2026-11-30
+version: 2.5
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -22,6 +22,8 @@ related_docs:
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.5 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19037](https://erpintegration.atlassian.net/browse/ETM-19037)) |
+| 2.4 | 2026-12-28 | QA - Yemima | Catat limitasi permanen **Stock Remapping SCM** (`Modules/SupplyChain/Routes/api.php` L1354–1384): tanpa endpoint import (`upload`/`download-template`/`import-history`) dan tanpa harga satuan. Request import SCM ditolak C-Level (`https://t.me/c/2223489920/1/24813`). |
 | 2.3 | 2026-11-30 | QA - Yemima | ETM-17848 (commit 544c31584): pembanding tanggal pakai `item_stock.latest_mutation` (fallback `inbound_mutation`), bukan `inbound_mutation`. §2.2. |
 | 2.2 | 2026-11-04 | QA - Yemima | ETM-17024: cek SKU Origin di transaksi Draft/Open (Addition, Deduction, Remapping lain) lewat `validateRemappingInput` untuk semua jalur store/update, termasuk Select Product. Lokasi = warehouse Stock ID, atau Warehouse Origin + child. Mutasi auto milik remapping yang sama dikecualikan. |
 | 2.1 | 2026-08-04 | QA - Yemima | Scope v2.1: batalkan lintas parent; Stock ID modal wajib beda dari Transfer; Unit Class + approve gate; import tanpa Unit |
@@ -33,7 +35,7 @@ related_docs:
 
 | Layer | Path |
 |-------|------|
-| Controllers | `Modules/Accounting/Http/Controllers/StockRemappingController.php`, `StockRemappingDetailController.php` |
+| Controllers | `Modules/Accounting/Http/Controllers/StockRemappingController.php`, `StockRemappingDetailController.php` (FA); `Modules/SupplyChain/Http/Controllers/StockRemappingController.php`, `StockRemappingDetailController.php` (SCM — **tanpa** route/fitur import Excel, sesuai keputusan C-Level 2026-12-28) |
 | Entities | `Entities/StockRemapping.php`, `StockRemappingDetail.php` (`accounting_stock_remapping_details`) |
 | Import | `Import/StockRemappingDetailImport.php`, `Jobs/StockRemappingDetailImportRowJob.php` |
 | Export | `Jobs/StockRemappingExportJob.php`, `Exports/StockRemappingTemplateExport.php` |
@@ -175,6 +177,13 @@ Di `StockRemappingController@approve` **sebelum** approve Deduction/Addition:
 ## 5. Known Issues / Gaps
 
 Lihat [requirement §12](./requirement.md#12-gap-registry): aktif **GAP-RM-03, 05, 06, 07, 08**; **01/02/04 cancelled**.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19037)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `StockRemappingDetailImport` saat ini `orderBy('created_at')` dan split berurutan tanpa helper; perlu dialihkan ke `getFulfillAfterFifo()` (GAP-FIFO-01).
+- `StockRemappingDetailController::generateRemappingMutations()` memakai `getFulfillAfterFifo()` hanya jika detail belum punya `item_stock_id`.
 
 ---
 

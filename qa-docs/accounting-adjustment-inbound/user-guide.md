@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: accounting-adjustment-inbound
 menu_name: "Stock Addition Approval"
-version: 1.0
-last_updated: 2026-12-23
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.2
+source_version: 1.3
 owner: QA - Yemima
 status: review
 ---
@@ -88,6 +88,7 @@ Harga dan total tetap tampil di semua status.
 - **Harga hanya tampil di menu Finance ini.** Menu Stock Addition milik tim gudang tidak menampilkan harga.
 - **Pilihan Store adalah fitur baru yang sedang disiapkan.** Kalau belum muncul di layarmu, berarti belum dirilis di server itu.
 - Pencatatan Store berlaku untuk dokumen sejak fitur itu dirilis; dokumen lama tidak diisi ulang.
+- **(TO-BE)** Tanggal transaksi Stock Addition menentukan urutan keluar stok nantinya, jadi pastikan tanggalnya benar. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

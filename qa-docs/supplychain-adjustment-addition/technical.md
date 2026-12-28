@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-adjustment-addition
 menu_name: "Stock Addition"
-version: 1.1
-last_updated: 2026-09-03
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -147,6 +147,12 @@ Detail nested: `supplychain/adjustment-addition/{id}/...-detail` — lihat `Modu
 | Master | Colli Type Active + Default ON |
 
 **Dev note:** jangan port validasi outstanding PO ke Stock Addition. Shared Multisku Colli / Colli Type services boleh dipakai ulang.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `ItemStockMutation::approveInbound()` mengisi `initial_inbound_mutation_date` = `transaction_date` dokumen inbound.
 
 ## Related Documents
 

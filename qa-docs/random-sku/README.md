@@ -10,13 +10,14 @@ Konsep **Random SKU** — virtual SKU (non-stockable) untuk auto-pick sibling va
 | Requirement | [requirement.md](./requirement.md) | PM, QA | review |
 | Technical | [technical.md](./technical.md) | Developer | draft |
 
-**Version:** 1.1 · **Last updated:** 2026-10-02  
+**Version:** 1.2 · **Last updated:** 2026-12-28 17:00  
 **Maintenance owner:** QA — Yemima
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.2 | 2026-12-28 17:00 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |
 | 1.1 | 2026-10-02 | Retail Price untuk breakdown bundle (bukan Benchmark); before/after processing — ETM-16216 / ETM-16212 |
 | 1.0 | 2026-07-09 | Initial from legacy |
 

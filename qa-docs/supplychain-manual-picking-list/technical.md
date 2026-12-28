@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-manual-picking-list
 menu_name: "Manual Picking List"
-version: 2.0
-last_updated: 2026-07-05
+version: 2.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -223,6 +223,8 @@ Pause/resume tracking per PL header.
 
 ## 6. FIFO Allocation — `getFulfillAfterFifo()`
 
+> **TO-BE (RQ-41):** setelah rilis, urutan FIFO mengikuti [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Bagian ini tetap AS-IS sampai rilis.
+
 **File:** `app/Helpers/SupplyChain/WarehouseHelper.php`  
 **Config:** `config('warehouse.item_stock.fulfill_method')` = `'fulfill_after_fifo'`
 
@@ -369,6 +371,13 @@ Uses standard Transfer Internal approve path in `StockMutationTransferController
 |----|----------|-------|
 | GAP-MPL-03 | `approveManualPicking` L3099 | Completion summary TF link → `/omni/picking-list/edit/` (should be SCM edit for manual PL) |
 | GAP-MPL-04 | `approveManualPicking` L2986 | Deduction `transaction_reference_url` → omni path |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19024)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `ManualPickingListDetailController::store()` → `getFulfillAfterFifo()`. `inlineUpdateProduct()` dan `ManualPickingListDetailImport` (via `ManualPickingListMiddleDetailController`) memanggil `store()`.
+- `ManualPickingListDetailController::bulkFifo()` masih sort lokal `transaction_date_sm` (GAP-FIFO-01).
 
 ---
 

@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-other-inbound
 menu_name: "Other Inbound"
-version: 1.0
-last_updated: 2026-10-11
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 2.0
+source_version: 2.1
 owner: QA - Yemima
 status: review
 ---
@@ -61,6 +61,7 @@ Tidak ada langkah approve di menu ini. Lanjut pantau stok / proses gudang lain s
 - Jangan memakai Bulk Delete / Bulk Approve jika masih terlihat (sedang diperbaiki).
 - Print dokumen standar sedang ditambahkan (setara Purchase Inbound).
 - Data ini tidak muncul di Purchase Inbound.
+- **(TO-BE)** Tanggal transaksi Other Inbound menentukan urutan keluar stok nantinya, jadi pastikan tanggalnya benar. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

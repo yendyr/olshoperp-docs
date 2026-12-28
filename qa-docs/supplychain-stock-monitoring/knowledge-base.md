@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-stock-monitoring
 menu_name: "Dev - Stock Monitoring"
-version: 1.2
-last_updated: 2026-11-05
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -85,6 +85,10 @@ Menu **Dev - Stock Monitoring** menampilkan **item stock per warehouse** dengan 
 2. Tab **Product Trx History** — ledger mutasi produk.
 3. Tab **Certificate** — sertifikat item stock.
 4. Tab **Product Interchange** — produk interchangeable.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Lihat kolom **Purchase Inbound Date** dan **WH Inbound Date** untuk tahu stok mana yang akan keluar duluan. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## 5. Troubleshooting
 

@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-new-purchase-inbound
 menu_name: "BETA - New Purchase Inbound"
-version: 2.6
-last_updated: 2026-12-14
+version: 2.7
+last_updated: 2026-12-28
 owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [GRN, goods receipt, purchase inbound, barang masuk, COLLI, colli v2, receiving]
@@ -131,6 +131,10 @@ Aturan: PO approved, SKU ada di PO, qty ≤ sisa, supplier cocok. Template lama 
 | **Service** | **Tidak** generate Stock ID — jurnal biaya operasional |
 | **Fix Asset** | Stock ID (wajib 1 pcs per baris lewat Serial Number pada pembaruan berikutnya) + jurnal Debit **Assets**, lalu tampil di Asset List |
 | **Barang biasa** | Stock ID + jurnal Debit **Inventory** |
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Tanggal transaksi Purchase Inbound menentukan urutan keluar stok nantinya, jadi pastikan tanggalnya benar. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

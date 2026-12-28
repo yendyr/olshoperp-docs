@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.10
-last_updated: 2026-12-23
+version: 1.11
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [skip wave process, skip wave upload, upload order to wave and ship, processing order date, processing date]
@@ -113,6 +113,10 @@ Toolbar **Log Data** membuka riwayat:
 ### Audit Log
 
 Riwayat perubahan data user (termasuk ubah Processing Date).
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Saat upload order, sistem memilih stok yang paling lama dibeli, dan Stock ID itu diteruskan sampai DO. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

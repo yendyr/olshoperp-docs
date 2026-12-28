@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.10
-last_updated: 2026-12-23
+version: 1.11
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [skip wave process, skip wave, upload skip wave, SW batch, processing order date, processing date, skip wave jobs]
@@ -25,6 +25,7 @@ Related: [Unassign Wave](../omni-unassign-wave/requirement.md) · [Skip Processi
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.11 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19022](https://erpintegration.atlassian.net/browse/ETM-19022)) |
 | 1.10 | 2026-12-23 | QA - Yemima | Keputusan C (ETM-18714): kesalahan isi file tetap all-or-nothing, SO bentrok menu lain dilewati dengan alasan; GAP-SW-01 sebagian terjawab |
 | 1.9 | 2026-12-23 | QA - Yemima | Daftar TC RQ-40 disesuaikan: TC Remove from Wave dibatalkan (catatan internal dev) |
 | 1.8 | 2026-12-23 | QA - Yemima | TO-BE RQ-40: GAP-SW-12 jeda tahap 1 ke 2: serah-terima kunci tanpa putus (ETM-18714) |
@@ -360,6 +361,22 @@ A: Order sudah lebih dulu dikirim rekan lewat Unassign Wave (GAP-SW-08). **TO-BE
 
 **Q: Skip Wave Date kosong — dokumen bertanggal apa?**
 A: **TO-BE:** batch tanpa tanggal; tiap tahap memakai jam saat dikerjakan, bukan jam upload (GAP-SW-10).
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19022)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** **Upload Order to Wave & Ship** dan dokumen turunan Picking, Checking, Packing, DO.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Upload Order to Wave & Ship memilih stok pindahan dengan Purchase Inbound Date lebih tua dibanding stok baru di rak yang sama. |
+| AC-2 | Prioritas Single Rack Fulfillment tetap berlaku pada alokasi otomatis Skip Wave Process. |
+| AC-3 | Stok tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama. |
+| AC-4 | Processing Order Date backdate tidak mengambil stok yang baru tiba setelah tanggal proses sehingga Stock History tidak minus. |
+| AC-5 | Upload batch besar di Skip Wave Process berjalan normal tanpa timeout dan dokumen turunan (Picking/Checking/Packing/DO) mencatat Stock ID sesuai FIFO baru. |
 
 ---
 

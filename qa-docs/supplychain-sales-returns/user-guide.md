@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-sales-returns
 menu_name: "Sales Return"
-version: 1.4
-last_updated: 2026-11-12
+version: 1.5
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 3.2
+source_version: 3.3
 owner: QA - Yemima
 status: review
 ---
@@ -100,6 +100,7 @@ Setelah gudang menyimpan qty:
 - Kalau dokumen tidak punya baris SKU, Excel tetap satu baris. Nama, SKU, varian, dan satuan sudah tanda strip; angka qty dan harga masih 0. Seharusnya angka itu juga strip. Perbaikan masih berjalan.
 - Kalau kamu mengunduh dari menu gudang, harga dan HPP tertulis 0. Angkanya ada di menu Finance.
 - Kalau kamu menyembunyikan kolom lewat **Show/Hide Column** (atur kolom mana yang terlihat), kolom itu seharusnya tidak ada di Excel. Saat ini kolom yang disembunyikan masih ikut. Perbaikan masih berjalan.
+- **(TO-BE)** Barang retur yang masuk lagi dihitung umurnya dari tanggal Sales Return. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 doc_type: shared-capabilities-index
-version: 0.2
-last_updated: 2026-07-27
+version: 0.3
+last_updated: 2026-12-28
 status: draft
 owner: QA - Yemima
 ---
@@ -35,6 +35,7 @@ Frontmatter: sertakan `summary:` (1–2 kalimat) untuk API/katalog.
 | SF-DL-05 | [export-with-without-detail.md](./export-with-without-detail.md) | Export (with/without detail) |
 | SF-PRICE-01 | [dpp-vat-breakdown-display.md](./dpp-vat-breakdown-display.md) | DPP & VAT di detail |
 | SF-LOG-01 / SF-LOG-02 | [approval-audit-log.md](./approval-audit-log.md) | Approval Log, Audit Log |
+| SF-FIFO-01 | [fifo-stock-selection.md](./fifo-stock-selection.md) | FIFO Purchase Inbound Date (TO-BE) |
 
 **Pilot:** [Purchase Invoice](../../accounting-supplier-invoice/) Feature Map.  
 **Proposal:** [../proposals/feature-map-and-capability-lingo.md](../proposals/feature-map-and-capability-lingo.md)  

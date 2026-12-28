@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-other-inbound
 menu_name: "Other Inbound"
-version: 2.0
-last_updated: 2026-10-11
+version: 2.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [other inbound, inbound assembly, non-PO inbound]
@@ -25,6 +25,7 @@ aliases: [other inbound, inbound assembly, non-PO inbound]
 |---------|------|--------|---------|
 | 1.x | 2026-06 | QA - Yemima | Draft auto |
 | 2.0 | 2026-10-11 | QA - Yemima | Rewrite dari SoT: view-only, Assembly-only generator, gaps bulk/print |
+| 2.1 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 
 ---
 
@@ -133,6 +134,14 @@ GAP-OI-03: Open detail masih writable via shared API.
 **Q: Beda PI?** PI dari PO + supplier.  
 **Q: Status Open?** Tracing saja; tetap view-only.  
 **Q: Export ikut PI?** Tidak.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Tanggal transaksi Other Inbound disimpan sebagai **Purchase Inbound Date** pada stok yang terbentuk dan menjadi dasar urutan FIFO (AC-5).
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: technical
 menu: accounting-opening-stock
 menu_name: "Opening Stock"
-version: 1.0
-last_updated: 2026-08-31
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [OS technical, opening stock API]
@@ -133,6 +133,13 @@ Create OS header (+ OpeningStockCoa) → detail → auto Addition/Deduction → 
 | GAP-OS-09 | Error copy still says stock opname |
 
 Full: [requirement §9](./requirement.md).
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `ApproveInboundOpeningJob` → `GenerateItemStockChunkJob` mengisi `initial_inbound_mutation_date`.
+- `OpeningStockDetailController` → `StockOpnameDetailController` → `StockMutationDeductionDetailController::store()` → `getFulfillAfterFifo()`.
 
 ---
 

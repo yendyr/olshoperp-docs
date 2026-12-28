@@ -2,8 +2,8 @@
 doc_type: feature-map
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.0
-last_updated: 2026-09-28
+version: 1.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [skip wave feature map, skip wave capabilities]
@@ -32,5 +32,6 @@ Indeks sub-feature / capability di menu ini.
 | SF-SW-05 | [Redispatch](#sf-lingo:SF-SW-05) | menu | AS-IS | detailed | capabilities · sf-sw-05 | Ya | overview |
 | SF-SW-06 | [Log Data — Import Logs](#sf-lingo:SF-SW-06) | menu | AS-IS | detailed | capabilities · sf-sw-06 | Ya | overview |
 | SF-SW-07 | Antrian batch (satu aktif) | menu | AS-IS | stub | requirement · §6.2 | Ya | overview |
+| SF-FIFO-01 | [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01) | shared | TO-BE | detailed | shared · fifo-stock-selection | Ya | tips |
 
 **Siap Lingo:** Upload, Processing Date, All-or-nothing, Progress, Redispatch, Log Data.

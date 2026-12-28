@@ -10,13 +10,14 @@ Menu **Waves Management** (SupplyChain / OmniChannel).
 | User Guide | [user-guide.md](./user-guide.md) | Publish eksternal (Notion/Lark) | review |
 
 **SoT:** `waves-management-source-of-truth.md` v1.0 (19 Jul 2026)  
-**User-guide:** v1.2 · `source_version` 2.2 · generate atas permintaan (3 layer sumber masih draft — exception disetujui user)  
-**Version (3 layer):** 2.2 · **Last updated:** 2026-12-23 11:48
+**User-guide:** v1.4 · `source_version` 2.5 · generate atas permintaan (3 layer sumber masih draft — exception disetujui user)  
+**Version (3 layer):** 2.5 · **Last updated:** 2026-12-28 17:00
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.5 | 2026-12-28 17:00 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19021](https://erpintegration.atlassian.net/browse/ETM-19021)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |
 | 2.4 | 2026-12-23 14:07 | Remove from Wave jadi catatan internal dev (tidak diuji QA langsung); UG/KB tidak lagi menyebutnya; TC Remove dibatalkan [yemimadocs] |
 | 2.3 | 2026-12-23 13:38 | TO-BE RQ-40: jeda tahap 1 ke 2 Skip Wave untuk Generate Pick List & Remove from Wave (ETM-18715) [yemimadocs] |
 | 2.2 | 2026-12-23 11:48 | TO-BE RQ-40: Generate Pick List & Remove from Wave cek pemegang, satu kunci Wave & Pick, tanggal PL manual, notifikasi Remove gagal (ETM-18715, 18721, 18701) [yemimadocs] |

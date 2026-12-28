@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-stock-remapping
 menu_name: "Stock Remapping"
-version: 2.3
-last_updated: 2026-11-30
+version: 2.5
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [Stock Remapping, Stock Acak, Stock Conversion, remapping stok, RM, stock remapping]
@@ -23,6 +23,8 @@ aliases: [Stock Remapping, Stock Acak, Stock Conversion, remapping stok, RM, sto
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.5 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19037](https://erpintegration.atlassian.net/browse/ETM-19037)) |
+| 2.4 | 2026-12-28 | QA - Yemima | Dokumentasi final limitasi **Stock Remapping SCM** (`/supplychain/stock-remapping`): harga disembunyikan dan **Import Excel detail tidak tersedia** (tetap input manual per Stock ID). Request pembukaan Import Excel di SCM **ditolak C-Level** (`https://t.me/c/2223489920/1/24813`; ringkasan risiko `https://n8n.olshoperp.com/webhook/gap-analysis/view/scm-stock-remapping-import-guide`). §3. |
 | 2.3 | 2026-11-30 | QA - Yemima | ETM-17848: Stock ID hanya boleh dipakai kalau sudah masuk ke gudang itu pada Transaction Date. Pembanding = tanggal + jam mutasi masuk terakhir (bukan tanggal inbound awal). Berlaku di Available Product, Select Product, import, dan approve. §8.5. |
 | 2.2 | 2026-11-04 | QA - Yemima | ETM-17024: SKU Origin ditolak bila lokasi yang sama masih dipakai transaksi Draft/Open lain (Stock Addition manual atau auto dari remapping lain, Stock Deduction, Stock Remapping lain). Semua jalur tambah/ubah baris, termasuk Select Product, memakai pesan yang sama. Mutasi otomatis milik remapping ini tidak dihitung konflik. |
 | 2.1 | 2026-08-04 | QA - Yemima | Revisi scope: **batalkan** lintas parent + Identification Icon; eligibilitas tetap Variant 1 parent; duplicate Remapped To; Origin per Stock ID; Unit Base + Avl. Base Unit; Unit Class gate (inline/import/**approve**); import tanpa kolom Unit (qty Base Unit) + auto-split FIFO; Gap Registry di-sync |
@@ -80,14 +82,16 @@ Header lifecycle, prefix `RM-`, sequencing Deduction→Addition, blok Random/Ser
 
 ---
 
-## 3. Penempatan modul
+## 3. Penempatan modul & Limitasi Versi SCM
 
-| Aspek | Keputusan |
-|-------|-----------|
-| Modul | Finance Accounting |
-| Alasan | Detail menampilkan Unit Price / nilai persediaan |
-| Operator gudang murni | Tidak punya menu ini |
-| Permission | `StockRemappingPolicy` |
+| Aspek | Finance Accounting (`/accounting/stock-remapping`) | Supply Chain / SCM (`/supplychain/stock-remapping`) |
+|-------|----------------------------------------------------|-----------------------------------------------------|
+| Pengguna | Tim Finance / Accounting | Tim Gudang / Supply Chain |
+| Harga Satuan (Unit Price) | Ditampilkan | **Disembunyikan** |
+| Import Excel Detail | **Tersedia** (auto-split FIFO) | **Tidak tersedia (permanen)** — wajib pilih manual per Stock ID |
+| Permission | `StockRemappingPolicy` | Policy modul Supply Chain |
+
+> **Keputusan C-Level — Case Closed (2026-12-28):** Request penambahan fitur **Import Excel detail** pada **Stock Remapping modul SCM** resmi **ditolak oleh C-Level** (bukti: `https://t.me/c/2223489920/1/24813`, ringkasan risiko: `https://n8n.olshoperp.com/webhook/gap-analysis/view/scm-stock-remapping-import-guide`). Alasannya: import otomatis memotong stok secara FIFO sehingga berisiko mengambil Stock ID yang berbeda dari transaksi Inbound aslinya dan menukar harga modal. Requirement Stock Remapping SCM **tetap pada kondisi eksisting beserta limitasinya** (tanpa Import Excel detail).
 
 ---
 
@@ -364,6 +368,22 @@ A: SKU itu masih dipakai transaksi Draft/Open lain di lokasi yang sama (Stock Ad
 
 **Q: Kenapa Stock ID ditolak padahal stoknya ada di gudang?**  
 A: Stoknya baru masuk ke gudang itu (misal lewat transfer) **setelah** Transaction Date. Contoh: transfer masuk `2026-08-01 15:03:36`, remapping bertanggal `2026-08-01 00:00` → ditolak. Pakai Transaction Date pada atau setelah jam transfer masuk.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19037)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** **Import Excel** auto-split di versi Finance. Versi SCM tetap manual per Stock ID.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Import Excel detail Stock Remapping pada 1 rak memilih stok pindahan dengan Purchase Inbound Date lebih tua dibanding stok baru di gudang tujuan. |
+| AC-2 | Prioritas Single Rack Fulfillment tetap berlaku saat Import Excel (1 rak cukup dipilih; jika qty melebihi 1 rak/batch, auto-split mengikuti urutan FIFO baru). |
+| AC-3 | Stok tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama saat Import Excel. |
+| AC-4 | Import Excel pada transaksi backdate tetap melewati stok yang baru tiba setelah Transaction Date (jaga ETM-17848 / Stock History tidak minus). |
+| AC-5 | Unit Price 1:1 pada baris detail hasil Import Excel dan Stock Deduction/Addition saat Approve sesuai dengan Stock ID yang terpilih. |
 
 ---
 

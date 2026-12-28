@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: random-sku
 menu_name: "Random SKU"
-version: 1.1
-last_updated: 2026-10-02
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -69,3 +69,7 @@ Di master, variant random **bisa diisi Retail Price**. Itu dipakai default harga
 - **Jika opsi `random` tidak dipilih saat setup variant**, fitur random tidak aktif untuk product tersebut, dan SKU `random` tidak akan ter-generate.
 
 ---
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Stok varian yang dipilih sistem mengikuti tanggal pembelian paling lama. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).

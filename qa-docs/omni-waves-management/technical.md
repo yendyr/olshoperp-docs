@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-waves-management
 menu_name: "Waves Management"
-version: 2.4
-last_updated: 2026-12-23
+version: 2.5
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [waves management API, GenerateWaveJob, wave automation technical]
@@ -240,6 +240,13 @@ Race lock company: `[VERIFY: CODEBASE]` selain `job_batches` name uniqueness.
 | GAP-WM-08 | `PicklistService::generatePicklistHeader` 1390-1405: tanggal setting/stock_date hanya bila `is_skip_process`, selain itu `now()` — ETM-18701 |
 | GAP-WM-09 | `RemoveOrderFromWaveJob` `notifyPageError` tanpa alasan per SO — ETM-18721 |
 
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19021)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `GenerateWaveJob` → `WaveService::moveToWave()` memindahkan order dari default wave; Stock ID sudah dipilih oleh `MoveToDefaultWaveLogic` (GAP-FIFO-07).
+- `WaveService::checkWHProcessSOGeneral()` juga memanggil `getFulfillAfterFifo()` / `getFifoProductRandomV2()`.
+
 ---
 
 ## 13. Changelog
@@ -252,3 +259,4 @@ Race lock company: `[VERIFY: CODEBASE]` selain `job_batches` name uniqueness.
 | 2.2 | 2026-12-23 | TO-BE RQ-40: INV-WM-09..12; Known Issues GAP-WM-07..09 |
 | 2.3 | 2026-12-23 | TO-BE RQ-40: jeda tahap 1 ke 2 Skip Wave untuk Generate Pick List & Remove from Wave (ETM-18715) |
 | 2.4 | 2026-12-23 | Remove from Wave = catatan internal dev; daftar TC diperbarui |
+| 2.5 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19021](https://erpintegration.atlassian.net/browse/ETM-19021)) |

@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: sales-order-general
 menu_name: "Dev - Sales Order"
-version: 3.15
-last_updated: 2026-12-23
+version: 3.16
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [SO General, Dev Sales Order, sales order internal, import SO, Fulfillment Mode, Import Processed, Import Non-Processed, Other Cost Disc, Below Benchmark COGS, Manual COGS, Benchmark COGS snapshot, auto-save, Save All]
@@ -194,6 +194,10 @@ Detail: [Benchmark COGS](../accounting-product-benchmark-price/knowledge-base.md
 | Wave | Antrian gudang sebelum ambil barang |
 | Outbound | Bukti barang keluar |
 | Other Cost/Disc Code | Satu kolom di Sheet 2 untuk kode biaya **atau** diskon tambahan — jangan duplikat lintas kedua master |
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Saat order diproses, sistem memakai stok yang paling lama dibeli. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

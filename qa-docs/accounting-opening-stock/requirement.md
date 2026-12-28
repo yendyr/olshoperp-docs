@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: accounting-opening-stock
 menu_name: "Opening Stock"
-version: 1.1
-last_updated: 2026-09-18
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [OS, opening stock, saldo awal stok, opening balance stock]
@@ -25,6 +25,7 @@ Engine AS-IS = **Stock Opname** + flag `is_opening_stock`. **Standalone** (bukan
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.2 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 1.1 | 2026-09-18 | QA - Yemima | Cross-ref GAP-SOPNAME-01: unit price desimal TO-BE shared dengan Stock Opname |
 | 1.0 | 2026-08-31 | QA - Yemima | Full 5-file dari SoT v1.0: Opname engine, COA Assets/Equity, Generated Trx, GAP-OS-01..10; keep Benchmark COGS + Stock Remapping refs |
 
@@ -270,6 +271,14 @@ A: Tidak — hanya FA. SCM menampilkan Generated Addition/Deduction.
 
 **Q: Debit kosong → Product COA per SKU?**  
 A: Tidak di kode AS-IS — Debit & Credit header wajib; jurnal pakai pasangan itu (GAP-OS-01).
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Stok saldo awal memakai tanggal transaksi inbound sebagai **Purchase Inbound Date**. Adjustment minus memakai engine Stock Opname, jadi Stock Deduction turunannya ikut aturan FIFO baru.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ---
 

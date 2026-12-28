@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: random-sku
 menu_name: "Random SKU"
-version: 1.1
-last_updated: 2026-10-02
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 cross_menu: true
@@ -16,6 +16,8 @@ cross_menu: true
 **Tipe:** Cross-menu concept (bukan satu halaman UI)  
 **Aliases:** Random SKU, Barang Random, Variant Random, Order Random
 
+> **Changelog 1.2 (2026-12-28):** **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)).
+>
 > **Changelog 1.1 (2026-10-02):** A-14/A-15 — Retail Price untuk breakdown bundle (bukan Benchmark); sebelum vs sesudah processing. [ETM-16216](https://erpintegration.atlassian.net/browse/ETM-16216) · [System Product §11.6](../system-product/requirement.md#116-random-sku-di-breakdown-bundle--retail-price-to-be--etm-16216).
 
 ---
@@ -90,6 +92,14 @@ Di System Product, variant random **punya input Retail Price** (seperti variant 
 | T-04 | Bind platform SKU to random system product | Confirm or `-acak` match |
 | T-05 | Try BOM with random header | Rejected |
 | T-06 | Variant without random option selected | No `-random` SKU generated |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Saat pemenuhan Random SKU, batch stok sibling diurutkan dengan tanggal FIFO baru.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-mutation-inbound
 menu_name: "Purchase Inbound"
-version: 1.2
-last_updated: 2026-10-09
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -25,6 +25,7 @@ status: review
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft from codebase analysis |
 | 1.1 | 2026-07-04 | QA - Yemima | Cross-reference Relasi Master Unit; pointer ke Other Inbound / Assembly |
 | 1.2 | 2026-08-14 | QA - Yemima | Pointer Colli v2 parity (canonical di BETA) |
+| 1.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 
 ## 1. Ringkasan Eksekutif
 
@@ -129,6 +130,14 @@ Menu terkait: **supplychain-purchase-order, supplychain-new-purchase-inbound, su
 - SCM Stock Deduction: route approve tidak terdaftar di SupplyChain Routes — approve hanya via Accounting.
 - SCM Stock Addition: tombol approve disembunyikan di `menu=scm`; verifikasi E2E dengan Accounting.
 - Middle detail (inbound/outbound/transfer): Colli ID v1 async — takedown; Colli v2 GAP-CIV2-03.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Tanggal transaksi Purchase Inbound disimpan sebagai **Purchase Inbound Date** pada stok yang terbentuk dan menjadi dasar urutan FIFO (AC-5).
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ## Related Documents
 

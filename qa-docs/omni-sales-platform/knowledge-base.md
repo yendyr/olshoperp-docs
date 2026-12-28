@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.23
-last_updated: 2026-12-24
+version: 1.25
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -225,6 +225,10 @@ Kedua proses bisa membuat ringkasan **Return** di Sales Platform:
 | Retur/refund dari platform | **Sales Return** |
 
 Pill di Failed Ship menonjolkan return platform yang **belum** outbound penuh. Daftar Sales Return platform boleh menampilkan order yang **sudah** outbound.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Saat order marketplace diproses, sistem memakai stok yang paling lama dibeli. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

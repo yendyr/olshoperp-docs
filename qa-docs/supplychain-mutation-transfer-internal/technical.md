@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-mutation-transfer-internal
 menu_name: "Transfer Internal"
-version: 2.2
-last_updated: 2026-12-14
+version: 2.3
+last_updated: 2026-12-28
 owner: QA - Hazel (yemimadocs)
 status: review
 related_docs:
@@ -164,6 +164,14 @@ FE export options: `EXPORT_OPTIONS_WITH_AND_WITHOUT_DETAILS`.
 ## 10. Known Technical Gaps
 
 Sync dengan requirement §9 GAP-TFI-01..07 — prioritas Major: location→colli NULL universal; import colli v2 single column.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19025)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `StockMutationTransferDetailController::store()` / `update()` dan `TransferInternalImport` → `getFulfillAfterFifo()`.
+- `bulkFifo()` dan `inlineUpdateProduct()` masih sort lokal `transaction_date_sm` (GAP-FIFO-01).
+- Propagasi: `ItemStockMutation::partialTransferItemStock()` menyalin `initial_inbound_mutation_date`.
 
 ## Related Documents
 

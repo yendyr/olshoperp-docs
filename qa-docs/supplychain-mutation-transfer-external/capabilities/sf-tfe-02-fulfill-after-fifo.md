@@ -8,8 +8,8 @@ scope: menu
 summary: >-
   Alokasi stok otomatis saat Select Product/Import: coba cukup dari satu batch/rak
   dulu; kalau tidak, ambil bertahap dari batch terlama. Skip WIP dan Outrack.
-version: 1.0
-last_updated: 2026-09-01
+version: 1.1
+last_updated: 2026-12-28
 status: review
 ---
 
@@ -33,6 +33,7 @@ Aturan sistem saat **Select Product** atau **Import**: cari batch inbound **pali
 
 ## Catatan
 
+- **TO-BE:** setelah rilis, urutan stok memakai **Purchase Inbound Date** paling lama (lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01)).
 - Stok di **Outrack** / **WIP** tidak diambil otomatis.
 - Origin level harus memenuhi aturan approve (level 20 ke atas sesuai pesan sistem).
 - Pastikan lokasi stok SKU bukan hanya di WIP/Outrack.
@@ -49,5 +50,6 @@ Stok pensil: 1 Jan rack A 50 · 2 Jan B 100 · 3 Jan C 150 · 4 Jan D 200.
 
 ## Lihat juga
 
+- [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01) — aturan FIFO baru (TO-BE)
 - [Select Product / Available Products / Import](#sf-lingo:SF-DET-01)
 - [Requirement §6.1](../requirement.md)

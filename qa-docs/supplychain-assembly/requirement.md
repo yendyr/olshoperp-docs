@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-assembly
 menu_name: "Assembly"
-version: 2.3
-last_updated: 2026-11-19
+version: 2.4
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -23,6 +23,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.4 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19030](https://erpintegration.atlassian.net/browse/ETM-19030)) |
 | 2.3 | 2026-11-19 | QA - Yemima | **TO-BE pending** [ETM-16100](https://erpintegration.atlassian.net/browse/ETM-16100): tombol validasi final di detail Assembly → trigger Picking List; mekanisme & hubungan ke Open/TFI/Approve masih diskusi end user |
 | 2.2 | 2026-10-20 | QA - Yemima | **TO-BE** [ETM-16645](https://erpintegration.atlassian.net/browse/ETM-16645): Export All With Details → 23 kolom FG×komponen + Outbound; contoh format [Telegram](https://t.me/c/1931573603/3/50865) |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft from codebase analysis |
@@ -662,6 +663,24 @@ A: Tidak dari UI. Sistem bisa hitung desimal internal saat konversi multi-unit, 
 
 **Q: Export With Details berisi apa? (TO-BE ETM-16645)**  
 A: Satu baris per FG × komponen BOM: SKU/Name/Qty/Unit FG + komponen (SKU, Name, Total Qty Need, Unit) + Outbound Code/Date. Contoh format: [Telegram](https://t.me/c/1931573603/3/50865). Without Details tetap tanpa kolom komponen.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19030)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** Pengeluaran komponen BOM lewat Transfer Internal dan Outbound turunan.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+AS-IS: Stock ID komponen sudah dipilih saat Transfer Internal ke WIP dibuat (status Open), lalu Outbound saat Approve memakai Stock ID yang sama. GAP-FIFO-05 di dokumen FIFO.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Saat Assembly di-Approve, pengeluaran komponen BOM memilih stok pindahan dengan Purchase Inbound Date paling lama dibanding stok baru di rak yang sama. |
+| AC-2 | Prioritas Single Rack Fulfillment tetap berlaku saat alokasi bahan baku komponen (1 rak cukup dipilih; jika kurang, pecah rak sesuai urutan). |
+| AC-3 | Komponen tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama. |
+| AC-4 | Transaksi Assembly bertanggal backdate tetap melewati stok komponen yang baru tiba setelah Transaction Date (Stock History tidak minus). |
+| AC-5 | Stock History dan nilai HPP komponen yang terpotong sesuai dengan Stock ID komponen yang terpilih. |
 
 ---
 

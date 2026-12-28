@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-stock-monitoring
 menu_name: "Dev - Stock Monitoring"
-version: 1.2
-last_updated: 2026-11-05
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 ---
@@ -16,6 +16,7 @@ status: review
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 1.2 | 2026-11-05 | QA - Yemima | Link Inbound Ref. dan header detail Sales Return (kode SR, `is_return_process = 1`) membuka `/supplychain/sales-returns/edit/{id}` — ETM-17069 |
 | 1.1 | 2026-08-11 | QA - Yemima | TO-BE Export All: urutan kolom = UI; Last Move Ref dipecah Transaction + Warehouse; parity N/A; shared dengan Stock Monitoring Value — `GAP-STMON-EXP-01` |
 | 1.0 | 2026-06-19 | QA - Yemima | Initial draft (AS-IS) |
@@ -201,6 +202,14 @@ Cross-ref: [Stock Monitoring Value](../accounting-stock-monitoring-value/) · br
 | G-03 | Double-click warehouse label untuk virtual WH tidak terdokumentasi di UI |
 | G-04 | Shared controller dengan asset-list accounting — regresi lintas modul |
 | **GAP-STMON-EXP-01** | Export All tidak mirror UI (order + Last Move split) — §8 · shared SMV |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Kolom **Purchase Inbound Date** dan **WH Inbound Date** menjadi acuan tanggal FIFO. Tanggal yang dipakai mesin FIFO wajib 100% sama dengan kedua kolom ini (AC-6).
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ## Related Documents
 

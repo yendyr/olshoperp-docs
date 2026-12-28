@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-stock-opname
 menu_name: "Stock Opname"
-version: 1.0
-last_updated: 2026-12-23
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.3
+source_version: 1.4
 owner: QA - Yemima
 status: review
 ---
@@ -82,6 +82,7 @@ flowchart LR
 - **Produk jasa dan produk aset tidak bisa di-opname.**
 - **Gudang dan tanggal tidak bisa diganti** kalau sudah ada baris.
 - **Menghapus dokumen yang masih Open** juga menghapus Stock Addition dan Stock Deduction turunannya.
+- **(TO-BE)** Kalau hasil hitung lebih sedikit dari stok sistem, stok yang paling lama dibeli dikurangi duluan. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

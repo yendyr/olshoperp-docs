@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-picking-list
 menu_name: "Picking List"
-version: 1.2
-last_updated: 2026-12-23
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -87,6 +87,10 @@ Detail Manual: [supplychain-manual-picking-list](../supplychain-manual-picking-l
 | Multi-store di 1 PL | Belum tooltip list store / export multi | TO-BE |
 | UI process | Redesign 5 screen | [ETM-16131](https://erpintegration.atlassian.net/browse/ETM-16131) |
 | Pill Incomplete SO | Count bisa kosong | Dilaporkan di ETM-16131 |
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Kalau kamu mengganti lokasi rak, sistem mengambil stok paling lama dibeli di rak pengganti. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

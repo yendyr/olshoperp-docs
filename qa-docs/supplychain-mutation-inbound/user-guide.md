@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: supplychain-mutation-inbound
 menu_name: "Purchase Inbound"
-version: 1.0
-last_updated: 2026-10-09
+version: 1.1
+last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "1.1"
+source_version: "1.3"
 owner: QA - Yemima
 status: review
 ---
@@ -31,3 +31,5 @@ Kedua UI memakai API yang sama. Colli v2 (Existing/New + Colli Type) **identik**
 Untuk SOP lengkap, Colli, dan validasi: ikuti panduan **BETA**.
 
 Operator: [knowledge-base.md](./knowledge-base.md) · Canonical: [BETA KB](../supplychain-new-purchase-inbound/knowledge-base.md)
+
+- **(TO-BE)** Tanggal transaksi Purchase Inbound menentukan urutan keluar stok nantinya, jadi pastikan tanggalnya benar. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).

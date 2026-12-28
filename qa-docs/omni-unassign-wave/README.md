@@ -12,15 +12,16 @@ Menu **Unassign Wave** (SupplyChain / OmniChannel).
 | Capability Lingo | [capabilities/](./capabilities/) | Operator (modal cards) | review |
 
 **SoT:** `unassign-waves-source-of-truth.md` v1.0 (18 Jul 2026)  
-**User-guide:** v1.5 · `source_version` 1.7  
-**Version (3 layer):** 1.7 · **Last updated:** 2026-12-23  
-**Feature Map / Lingo:** v1.0 (2026-09-28)  
+**User-guide:** v1.6 · `source_version` 1.8  
+**Version (3 layer):** 1.8 · **Last updated:** 2026-12-28 17:00  
+**Feature Map / Lingo:** v1.1 (2026-12-28)  
 **Help Center overview:** [overview.id.md](../_meta/docs-hub/menus/omni-unassign-wave/overview.id.md) · [overview.en.md](../_meta/docs-hub/menus/omni-unassign-wave/overview.en.md) (`authored` dari file user)
 
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.8 | 2026-12-28 17:00 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19020](https://erpintegration.atlassian.net/browse/ETM-19020)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |
 | 1.7 | 2026-12-23 15:35 | Export with Details per produk 23 kolom, termasuk aturan Bundle/SKU Random/Error Flag (ETM-18244); komponen bundle SKU Random ikut tampil (ETM-18372) · 15:58 layer disamakan: KB + technical v1.7, user-guide v1.5 (source 1.7) |
 | 1.6 | 2026-12-23 11:48 | TO-BE RQ-40 satu order satu pemegang: cek pemegang, klik ganda, tanggal ditangkap saat klik, kosong tetap kosong, kolom Send Wave Logs (ETM-18713, 18716, 18718, 18700, 18701, 18703) [yemimadocs] |
 | ug-1.4 | 2026-12-23 11:48 | Sync user-guide ke sumber 1.6 (3 poin aturan baru di Yang Perlu Diperhatikan) |

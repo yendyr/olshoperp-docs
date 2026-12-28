@@ -2,12 +2,12 @@
 doc_type: user-guide
 menu: omni-sales-platform
 menu_name: "Dev - Sales Platform"
-version: 1.10
-last_updated: 2026-12-24
+version: 1.11
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 source_docs: [./requirement.md, ./knowledge-base.md, ./technical.md]
-source_version: 1.23
+source_version: 1.25
 ---
 
 # Panduan Pengguna — Dev - Sales Platform
@@ -123,6 +123,7 @@ Setelah order **Approved**:
 - **Kalau kamu atur “menit delay” auto-approve di Omni Setting**, jadwal harian sekitar **19:00** saat ini **tidak** mengikuti pengaturan itu. Auto-approve malam hari tetap jalan sesuai filter sistem.
 - **Kalau fitur Auto Add VAT sudah live**, isi pajak produk mengikuti **Auto Add VAT (Platform Orders)** di Store toko itu (Store → Accounting & Tax) — **bukan** setting customer di General Company. Order lama tidak diisi ulang otomatis.
 - **Kalau kamu Export All** (**With Details** atau **Without Details**) tanpa mengisi **File name**, sistem menolak dengan **File name is required.** **Export Active Page Only** tidak menanyakan nama.
+- **(TO-BE)** Saat order marketplace diproses, sistem memakai stok yang paling lama dibeli. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

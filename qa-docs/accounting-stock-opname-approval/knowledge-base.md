@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: accounting-stock-opname-approval
 menu_name: "Stock Opname Approval"
-version: 1.1
-last_updated: 2026-12-18
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -40,6 +40,10 @@ flowchart TD
 - Jika kamu memilih/mengubah Store lalu langsung klik **Approve** tanpa klik **Save All**, Store tetap otomatis tersimpan.
 - Karena 1 dokumen Stock Opname bisa menghasilkan penambahan stok dan pengurangan stok sekaligus, **keduanya akan otomatis memakai Store yang sama** dari header Stock Opname dan terkunci di menu Addition/Deduction Approval.
 - Jika selisih dalam 1 gudang perlu dibebankan ke beberapa Store berbeda, buat dokumen Stock Opname terpisah per masing-masing Store.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Nilai kerugian persediaan mengikuti harga modal stok yang dipilih sistem. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 

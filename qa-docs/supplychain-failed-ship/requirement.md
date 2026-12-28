@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-failed-ship
 menu_name: "Failed Ship"
-version: 2.9
-last_updated: 2026-11-12
+version: 2.10
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 legacy_sources:
@@ -24,6 +24,7 @@ legacy_sources:
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.10 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 2.9 | 2026-11-12 | QA - Yemima | **AS-IS** [ETM-16772](https://erpintegration.atlassian.net/browse/ETM-16772): Export With/Without Details wajib judul file (dialog **Export File Name**); Active Page Only tanpa dialog — paritas Sales Order / Sales Invoice |
 | 1.0 | 2026-06-19 | QA - Yemima | Draft awal dari analisis codebase |
 | 1.1 | 2026-06-23 | QA - Yemima | Sinkron partial dengan requirement bisnis |
@@ -183,6 +184,8 @@ flowchart TD
 Sumber: `PicklistService`, `TransferCheckingController`, `TransferPackingController`, `TransferShippingController`, `TransferShippingDoController`.
 
 ### 3.3 FIFO After Fulfill
+
+> **TO-BE (RQ-41):** setelah rilis, urutan FIFO mengikuti [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Bagian ini tetap AS-IS sampai rilis.
 
 Alokasi stok order mengikuti **FIFO After Fulfill** (single batch per rack per tanggal jika cukup, fallback FIFO klasik). Detail requirement di dokumen bisnis §4.5 — implementasi di engine picking/transfer internal.
 
@@ -822,6 +825,14 @@ Detail operasional SP: [omni-sales-platform §7.1](../omni-sales-platform/requir
 | `update` | Edit header/detail, inline edit |
 | `delete` | Hapus draft/open |
 | `approval` | Approve / reject |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+Failed Ship meneruskan Stock ID yang sudah dipilih saat order diproses, sehingga ikut hasil aturan FIFO baru. Stok yang kembali tetap membawa **Purchase Inbound Date** awal.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
 
 ---
 

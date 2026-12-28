@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-warehouse-layout
 menu_name: "Warehouse Layout"
-version: 1.1
-last_updated: 2026-12-23
+version: 1.2
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -51,6 +51,10 @@ sections:
 3. **Create** / Import → isi Name, Description, upload file `.xlsx`.
 4. Setelah sukses, buka detail untuk melihat tree warehouse dalam layout.
 5. Edit metadata atau hapus layout jika tidak dipakai.
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Saran lokasi pengambilan mengikuti stok yang paling lama dibeli. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## 5. Troubleshooting
 

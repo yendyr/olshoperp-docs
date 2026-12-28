@@ -2,8 +2,8 @@
 doc_type: technical
 menu: sales-order-general
 menu_name: "Dev - Sales Order"
-version: 3.15
-last_updated: 2026-12-23
+version: 3.16
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [SO General technical, sales order import, SalesOrderImportSheet2, Fulfillment Mode, Import Non-Processed, Other Cost/Disc Code, cogs-error, Manual COGS, auto-save]
@@ -33,6 +33,7 @@ aliases: [SO General technical, sales order import, SalesOrderImportSheet2, Fulf
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 3.16 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19032](https://erpintegration.atlassian.net/browse/ETM-19032)) |
 | 3.15 | 2026-12-23 | **TO-BE ETM-18688 (Testing Progress):** import Non-Processed menolak seluruh SO bila ada SKU tidak ditemukan; SO lain tetap. Kode (`d8c034db5`): `Modules/OmniChannel/Import/SalesOrderValidateDetailSheet.php`, `SalesOrderValidateOtherSheet.php`, `SalesOrderImportValidationLogic.php` [VERIFY: CODEBASE path logic]. Perluasan ke alasan gagal lain (tambahan 23/12) belum ada di kode. |
 | 3.13 | 2026-11-24 | Docs-only: random SKU allocation point corrected to Send to Default Waves / Skip Wave Process / Import Non-Processed; `process_to_wave = 0` = SO General excluded from wave (no code change) |
 | 3.12 | 2026-11-23 | Auto-save Basic Information on edit (blur/Enter/select/date/editor/attachment) via shared `update`; audit bump without full detail refresh when `isAutoSave` (ETM-17544). GAP-SOG-19 Open |
@@ -358,6 +359,14 @@ Random SKU: `SalesOrderGenerateRandomLogic` calls `validateDetail` for details c
 | GAP-SOG-14 / GAP-BM-13 | `cogs-error` UX Below Benchmark COGS — shared ErrorFlag + prevent_auto_approve helper |
 | GAP-SOG-14 / GAP-BM-13 | `cogs-error` UX: `money-bill-trend-down`, filter label Below Benchmark COGS, FX primary helper shared with prevent_auto_approve |
 | GAP-SOG-16 | Same export title is not unique per export (ETM-16768). Closed (path keyed by export id, 77512a0) |
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19032)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- `SalesOrderValidationLogic::validate()` / `validateDetail()` → `getFulfillAfterFifo()` (termasuk `lock_for_update` → `allocateFifoStocksFromLockedRows()`) dan `getFifoProductRandomV2()`.
+- `SalesOrderController::validateOrderDetails()` dan `SalesOrderDetailController` juga memanggil helper FIFO.
+- `SalesOrderImportGenerateLogic` → `validate(lock_stock: true)`.
 
 ---
 

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: sales-order-general
 menu_name: "Dev - Sales Order"
-version: 3.15
-last_updated: 2026-12-23
+version: 3.16
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 aliases: [SO General, Dev Sales Order, sales order general, SO internal, import SO general, Fulfillment Mode, Import Processed, Import Non-Processed, Other Cost/Disc Code, Below Benchmark COGS, Manual COGS, Benchmark COGS snapshot, Bulk Update Sales Order, BUSO]
@@ -27,6 +27,7 @@ Master flag: [Store — Fulfillment Mode](../omni-store-binding/requirement.md).
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 3.16 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19032](https://erpintegration.atlassian.net/browse/ETM-19032)) |
 | 3.15 | 2026-12-23 | QA - Yemima | **TO-BE [ETM-18688](https://erpintegration.atlassian.net/browse/ETM-18688) (Testing Progress, RQ-21):** Import Non-Processed — 1 baris gagal → seluruh SO itu gagal (tidak terbuat sebagian), SO lain di file tetap jalan; berlaku juga di All Sales Order (§6.3.2a, §7.4 #40–41) |
 | 3.14 | 2026-11-27 | QA - Yemima | Relates §8: [Bulk Update Sales Order](../bulk-update-sales-order/requirement.md) (ETM-17847) — mass update; Unapprove dari BUSO → Draft |
 | 3.13 | 2026-11-24 | QA - Yemima | Koreksi §6.2: produk random dipilih SKU fisiknya saat Send to Default Waves / Skip Wave Process / Import Non-Processed, bukan saat Approve. `process_to_wave = OFF` = SO General tidak masuk Wave (keluar lewat Outbound manual), bukan alokasi random saat Approve |
@@ -594,6 +595,22 @@ A: Ya. **With Details** dan **Without Details** membuka dialog **Export File Nam
 
 **Q: Ubah Basic Information harus klik Save All?**  
 A: Tidak (AS-IS ETM-17544). Di halaman **edit**, perubahan field Basic Information (termasuk Other Information, alamat, attachment) tersimpan otomatis. **Create** masih tanpa auto-save. **Customer** / **Currency** tetap tidak boleh diganti jika sudah ada baris detail. Detail §5.1a.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19032)
+
+> **TO-BE, belum dirilis.** Aturan lengkap dan 4 contoh kasus ada di [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md). Sampai rilis, perilaku AS-IS di dokumen ini tetap berlaku.
+
+**Jalur terdampak:** Validasi ketersediaan stok, alokasi FIFO (termasuk Import Non-Processed), dan pemenuhan **Random SKU**.
+
+Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **Purchase Inbound Date** paling lama (fallback **Stock In Date** jika kosong). Stok yang baru tiba setelah tanggal transaksi tetap dilewati.
+
+| AC | Kriteria |
+|----|----------|
+| AC-1 | Validasi ketersediaan stok & alokasi FIFO untuk Sales Order General (SKU reguler) memilih stok pindahan dengan Purchase Inbound Date paling lama di rak yang sama. |
+| AC-2 | Prioritas Single Rack Fulfillment tetap berlaku saat alokasi stok Sales Order General. |
+| AC-3 | Stok tanpa Purchase Inbound Date ('-') otomatis fallback ke Stock In Date paling lama. |
+| AC-4 | Jika Sales Order General menggunakan Random SKU, pemenuhan stok mengikuti aturan Purchase Inbound Date (fallback Stock In Date) + Single Rack Fulfillment. |
+| AC-5 | Order dengan tanggal transaksi lebih awal dari tanggal tiba stok tetap tidak mengambil stok tersebut (Stock History tidak minus). |
 
 ---
 

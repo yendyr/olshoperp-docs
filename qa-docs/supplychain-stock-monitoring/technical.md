@@ -2,8 +2,8 @@
 doc_type: technical
 menu: supplychain-stock-monitoring
 menu_name: "Dev - Stock Monitoring"
-version: 1.2
-last_updated: 2026-11-05
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 related_docs:
@@ -25,6 +25,7 @@ related_docs:
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.3 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19019](https://erpintegration.atlassian.net/browse/ETM-19019)) |
 | 1.2 | 2026-11-05 | Link Inbound Ref Sales Return: `show()` cabang SR dan `inbound_ref_formatted` cabang `is_return_process == 1` ke `/supplychain/sales-returns/edit/{id}` — ETM-17069 |
 | 1.1 | 2026-08-11 | TO-BE export headings/map + last_move_warehouse; §5.1 |
 | 1.0 | 2026-06-19 | Initial AS-IS |
@@ -249,6 +250,13 @@ Cabang pertama yang cocok dipakai. Cabang Sales Return baru diletakkan **setelah
 Sebelum cabang 3 ada, Sales Return jatuh ke cabang `is_visible` dan membuka halaman Mutation Inbound (404).
 
 `ItemStockChecker::usable_items()` dipakai bersama datalist stok lain, dan pada jalur default (bukan tombol Use, bukan `until_date`) memanggil `with_general_custom_column()`. Perubahan link Inbound Ref. ikut berlaku di jalur itu, termasuk `StockMonitoringController` (Stock Monitoring, Stock Monitoring Value, asset list) dan `ItemTransactionHistoryController` bila tanpa tombol Use. Pemanggil yang lewat `customColumn`, `with_use_button_custom_column`, atau `with_avail_stock` tidak memakai formatter ini.
+
+## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19019)
+
+Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_stock_mutations.transaction_date) AS fifo_date`; eligibility `latest_mutation.transaction_date <= request_date` tetap. Detail: [FIFO Purchase Inbound Date](../_meta/fifo-purchase-inbound-date.md).
+
+- Purchase Inbound Date = `scm_item_stocks.initial_inbound_mutation_date` (`-` jika NULL).
+- WH Inbound Date = `ItemStock::warehouseInbound()->transaction_date`; perlu direkonsiliasi dengan `latest_mutation.transaction_date` yang dipakai fallback FIFO (GAP-FIFO-02).
 
 ## 9. Related docs
 

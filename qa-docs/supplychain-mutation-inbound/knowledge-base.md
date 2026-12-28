@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-inbound
 menu_name: "Purchase Inbound"
-version: 1.1
-last_updated: 2026-10-09
+version: 1.3
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 audience: operator
@@ -86,6 +86,10 @@ approveInbound"]
     end
     A --> B --> C --> D --> E --> F --> G
 ```
+
+## Aturan FIFO baru (TO-BE)
+
+**Belum dirilis.** Tanggal transaksi Purchase Inbound menentukan urutan keluar stok nantinya, jadi pastikan tanggalnya benar. Sistem tetap mengutamakan satu rak yang cukup, lalu mengambil stok dengan **Purchase Inbound Date** paling lama. Kalau tanggal itu kosong, dipakai tanggal masuk gudang. Penjelasan: [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ## 5. Troubleshooting
 

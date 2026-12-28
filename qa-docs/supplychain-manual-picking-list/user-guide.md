@@ -2,15 +2,15 @@
 doc_type: user-guide
 menu: supplychain-manual-picking-list
 menu_name: "Manual Picking List"
-version: 1.0
-last_updated: 2026-08-12
+version: 1.1
+last_updated: 2026-12-28
 owner: QA - Yemima
 status: review
 source_docs:
   - ./requirement.md
   - ./knowledge-base.md
   - ./technical.md
-source_version: 2.0
+source_version: 2.1
 ---
 
 # Panduan Pengguna — Manual Picking List
@@ -117,6 +117,7 @@ Cek **Completion Summary** untuk tautan dokumen turunan. Header jadi **Approved*
 - **Kalau masih ada Unpicked saat Complete**, sistem minta konfirmasi dulu.  
 - **Kalau Qty New PL diisi**, PL baru status Open (bukan Draft) — langsung bisa Start. Tidak ada batas berapa kali re-pick.  
 - Jangan mengandalkan stok Outrack/WIP sebagai sumber picking — keduanya dikecualikan.
+- **(TO-BE)** Saat menambah produk atau **Import Excel**, sistem memilih stok yang paling lama dibeli. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---
 
