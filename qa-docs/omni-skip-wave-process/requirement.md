@@ -2,7 +2,7 @@
 doc_type: requirement
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.12
+version: 1.13
 last_updated: 2026-12-29
 owner: QA - Yemima
 status: review
@@ -25,6 +25,7 @@ Related: [Unassign Wave](../omni-unassign-wave/requirement.md) · [Skip Processi
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.13 | 2026-12-29 | QA - Yemima | Format notifikasi batch gagal diperjelas: ringkasan per alasan, maksimal 3 contoh kode SO per alasan, 1 notifikasi per batch; daftar lengkap di log · [ETM-18719](https://erpintegration.atlassian.net/browse/ETM-18719) |
 | 1.12 | 2026-12-29 | QA - Yemima | Skip Wave Date kosong = batch diisi **tanggal dan jam upload** dan dipakai sampai DO (sama dengan AS-IS); membatalkan aturan "batch tanpa tanggal" versi 1.7; GAP-SW-10 dicabut · [ETM-18717](https://erpintegration.atlassian.net/browse/ETM-18717) |
 | 1.11 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19022](https://erpintegration.atlassian.net/browse/ETM-19022)) |
 | 1.10 | 2026-12-23 | QA - Yemima | Keputusan C (ETM-18714): kesalahan isi file tetap all-or-nothing, SO bentrok menu lain dilewati dengan alasan; GAP-SW-01 sebagian terjawab |
@@ -250,8 +251,22 @@ Konsep hasil diskusi 18 Des 2026 (Lukas, Merdian, PIC Ilyas), request [RQ-40](ht
 | Klaim di job | Job mengambil SO hanya bila statusnya masih Belum antre; bila sudah berubah, SO dilewati dengan alasan | [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714) |
 | Job gagal | Hanya SO yang diklaim batch ini yang dikembalikan statusnya; SO milik Unassign Wave tidak disentuh | [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714) |
 | Tanggal batch | Skip Wave Date terisi saat upload → dibekukan di batch dan dipakai semua SO, walau setting diganti saat batch masih antre. Kosong → batch diisi **tanggal dan jam upload** (tidak boleh tetap kosong, tidak boleh ikut jam batch diproses), dipakai masuk wave, pick, check, pack, collect, transfer kurir, sampai DO, termasuk setelah Redispatch. Contoh di bawah | [ETM-18717](https://erpintegration.atlassian.net/browse/ETM-18717) |
-| Notifikasi gagal | Pengunggah mendapat notifikasi saat batch selesai dengan SO gagal: jumlah gagal, kode SO, alasan. Contoh: *Batch Skip Wave: 3 dari 30 order gagal. SO-1001, SO-1002, SO-1003 sudah dikirim ke Default Wave lewat Unassign Wave.* Alasan sama tercatat di log batch | [ETM-18719](https://erpintegration.atlassian.net/browse/ETM-18719) |
+| Notifikasi gagal | Pengunggah mendapat **1 notifikasi per batch** berisi **ringkasan per alasan**: jumlah gagal, alasan, dan **maksimal 3 contoh kode SO** per alasan; sisanya ditulis "+N lainnya". Daftar lengkap semua SO gagal beserta alasannya ada di log batch. Contoh dan waktu kirim di bawah | [ETM-18719](https://erpintegration.atlassian.net/browse/ETM-18719) |
 | Pesan tolak upload | Menampilkan status SO sebenarnya (AS-IS tampil "Current Status: -") | [ETM-18719](https://erpintegration.atlassian.net/browse/ETM-18719) |
+
+**Format notifikasi gagal (Yemima, 29 Des 2026 · ETM-18719):** satu file bisa berisi sampai 1.000 SO, jadi notifikasi tidak memuat semua kode SO.
+
+- **File ditolak saat upload** → notifikasi dikirim setelah pengecekan file selesai, arahkan user ke Import Logs.
+- **File lolos, ada SO gagal saat diproses** (misalnya stok kosong) → notifikasi dikirim sekali setelah batch selesai, format sama. SO yang dilewati karena bentrok dengan menu lain ikut dihitung di sini.
+
+Contoh file 1.000 SO yang ditolak saat upload:
+
+> Skip Wave SW-xxx tidak diproses: 120 dari 1.000 order bermasalah.
+> • 50 sudah void: SO-1, SO-2, SO-3, +47 lainnya
+> • 35 belum approved: SO-4, SO-5, SO-6, +32 lainnya
+> • 25 Processing Date sebelum tanggal SO: SO-7, SO-8, SO-9, +22 lainnya
+> • 10 sudah dikirim ke wave: SO-10, SO-11, SO-12, +7 lainnya
+> Lihat detail di Import Logs.
 
 **Contoh kasus (Yemima, 29 Des 2026):** user upload 29-12-2026 08:00 dengan Skip Wave Date kosong; antrean panjang, batch baru diproses 01-01-2027. Kalau dokumen ikut jam proses, Picking sampai DO bertanggal 01-01-2027 (pindah bulan dan tahun) — **salah**. Yang benar: dokumen bertanggal 29-12-2026 08:00, +10 detik per dokumen.
 
@@ -386,6 +401,7 @@ Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **P
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.13 | 2026-12-29 | Format notifikasi batch gagal: ringkasan per alasan, maks 3 contoh kode SO (ETM-18719) |
 | 1.12 | 2026-12-29 | Skip Wave Date kosong = tanggal dan jam upload sampai DO; GAP-SW-10 dicabut (ETM-18717) |
 | 1.7 | 2026-12-23 | TO-BE RQ-40 §6.5; GAP-SW-08..11; contoh uji Staging 23 Des 2026 |
 | 1.6 | 2026-10-15 | TO-BE ETM-16582: no file cap; 10-min delay after complete/failed before next in_queue; ETM-16443 gate commented not deleted |

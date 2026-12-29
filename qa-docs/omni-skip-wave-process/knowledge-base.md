@@ -2,7 +2,7 @@
 doc_type: knowledge-base
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.12
+version: 1.13
 last_updated: 2026-12-29
 owner: QA - Yemima
 status: review
@@ -135,7 +135,7 @@ Riwayat perubahan data user (termasuk ubah Processing Date).
 | File tidak bisa didownload | Lewat 24 jam | Simpan salinan file sendiri sejak awal |
 | Tidak bisa ubah Processing Date | Periode akuntansi tertutup / tanggal future | Pilih tanggal di periode terbuka, tidak di masa depan |
 | Order lama gagal padahal stok baru ada | Tanggal processing masih sebelum stok ready | Set **Processing Date** ke tanggal stok ready lalu upload ulang |
-| Upload bilang valid, tapi batch Failed semua | Order sudah lebih dulu dikirim rekan lewat Unassign Wave | Cek log batch. Aturan baru: order seperti ini ditolak saat upload dengan alasannya dan Anda mendapat notifikasi |
+| Upload bilang valid, tapi batch Failed semua | Order sudah lebih dulu dikirim rekan lewat Unassign Wave | Cek log batch. Aturan baru: order seperti ini ditolak saat upload dengan alasannya dan Anda mendapat notifikasi ringkasan per alasan. Daftar lengkap order yang gagal ada di log batch |
 | Pesan tolak "Must be Approved or Processed" padahal order Approved | Tampilan status di pesan belum benar | Perbaikan terdaftar; cek status order di Unassign Wave |
 
 ---

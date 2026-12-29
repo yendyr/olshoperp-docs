@@ -2,7 +2,7 @@
 doc_type: technical
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.12
+version: 1.13
 last_updated: 2026-12-29
 owner: QA - Yemima
 status: review
@@ -310,6 +310,7 @@ Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_st
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.13 | 2026-12-29 | Format notifikasi batch gagal: ringkasan per alasan, maks 3 contoh kode SO, 1 per batch — lihat requirement §6.5 (ETM-18719) |
 | 1.12 | 2026-12-29 | INV-SW-09 dibalik: kosong = jam upload (AS-IS dipertahankan); GAP-SW-10 dicabut (ETM-18717) |
 | 1.11 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19022](https://erpintegration.atlassian.net/browse/ETM-19022)) |
 | 1.10 | 2026-12-23 | Keputusan C ETM-18714: bentrokan = skip per SO, kesalahan file = all-or-nothing |

@@ -12,8 +12,8 @@ Menu **Skip Wave Process** (SupplyChain / OmniChannel).
 | Capability Lingo | [capabilities/](./capabilities/) | Operator (modal cards) | review |
 
 **SoT:** `skip-wave-process-sot.md` v1.0 (20 Jul 2026)  
-**User-guide:** v1.9 · `source_version` 1.12  
-**Version (3 layer):** **1.12** · **Last updated:** 2026-12-29 11:05  
+**User-guide:** v1.10 · `source_version` 1.13  
+**Version (3 layer):** **1.13** · **Last updated:** 2026-12-29 15:55  
 **Feature Map / Lingo:** v1.1 (2026-12-28)  
 **Horizon jobs (kanonik):** [../horizon-jobs/pipelines/skip-wave-process.md](../horizon-jobs/pipelines/skip-wave-process.md)  
 **Help Center overview:** [overview.id.md](../_meta/docs-hub/menus/omni-skip-wave-process/overview.id.md) · [overview.en.md](../_meta/docs-hub/menus/omni-skip-wave-process/overview.en.md)  
@@ -25,6 +25,8 @@ Menu **Skip Wave Process** (SupplyChain / OmniChannel).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.13 | 2026-12-29 15:55 | Format notifikasi batch gagal: ringkasan per alasan, maksimal 3 contoh kode SO, 1 notifikasi per batch (ETM-18719) |
+| ug-1.10 | 2026-12-29 15:55 | Sync user-guide ke sumber 1.13 (isi notifikasi) |
 | 1.12 | 2026-12-29 11:05 | Skip Wave Date kosong = tanggal dan jam upload sampai DO; aturan "batch tanpa tanggal" (1.7) dibatalkan; GAP-SW-10 dicabut (ETM-18717) |
 | ug-1.9 | 2026-12-29 11:05 | Sync user-guide ke sumber 1.12 (tanggal kosong = waktu upload) |
 | 1.11 | 2026-12-28 17:00 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19022](https://erpintegration.atlassian.net/browse/ETM-19022)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |

@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.9
+version: 1.10
 last_updated: 2026-12-29
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.12
+source_version: 1.13
 owner: QA - Yemima
 status: review
 ---
@@ -102,7 +102,7 @@ Pastikan:
 - Batch bisa menunggu lama jika ada batch lain yang masih jalan (termasuk dari company lain).
 - Satu batch macet di Processing bisa menahan **semua** file yang menunggu.
 - **Aturan baru (sedang dikerjakan):** kalau order di file kamu sudah lebih dulu dikirim rekan lewat Unassign Wave, order itu ditolak saat upload dengan alasannya — bukan diterima lalu gagal belakangan.
-- **Aturan baru:** kalau batch kamu punya order yang gagal, kamu mendapat notifikasi berisi kode order dan alasannya.
+- **Aturan baru:** kalau batch kamu punya order yang gagal, kamu mendapat 1 notifikasi berisi ringkasan per alasan: jumlah order dan maksimal 3 contoh kode order. Daftar lengkapnya ada di log batch.
 - Kalau **Skip Wave Date** dikosongkan, dokumen bertanggal **waktu kamu upload**, bukan waktu batch diproses. Contoh: upload 29-12-2026 08:00, antrean panjang, baru diproses 01-01-2027 — dokumen tetap bertanggal 29-12-2026.
 - **(TO-BE)** Saat upload order, sistem memilih stok yang paling lama dibeli, dan Stock ID itu diteruskan sampai DO. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
