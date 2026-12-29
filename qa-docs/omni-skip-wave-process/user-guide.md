@@ -2,10 +2,10 @@
 doc_type: user-guide
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.8
-last_updated: 2026-12-28
+version: 1.9
+last_updated: 2026-12-29
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: 1.11
+source_version: 1.12
 owner: QA - Yemima
 status: review
 ---
@@ -63,7 +63,7 @@ flowchart LR
 
 Pastikan:
 
-- **Processing Date** sesuai hari proses. Kalau dikosongkan, sistem memakai **waktu sekarang** (tanggal + jam saat upload). Order lama dengan stok baru ready → set ke tanggal stok ready. Order yang tanggalnya lebih baru dari Processing Date akan gagal di tahap Wave (bukan saat Import).
+- **Processing Date** sesuai hari proses. Kalau dikosongkan, sistem memakai **waktu sekarang** (tanggal + jam saat upload) untuk seluruh dokumen sampai DO, walau batch baru diproses belakangan. Order lama dengan stok baru ready → set ke tanggal stok ready. Order yang tanggalnya lebih baru dari Processing Date akan gagal di tahap Wave (bukan saat Import).
 - Order **approved** (atau processed) dan **belum** masuk Default Wave.
 - Order milik **company** yang sedang kamu login.
 - Order No **tidak duplikat** dalam satu file.
@@ -103,7 +103,7 @@ Pastikan:
 - Satu batch macet di Processing bisa menahan **semua** file yang menunggu.
 - **Aturan baru (sedang dikerjakan):** kalau order di file kamu sudah lebih dulu dikirim rekan lewat Unassign Wave, order itu ditolak saat upload dengan alasannya — bukan diterima lalu gagal belakangan.
 - **Aturan baru:** kalau batch kamu punya order yang gagal, kamu mendapat notifikasi berisi kode order dan alasannya.
-- **Aturan baru:** kalau **Skip Wave Date** dikosongkan, dokumen bertanggal waktu tiap tahap dikerjakan, bukan waktu upload. Penjelasan bergambar: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
+- Kalau **Skip Wave Date** dikosongkan, dokumen bertanggal **waktu kamu upload**, bukan waktu batch diproses. Contoh: upload 29-12-2026 08:00, antrean panjang, baru diproses 01-01-2027 — dokumen tetap bertanggal 29-12-2026.
 - **(TO-BE)** Saat upload order, sistem memilih stok yang paling lama dibeli, dan Stock ID itu diteruskan sampai DO. Lihat [FIFO Purchase Inbound Date](#sf-lingo:SF-FIFO-01).
 
 ---

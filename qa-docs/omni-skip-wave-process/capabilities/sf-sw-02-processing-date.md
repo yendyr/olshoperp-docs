@@ -22,7 +22,7 @@ Field date-time di **pojok kiri atas**. Satu nilai untuk **seluruh** order di up
 
 - Order lama baru bisa diproses karena stok baru ready → set ke **hari proses**.
 - Mau menyamakan tanggal dokumen gudang untuk satu batch.
-- Field kosong → sistem memakai **waktu sekarang** (tanggal + jam upload).
+- Field kosong → sistem memakai **waktu sekarang** (tanggal + jam upload) dan menguncinya di batch; diproses belakangan pun tanggalnya tetap waktu upload.
 
 ## Cara pakai
 

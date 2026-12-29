@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.11
-last_updated: 2026-12-28
+version: 1.12
+last_updated: 2026-12-29
 owner: QA - Yemima
 status: review
 aliases: [skip wave process, skip wave upload, upload order to wave and ship, processing order date, processing date]
@@ -56,7 +56,7 @@ flowchart TD
 
 **Keterangan langkah:**
 
-- **Processing Date:** tanggal & jam yang dipakai sistem untuk **seluruh** proses batch (kirim wave → pick → check → pack → collect → ship, termasuk pergerakan stok). Ada di pojok kiri atas. **Kalau dikosongkan**, sistem memakai **waktu sekarang** (tanggal + jam saat upload — bukan jam 23:59:59). Nilai sama dengan menu Unassign Wave (satu company).
+- **Processing Date:** tanggal & jam yang dipakai sistem untuk **seluruh** proses batch (kirim wave → pick → check → pack → collect → ship, termasuk pergerakan stok). Ada di pojok kiri atas. **Kalau dikosongkan**, sistem memakai **waktu sekarang** (tanggal + jam saat upload — bukan jam 23:59:59). Tanggal itu dikunci saat upload: walau batch baru diproses besok atau beberapa hari kemudian, dokumen sampai DO tetap bertanggal waktu upload (contoh: upload 29-12-2026 08:00, diproses 01-01-2027, dokumen tetap 29-12-2026). Nilai sama dengan menu Unassign Wave (satu company).
 - **Template:** hanya 1 kolom — **Order No** (boleh kode internal atau kode platform).
 - **File:** `xlsx` / `xls` / `csv`. Ukuran file mengikuti limit server (tidak ada batas khusus di menu). Maksimal **1.000 order** per file.
 - **All-or-nothing (Import):** satu baris gagal screening = seluruh file tidak diproses ke datalist. Perbaiki lalu upload ulang **seluruh** file. *Aturan baru (sedang dikerjakan):* order yang hanya bentrok dengan menu lain — misalnya sudah dikirim rekan lewat Unassign Wave — tidak menggagalkan file; order itu dilewati dengan alasan, sisanya tetap diproses.

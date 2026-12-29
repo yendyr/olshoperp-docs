@@ -2,8 +2,8 @@
 doc_type: technical
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.11
-last_updated: 2026-12-28
+version: 1.12
+last_updated: 2026-12-29
 owner: QA - Yemima
 status: review
 aliases: [skip wave process API, SkipWaveProcessJob, SkipWaveLogic, processing order date, processing date, skip wave horizon jobs]
@@ -185,7 +185,7 @@ Fan-out Horizon: [horizon-jobs/pipelines/skip-wave-process.md](../horizon-jobs/p
 | INV-SW-06 | **TO-BE RQ-40 (ETM-18714):** upload menolak SO dengan `unassign_wave_status` ≠ NOT_IN_QUEUE atau yang memegang kunci Skip Processing, dengan alasan per SO |
 | INV-SW-07 | **TO-BE (ETM-18714):** job mengklaim SO dengan update bersyarat (status lama masih NOT_IN_QUEUE); affected 0 → SO dilewati + alasan |
 | INV-SW-08 | **TO-BE (ETM-18714):** `failed()` hanya mereset SO yang diklaim batch ini; SO milik Unassign Wave tidak berubah |
-| INV-SW-09 | **TO-BE (ETM-18717):** `skip_wave_date` kosong saat upload → `processing_date` batch NULL; tiap tahap memakai `now()` saat dikerjakan |
+| INV-SW-09 | (ETM-18717) `skip_wave_date` kosong saat upload → `processing_date` batch = `now()` **saat upload**, tidak pernah NULL; semua tahap sampai DO memakai tanggal batch, bukan `now()` saat job jalan |
 | INV-SW-10 | **TO-BE RQ-40:** per SO maksimal 1 `WaveDetailSO` dan 1 rantai PL..DO, juga saat upload dan Send Unassign Wave terjadi di detik yang sama |
 | INV-SW-11 | **TO-BE RQ-40 (ETM-18714):** pegangan order tidak putus dari tahap 1 sampai tahap 2 — kunci Skip Processing diambil sebelum kunci Skip Wave dilepas; SO yang dilewati tahap 2 tercatat dengan alasan dan masuk notifikasi |
 
@@ -295,7 +295,6 @@ Shared Skip Processing validations.
 | — | Job turunan (audit/ending stock/sync) — lihat horizon-jobs pipeline § Derived |
 | GAP-SW-08 | `SkipWaveProcessImport` 225/236 menerima NOT_IN_QUEUE dan IN_QUEUE — ETM-18714 |
 | GAP-SW-09 | `SkipWaveProcessJob` 176-181 update IN_QUEUE tanpa syarat status lama; `failed()` 241-246 reset tanpa cek pemilik; cek di 114-120 — ETM-18714 |
-| GAP-SW-10 | `SkipWaveProcessController` 1852-1856 `parseDate(skip_wave_date) ?: now()` — ETM-18717 |
 | GAP-SW-11 | `SkipWaveProcessImport` 259 memakai `$so` tak terdefinisi → "Current Status: -"; alasan gagal hanya di log batch — ETM-18719 |
 
 ## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19022)
@@ -311,6 +310,7 @@ Sorting FIFO → `COALESCE(scm_item_stocks.initial_inbound_mutation_date, scm_st
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.12 | 2026-12-29 | INV-SW-09 dibalik: kosong = jam upload (AS-IS dipertahankan); GAP-SW-10 dicabut (ETM-18717) |
 | 1.11 | 2026-12-28 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19022](https://erpintegration.atlassian.net/browse/ETM-19022)) |
 | 1.10 | 2026-12-23 | Keputusan C ETM-18714: bentrokan = skip per SO, kesalahan file = all-or-nothing |
 | 1.9 | 2026-12-23 | Daftar TC: ETM-18797 dibatalkan (Remove from Wave = catatan internal dev) |

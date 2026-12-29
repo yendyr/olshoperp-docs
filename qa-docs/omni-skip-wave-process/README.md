@@ -12,8 +12,8 @@ Menu **Skip Wave Process** (SupplyChain / OmniChannel).
 | Capability Lingo | [capabilities/](./capabilities/) | Operator (modal cards) | review |
 
 **SoT:** `skip-wave-process-sot.md` v1.0 (20 Jul 2026)  
-**User-guide:** v1.8 · `source_version` 1.11  
-**Version (3 layer):** **1.11** · **Last updated:** 2026-12-28 17:00  
+**User-guide:** v1.9 · `source_version` 1.12  
+**Version (3 layer):** **1.12** · **Last updated:** 2026-12-29 11:05  
 **Feature Map / Lingo:** v1.1 (2026-12-28)  
 **Horizon jobs (kanonik):** [../horizon-jobs/pipelines/skip-wave-process.md](../horizon-jobs/pipelines/skip-wave-process.md)  
 **Help Center overview:** [overview.id.md](../_meta/docs-hub/menus/omni-skip-wave-process/overview.id.md) · [overview.en.md](../_meta/docs-hub/menus/omni-skip-wave-process/overview.en.md)  
@@ -25,6 +25,8 @@ Menu **Skip Wave Process** (SupplyChain / OmniChannel).
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.12 | 2026-12-29 11:05 | Skip Wave Date kosong = tanggal dan jam upload sampai DO; aturan "batch tanpa tanggal" (1.7) dibatalkan; GAP-SW-10 dicabut (ETM-18717) |
+| ug-1.9 | 2026-12-29 11:05 | Sync user-guide ke sumber 1.12 (tanggal kosong = waktu upload) |
 | 1.11 | 2026-12-28 17:00 | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19022](https://erpintegration.atlassian.net/browse/ETM-19022)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |
 | 1.10 | 2026-12-23 14:22 | Keputusan C ETM-18714: kesalahan isi file tetap all-or-nothing, SO bentrok menu lain dilewati dengan alasan per SO [yemimadocs] |
 | 1.9 | 2026-12-23 14:07 | TC Remove from Wave dibatalkan; Remove from Wave = catatan internal dev [yemimadocs] |

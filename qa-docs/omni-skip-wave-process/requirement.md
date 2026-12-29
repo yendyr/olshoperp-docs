@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: omni-skip-wave-process
 menu_name: "Skip Wave Process"
-version: 1.11
-last_updated: 2026-12-28
+version: 1.12
+last_updated: 2026-12-29
 owner: QA - Yemima
 status: review
 aliases: [skip wave process, skip wave, upload skip wave, SW batch, processing order date, processing date, skip wave jobs]
@@ -25,6 +25,7 @@ Related: [Unassign Wave](../omni-unassign-wave/requirement.md) · [Skip Processi
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.12 | 2026-12-29 | QA - Yemima | Skip Wave Date kosong = batch diisi **tanggal dan jam upload** dan dipakai sampai DO (sama dengan AS-IS); membatalkan aturan "batch tanpa tanggal" versi 1.7; GAP-SW-10 dicabut · [ETM-18717](https://erpintegration.atlassian.net/browse/ETM-18717) |
 | 1.11 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19022](https://erpintegration.atlassian.net/browse/ETM-19022)) |
 | 1.10 | 2026-12-23 | QA - Yemima | Keputusan C (ETM-18714): kesalahan isi file tetap all-or-nothing, SO bentrok menu lain dilewati dengan alasan; GAP-SW-01 sebagian terjawab |
 | 1.9 | 2026-12-23 | QA - Yemima | Daftar TC RQ-40 disesuaikan: TC Remove from Wave dibatalkan (catatan internal dev) |
@@ -171,7 +172,7 @@ Bukan form transaksi order — upload + setting tanggal processing.
 
 **Contoh (stok terlambat):** Order trx 27 Jul, stok ready 28 Jul → set Processing Date = 28 Jul (atau setelahnya) → upload → batch bisa lanjut.
 
-> **TO-BE (cabang `so-processing-date`):** Processing Date Skip Wave Process berdiri sendiri, tidak menyatu dengan Unassign Wave dan Skip Processing — [ETM-18364](https://erpintegration.atlassian.net/browse/ETM-18364) / [ETM-18632](https://erpintegration.atlassian.net/browse/ETM-18632). Skip Wave Date kosong saat upload = batch tanpa tanggal ([ETM-18717](https://erpintegration.atlassian.net/browse/ETM-18717)).
+> **TO-BE (cabang `so-processing-date`):** Processing Date Skip Wave Process berdiri sendiri, tidak menyatu dengan Unassign Wave dan Skip Processing — [ETM-18364](https://erpintegration.atlassian.net/browse/ETM-18364) / [ETM-18632](https://erpintegration.atlassian.net/browse/ETM-18632). Skip Wave Date kosong saat upload = batch diisi tanggal dan jam upload, sama seperti AS-IS ([ETM-18717](https://erpintegration.atlassian.net/browse/ETM-18717)).
 
 **Contoh (order lebih baru dari Processing Date):** Processing Date = 20 Sep 10:00, Order No dengan trx 28 Sep → Import bisa Success → Wave Failed untuk order itu (bukan Import Failed).
 
@@ -241,16 +242,18 @@ Jika progress Wave / Skip Processing sudah hampir penuh tetapi status batch teta
 
 ### 6.5 Satu order satu pemegang — bentrokan antar menu (TO-BE · RQ-40)
 
-Konsep hasil diskusi 18 Des 2026 (Lukas, Merdian, PIC Ilyas), request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**. Menu atau user lain yang mencoba memproses order yang sama **ditolak dengan pesan jelas**. Processing Date ditangkap saat klik/upload, kosong tetap kosong, dan proses yang gagal wajib memberi tahu alasannya. Status: **TO-BE**, dikerjakan di cabang `so-processing-date`; belum naik ke Merdian sampai stabil di Staging. Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
+Konsep hasil diskusi 18 Des 2026 (Lukas, Merdian, PIC Ilyas), request [RQ-40](https://erpintegration.atlassian.net/browse/RQ-40): sistem memproses order sesuai **siapa yang lebih dulu mengeksekusi**. Menu atau user lain yang mencoba memproses order yang sama **ditolak dengan pesan jelas**. Processing Date ditangkap saat klik/upload, kosong tetap kosong (**kecuali Skip Wave Process**: kosong diisi tanggal dan jam upload), dan proses yang gagal wajib memberi tahu alasannya. Status: **TO-BE**, dikerjakan di cabang `so-processing-date`; belum naik ke Merdian sampai stabil di Staging. Penjelasan bergambar untuk user: https://n8n.olshoperp.com/webhook/processing-order-siapa-duluan
 
 | Aturan | Detail | Card |
 |--------|--------|------|
 | Cek pemegang saat upload | Upload langsung menolak SO yang berstatus Antre / sudah di wave atau sedang dipegang Skip Processing, dengan alasan per SO di hasil validasi — bukan diterima lalu gagal di job | [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714) |
 | Klaim di job | Job mengambil SO hanya bila statusnya masih Belum antre; bila sudah berubah, SO dilewati dengan alasan | [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714) |
 | Job gagal | Hanya SO yang diklaim batch ini yang dikembalikan statusnya; SO milik Unassign Wave tidak disentuh | [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714) |
-| Tanggal batch | Skip Wave Date terisi saat upload → dibekukan di batch dan dipakai semua SO, walau setting diganti saat batch masih antre. Kosong → batch tanpa tanggal; tahap wave dan Skip Processing memakai jam saat dikerjakan | [ETM-18717](https://erpintegration.atlassian.net/browse/ETM-18717) |
+| Tanggal batch | Skip Wave Date terisi saat upload → dibekukan di batch dan dipakai semua SO, walau setting diganti saat batch masih antre. Kosong → batch diisi **tanggal dan jam upload** (tidak boleh tetap kosong, tidak boleh ikut jam batch diproses), dipakai masuk wave, pick, check, pack, collect, transfer kurir, sampai DO, termasuk setelah Redispatch. Contoh di bawah | [ETM-18717](https://erpintegration.atlassian.net/browse/ETM-18717) |
 | Notifikasi gagal | Pengunggah mendapat notifikasi saat batch selesai dengan SO gagal: jumlah gagal, kode SO, alasan. Contoh: *Batch Skip Wave: 3 dari 30 order gagal. SO-1001, SO-1002, SO-1003 sudah dikirim ke Default Wave lewat Unassign Wave.* Alasan sama tercatat di log batch | [ETM-18719](https://erpintegration.atlassian.net/browse/ETM-18719) |
 | Pesan tolak upload | Menampilkan status SO sebenarnya (AS-IS tampil "Current Status: -") | [ETM-18719](https://erpintegration.atlassian.net/browse/ETM-18719) |
+
+**Contoh kasus (Yemima, 29 Des 2026):** user upload 29-12-2026 08:00 dengan Skip Wave Date kosong; antrean panjang, batch baru diproses 01-01-2027. Kalau dokumen ikut jam proses, Picking sampai DO bertanggal 01-01-2027 (pindah bulan dan tahun) — **salah**. Yang benar: dokumen bertanggal 29-12-2026 08:00, +10 detik per dokumen.
 
 **Keputusan 23 Des 2026 (Yemima, opsi C · campuran):** saat upload, (1) **kesalahan isi file** — Order No tidak ditemukan, beda company, duplikat, status transaksi salah — tetap menggagalkan **seluruh file** (all-or-nothing §7.3); (2) **SO yang bentrok dengan menu lain** — sudah Antre / sudah di wave lewat Unassign Wave, atau sedang dipegang Skip Processing / batch Skip Wave lain — **dilewati dengan alasan per SO**, SO lain di file tetap diproses. Bila semua SO bentrok, batch tidak lanjut dan semua alasan tercatat. Bila file berisi kesalahan isi file dan bentrokan sekaligus, seluruh file gagal dan kedua jenis alasan ditampilkan. Card [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714).
 
@@ -335,7 +338,6 @@ flowchart TB
 | GAP-SW-05 | Trx date transfer order+10m | **Superseded** oleh Processing Order Date (§5.1 / §6.4) |
 | GAP-SW-08 | Upload menerima SO yang sedang Antre di Unassign Wave, lalu job menolaknya sekitar 25 detik kemudian | User melihat "valid" lalu batch Failed | TO-BE — [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714) |
 | GAP-SW-09 | Job gagal mengembalikan status Antre ke Belum antre tanpa cek pemilik; update status tanpa syarat status lama | Bisa melepas order yang sedang diproses Unassign Wave | TO-BE — [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714) |
-| GAP-SW-10 | Skip Wave Date kosong diisi jam upload | Batch tidak pernah kosong; aturan kosong tetap kosong tidak berlaku | TO-BE — [ETM-18717](https://erpintegration.atlassian.net/browse/ETM-18717) |
 | GAP-SW-11 | Batch gagal tanpa notifikasi; pesan tolak upload menampilkan "Current Status: -" | User tidak tahu kenapa gagal | TO-BE — [ETM-18719](https://erpintegration.atlassian.net/browse/ETM-18719) |
 | GAP-SW-12 | Jeda tahap 1 ke tahap 2: SO sudah di Default Waves tetapi hanya dijaga kunci Skip Wave (hanya dicek upload Skip Wave berikutnya); kunci Skip Wave dilepas sebelum kunci Skip Processing diambil (`SkipWaveLogic` 68 → 170-176) | Menu lain (Generate Pick List, Remove from Wave, Skip Processing manual) bisa mengambil SO; tahap 2 melewatinya hanya dengan log server | TO-BE — [ETM-18714](https://erpintegration.atlassian.net/browse/ETM-18714) |
 
@@ -360,7 +362,7 @@ flowchart TB
 A: Order sudah lebih dulu dikirim rekan lewat Unassign Wave (GAP-SW-08). **TO-BE (RQ-40):** order seperti ini ditolak saat upload dengan alasannya, dan pengunggah mendapat notifikasi.
 
 **Q: Skip Wave Date kosong — dokumen bertanggal apa?**
-A: **TO-BE:** batch tanpa tanggal; tiap tahap memakai jam saat dikerjakan, bukan jam upload (GAP-SW-10).
+A: Tanggal dan jam **upload**, sampai DO — walau batch baru diproses berhari-hari kemudian. Contoh: upload 29-12-2026 08:00, diproses 01-01-2027, dokumen tetap bertanggal 29-12-2026.
 
 ## TO-BE — FIFO Purchase Inbound Date (RQ-41 · ETM-19022)
 
@@ -384,6 +386,7 @@ Single Rack Fulfillment tetap prioritas 1; di dalam rak, stok diurutkan dari **P
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.12 | 2026-12-29 | Skip Wave Date kosong = tanggal dan jam upload sampai DO; GAP-SW-10 dicabut (ETM-18717) |
 | 1.7 | 2026-12-23 | TO-BE RQ-40 §6.5; GAP-SW-08..11; contoh uji Staging 23 Des 2026 |
 | 1.6 | 2026-10-15 | TO-BE ETM-16582: no file cap; 10-min delay after complete/failed before next in_queue; ETM-16443 gate commented not deleted |
 | 1.5 | 2026-10-12 | AS-IS ETM-16443 kuota aktif 10 (9 in_queue + 1 pending/processing) global; Import disabled + tooltip EN |
