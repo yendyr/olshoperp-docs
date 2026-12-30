@@ -5,7 +5,7 @@ menu_name: "Transfer Inbound"
 version: 1.2
 last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "2.3"
+source_version: "2.4"
 owner: QA - Yemima
 status: review
 ---

@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.5
-last_updated: 2026-12-28
+version: 2.6
+last_updated: 2026-12-30
 owner: QA - Hazel (yemimadocs)
 status: review
 aliases: [TF Ext, transfer external, mutation-transfer-external]
@@ -33,6 +33,7 @@ aliases: [TF Ext, transfer external, mutation-transfer-external]
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.6 | 2026-12-30 | QA - Yemima | §8A baris 4: Received Date New Transfer Inbound otomatis terisi tanggal dan jam sekarang, bisa diubah, tidak boleh lewat waktu sekarang (keputusan 30/12/2026, [ETM-19106](https://erpintegration.atlassian.net/browse/ETM-19106), belum rilis) |
 | 2.5 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19026](https://erpintegration.atlassian.net/browse/ETM-19026)) |
 | 2.4 | 2026-12-23 | QA - Yemima | §8A status: **sudah rilis** (Staging + branch produksi) sebagai menu **External - In Transit**, card asal masih RE-OPEN. §8A.1 perilaku layar hasil perbaikan: Advanced Filter (Trx Status In/Not In, Trx Date 10 operator, Qty desimal & multi-value, Building Origin Starts With, Trx Ref operator negatif, `%` `_` literal, Description di global search), Export 3 opsi + kolom Remaining, Qty Received/Lost/Broken akumulasi, item Group wajib punya alokasi, kunci stok In Transit, kolom Transit Real Time Stock ([ETM-18538](https://erpintegration.atlassian.net/browse/ETM-18538), [ETM-18585](https://erpintegration.atlassian.net/browse/ETM-18585), [ETM-18607](https://erpintegration.atlassian.net/browse/ETM-18607), [ETM-18608](https://erpintegration.atlassian.net/browse/ETM-18608), [ETM-18659](https://erpintegration.atlassian.net/browse/ETM-18659), [ETM-18660](https://erpintegration.atlassian.net/browse/ETM-18660), [ETM-18663](https://erpintegration.atlassian.net/browse/ETM-18663), [ETM-18676](https://erpintegration.atlassian.net/browse/ETM-18676), [ETM-18679](https://erpintegration.atlassian.net/browse/ETM-18679), [ETM-18681](https://erpintegration.atlassian.net/browse/ETM-18681), [ETM-18702](https://erpintegration.atlassian.net/browse/ETM-18702), [ETM-18712](https://erpintegration.atlassian.net/browse/ETM-18712), [ETM-18583](https://erpintegration.atlassian.net/browse/ETM-18583), [ETM-18662](https://erpintegration.atlassian.net/browse/ETM-18662)) |
 | 2.3 | 2026-12-18 | QA - Yemima | §8A TO-BE Transfer External baru: kirim ke In Transit gudang tujuan, Delivery Status Partially Delivered, terima bertahap via Transfer Inbound baru (RQ-00983, ETM-18536/37/38) |
@@ -307,7 +308,7 @@ flowchart TB
 | 1 | Tujuan kirim | Transfer External baru mengirim ke **gudang virtual In Transit milik gudang tujuan**. Detail menampilkan 2 info tujuan: gudang tujuan akhir (input user) + In Transit (otomatis, terkunci) |
 | 2 | Dokumen terima otomatis | **Tidak ada.** Penerimaan dibuat manual lewat Transfer Inbound baru (prefix `TIB-`) yang mereferensikan Transfer External |
 | 3 | Origin / Destination Transfer Inbound | Origin = In Transit gudang tujuan; Destination = gudang tujuan (drop-off, level gedung). Keduanya terkunci. Pindah ke rak via Transfer Internal |
-| 4 | Received Date | Wajib manual; ≥ Transaction Date Transfer External; ≤ hari ini; periode fiskal aktif. Mutasi stok masuk tercatat pada Received Date |
+| 4 | Received Date | Wajib; **otomatis terisi tanggal dan jam sekarang** (`dd-MM-yyyy HH:mm:ss`) dan bisa diubah user; ≥ Transaction Date Transfer External; ≤ waktu sekarang; periode fiskal aktif. Mutasi stok masuk tercatat pada tanggal dan jam Received Date. Keputusan 30/12/2026 (sebelumnya wajib diisi manual, tanpa jam); perbaikan [ETM-19106](https://erpintegration.atlassian.net/browse/ETM-19106), belum rilis |
 | 5 | Terima bertahap | 1 Transfer External → banyak Transfer Inbound. Hanya **1 Transfer Inbound belum approve** per Transfer External dalam satu waktu |
 | 6 | Qty | Received + Lost + Broken per item ≤ sisa (Remaining). Terima lebih ditolak (kelebihan pakai Stock Addition). Lost/Broken boleh di penerimaan mana pun |
 | 7 | Lost / Broken | Saat approve: Lost → Stock Deduction (Open), Broken → Transfer Internal scrap (Open), bertanggal Received Date |

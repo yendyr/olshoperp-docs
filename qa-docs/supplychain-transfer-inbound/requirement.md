@@ -2,8 +2,8 @@
 doc_type: requirement
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 2.3
-last_updated: 2026-12-28
+version: 2.4
+last_updated: 2026-12-30
 owner: QA - Yemima
 status: review
 aliases: [TF Inbound, transfer inbound, penerimaan TF Ext]
@@ -26,6 +26,7 @@ Share datalist/form produksi TF External dengan flag inbound. **Tidak ada Create
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 2.4 | 2026-12-30 | QA - Yemima | §8A baris 4: Received Date New Transfer Inbound otomatis terisi tanggal dan jam sekarang, bisa diubah, tidak boleh lewat waktu sekarang (keputusan 30/12/2026, [ETM-19106](https://erpintegration.atlassian.net/browse/ETM-19106), belum rilis) |
 | 2.3 | 2026-12-28 | QA - Yemima | **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19026](https://erpintegration.atlassian.net/browse/ETM-19026)) |
 | 2.2 | 2026-12-23 | QA - Yemima | §8A status: **sudah rilis** sebagai menu **New Transfer Inbound** (card asal RE-OPEN). §8A.1 perilaku hasil perbaikan: cari by kode Transfer External, tombol pengingat + Create, unit kirim, Remaining setelah approve, Save All lalu Approve langsung, Lost/Broken membentuk AO/TFS, Stock History 1× masuk + In Transit tertutup ([ETM-18661](https://erpintegration.atlassian.net/browse/ETM-18661), [ETM-18680](https://erpintegration.atlassian.net/browse/ETM-18680), [ETM-18710](https://erpintegration.atlassian.net/browse/ETM-18710), [ETM-18711](https://erpintegration.atlassian.net/browse/ETM-18711), [ETM-18727](https://erpintegration.atlassian.net/browse/ETM-18727)). GAP-TFINB-07/08 **Closed** (keputusan 23/12) |
 | 2.1 | 2026-12-18 | QA - Yemima | §8A TO-BE Transfer Inbound baru: terima bertahap + Received Date (RQ-00983, ETM-18536/37/38); GAP-TFINB-06..10 |
@@ -185,7 +186,7 @@ flowchart TB
 | 1 | Tujuan kirim | Transfer External baru mengirim ke **gudang virtual In Transit milik gudang tujuan**. Detail menampilkan 2 info tujuan: gudang tujuan akhir (input user) + In Transit (otomatis, terkunci) |
 | 2 | Dokumen terima otomatis | **Tidak ada.** Penerimaan dibuat manual lewat Transfer Inbound baru (prefix `TIB-`) yang mereferensikan Transfer External |
 | 3 | Origin / Destination Transfer Inbound | Origin = In Transit gudang tujuan; Destination = gudang tujuan (drop-off, level gedung). Keduanya terkunci. Pindah ke rak via Transfer Internal |
-| 4 | Received Date | Wajib manual; ≥ Transaction Date Transfer External; ≤ hari ini; periode fiskal aktif. Mutasi stok masuk tercatat pada Received Date |
+| 4 | Received Date | Wajib; **otomatis terisi tanggal dan jam sekarang** (`dd-MM-yyyy HH:mm:ss`) dan bisa diubah user; ≥ Transaction Date Transfer External; ≤ waktu sekarang; periode fiskal aktif. Mutasi stok masuk tercatat pada tanggal dan jam Received Date. Keputusan 30/12/2026 (sebelumnya wajib diisi manual, tanpa jam); perbaikan [ETM-19106](https://erpintegration.atlassian.net/browse/ETM-19106), belum rilis |
 | 5 | Terima bertahap | 1 Transfer External → banyak Transfer Inbound. Hanya **1 Transfer Inbound belum approve** per Transfer External dalam satu waktu |
 | 6 | Qty | Received + Lost + Broken per item ≤ sisa (Remaining). Terima lebih ditolak (kelebihan pakai Stock Addition). Lost/Broken boleh di penerimaan mana pun |
 | 7 | Lost / Broken | Saat approve: Lost → Stock Deduction (Open), Broken → Transfer Internal scrap (Open), bertanggal Received Date |

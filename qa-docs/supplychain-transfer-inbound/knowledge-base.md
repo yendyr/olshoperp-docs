@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-transfer-inbound
 menu_name: "Transfer Inbound"
-version: 2.3
-last_updated: 2026-12-28
+version: 2.4
+last_updated: 2026-12-30
 owner: QA - Yemima
 status: review
 audience: operator

@@ -12,7 +12,7 @@
 **Menu:** Transfer External · **Module:** SupplyChain  
 **Route produksi:** `/supplychain/mutation-transfer-external` · **BETA Colli:** `/supplychain/new-mutation-transfer-external` (experimental · **not ready for EU**)
 
-**Layer version:** requirement/KB/technical **2.5** · **User-guide:** v1.3 (`source_version` 2.5) · **Last updated:** 2026-12-28 17:00  
+**Layer version:** requirement/KB/technical **2.6** · **User-guide:** v1.3 (`source_version` 2.6) · **Last updated:** 2026-12-30 12:05  
 **SOT:** [_meta/sot/supplychain-mutation-transfer-external-source-of-truth.md](../_meta/sot/supplychain-mutation-transfer-external-source-of-truth.md) v1.0  
 **Feature Map:** [feature-map.md](./feature-map.md) · **Shared:** [_meta/shared-capabilities/](../_meta/shared-capabilities/)
 
@@ -23,6 +23,7 @@
 
 | Date | Changes |
 |------|---------|
+| 2026-12-30 12:05 | v2.6: Received Date New Transfer Inbound otomatis terisi tanggal dan jam sekarang, bisa diubah, tidak boleh lewat waktu sekarang (keputusan 30/12/2026, [ETM-19106](https://erpintegration.atlassian.net/browse/ETM-19106), belum rilis) |
 | 2026-12-28 17:00 | v2.5 · UG 1.3: **TO-BE** FIFO Purchase Inbound Date (RQ-41, [ETM-19026](https://erpintegration.atlassian.net/browse/ETM-19026)) — lihat [aturan FIFO](../_meta/fifo-purchase-inbound-date.md) |
 | 2026-12-23 15:35 | Requirement 2.4: menu **External - In Transit** sudah rilis (card asal RE-OPEN); §8A.1 Advanced Filter, Export (Remaining, Delivery Status), Qty Received akumulasi, alokasi item Group, kunci stok In Transit, Transit di Real Time Stock (ETM-18538/18583/18585/18607/18608/18659/18660/18662/18663/18676/18679/18681/18702/18712) · 15:58 layer disamakan: KB + technical v2.4, user-guide v1.2 (source 2.4) |
 | 2026-12-14 15:45 | Asset E2E: full transfer `Fix Asset` (`qty = 1` ber-serial) menjaga 1 `stock_id` & jadwal depresiasi di Asset List setelah Transfer Inbound selesai; partial transfer `qty > 1` membuat baris stok baru tanpa jadwal ([ETM-18344](https://erpintegration.atlassian.net/browse/ETM-18344)) [yemimadocs] |

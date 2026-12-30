@@ -2,8 +2,8 @@
 doc_type: knowledge-base
 menu: supplychain-mutation-transfer-external
 menu_name: "Transfer External"
-version: 2.5
-last_updated: 2026-12-28
+version: 2.6
+last_updated: 2026-12-30
 owner: QA - Hazel (yemimadocs)
 status: review
 audience: operator

@@ -5,7 +5,7 @@ menu_name: "Transfer External"
 version: 1.3
 last_updated: 2026-12-28
 source_docs: [requirement.md, knowledge-base.md, technical.md]
-source_version: "2.5"
+source_version: "2.6"
 owner: QA - Hazel (yemimadocs)
 status: review
 ---
